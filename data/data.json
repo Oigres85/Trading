@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28T21:12:26Z",
+ "updated_at": "2026-11-28T21:54:30Z",
  "eurusd": 1.0972,
  "totals": {
   "usd_value": 0,
@@ -18357,28 +18357,28 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 59263.82,
+   "price": 59193.77,
    "price_asof": "2026-11-28",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -1.01,
+   "change_pct": -1.12,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -53.0,
+   "ath_dist_pct": -53.1,
    "sma200_dist_pct": -17.4,
-   "sma50_dist_pct": -19.7,
+   "sma50_dist_pct": -19.8,
    "w52_high": 97860.6,
    "w52_low": 55149.57,
-   "w52_dist_pct": -39.4,
+   "w52_dist_pct": -39.5,
    "day_high": 60164.19,
    "day_low": 58906.45,
    "support": 55149.57,
    "resistance": 75505.34,
-   "rsi": 25.9,
-   "volume": 13376991232,
+   "rsi": 25.8,
+   "volume": 13330337792,
    "vol_ratio": 0.41,
    "atr_14": 2829.78,
-   "atr_pct": 4.77,
+   "atr_pct": 4.78,
    "signal": "Ipervenduto",
    "signal_class": "info",
    "sparks": {
@@ -18387,7 +18387,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59263.82
+     59193.77
     ],
     "m6": [
      65340.3,
@@ -18515,7 +18515,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59263.82
+     59193.77
     ],
     "all": [
      386.94,
@@ -18664,7 +18664,7 @@
      78548.63,
      83553.85,
      77434.75,
-     59263.82
+     59193.77
     ],
     "m1": [
      75747.58,
@@ -18688,7 +18688,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59263.82
+     59193.77
     ],
     "m3": [
      84379.06,
@@ -18756,7 +18756,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59263.82
+     59193.77
     ],
     "y1": [
      90919.27,
@@ -18832,7 +18832,7 @@
      68249.27,
      62987.27,
      61210.98,
-     59263.82
+     59193.77
     ],
     "d1": [
      59910.5,
@@ -18961,7 +18961,12 @@
      59256.0,
      59194.05,
      59238.89,
-     59257.61
+     59257.61,
+     59261.08,
+     59260.99,
+     59157.85,
+     59126.59,
+     59193.77
     ]
    },
    "earnings_date": null,
@@ -18971,11 +18976,11 @@
    "eps": null,
    "beta": null,
    "sharpe_1y": -0.9,
-   "sortino_1y": -1.21,
-   "sharpe_6m": -0.58,
-   "sortino_6m": -0.84,
+   "sortino_1y": -1.22,
+   "sharpe_6m": -0.59,
+   "sortino_6m": -0.85,
    "prepost": null,
-   "prezzo_limite_aggiustato": 59263.82,
+   "prezzo_limite_aggiustato": 59193.77,
    "risk_reward": "1:2.9",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -18991,22 +18996,22 @@
     "w1": {
      "support": 57241.84,
      "resistance": 62104.9,
-     "change_pct": -0.81
+     "change_pct": -0.93
     },
     "m1": {
      "support": 55149.57,
      "resistance": 76138.68,
-     "change_pct": -21.76
+     "change_pct": -21.85
     },
     "m3": {
      "support": 55149.57,
      "resistance": 87146.35,
-     "change_pct": -29.76
+     "change_pct": -29.85
     },
     "y1": {
      "support": 55149.57,
      "resistance": 87363.76,
-     "change_pct": -12.65
+     "change_pct": -12.75
     }
    },
    "financials": [],
@@ -19029,74 +19034,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 59263.82,
+     "prezzo": 59193.77,
      "medie": {
       "sma10": {
-       "liv": 60291.87,
-       "dist_pct": -1.71
+       "liv": 60284.86,
+       "dist_pct": -1.81
       },
       "ema10": {
-       "liv": 61127.25,
-       "dist_pct": -3.05
+       "liv": 61114.51,
+       "dist_pct": -3.14
       },
       "sma20": {
-       "liv": 64379.44,
-       "dist_pct": -7.95
+       "liv": 64375.94,
+       "dist_pct": -8.05
       },
       "ema20": {
-       "liv": 64309.83,
-       "dist_pct": -7.85
+       "liv": 64303.16,
+       "dist_pct": -7.95
       },
       "sma30": {
-       "liv": 68563.97,
-       "dist_pct": -13.56
+       "liv": 68561.64,
+       "dist_pct": -13.66
       },
       "ema30": {
-       "liv": 67084.74,
-       "dist_pct": -11.66
+       "liv": 67080.22,
+       "dist_pct": -11.76
       },
       "sma50": {
-       "liv": 73776.7,
-       "dist_pct": -19.67
+       "liv": 73775.3,
+       "dist_pct": -19.76
       },
       "ema50": {
-       "liv": 70560.45,
-       "dist_pct": -16.01
+       "liv": 70557.7,
+       "dist_pct": -16.11
       },
       "sma100": {
-       "liv": 77247.62,
-       "dist_pct": -23.28
+       "liv": 77246.92,
+       "dist_pct": -23.37
       },
       "ema100": {
-       "liv": 73061.72,
-       "dist_pct": -18.89
+       "liv": 73060.33,
+       "dist_pct": -18.98
       },
       "sma200": {
-       "liv": 71704.86,
-       "dist_pct": -17.35
+       "liv": 71704.51,
+       "dist_pct": -17.45
       },
       "ema200": {
-       "liv": 73842.77,
-       "dist_pct": -19.74
+       "liv": 73842.07,
+       "dist_pct": -19.84
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 25.9,
+      "rsi14": 25.8,
       "macd": {
-       "linea": -4330.06,
-       "segnale": -4427.97,
-       "istogramma": 97.91
+       "linea": -4335.65,
+       "segnale": -4429.09,
+       "istogramma": 93.44
       },
-      "stoch_k": 37.7,
-      "stoch_d": 35.4,
-      "williams_r": -62.3,
-      "cci20": -43.9,
+      "stoch_k": 37.1,
+      "stoch_d": 35.2,
+      "williams_r": -62.9,
+      "cci20": -44.1,
       "adx14": 49.3,
       "di_su": 11.3,
       "di_giu": 35.3,
-      "momentum10": -3723.45
+      "momentum10": -3793.5
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19589,19 +19594,19 @@
       "o": 59866.07,
       "h": 60164.19,
       "l": 58906.45,
-      "c": 59263.82
+      "c": 59193.77
      }
     ],
     "performance": {
-     "s1": -3.18,
-     "m1": -21.76,
-     "m3": -29.77,
-     "m6": -7.85,
-     "a1": -13.75,
-     "ytd": -33.21,
-     "a3": 57.15,
-     "a5": 3.96,
-     "a10": 7847.5
+     "s1": -3.3,
+     "m1": -21.85,
+     "m3": -29.85,
+     "m6": -7.96,
+     "a1": -13.85,
+     "ytd": -33.29,
+     "a3": 56.96,
+     "a5": 3.84,
+     "a10": 7838.11
     },
     "stagionalita": [
      {
@@ -19714,9 +19719,9 @@
      }
     ]
    },
-   "rs_1m": -16.0,
+   "rs_1m": -16.1,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -11.4,
+   "rs_ndx_1m": -11.5,
    "beta_ndx": 0.57,
    "avg_corr": 0.38,
    "max_corr": 0.76,
@@ -37210,7 +37215,7 @@
      98.35,
      84.39,
      94.22,
-     99.65,
+     99.64,
      83.74,
      89.74,
      116.26,
@@ -44482,7 +44487,7 @@
      "s1": 0.36,
      "m1": -19.12,
      "m3": -15.12,
-     "m6": -15.13,
+     "m6": -15.14,
      "ytd": 11.42,
      "a1": 22.49,
      "a3": 277.92,
@@ -63281,7 +63286,7 @@
      "ytd": -21.31,
      "a1": -13.29,
      "a3": -19.81,
-     "a5": -29.12,
+     "a5": -29.11,
      "a10": 180.55
     },
     "stagionalita": [
@@ -67826,7 +67831,7 @@
      702.69,
      704.46,
      696.35,
-     643.46,
+     643.47,
      573.45,
      583.34,
      667.8,
@@ -71122,7 +71127,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.43,
+      "mediana": 1.42,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -72018,7 +72023,7 @@
      89.67,
      84.81,
      81.51,
-     76.14,
+     76.13,
      71.27,
      77.61,
      69.12,
@@ -76198,7 +76203,7 @@
      11.1,
      11.27,
      11.09,
-     11.06,
+     11.07,
      11.8,
      11.5,
      10.69,
@@ -94956,7 +94961,7 @@
      140.26,
      150.21,
      160.86,
-     166.38,
+     166.39,
      149.99,
      148.7,
      158.18,
@@ -100346,7 +100351,7 @@
      "ytd": 48.18,
      "a1": 44.13,
      "a3": 153.98,
-     "a5": 206.83,
+     "a5": 206.84,
      "a10": 242.08
     },
     "stagionalita": [
@@ -101321,7 +101326,7 @@
      284.33,
      290.47,
      309.08,
-     312.5,
+     312.51,
      301.63,
      299.71,
      266.92,
@@ -110249,7 +110254,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -115330,7 +115335,7 @@
      126.32,
      126.21,
      125.6,
-     110.64,
+     110.63,
      116.57,
      127.22,
      108.26,
@@ -115381,7 +115386,7 @@
      128.42,
      130.68,
      128.64,
-     125.47,
+     125.48,
      125.9,
      131.91,
      136.18,
@@ -115395,7 +115400,7 @@
      149.48,
      156.2,
      164.48,
-     166.55,
+     166.56,
      163.59,
      150.97,
      139.09,
@@ -115462,7 +115467,7 @@
      164.55,
      200.71,
      230.8,
-     237.32,
+     237.33,
      279.61,
      287.31,
      306.16,
@@ -115487,7 +115492,7 @@
      352.96,
      313.87,
      334.37,
-     321.42,
+     321.43,
      301.14,
      316.17,
      300.45,
@@ -119443,7 +119448,7 @@
      26.78,
      26.72,
      26.52,
-     26.59,
+     26.6,
      26.77,
      28.98,
      30.36,
@@ -119476,7 +119481,7 @@
      81.14,
      86.82,
      85.79,
-     92.87,
+     92.86,
      82.12,
      85.55,
      79.4,
@@ -119549,7 +119554,7 @@
      137.15,
      142.3,
      133.05,
-     118.62,
+     118.61,
      119.02,
      119.32,
      124.66,
@@ -119671,7 +119676,7 @@
      559.58,
      599.35,
      549.48,
-     603.74,
+     603.73,
      601.22,
      500.17,
      587.09,
@@ -121782,7 +121787,7 @@
      246.53,
      220.53,
      243.16,
-     237.52,
+     237.51,
      264.5,
      234.98,
      240.34,
@@ -132601,7 +132606,7 @@
      {
       "mese": 5,
       "media": 2.24,
-      "mediana": 2.15,
+      "mediana": 2.14,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -11.1,
@@ -152587,7 +152592,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 40
+     "score": 39
     },
     {
      "label": "Treasury 10A",
@@ -158301,6 +158306,13 @@
     ],
     "NVDA": [
      {
+      "titolo": "Finally, Some Good News for Oklo Investors. And It's Coming From Nvidia.",
+      "riassunto": "Key PointsOklo's nuclear reactor ambitions could be constrained by a shortage of HALEU.",
+      "fonte": "Nasdaq",
+      "quando": "2026-11-28T20:25:02Z",
+      "url": "https://www.nasdaq.com/articles/finally-some-good-news-oklo-investors-and-its-coming-nvidia"
+     },
+     {
       "titolo": "Jensen Huang's Return as CEO Doesn't Fix All of Nvidia's Problems, but It Gives It a Fighting Chance",
       "riassunto": "Key PointsNvidia still has a China issue, but AI chip commoditization is an even bigger future risk.",
       "fonte": "Nasdaq",
@@ -158334,13 +158346,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-11-28T05:20:02Z",
       "url": "https://www.nasdaq.com/articles/first-ai-stock-i-plan-buy-2027"
-     },
-     {
-      "titolo": "Nvidia Stock Has Swung 5% or More in a Single Day 5 Times in November. Here's How Big a Position I Think Makes Sense.",
-      "riassunto": "Key PointsNvidia shares dropped about 27% in November through Nov. 25, while the S&P 500 lost about 5%.",
-      "fonte": "Nasdaq",
-      "quando": "2026-11-28T03:13:02Z",
-      "url": "https://www.nasdaq.com/articles/nvidia-stock-has-swung-5-or-more-single-day-5-times-november-heres-how-big-position-i"
      }
     ],
     "ORCL": [
@@ -158348,7 +158353,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-28T20:05:10Z",
+      "quando": "2026-11-28T21:00:55Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -158543,7 +158548,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-11-28T21:12:26Z"
+   "letto_il": "2026-11-28T21:54:30Z"
   }
  },
  "broker": null,
@@ -158859,6 +158864,13 @@
    ],
    "NVDA": [
     {
+     "titolo": "Finally, Some Good News for Oklo Investors. And It's Coming From Nvidia.",
+     "riassunto": "Key PointsOklo's nuclear reactor ambitions could be constrained by a shortage of HALEU.",
+     "fonte": "Nasdaq",
+     "quando": "2026-11-28T20:25:02Z",
+     "url": "https://www.nasdaq.com/articles/finally-some-good-news-oklo-investors-and-its-coming-nvidia"
+    },
+    {
      "titolo": "Jensen Huang's Return as CEO Doesn't Fix All of Nvidia's Problems, but It Gives It a Fighting Chance",
      "riassunto": "Key PointsNvidia still has a China issue, but AI chip commoditization is an even bigger future risk.",
      "fonte": "Nasdaq",
@@ -158892,13 +158904,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-11-28T05:20:02Z",
      "url": "https://www.nasdaq.com/articles/first-ai-stock-i-plan-buy-2027"
-    },
-    {
-     "titolo": "Nvidia Stock Has Swung 5% or More in a Single Day 5 Times in November. Here's How Big a Position I Think Makes Sense.",
-     "riassunto": "Key PointsNvidia shares dropped about 27% in November through Nov. 25, while the S&P 500 lost about 5%.",
-     "fonte": "Nasdaq",
-     "quando": "2026-11-28T03:13:02Z",
-     "url": "https://www.nasdaq.com/articles/nvidia-stock-has-swung-5-or-more-single-day-5-times-november-heres-how-big-position-i"
     }
    ],
    "ORCL": [
@@ -158906,7 +158911,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-28T20:05:10Z",
+     "quando": "2026-11-28T21:00:55Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -159101,7 +159106,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-11-28T21:12:26Z"
+  "letto_il": "2026-11-28T21:54:30Z"
  },
  "predictions": [
   {
@@ -241301,6 +241306,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-11-28T21:12:27Z"
+  "generated_at": "2026-11-28T21:54:31Z"
  }
 }
