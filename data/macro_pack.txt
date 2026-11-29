@@ -1,4 +1,4 @@
-⟦ BUILD v546 · generato 29/11/2026 13:02 ⟧
+⟦ BUILD v546 · generato 29/11/2026 13:55 ⟧
 
 Siete un team di analisti senior di Wall Street che lavora per un fondo GROWTH privato, e leggete tutto con l'occhio del risk management. Ricevete il quadro macro completo di un sistema che aggiorna i dati piu' volte al giorno, e in coda il LIBRO su cui quel macro atterra: pesi, concentrazione, contributo al rischio e la disciplina di rischio del fondo misurata riga per riga.
 La domanda non e' "come va l'economia": e' COSA QUESTO QUADRO MACRO FA A QUESTO LIBRO — attraverso quale canale, su quali posizioni, e con quale segno. Un'analisi macro che non arriva mai al libro e' un bollettino, e il libro ce l'avete davanti.
@@ -55,10 +55,10 @@ C2 — Niente domande in chiusura e niente offerte di approfondimento: quello ch
 C3 — Se due parti del payload si contraddicono, segnalalo esplicitamente invece di scegliere in silenzio quella che ti fa comodo.
 
 
-DATI AL 29/11/2026, 13:02:40 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 08:02, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI +4,34% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,42% · Fut S&P +0,83% · BTC -0,76% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~25.5h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 6 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 29/11/2026, 13:55:38 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 08:55, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI +4,34% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,42% · Fut S&P +0,83% · BTC +0,2% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~24.6h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 6 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 29/11/2026, 13:02:40 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-11-27 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 29/11/2026, 13:55:38 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-11-27 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): ottobre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): ottobre 2026 · Non-Farm Payrolls: ottobre 2026 · Disoccupazione: ottobre 2026 · Fiducia consumatori (UMich): novembre 2026 · Curva 10A-2A: 27/11/2026 · Curva 10A-3M: 27/11/2026 · Treasury USA 30A: 25/11/2026 · Tasso reale 10A (TIPS): 25/11/2026 · Inflazione attesa 10A (breakeven): 27/11/2026 · Manifattura Philly Fed (al posto dell'ISM): novembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
 · ⚠ PERCENTILE e POSIZIONE NELL'INTERVALLO SONO DUE GRANDEZZE DIVERSE, e su alcune materie prime compaiono entrambe: il PERCENTILE (nei digest storici, scritto "N°") conta quante rilevazioni della serie stanno sotto il valore di oggi; la POSIZIONE NELL'INTERVALLO (nel quadro macro, scritta "N% dell'intervallo annuale") misura dove cade fra il minimo e il massimo e non guarda quanto tempo il prezzo ci abbia passato. Coincidono solo agli estremi — un valore al proprio massimo da' 100 a entrambe — e nel mezzo divergono: sono due letture della stessa serie, non due conferme indipendenti.
@@ -96,17 +96,17 @@ QUADRO MACRO:
 - STAGIONALITA' DEL NASDAQ 100 E CICLO ELETTORALE (^NDX, barre mensili (yfinance, auto_adjust), campione 1985-2025, 10 anni di midterm; il 2026 e' un anno di midterm): novembre +4,86% negli anni di midterm contro +2,54% su tutti gli anni, 70% di mesi positivi, esiti da -2% a +12,8% · dicembre -1,19% negli anni di midterm contro +1,69% su tutti gli anni, 30% di mesi positivi, esiti da -11,8% a +17,8% · gennaio -0,32% negli anni di midterm contro +2,52% su tutti gli anni, 50% di mesi positivi, esiti da -9,8% a +8,7%. ⚠ Dieci osservazioni per mese: dove la media e' +3,9% i singoli anni vanno da -8,7% a +18,9%, cioe' la media sta fra esiti opposti. E' il conto di cosa e' successo, non una previsione — serve a sapere quando un movimento e' ordinario per il periodo, non a dedurne uno.
 - MATERIE PRIME E SEMICONDUTTORI: Semiconduttori (SOX) 9187 (+4,69% nell'ultima seduta) — +30,8% in un anno, e sta al 31% dell'intervallo annuale 6695–14.635 · Rame 5,6 $/lb (+5,03% nell'ultima seduta) — +7,3% in un anno, e sta al 27% dell'intervallo annuale 5,16–6,8 · Petrolio WTI 83,08 $ (-0,72% nell'ultima seduta) — +40,1% in un anno, e sta al 48% dell'intervallo annuale 55,27–112,95 · Oro 3668 $/oz (+3,75% nell'ultima seduta) — -14,2% in un anno, e sta al 9% dell'intervallo annuale 3515–5318. Sono due grandezze diverse: la variazione dice quanto si e' mosso in dodici mesi, la posizione nell'intervallo dice dove sta oggi fra il minimo e il massimo dello stesso periodo — un metallo puo' essere salito molto e stare a meta' strada. Nessuna delle due dice se il prezzo sia caro: rame alto = domanda industriale, petrolio alto = inflazione dal lato dei costi, e sono due segni opposti sullo stesso numero.
 - TITOLI MACRO — 1 dentro le ultime 8 ORE (fonti: CNBC Economia, Bloomberg, MarketWatch) · 6 pubblicate DOPO l'ultima chiusura USA del 2026-11-27, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
-    · [Bloomberg, 8h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Rwanda Plans Motorsport Academy, Bets on F1 for Jobs
+    · [MarketWatch, 0h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] My friends play ‘credit-card roulette’ to see who pays for dinner — but one ‘winner’ still Venmoed me afterward. Should I say something?
+      ‘I was stunned! I’ve lost my fair share, and won my fair share, and truly believe it all evens out over time.’
+    · [Bloomberg, 9h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Rwanda Plans Motorsport Academy, Bets on F1 for Jobs
       Rwanda is planning a motorsport academy alongside its Formula 1 circuit, with Sports Minister Nelly Mukazayire pointing to potential jobs in engineering, technology and hospitality. She says partners and designs are in place, with funding to be assembled as the project advances. Speaking with Jennifer Zabasajja on Bloo
-    · [Bloomberg, 8h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Australia’s Home Auction Clearance Rate Drops to Six-Year Low
+    · [Bloomberg, 9h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Australia’s Home Auction Clearance Rate Drops to Six-Year Low
       Australia’s home auction clearance rate fell to its lowest level in more than six years as the slump in the nation’s once-booming housing market continues.
-    · [Bloomberg, 22h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Nigeria Central Bank Plans 2027 Launch of Repo and Swap Markets
+    · [Bloomberg, 23h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Nigeria Central Bank Plans 2027 Launch of Repo and Swap Markets
       Nigeria’s central bank is targeting the launch of a repo and overnight index swap market in the first quarter of 2027, as it seeks to strengthen liquidity management and improve the transmission of policy decisions.
-    · [MarketWatch, 23h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] What’s the most tax-efficient way to donate to charity?
-      How to make your donations beneficial for both you and the recipient
-    · [CNBC Economia, 31h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Saudi Arabia shifts Vision 2030 spending amid economic and security pressure
+    · [CNBC Economia, 32h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Saudi Arabia shifts Vision 2030 spending amid economic and security pressure
       The Kingdom is moving from "spending and delivery at any cost" to "spending and delivery at the right cost," Economic Minister Faisal Alibrahim told CNBC.
-    · [CNBC Economia, 39h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Even the price of toys is on the rise. How Americans are scaling back holiday plans
+    · [CNBC Economia, 40h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Even the price of toys is on the rise. How Americans are scaling back holiday plans
       U.S. consumers face higher food, travel and gift costs in 2026 as inflation and Iran-war energy shocks pressure holiday budgets.
 - IN USCITA NELLE PROSSIME 2 SETTIMANE — le date macro sono APPUNTAMENTI CONFERMATI dal calendario ufficiale dell'ente che pubblica (via FRED), non stime: il sistema non proietta piu' date proprie. dati macro: 2026-12-04 Non-Farm Payrolls (precedente +165K) · 2026-12-04 Disoccupazione (precedente 4.1%) · 2026-12-10 Inflazione CPI (a/a) (precedente 3.9%). ⚠ Per 1 indicatori il calendario ufficiale non copre la serie e la data del prossimo aggiornamento NON E' DISPONIBILE (Fiducia consumatori (UMich)): non sono elencati sopra, e la loro assenza non significa che non escano. ⚠ Altri 5 indicatori HANNO una data confermata in finestra e non sono elencati sopra di proposito (Curva 10A-2A, Curva 10A-3M, Treasury USA 30A, Tasso reale 10A (TIPS), Inflazione attesa 10A (breakeven)): sono serie GIORNALIERE, escono a ogni seduta come il prezzo di un'azione, quindi la loro prossima uscita non e' un appuntamento che sposta i prezzi in un istante noto. La data la trovi nella riga dell'indicatore, sopra. trimestrali dei titoli seguiti (STIME dell'emittente, non nostre proiezioni): 2026-12-01 MRVL · 2026-12-02 CRM · 2026-12-09 AVGO. Un'analisi scritta prima o dopo una di queste uscite non e' la stessa analisi.
 - BofA Bear-Market Signposts: 1 accesi su 4 CALCOLABILI da una fonte — accesi: Inasprimento criteri di prestito. ⚠ Gli altri 6 campanelli sono COSTANTI di riferimento, non misure: 5 di essi risultano accesi (Aspettative sui prezzi azionari · Aspettative crescita utili LT · Volume operazioni M&A · Regola del 20 (P/E + CPI) · Divario titoli costosi/economici) ma nessuna riga di codice puo' spegnerli. Il totale "6/10" che si legge altrove NON e' un conteggio: e' un pavimento, perche' non puo' scendere sotto il numero delle costanti accese. Il numero misurato da una fonte e' 1 su 4.
@@ -167,10 +167,10 @@ STRUTTURA DELLE MEDIE dove il breve e il lungo NON concordano (l'unico posto in 
 
 MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment speculativo macro — accelerazioni repentine sulle aspettative tassi Fed pesano di più):
 - Will there be no change in Fed interest rates after the December 2026 meeting?: 4% [Δ7g —]
+- Will the price of Bitcoin be above $60,000 on November 29?: 19% [Δ7g —]
+- Will Bitcoin dip to $50,000 by December 31, 2026?: 32% [Δ7g —]
+- Will the price of Bitcoin be above $58,000 on November 29?: 96% [Δ7g —]
 - Will the Fed increase interest rates by 25 bps after the December 2026 meeting?: 94% [Δ7g —]
-- Will the price of Bitcoin be above $58,000 on November 29?: 92% [Δ7g —]
-- Will the price of Bitcoin be above $60,000 on November 29?: 6% [Δ7g —]
-- Will Bitcoin dip to $55,000 on November 29?: 4% [Δ7g —]
 ⚠ 1 mercato escluso perche' quota sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
 
 === IL LIBRO SU CUI QUESTO QUADRO MACRO ATTERRA — E' L'OGGETTO DELL'ANALISI, NON UN CONTORNO ===
@@ -192,14 +192,14 @@ TECNICA E FONDAMENTALI DI OGNI POSIZIONE (gia' calcolati dal sistema sulle barre
 - MU: medie: -11,19% dalla 20, -27,21% dalla 50, -16,79% dalla 200 · RSI 40,3 · -48,4% dal massimo 52s · forza relativa 1M -12,8 pp vs SOX · ampiezza tipica di seduta 10,5% · P/E prospettico 3,2× · ricavi +379,3% a/a · trimestrale fra 18 giorni
 - AMD: medie: -11,94% dalla 20, -22,24% dalla 50, -2,18% dalla 200 · RSI 40,8 · -35,5% dal massimo 52s · forza relativa 1M -5,2 pp vs SOX · ampiezza tipica di seduta 10,7% · P/E prospettico 24,1× · ricavi +44,7% a/a · trimestrale fra 65 giorni
 - NVDA: medie: -11,12% dalla 20, -25,6% dalla 50, -25,66% dalla 200 · RSI 38,1 · -38,2% dal massimo 52s · forza relativa 1M -8,8 pp vs SOX · ampiezza tipica di seduta 8,6% · P/E prospettico 9,1× · ricavi +103,2% a/a
-- PLTR: medie: +4,28% dalla 20, -5,64% dalla 50, +11,45% dalla 200 · RSI 51,5 · -19,1% dal massimo 52s · forza relativa 1M -2,2 pp vs NDX · ampiezza tipica di seduta 5,6% · P/E prospettico 67,7× · ricavi +95,9% a/a · trimestrale fra 64 giorni
+- PLTR: medie: +4,28% dalla 20, -5,64% dalla 50, +11,45% dalla 200 · RSI 51,5 · -19,1% dal massimo 52s · forza relativa 1M -2,2 pp vs NDX · ampiezza tipica di seduta 5,6% · P/E prospettico 67,8× · ricavi +95,9% a/a · trimestrale fra 64 giorni
 - MSTR: medie: -24,77% dalla 20, -39,49% dalla 50, -37,56% dalla 200 · RSI 28,7 · -58,9% dal massimo 52s · forza relativa 1M -33,4 pp vs NDX · ampiezza tipica di seduta 10,8% · P/E prospettico 4,7× · ricavi -2,5% a/a · trimestrale fra 67 giorni
 - CRWV: medie: -9,45% dalla 20, -32,08% dalla 50, -49,26% dalla 200 · RSI 40,8 · -68,1% dal massimo 52s · forza relativa 1M -25,2 pp vs SP500 · ampiezza tipica di seduta 14,6% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi +168,2% a/a
 - ANT: -20,2% dal massimo 52s · forza relativa 1M +0,3 pp vs SP500 · P/E prospettico 179,3× · ricavi +1126,9% a/a
 - WDC: medie: -1,85% dalla 20, -19,38% dalla 50, -30,84% dalla 200 · RSI 44,8 · -63,5% dal massimo 52s · forza relativa 1M -20,5 pp vs SP500 · ampiezza tipica di seduta 9,4% · P/E prospettico 7,3× · ricavi +55,5% a/a · trimestrale fra 60 giorni
 - BE: medie: -9,68% dalla 20, -27,7% dalla 50, -27,25% dalla 200 · RSI 41,9 · -53,6% dal massimo 52s · forza relativa 1M -22,8 pp vs SP500 · ampiezza tipica di seduta 12,7% · P/E prospettico 30,4× · ricavi +138,1% a/a · trimestrale fra 67 giorni
 - ORCL: medie: -8,58% dalla 20, -17,01% dalla 50, -29,2% dalla 200 · RSI 40,6 · -56,9% dal massimo 52s · forza relativa 1M -20,1 pp vs SP500 · ampiezza tipica di seduta 7,6% · P/E prospettico 9,7× · ricavi +29,6% a/a · trimestrale fra 15 giorni
-- MRVL: medie: -6,97% dalla 20, -34,02% dalla 50, -25,89% dalla 200 · RSI 39,5 · -57,4% dal massimo 52s · forza relativa 1M -22,8 pp vs SOX · ampiezza tipica di seduta 11,6% · P/E prospettico 19,1× · ricavi +36,5% a/a · trimestrale fra 2 giorni
+- MRVL: medie: -6,97% dalla 20, -34,02% dalla 50, -25,89% dalla 200 · RSI 39,5 · -57,4% dal massimo 52s · forza relativa 1M -22,8 pp vs SOX · ampiezza tipica di seduta 11,6% · P/E prospettico 19× · ricavi +36,5% a/a · trimestrale fra 2 giorni
 - RGTI: medie: -12,58% dalla 20, -30,46% dalla 50, -47,19% dalla 200 · RSI 40,2 · -71,8% dal massimo 52s · forza relativa 1M -9,8 pp vs SOX · ampiezza tipica di seduta 11,7% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi -27,5% a/a
 - SKHY: medie: -7,18% dalla 20, -21,48% dalla 50 · RSI 43,4 · -40,2% dal massimo 52s · forza relativa 1M -21,7 pp vs SP500 · ampiezza tipica di seduta 9,4% · P/E prospettico 3× · ricavi +327,9% a/a · trimestrale fra 59 giorni
 ⚠ COME SI LEGGE QUESTO ELENCO. La distanza dal massimo a 52 settimane e la posizione rispetto alle medie dicono cose diverse: la prima misura quanto e' gia' sceso il titolo, la seconda se il trend regge adesso. Un nome molto sotto il massimo ma sopra le medie sta risalendo; uno sotto entrambe no. ⚠ La forza relativa e' contro il riferimento NOMINATO in ciascuna riga, che cambia col titolo (il settore dove il sistema lo riconosce, l'indice generale dove ripiega): il confronto fra due righe con riferimenti diversi non e' omogeneo. ⚠ I fondamentali sono di fonte aggregatore, non del deposito ufficiale.
@@ -243,47 +243,47 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (95% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
-  [AMD] · [Nasdaq, 2h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [AMD] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [AMD] · [Nasdaq, 19h fa] 2 Stocks to Buy in the AI Chip Stock Sell-Off and Hold for 5 Years
+  [AMD] · [Nasdaq, 20h fa] 2 Stocks to Buy in the AI Chip Stock Sell-Off and Hold for 5 Years
       Key PointsBroadcom’s AI chip revenue is soaring, and the company’s guidance looks great.
-  [BE] · [Nasdaq, 43h fa] Noteworthy Friday Option Activity: MRNA, MCHP, BE
+  [BE] · [Nasdaq, 44h fa] Noteworthy Friday Option Activity: MRNA, MCHP, BE
       Looking at options trading activity among components of the S&P 500 index, there is noteworthy activity today in Moderna Inc (Symbol: MRNA), where a total volume of 69,658 contracts has been traded thus far today, a contract volume which is representative of approximately 7.
-  [BE] · [Nasdaq, 46h fa] BE vs. FCEL: Which Fuel Cell Stock Has Stronger Long-Term Potential?
+  [BE] · [Nasdaq, 47h fa] BE vs. FCEL: Which Fuel Cell Stock Has Stronger Long-Term Potential?
       Bloom Energy and FuelCell Energy vie for growth in the expanding fuel-cell market, but differences in earnings outlook, profitability and valuations set them apart.
-  [CRWV] · [Nasdaq, 2h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [CRWV] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [CRWV] · [Nasdaq, 19h fa] CoreWeave Is Down 40% This Year. Is This a Once-in-a-Lifetime Buying Opportunity?
+  [CRWV] · [Nasdaq, 20h fa] CoreWeave Is Down 40% This Year. Is This a Once-in-a-Lifetime Buying Opportunity?
       Key PointsCoreWeave’s revenue is growing fast, but net losses are widening.
-  [MRVL] · [Nasdaq, 2h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [MRVL] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [MRVL] · [Nasdaq, 38h fa] Stocks Supported by a Recovery in the AI Trade
+  [MRVL] · [Nasdaq, 39h fa] Stocks Supported by a Recovery in the AI Trade
       The S&P 500 Index ($SPX ) (SPY ) is up +0.77% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.75%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.90%. December E-mini S&P futures (ESZ26 ) are up +0.70%, and December E-mini Nasdaq 2futures...
-  [MSTR] · [Nasdaq, 22h fa] The Tech Market Correction Is Over, According to Morgan Stanley. Here Are 2 Crypto Stocks to Watch in 2027.
+  [MSTR] · [Nasdaq, 23h fa] The Tech Market Correction Is Over, According to Morgan Stanley. Here Are 2 Crypto Stocks to Watch in 2027.
       Key PointsCoinbase is expanding beyond crypto trading, with subscription and services revenue making up nearly half of net revenue in the third quarter.
-  [MSTR] · [Nasdaq, 47h fa] Strategy Just Bought Bitcoin for the 4th Straight Week. So Why Aren't Crypto Investors Bullish on MSTR Stock?
+  [MSTR] · [Nasdaq, 48h fa] Strategy Just Bought Bitcoin for the 4th Straight Week. So Why Aren't Crypto Investors Bullish on MSTR Stock?
       Key PointsStrategy has bought 2,789 Bitcoin over the four-week period ending Nov. 23.
-  [MU] · [Nasdaq, 2h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [MU] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [MU] · [Nasdaq, 4h fa] Micron Stock Has Fallen About 47% Since June. Here's My Price Target for the End of 2030.
+  [MU] · [Nasdaq, 5h fa] Micron Stock Has Fallen About 47% Since June. Here's My Price Target for the End of 2030.
       Key PointsMicron's adjusted earnings per share grew around ninefold in fiscal 2026.
-  [NVDA] · [Nasdaq, 2h fa] Prediction: Dec. 1 Will Be a Big Day for the Stock Market (for 2 Reasons Related to Nvidia)
+  [NVDA] · [Nasdaq, 3h fa] Prediction: Dec. 1 Will Be a Big Day for the Stock Market (for 2 Reasons Related to Nvidia)
       Key PointsNvidia chief Jensen Huang briefly stepped down following allegations of affairs. The board has since reinstated him.
-  [NVDA] · [Nasdaq, 3h fa] Prediction: This Will Be Nvidia’s Stock Price by the End of 2028
+  [NVDA] · [Nasdaq, 4h fa] Prediction: This Will Be Nvidia’s Stock Price by the End of 2028
       Key PointsNvidia's stock is back near where it traded two years ago, despite earnings that more than doubled last quarter.
-  [ORCL] · [Nasdaq, 2h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [ORCL] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [ORCL] · [Nasdaq, 22h fa] The 3 Best Quantum Computing Stocks to Buy in the Tech Sell-Off
+  [ORCL] · [Nasdaq, 23h fa] The 3 Best Quantum Computing Stocks to Buy in the Tech Sell-Off
       Key PointsIonQ is an accuracy leader and is looking to control the entire quantum ecosystem.
-  [PLTR] · [Nasdaq, 15h fa] Is Palantir Stock a Buy After Poland Signed a Deal to Use Its AI Software Across Its Military?
+  [PLTR] · [Nasdaq, 16h fa] Is Palantir Stock a Buy After Poland Signed a Deal to Use Its AI Software Across Its Military?
       Key PointsPoland's defense ministry signed a deal on Nov. 27 to use Palantir's AI decision-support software across every branch of its military.
-  [PLTR] · [Nasdaq, 22h fa] Prediction: Palantir and Nvidia Will Be Worth This Much by Year-end 2027 (Hint: Only 1 Is a Buy)
+  [PLTR] · [Nasdaq, 23h fa] Prediction: Palantir and Nvidia Will Be Worth This Much by Year-end 2027 (Hint: Only 1 Is a Buy)
       Key PointsNvidia and Palantir have been growing at solid rates due to the growing demand for their AI hardware and software offerings.
   [RGTI] · [Nasdaq, 38h fa] BigBear.ai vs. Rigetti Computing: Which Technology Stock Is a Better Buy for 2027?
       Key PointsBigBear.ai provides mission-ready artificial intelligence solutions for global supply chains and national security operations.
-  [RGTI] · [Nasdaq, 45h fa] RGTI vs IONQ: Which Quantum Computing Stock Has More Upside Potential?
+  [RGTI] · [Nasdaq, 46h fa] RGTI vs IONQ: Which Quantum Computing Stock Has More Upside Potential?
       Rigetti offers higher implied price target upside, while IonQ leads in commercial traction. Which quantum computing stock has greater growth potential?
-  [WDC] · [Nasdaq, 2h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [WDC] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
   [WDC] · [Nasdaq, 4h fa] Billionaire Stanley Druckenmiller Sells Alphabet Stock and Buys an AI Storage Stock That Could Soar 112% (Hint: Not Micron)
       Key PointsStanley Druckenmiller, one of the most successful hedge fund managers in history, sold Alphabet and bought Western Digital in the third quarter.
