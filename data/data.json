@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T01:58:41Z",
+ "updated_at": "2026-11-29T13:02:40Z",
  "eurusd": 1.0972,
  "totals": {
   "usd_value": 0,
@@ -1026,7 +1026,7 @@
     "gross_margin": 0.8072,
     "enterprise_value": 693719269376.0,
     "ev_ebitda": 6.374,
-    "peg": 0.13,
+    "peg": 0.11,
     "roa": 0.4456,
     "short_float": 0.0212,
     "buyback_yield": 0.0009,
@@ -1943,7 +1943,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -3071,7 +3071,7 @@
     "d1": [
      411.33,
      408.15,
-     402.92,
+     402.99,
      401.35,
      405.81,
      407.68,
@@ -3138,9 +3138,9 @@
     "float_pct": 98.6,
     "avg_volume_30d": 29012328.0,
     "pe_ttm": 90.7137,
-    "forward_pe": 24.0693,
+    "forward_pe": 24.1121,
     "eps_ttm": 4.68,
-    "eps_forward": 17.6382,
+    "eps_forward": 17.607,
     "revenue_fy": 45435998208.0,
     "net_income_fy": 7725000192.0,
     "revenue_growth": 0.447,
@@ -3155,7 +3155,7 @@
     "gross_margin": 0.56,
     "enterprise_value": 689717641216.0,
     "ev_ebitda": 61.897,
-    "peg": 12.81,
+    "peg": 11.47,
     "roa": 0.059,
     "short_float": 0.0297,
     "buyback_yield": 0.0027,
@@ -5190,7 +5190,7 @@
     "gross_margin": 0.7492,
     "enterprise_value": 3568129015808.0,
     "ev_ebitda": 14.667,
-    "peg": 0.19,
+    "peg": 0.17,
     "roa": 0.5604,
     "short_float": 0.0132,
     "buyback_yield": 0.011,
@@ -6951,9 +6951,9 @@
     "float_pct": 91.7,
     "avg_volume_30d": 24361280.0,
     "pe_ttm": 121.2465,
-    "forward_pe": 67.8163,
+    "forward_pe": 67.653,
     "eps_ttm": 1.42,
-    "eps_forward": 2.5388,
+    "eps_forward": 2.5449,
     "revenue_fy": 7288260096.0,
     "net_income_fy": 3669104896.0,
     "revenue_growth": 0.959,
@@ -6968,7 +6968,7 @@
     "gross_margin": 0.8474,
     "enterprise_value": 404624048128.0,
     "ev_ebitda": 120.593,
-    "peg": 1.08,
+    "peg": 1.11,
     "roa": 0.1931,
     "short_float": 0.025,
     "buyback_yield": 0.0002,
@@ -8758,9 +8758,9 @@
     "float_pct": 99.5,
     "avg_volume_30d": 24316742.0,
     "pe_ttm": 46.2303,
-    "forward_pe": 19.0068,
+    "forward_pe": 19.0664,
     "eps_ttm": 3.04,
-    "eps_forward": 7.3942,
+    "eps_forward": 7.3711,
     "revenue_fy": 9450300416.0,
     "net_income_fy": 2639899904.0,
     "revenue_growth": 0.365,
@@ -8775,7 +8775,7 @@
     "gross_margin": 0.5222,
     "enterprise_value": 124592824320.0,
     "ev_ebitda": 43.712,
-    "peg": 8.77,
+    "peg": 7.93,
     "roa": 0.0413,
     "short_float": 0.0436,
     "buyback_yield": 0.0161,
@@ -13633,7 +13633,7 @@
     "gross_margin": 0.7738,
     "enterprise_value": null,
     "ev_ebitda": null,
-    "peg": 0.08,
+    "peg": 0.07,
     "roa": 0.4643,
     "short_float": null,
     "buyback_yield": -0.0772,
@@ -18317,40 +18317,39 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 59194.0,
+   "price": 58869.05,
    "price_asof": "2026-11-29",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -1.12,
+   "change_pct": -0.76,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -53.1,
-   "sma200_dist_pct": -17.4,
-   "sma50_dist_pct": -19.8,
+   "ath_dist_pct": -53.4,
+   "sma200_dist_pct": -17.8,
+   "sma50_dist_pct": -19.7,
    "w52_high": 97860.6,
    "w52_low": 55149.57,
-   "w52_dist_pct": -39.5,
-   "day_high": 59322.45,
-   "day_low": 59113.0,
+   "w52_dist_pct": -39.8,
+   "day_high": 59547.85,
+   "day_low": 58273.1,
    "support": 55149.57,
-   "resistance": 75505.34,
-   "rsi": 25.8,
-   "volume": 13023033344,
-   "vol_ratio": 0.99,
-   "atr_14": 2793.75,
-   "atr_pct": 4.72,
+   "resistance": 75320.91,
+   "rsi": 25.2,
+   "volume": 14660783104,
+   "vol_ratio": 0.4,
+   "atr_14": 2721.64,
+   "atr_pct": 4.62,
    "signal": "Ipervenduto",
    "signal_class": "info",
    "sparks": {
     "w1": [
-     59747.77,
      60378.2,
      60494.71,
      59866.37,
-     59194.0
+     59321.42,
+     58869.05
     ],
     "m6": [
-     65340.3,
      63724.9,
      63871.36,
      63908.17,
@@ -18475,7 +18474,8 @@
      60378.2,
      60494.71,
      59866.37,
-     59194.0
+     59321.42,
+     58869.05
     ],
     "all": [
      386.94,
@@ -18624,10 +18624,9 @@
      78548.63,
      83553.85,
      77434.75,
-     59194.0
+     58869.05
     ],
     "m1": [
-     75747.58,
      74584.65,
      75223.15,
      73720.12,
@@ -18648,10 +18647,10 @@
      60378.2,
      60494.71,
      59866.37,
-     59194.0
+     59321.42,
+     58869.05
     ],
     "m3": [
-     84379.06,
      84034.92,
      84406.45,
      84458.09,
@@ -18716,7 +18715,8 @@
      60378.2,
      60494.71,
      59866.37,
-     59194.0
+     59321.42,
+     58869.05
     ],
     "y1": [
      90851.76,
@@ -18791,21 +18791,88 @@
      75223.15,
      64128.05,
      61901.82,
-     59747.77
+     59747.77,
+     58869.05
     ],
     "d1": [
      59291.84,
      59228.31,
-     59176.38,
+     59177.17,
      59160.88,
      59132.66,
      59171.66,
-     59191.8,
+     59191.79,
      59150.73,
      59097.36,
      59144.37,
      59166.99,
-     59194.0
+     59179.74,
+     59225.35,
+     59253.84,
+     59311.79,
+     59197.85,
+     59271.42,
+     59315.08,
+     59339.91,
+     59351.19,
+     59238.57,
+     59224.55,
+     59206.2,
+     59241.13,
+     59239.94,
+     59250.08,
+     59287.62,
+     59251.02,
+     59231.61,
+     59278.05,
+     59316.88,
+     59352.82,
+     59428.81,
+     59335.45,
+     59466.72,
+     59535.39,
+     59522.37,
+     59434.79,
+     59438.07,
+     59455.29,
+     59442.68,
+     59393.14,
+     59408.63,
+     59441.46,
+     59482.96,
+     59489.65,
+     59454.25,
+     59354.99,
+     59225.93,
+     59256.03,
+     58761.85,
+     58816.74,
+     58733.79,
+     58687.84,
+     58652.39,
+     58708.14,
+     58778.68,
+     58657.05,
+     58544.57,
+     58540.15,
+     58458.37,
+     58560.27,
+     58423.15,
+     58349.58,
+     58330.07,
+     58371.97,
+     58710.65,
+     58624.14,
+     58667.12,
+     58873.92,
+     58948.21,
+     58966.81,
+     58975.77,
+     58976.24,
+     58779.32,
+     58728.81,
+     58771.5,
+     58851.33
     ]
    },
    "earnings_date": null,
@@ -18814,13 +18881,13 @@
    "health": 15,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -0.9,
-   "sortino_1y": -1.22,
-   "sharpe_6m": -0.59,
-   "sortino_6m": -0.85,
+   "sharpe_1y": -0.91,
+   "sortino_1y": -1.23,
+   "sharpe_6m": -0.72,
+   "sortino_6m": -1.03,
    "prepost": null,
-   "prezzo_limite_aggiustato": 59194.0,
-   "risk_reward": "1:2.9",
+   "prezzo_limite_aggiustato": 58869.05,
+   "risk_reward": "1:3.0",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -18835,22 +18902,22 @@
     "w1": {
      "support": 57241.84,
      "resistance": 62104.9,
-     "change_pct": -0.93
+     "change_pct": -2.5
     },
     "m1": {
      "support": 55149.57,
-     "resistance": 76138.68,
-     "change_pct": -21.85
+     "resistance": 76096.69,
+     "change_pct": -21.07
     },
     "m3": {
      "support": 55149.57,
      "resistance": 87146.35,
-     "change_pct": -29.85
+     "change_pct": -29.95
     },
     "y1": {
      "support": 55149.57,
      "resistance": 87363.76,
-     "change_pct": -12.75
+     "change_pct": -16.99
     }
    },
    "financials": [],
@@ -18861,97 +18928,90 @@
     "structure": "laterale",
     "bos": null,
     "bull_fvg": 0,
-    "bear_fvg": 4,
+    "bear_fvg": 3,
     "last_fvg": {
      "dir": "ribassista",
-     "lo": 59322.45,
-     "hi": 59879.45
+     "lo": 66055.1,
+     "hi": 67653.07
     },
-    "liq_above": 64478.36,
+    "liq_above": 62104.9,
     "liq_below": 57241.84,
     "order_block": null
    },
    "tv": {
     "tecnica": {
-     "prezzo": 59194.0,
+     "prezzo": 58869.05,
      "medie": {
       "sma10": {
-       "liv": 60284.88,
-       "dist_pct": -1.81
+       "liv": 59994.35,
+       "dist_pct": -1.88
       },
       "ema10": {
-       "liv": 61114.56,
-       "dist_pct": -3.14
+       "liv": 60725.24,
+       "dist_pct": -3.06
       },
       "sma20": {
-       "liv": 64375.95,
-       "dist_pct": -8.05
+       "liv": 63564.62,
+       "dist_pct": -7.39
       },
       "ema20": {
-       "liv": 64303.18,
-       "dist_pct": -7.95
+       "liv": 63796.62,
+       "dist_pct": -7.72
       },
       "sma30": {
-       "liv": 68561.64,
-       "dist_pct": -13.66
+       "liv": 67954.92,
+       "dist_pct": -13.37
       },
       "ema30": {
-       "liv": 67080.23,
-       "dist_pct": -11.76
+       "liv": 66558.17,
+       "dist_pct": -11.55
       },
       "sma50": {
-       "liv": 73775.3,
-       "dist_pct": -19.76
+       "liv": 73296.99,
+       "dist_pct": -19.68
       },
       "ema50": {
-       "liv": 70557.71,
-       "dist_pct": -16.11
+       "liv": 70104.13,
+       "dist_pct": -16.03
       },
       "sma100": {
-       "liv": 77246.92,
-       "dist_pct": -23.37
+       "liv": 77053.53,
+       "dist_pct": -23.6
       },
       "ema100": {
-       "liv": 73060.29,
-       "dist_pct": -18.98
+       "liv": 72781.75,
+       "dist_pct": -19.12
       },
       "sma200": {
-       "liv": 71704.51,
-       "dist_pct": -17.45
+       "liv": 71603.11,
+       "dist_pct": -17.78
       },
       "ema200": {
-       "liv": 73840.32,
-       "dist_pct": -19.84
+       "liv": 73692.61,
+       "dist_pct": -20.12
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 25.8,
+      "rsi14": 25.2,
       "macd": {
-       "linea": -4335.63,
-       "segnale": -4429.08,
-       "istogramma": 93.46
+       "linea": -4234.16,
+       "segnale": -4388.47,
+       "istogramma": 154.31
       },
-      "stoch_k": 37.1,
-      "stoch_d": 35.2,
-      "williams_r": -62.9,
-      "cci20": -45.8,
-      "adx14": 49.3,
-      "di_su": 11.5,
+      "stoch_k": 35.6,
+      "stoch_d": 36.5,
+      "williams_r": -64.4,
+      "cci20": -41.5,
+      "adx14": 49.6,
+      "di_su": 10.9,
       "di_giu": 35.7,
-      "momentum10": -3793.27
+      "momentum10": -3032.77
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
     "ohlc": [
-     {
-      "d": "2026-09-20",
-      "o": 81234.3,
-      "h": 81455.2,
-      "l": 80098.77,
-      "c": 81142.61
-     },
      {
       "d": "2026-09-21",
       "o": 81143.62,
@@ -19429,23 +19489,30 @@
       "c": 59866.37
      },
      {
+      "d": "2026-11-28",
+      "o": 59866.37,
+      "h": 60198.09,
+      "l": 58896.08,
+      "c": 59321.42
+     },
+     {
       "d": "2026-11-29",
       "o": 59322.45,
-      "h": 59322.45,
-      "l": 59113.0,
-      "c": 59194.0
+      "h": 59547.85,
+      "l": 58273.1,
+      "c": 58869.05
      }
     ],
     "performance": {
-     "s1": -3.3,
-     "m1": -21.85,
-     "m3": -29.85,
-     "m6": -7.96,
-     "a1": -13.85,
-     "ytd": -33.29,
-     "a3": 56.96,
-     "a5": 3.84,
-     "a10": 7838.14
+     "s1": -1.47,
+     "m1": -22.28,
+     "m3": -30.23,
+     "m6": -9.9,
+     "a1": -13.23,
+     "ytd": -33.66,
+     "a3": 56.1,
+     "a5": 3.27,
+     "a10": 7794.56
     },
     "stagionalita": [
      {
@@ -19558,9 +19625,9 @@
      }
     ]
    },
-   "rs_1m": -16.1,
+   "rs_1m": -15.3,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -11.5,
+   "rs_ndx_1m": -10.7,
    "beta_ndx": 0.57,
    "avg_corr": 0.38,
    "max_corr": 0.76,
@@ -21168,8 +21235,8 @@
    "support": 24976.5,
    "resistance": 29180.0,
    "rsi": 43.3,
-   "volume": 1124020,
-   "vol_ratio": 1.33,
+   "volume": 628125,
+   "vol_ratio": 0.74,
    "atr_14": 1010.94,
    "atr_pct": 3.78,
    "signal": "Trend debole",
@@ -21674,81 +21741,58 @@
      26765.0
     ],
     "y1": [
-     25482.0,
-     25732.0,
-     25213.5,
-     25132.79,
-     25739.75,
-     25822.0,
-     25906.0,
-     25471.0,
-     26156.25,
-     24999.25,
-     25288.5,
-     24858.75,
-     25081.0,
-     25049.5,
-     24560.0,
-     24364.0,
-     23794.25,
-     24218.0,
-     25281.25,
-     26825.5,
-     27435.0,
-     27835.75,
-     29332.5,
-     29231.75,
-     29558.75,
-     30566.25,
-     29454.75,
-     30559.25,
-     29666.0,
-     30523.5,
-     29468.5,
-     29693.25,
-     29181.25,
-     27342.0,
-     29615.0,
-     29853.25,
-     29512.75,
-     29289.5,
-     29186.25,
-     29135.25,
-     29446.75,
-     30766.75,
-     30760.5,
-     30969.5,
-     30143.75,
-     29142.0,
-     29562.0,
-     26752.0,
-     28384.5,
-     26600.25,
-     26765.0
+     25391.25,
+     25664.0,
+     25093.25,
+     25692.25,
+     25675.25,
+     25838.75,
+     25631.0,
+     25658.25,
+     25999.25,
+     24651.0,
+     24768.0,
+     25067.5,
+     25004.75,
+     24670.25,
+     24394.25,
+     24291.78,
+     23328.5,
+     24358.5,
+     25543.5,
+     26748.75,
+     27440.5,
+     27776.0,
+     29424.0,
+     29096.0,
+     30073.5,
+     30712.75,
+     29117.0,
+     29995.0,
+     29514.25,
+     30094.25,
+     29937.0,
+     29225.75,
+     28620.75,
+     28237.75,
+     29488.25,
+     30188.5,
+     29300.5,
+     29695.75,
+     29524.75,
+     29387.0,
+     29613.68,
+     30889.25,
+     31061.75,
+     31108.75,
+     29391.5,
+     29117.75,
+     28534.0,
+     27085.25,
+     28034.75,
+     25126.5
     ],
-    "d1": [
-     26376.5,
-     26345.5,
-     26310.5,
-     26263.5,
-     26378.5,
-     26442.5,
-     26439.5,
-     26562.5,
-     26530.5,
-     26561.0,
-     26520.75,
-     26547.25,
-     26624.0,
-     26614.25,
-     26678.75,
-     26582.5,
-     26608.0,
-     26640.5,
-     26630.75,
-     26613.75,
-     26640.5
-    ]
+    "d1": []
    },
    "earnings_date": null,
    "rating": null,
@@ -21756,8 +21800,8 @@
    "health": 21,
    "eps": null,
    "beta": null,
-   "sharpe_1y": 0.06,
-   "sortino_1y": 0.08,
+   "sharpe_1y": 0.08,
+   "sortino_1y": 0.1,
    "sharpe_6m": -1.04,
    "sortino_6m": -1.38,
    "prepost": null,
@@ -21792,7 +21836,7 @@
     "y1": {
      "support": 22961.5,
      "resistance": 31616.5,
-     "change_pct": 5.03
+     "change_pct": 5.41
     }
    },
    "financials": [],
@@ -21858,7 +21902,7 @@
        "dist_pct": -8.44
       },
       "ema100": {
-       "liv": 28766.53,
+       "liv": 28765.92,
        "dist_pct": -6.96
       },
       "sma200": {
@@ -21866,8 +21910,8 @@
        "dist_pct": -5.17
       },
       "ema200": {
-       "liv": 28309.63,
-       "dist_pct": -5.46
+       "liv": 28302.18,
+       "dist_pct": -5.43
       }
      },
      "medie_battute": 2,
@@ -28536,28 +28580,28 @@
    "currency": "PTS",
    "valuta_bilancio": "PTS",
    "price_src": "yahoo",
-   "price": 5.52,
+   "price": 5.6,
    "price_asof": "2026-11-27",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 3.46,
+   "change_pct": 5.03,
    "pe": null,
    "ath": 6.83,
-   "ath_dist_pct": -19.2,
-   "sma200_dist_pct": -11.2,
-   "sma50_dist_pct": -13.1,
+   "ath_dist_pct": -18.0,
+   "sma200_dist_pct": -9.9,
+   "sma50_dist_pct": -11.8,
    "w52_high": 6.83,
-   "w52_low": 5.05,
-   "w52_dist_pct": -19.2,
-   "day_high": 5.67,
-   "day_low": 5.34,
+   "w52_low": 5.15,
+   "w52_dist_pct": -18.0,
+   "day_high": 5.76,
+   "day_low": 5.43,
    "support": 5.3,
    "resistance": 6.55,
-   "rsi": 32.8,
-   "volume": 25360,
-   "vol_ratio": 12.46,
-   "atr_14": 0.14329,
-   "atr_pct": 2.6,
+   "rsi": 36.3,
+   "volume": 90175,
+   "vol_ratio": 44.32,
+   "atr_14": 0.14993,
+   "atr_pct": 2.68,
    "signal": "Trend debole",
    "signal_class": "bad",
    "sparks": {
@@ -28566,7 +28610,7 @@
      5.63,
      5.36,
      5.33,
-     5.52
+     5.6
     ],
     "m6": [
      6.52,
@@ -28694,7 +28738,7 @@
      5.63,
      5.36,
      5.33,
-     5.52
+     5.6
     ],
     "all": [
      0.88,
@@ -28990,7 +29034,7 @@
      5.63,
      5.36,
      5.33,
-     5.52
+     5.6
     ],
     "m3": [
      6.59,
@@ -29058,98 +29102,75 @@
      5.63,
      5.36,
      5.33,
-     5.52
+     5.6
     ],
     "y1": [
-     5.19,
-     5.38,
-     5.28,
+     5.22,
+     5.36,
+     5.34,
      5.44,
-     5.49,
+     5.73,
+     5.81,
      6.01,
-     5.97,
-     5.73,
-     5.89,
-     5.83,
-     5.95,
-     5.73,
-     5.95,
-     5.75,
-     5.82,
-     5.43,
-     5.45,
-     5.56,
-     5.87,
-     6.1,
-     6.02,
-     5.93,
-     6.25,
-     6.25,
-     6.34,
-     6.52,
-     6.33,
-     6.48,
-     6.14,
-     6.19,
-     6.05,
-     6.29,
-     6.45,
-     6.27,
-     6.7,
-     6.6,
-     6.49,
-     6.59,
-     6.5,
-     6.47,
-     6.59,
-     6.72,
-     6.48,
-     6.52,
-     6.51,
-     6.36,
-     6.58,
-     6.25,
+     5.74,
      6.18,
-     5.62,
-     5.52
+     5.8,
+     5.77,
+     5.83,
+     6.0,
+     5.76,
+     5.71,
+     5.34,
+     5.47,
+     5.58,
+     5.98,
+     6.04,
+     6.02,
+     5.8,
+     6.41,
+     6.27,
+     6.36,
+     6.65,
+     6.3,
+     6.49,
+     5.94,
+     6.12,
+     6.22,
+     6.3,
+     6.3,
+     6.44,
+     6.69,
+     6.59,
+     6.46,
+     6.59,
+     6.58,
+     6.47,
+     6.61,
+     6.7,
+     6.49,
+     6.64,
+     6.53,
+     6.48,
+     6.46,
+     6.22,
+     6.08,
+     5.48
     ],
-    "d1": [
-     5.59,
-     5.59,
-     5.59,
-     5.59,
-     5.6,
-     5.6,
-     5.6,
-     5.61,
-     5.6,
-     5.59,
-     5.59,
-     5.59,
-     5.6,
-     5.6,
-     5.61,
-     5.6,
-     5.6,
-     5.6,
-     5.6,
-     5.59,
-     5.59
-    ]
+    "d1": []
    },
    "earnings_date": null,
    "rating": null,
    "analisti": null,
-   "health": 18,
+   "health": 19,
    "eps": null,
    "beta": null,
-   "sharpe_1y": 0.09,
-   "sortino_1y": 0.13,
-   "sharpe_6m": -1.23,
-   "sortino_6m": -1.55,
+   "sharpe_1y": 0.12,
+   "sortino_1y": 0.17,
+   "sharpe_6m": -1.09,
+   "sortino_6m": -1.4,
    "prepost": null,
-   "prezzo_limite_aggiustato": 5.52,
-   "risk_reward": "1:3.6",
+   "prezzo_limite_aggiustato": 5.6,
+   "risk_reward": "1:3.2",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -29163,38 +29184,38 @@
    "tech_by_range": {
     "w1": {
      "support": 5.3,
-     "resistance": 5.73,
-     "change_pct": 0.73
+     "resistance": 5.76,
+     "change_pct": 2.25
     },
     "m1": {
      "support": 5.3,
      "resistance": 6.64,
-     "change_pct": -16.93
+     "change_pct": -15.67
     },
     "m3": {
      "support": 5.3,
      "resistance": 6.83,
-     "change_pct": -16.34
+     "change_pct": -15.07
     },
     "y1": {
-     "support": 5.05,
+     "support": 5.15,
      "resistance": 6.83,
-     "change_pct": 6.39
+     "change_pct": 7.31
     }
    },
    "financials": [],
    "fin_health": null,
    "smc": {
-    "bias": 6,
+    "bias": 10,
     "label": "Distribuzione",
     "structure": "ribassista",
     "bos": "ribassista",
-    "bull_fvg": 0,
+    "bull_fvg": 1,
     "bear_fvg": 9,
     "last_fvg": {
-     "dir": "ribassista",
-     "lo": 5.66,
-     "hi": 5.97
+     "dir": "rialzista",
+     "lo": 5.36,
+     "hi": 5.43
     },
     "liq_above": 5.73,
     "liq_below": null,
@@ -29202,74 +29223,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 5.52,
+     "prezzo": 5.6,
      "medie": {
       "sma10": {
        "liv": 5.67,
-       "dist_pct": -2.62
+       "dist_pct": -1.29
       },
       "ema10": {
-       "liv": 5.66,
-       "dist_pct": -2.45
+       "liv": 5.67,
+       "dist_pct": -1.24
       },
       "sma20": {
        "liv": 6.0,
-       "dist_pct": -7.98
+       "dist_pct": -6.65
       },
       "ema20": {
        "liv": 5.9,
-       "dist_pct": -6.41
+       "dist_pct": -5.13
       },
       "sma30": {
        "liv": 6.18,
-       "dist_pct": -10.67
+       "dist_pct": -9.36
       },
       "ema30": {
-       "liv": 6.04,
-       "dist_pct": -8.69
+       "liv": 6.05,
+       "dist_pct": -7.39
       },
       "sma50": {
        "liv": 6.35,
-       "dist_pct": -13.12
+       "dist_pct": -11.83
       },
       "ema50": {
        "liv": 6.2,
-       "dist_pct": -10.95
+       "dist_pct": -9.65
       },
       "sma100": {
        "liv": 6.42,
-       "dist_pct": -14.03
+       "dist_pct": -12.74
       },
       "ema100": {
-       "liv": 6.28,
-       "dist_pct": -12.21
+       "liv": 6.29,
+       "dist_pct": -10.91
       },
       "sma200": {
-       "liv": 6.21,
-       "dist_pct": -11.23
+       "liv": 6.22,
+       "dist_pct": -9.89
       },
       "ema200": {
-       "liv": 6.17,
-       "dist_pct": -10.62
+       "liv": 6.18,
+       "dist_pct": -9.32
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 32.8,
+      "rsi14": 36.3,
       "macd": {
-       "linea": -0.28,
-       "segnale": -0.22,
+       "linea": -0.27,
+       "segnale": -0.21,
        "istogramma": -0.06
       },
-      "stoch_k": 20.6,
-      "stoch_d": 7.8,
-      "williams_r": -79.4,
-      "cci20": -87.6,
-      "adx14": 35.6,
-      "di_su": 33.7,
-      "di_giu": 51.8,
-      "momentum10": -0.67
+      "stoch_k": 28.7,
+      "stoch_d": 10.5,
+      "williams_r": -71.3,
+      "cci20": -73.6,
+      "adx14": 35.1,
+      "di_su": 36.7,
+      "di_giu": 49.5,
+      "momentum10": -0.58
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -29759,22 +29780,22 @@
      },
      {
       "d": "2026-11-27",
-      "o": 5.39,
-      "h": 5.67,
-      "l": 5.34,
-      "c": 5.52
+      "o": 5.48,
+      "h": 5.76,
+      "l": 5.43,
+      "c": 5.6
      }
     ],
     "performance": {
-     "s1": -1.92,
-     "m1": -16.69,
-     "m3": -17.77,
-     "m6": -13.25,
-     "ytd": -2.18,
-     "a1": 14.82,
-     "a3": 51.94,
-     "a5": 34.74,
-     "a10": 91.13
+     "s1": -0.44,
+     "m1": -15.43,
+     "m3": -16.53,
+     "m6": -11.93,
+     "ytd": -0.7,
+     "a1": 16.56,
+     "a3": 54.24,
+     "a5": 36.78,
+     "a10": 94.02
     },
     "stagionalita": [
      {
@@ -29887,9 +29908,9 @@
      }
     ]
    },
-   "rs_1m": -11.1,
+   "rs_1m": -9.9,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -6.5,
+   "rs_ndx_1m": -5.3,
    "beta_ndx": 0.6,
    "avg_corr": 0.46,
    "max_corr": 0.55,
@@ -29919,8 +29940,8 @@
    "support": 79.07,
    "resistance": 104.99,
    "rsi": 39.2,
-   "volume": 264729,
-   "vol_ratio": 0.99,
+   "volume": 254754,
+   "vol_ratio": 0.95,
    "atr_14": 4.0,
    "atr_pct": 4.81,
    "signal": "Trend debole",
@@ -30426,81 +30447,58 @@
      83.08
     ],
     "y1": [
-     58.55,
-     60.08,
-     57.44,
-     56.66,
-     58.08,
-     57.13,
-     61.15,
-     60.62,
-     63.21,
-     65.14,
-     64.63,
-     66.43,
-     65.21,
-     81.01,
-     95.73,
-     96.14,
-     94.48,
-     111.54,
-     96.57,
-     83.85,
-     94.4,
-     101.94,
-     95.42,
-     105.42,
-     96.6,
-     92.16,
+     59.32,
+     58.88,
+     56.82,
+     58.01,
+     57.95,
+     55.99,
+     62.02,
+     59.36,
+     65.42,
+     63.29,
+     62.84,
+     66.39,
+     67.02,
+     90.9,
+     98.71,
+     98.32,
+     99.64,
+     112.41,
+     99.08,
+     89.61,
+     96.37,
+     106.42,
+     98.07,
+     108.66,
+     93.89,
+     93.76,
+     88.2,
+     76.05,
+     70.34,
+     68.58,
+     72.08,
+     78.95,
+     92.19,
+     83.59,
+     77.29,
+     81.25,
+     87.83,
+     83.53,
      91.3,
-     80.75,
-     73.21,
-     69.5,
-     73.52,
-     79.6,
-     86.83,
-     84.46,
-     75.22,
-     83.27,
-     85.83,
-     82.23,
-     91.01,
-     102.48,
-     101.91,
-     94.61,
-     92.87,
-     91.49,
-     97.97,
-     99.47,
-     102.0,
-     90.52,
-     88.74,
-     83.21,
-     83.08
+     100.05,
+     100.3,
+     92.41,
+     91.11,
+     91.85,
+     101.41,
+     103.27,
+     104.12,
+     90.83,
+     88.56,
+     83.98
     ],
-    "d1": [
-     84.04,
-     84.07,
-     83.97,
-     83.73,
-     83.85,
-     83.86,
-     84.05,
-     83.78,
-     83.47,
-     83.42,
-     83.25,
-     83.34,
-     83.07,
-     82.89,
-     82.78,
-     82.88,
-     82.96,
-     82.71,
-     82.72,
-     82.65,
-     82.78
-    ]
+    "d1": []
    },
    "earnings_date": null,
    "rating": null,
@@ -30508,8 +30506,8 @@
    "health": 20,
    "eps": null,
    "beta": null,
-   "sharpe_1y": 0.55,
-   "sortino_1y": 0.74,
+   "sharpe_1y": 0.53,
+   "sortino_1y": 0.71,
    "sharpe_6m": -0.28,
    "sortino_6m": -0.38,
    "prepost": null,
@@ -30544,7 +30542,7 @@
     "y1": {
      "support": 54.98,
      "resistance": 119.48,
-     "change_pct": 41.9
+     "change_pct": 40.05
     }
    },
    "financials": [],
@@ -30607,15 +30605,15 @@
       },
       "ema100": {
        "liv": 89.48,
-       "dist_pct": -7.15
+       "dist_pct": -7.16
       },
       "sma200": {
        "liv": 88.66,
        "dist_pct": -6.29
       },
       "ema200": {
-       "liv": 85.34,
-       "dist_pct": -2.65
+       "liv": 85.41,
+       "dist_pct": -2.72
       }
      },
      "medie_battute": 0,
@@ -35369,7 +35367,7 @@
     "gross_margin": 0.5137,
     "enterprise_value": 2938449690624.0,
     "ev_ebitda": 15.994,
-    "peg": 0.56,
+    "peg": 0.53,
     "roa": 0.0662,
     "short_float": 0.0103,
     "buyback_yield": -0.0,
@@ -37042,7 +37040,7 @@
      98.35,
      84.39,
      94.22,
-     99.65,
+     99.64,
      83.74,
      89.74,
      116.26,
@@ -37280,9 +37278,9 @@
     "float_pct": 99.7,
     "avg_volume_30d": 4921709.0,
     "pe_ttm": 26.7257,
-    "forward_pe": 7.9229,
+    "forward_pe": 7.7999,
     "eps_ttm": 19.07,
-    "eps_forward": 64.3273,
+    "eps_forward": 65.3416,
     "revenue_fy": 13799000064.0,
     "net_income_fy": 4396000256.0,
     "revenue_growth": 0.61,
@@ -37297,7 +37295,7 @@
     "gross_margin": 0.5035,
     "enterprise_value": 118412115968.0,
     "ev_ebitda": 20.183,
-    "peg": 1.19,
+    "peg": 1.08,
     "roa": 0.3721,
     "short_float": 0.038,
     "buyback_yield": 0.0015,
@@ -39158,9 +39156,9 @@
     "float_pct": null,
     "avg_volume_30d": 32292036.0,
     "pe_ttm": 14.3582,
-    "forward_pe": 17.9743,
+    "forward_pe": 17.9771,
     "eps_ttm": 19.15,
-    "eps_forward": 15.2974,
+    "eps_forward": 15.295,
     "revenue_fy": 471097999360.0,
     "net_income_fy": 235693621248.0,
     "revenue_growth": 0.247,
@@ -39175,7 +39173,7 @@
     "gross_margin": 0.6086,
     "enterprise_value": 3283614171136.0,
     "ev_ebitda": 17.7,
-    "peg": 0.49,
+    "peg": 0.48,
     "roa": 0.1274,
     "short_float": 0.0134,
     "buyback_yield": 0.0135,
@@ -41439,7 +41437,7 @@
     "gross_margin": 0.526,
     "enterprise_value": 108951568384.0,
     "ev_ebitda": 17.261,
-    "peg": 0.24,
+    "peg": 0.22,
     "roa": 0.2588,
     "short_float": 0.0489,
     "buyback_yield": 0.0237,
@@ -43414,7 +43412,7 @@
     "gross_margin": 0.6585,
     "enterprise_value": null,
     "ev_ebitda": null,
-    "peg": 0.68,
+    "peg": 0.64,
     "roa": 0.2058,
     "short_float": 0.0069,
     "buyback_yield": -0.0,
@@ -44298,7 +44296,7 @@
      "s1": 0.36,
      "m1": -19.12,
      "m3": -15.12,
-     "m6": -15.13,
+     "m6": -15.14,
      "ytd": 11.42,
      "a1": 22.49,
      "a3": 277.92,
@@ -45077,9 +45075,9 @@
     "float_pct": 95.1,
     "avg_volume_30d": 10059922.0,
     "pe_ttm": null,
-    "forward_pe": 50.7111,
+    "forward_pe": 50.7384,
     "eps_ttm": -5.17,
-    "eps_forward": 1.8584,
+    "eps_forward": 1.8574,
     "revenue_fy": 755766976.0,
     "net_income_fy": -639561984.0,
     "revenue_growth": 0.553,
@@ -50287,7 +50285,7 @@
      400.14,
      398.44,
      398.96,
-     397.57,
+     397.59,
      398.3,
      398.45,
      399.29,
@@ -50346,9 +50344,9 @@
     "float_pct": 71.4,
     "avg_volume_30d": 37420373.0,
     "pe_ttm": 439.5604,
-    "forward_pe": 185.2521,
+    "forward_pe": 184.8617,
     "eps_ttm": 0.91,
-    "eps_forward": 2.1592,
+    "eps_forward": 2.1638,
     "revenue_fy": 103569997824.0,
     "net_income_fy": 3220000000.0,
     "revenue_growth": -0.002,
@@ -50363,7 +50361,7 @@
     "gross_margin": 0.1929,
     "enterprise_value": 1552701194240.0,
     "ev_ebitda": 151.809,
-    "peg": 38.0,
+    "peg": 37.47,
     "roa": 0.0151,
     "short_float": 0.0196,
     "buyback_yield": 0.0,
@@ -52106,7 +52104,7 @@
     "gross_margin": 0.2524,
     "enterprise_value": 106828988416.0,
     "ev_ebitda": 11.272,
-    "peg": 0.62,
+    "peg": 0.58,
     "roa": 0.0495,
     "short_float": 0.038,
     "buyback_yield": 0.0048,
@@ -53981,7 +53979,7 @@
     "gross_margin": 0.5069,
     "enterprise_value": 259505274880.0,
     "ev_ebitda": 16.263,
-    "peg": 0.66,
+    "peg": 0.67,
     "roa": 0.1712,
     "short_float": 0.0221,
     "buyback_yield": 0.0338,
@@ -56146,9 +56144,9 @@
     "float_pct": 99.9,
     "avg_volume_30d": 23871463.0,
     "pe_ttm": 25.7229,
-    "forward_pe": 20.3423,
+    "forward_pe": 20.3625,
     "eps_ttm": 19.16,
-    "eps_forward": 24.2278,
+    "eps_forward": 24.2038,
     "revenue_fy": 346444988416.0,
     "net_income_fy": 142630993920.0,
     "revenue_growth": 0.188,
@@ -56163,7 +56161,7 @@
     "gross_margin": 0.6766,
     "enterprise_value": 3729422024704.0,
     "ev_ebitda": 18.131,
-    "peg": 1.56,
+    "peg": 1.55,
     "roa": 0.1441,
     "short_float": 0.009,
     "buyback_yield": 0.0055,
@@ -56257,7 +56255,7 @@
      },
      {
       "trim": "2026-06-30",
-      "azioni": 7427000000
+      "azioni": 7428434704
      },
      {
       "trim": "2026-03-31",
@@ -56280,7 +56278,7 @@
     },
     "var_trim": {
      "da": "2026-06-30",
-     "pct": 0.0
+     "pct": -0.02
     },
     "rotazione": {
      "pct": 0.32,
@@ -57462,7 +57460,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.83,
-   "pe": 39.9,
+   "pe": 39.6,
    "ath": 360.83,
    "ath_dist_pct": -0.6,
    "sma200_dist_pct": 17.8,
@@ -58315,7 +58313,7 @@
     "target_mediana": 355.0
    },
    "health": 77,
-   "eps": 8.98,
+   "eps": 9.05,
    "beta": 1.09,
    "sharpe_1y": 0.88,
    "sortino_1y": 1.27,
@@ -58336,9 +58334,9 @@
     "float_shares": 14507477291.0,
     "float_pct": 99.8,
     "avg_volume_30d": 43833079.0,
-    "pe_ttm": 39.9265,
+    "pe_ttm": 39.6177,
     "forward_pe": 33.9118,
-    "eps_ttm": 8.98,
+    "eps_ttm": 9.05,
     "eps_forward": 10.5727,
     "revenue_fy": 478833999872.0,
     "net_income_fy": 132175003648.0,
@@ -58354,7 +58352,7 @@
     "gross_margin": 0.4879,
     "enterprise_value": 5248125501440.0,
     "ev_ebitda": 30.604,
-    "peg": 3.94,
+    "peg": 4.01,
     "roa": 0.2587,
     "short_float": 0.0099,
     "buyback_yield": 0.0166,
@@ -59655,7 +59653,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 3.13,
-   "pe": 20.8,
+   "pe": 21.5,
    "ath": 793.02,
    "ath_dist_pct": -20.7,
    "sma200_dist_pct": 0.4,
@@ -60180,7 +60178,7 @@
     "target_mediana": 850.0
    },
    "health": 55,
-   "eps": 30.31,
+   "eps": 29.31,
    "beta": 1.28,
    "sharpe_1y": -0.15,
    "sortino_1y": -0.21,
@@ -60201,10 +60199,10 @@
     "float_shares": 2211225371.0,
     "float_pct": 99.9,
     "avg_volume_30d": 20986763.0,
-    "pe_ttm": 20.7509,
-    "forward_pe": 17.6883,
-    "eps_ttm": 30.31,
-    "eps_forward": 35.558,
+    "pe_ttm": 21.4589,
+    "forward_pe": 17.6302,
+    "eps_ttm": 29.31,
+    "eps_forward": 35.6752,
     "revenue_fy": 241605001216.0,
     "net_income_fy": 75249000448.0,
     "revenue_growth": 0.261,
@@ -60219,7 +60217,7 @@
     "gross_margin": 0.8103,
     "enterprise_value": 1640166457344.0,
     "ev_ebitda": 14.116,
-    "peg": 1.28,
+    "peg": 1.3,
     "roa": 0.1458,
     "short_float": 0.0271,
     "buyback_yield": 0.0163,
@@ -61519,7 +61517,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.51,
-   "pe": 18.1,
+   "pe": 18.0,
    "ath": 364.11,
    "ath_dist_pct": -45.6,
    "sma200_dist_pct": 0.5,
@@ -62138,7 +62136,7 @@
     "target_mediana": 280.0
    },
    "health": 30,
-   "eps": 10.93,
+   "eps": 10.99,
    "beta": 1.23,
    "sharpe_1y": -0.38,
    "sortino_1y": -0.56,
@@ -62159,10 +62157,10 @@
     "float_shares": 797577530.0,
     "float_pct": 96.9,
     "avg_volume_30d": 9317511.0,
-    "pe_ttm": 18.1345,
-    "forward_pe": 12.363,
-    "eps_ttm": 10.93,
-    "eps_forward": 16.0325,
+    "pe_ttm": 18.0355,
+    "forward_pe": 12.362,
+    "eps_ttm": 10.99,
+    "eps_forward": 16.0338,
     "revenue_fy": 43938000896.0,
     "net_income_fy": 9662000128.0,
     "revenue_growth": 0.108,
@@ -62177,7 +62175,7 @@
     "gross_margin": 0.7728,
     "enterprise_value": 194099822592.0,
     "ev_ebitda": 15.048,
-    "peg": 0.49,
+    "peg": 0.52,
     "roa": 0.057,
     "short_float": 0.0311,
     "buyback_yield": 0.0772,
@@ -63963,7 +63961,7 @@
     "gross_margin": 0.7308,
     "enterprise_value": 100126695424.0,
     "ev_ebitda": 30.951,
-    "peg": 1.46,
+    "peg": 1.47,
     "roa": 0.0459,
     "short_float": 0.0242,
     "buyback_yield": 0.0191,
@@ -65771,9 +65769,9 @@
     "float_pct": 98.8,
     "avg_volume_30d": 26934236.0,
     "pe_ttm": 39.8902,
-    "forward_pe": 16.1612,
+    "forward_pe": 16.1562,
     "eps_ttm": 7.83,
-    "eps_forward": 19.3265,
+    "eps_forward": 19.3325,
     "revenue_fy": 89103998976.0,
     "net_income_fy": 38264999936.0,
     "revenue_growth": 0.855,
@@ -65788,7 +65786,7 @@
     "gross_margin": 0.7551,
     "enterprise_value": 1526439608320.0,
     "ev_ebitda": 29.209,
-    "peg": 0.95,
+    "peg": 0.91,
     "roa": 0.1537,
     "short_float": 0.0123,
     "buyback_yield": 0.0041,
@@ -67867,7 +67865,7 @@
     "gross_margin": 0.5434,
     "enterprise_value": null,
     "ev_ebitda": null,
-    "peg": 1.58,
+    "peg": 1.49,
     "roa": 0.1828,
     "short_float": 0.004,
     "buyback_yield": 0.0114,
@@ -69968,7 +69966,7 @@
     "gross_margin": 0.4341,
     "enterprise_value": 58188726272.0,
     "ev_ebitda": 11.892,
-    "peg": 5.59,
+    "peg": 6.07,
     "roa": 0.0689,
     "short_float": 0.0861,
     "buyback_yield": 0.0026,
@@ -72069,7 +72067,7 @@
     "gross_margin": 0.6396,
     "enterprise_value": 461376847872.0,
     "ev_ebitda": 13.399,
-    "peg": 2.83,
+    "peg": 2.58,
     "roa": 0.0636,
     "short_float": 0.0268,
     "buyback_yield": -0.0186,
@@ -74263,7 +74261,7 @@
     "gross_margin": 0.5762,
     "enterprise_value": 252818882560.0,
     "ev_ebitda": 16.771,
-    "peg": 4.02,
+    "peg": 4.12,
     "roa": 0.1319,
     "short_float": 0.019,
     "buyback_yield": 0.0103,
@@ -75950,7 +75948,7 @@
      11.1,
      11.27,
      11.09,
-     11.06,
+     11.07,
      11.8,
      11.5,
      10.69,
@@ -76319,7 +76317,7 @@
     "cross_currency": true,
     "ps": null,
     "ev_s": null,
-    "altman_z": 4.88,
+    "altman_z": 4.86,
     "altman_missing": 0,
     "altman_model": "Z''",
     "altman_al": "2026-09-30",
@@ -76327,7 +76325,7 @@
     "altman_x": [
      0.1332,
      0.3669,
-     0.059,
+     0.0561,
      2.3011
     ]
    },
@@ -76339,27 +76337,27 @@
     "debito": 996952000.0,
     "patrimonio": 7233845000.0,
     "bilancio_al": "2026-09-30",
-    "ocf_ttm": 789369000.0,
-    "capex_ttm": -430639000.0,
+    "ocf_ttm": 814052000.0,
+    "capex_ttm": -416655000.0,
     "trimestri": 4,
     "cashflow_al": "2026-09-30",
-    "fcf_ttm": 358730000.0,
-    "mesi_capex": 24.0,
+    "fcf_ttm": 397397000.0,
+    "mesi_capex": 24.8,
     "emissione_netta_pct": 0.01,
     "debito_netto": 137132000.0,
     "valuta": "CAD"
    },
    "credito": {
-    "oneri_ttm": 102460000.0,
-    "ebit_ttm": 612203000.0,
+    "oneri_ttm": 103042000.0,
+    "ebit_ttm": 582567000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "copertura": 5.98,
-    "oneri_var_4trim_pct": -76.4,
+    "copertura": 5.65,
+    "oneri_var_4trim_pct": -0.9,
     "oneri_trim": [
+     12985000,
      54438000,
      22754000,
-     12403000,
      12865000
     ],
     "debito_lungo": 996952000.0,
@@ -76383,9 +76381,9 @@
     },
     "ocf_ultimo_trim": 3287000.0,
     "ocf_ultimo_al": "2026-09-30",
-    "utile_12m": 397753000.0,
-    "ricavi_12m": 3479131000.0,
-    "var_magazzino_12m": -106596000.0,
+    "utile_12m": 372393000.0,
+    "ricavi_12m": 3279914000.0,
+    "var_magazzino_12m": -123189000.0,
     "dividendi_12m": -104480000.0,
     "trimestri": {
      "utile_12m": 4,
@@ -76410,10 +76408,6 @@
       "azioni": 435532979
      },
      {
-      "trim": "2026-06-30",
-      "azioni": 435532978
-     },
-     {
       "trim": "2026-03-31",
       "azioni": 435532978
      },
@@ -76424,6 +76418,10 @@
      {
       "trim": "2025-09-30",
       "azioni": 435407158
+     },
+     {
+      "trim": "2025-06-30",
+      "azioni": 435387448
      }
     ],
     "al": "2026-09-30",
@@ -76431,10 +76429,6 @@
     "var_anno": {
      "da": "2025-09-30",
      "pct": 0.03
-    },
-    "var_trim": {
-     "da": "2026-06-30",
-     "pct": 0.0
     },
     "rotazione": {
      "pct": 0.82,
@@ -76445,52 +76439,7 @@
     },
     "quotata_dal": "1996-03-14"
    },
-   "rendimento": {
-    "al": "2026-09-30",
-    "dal": "2025-10-01",
-    "aliquota": 0.2197,
-    "aliquota_base": "effettiva",
-    "roic": 0.0487,
-    "nopat": 389665292.2511933,
-    "capitale_medio": 8003737500.0,
-    "capitale_base": "media",
-    "roe": 0.0568,
-    "utile": 397753000.0,
-    "patrimonio_medio": 7007183500.0,
-    "patrimonio_base": "media",
-    "quota_patrimonio": 0.879,
-    "esercizi": [
-     {
-      "al": "2025-12-31",
-      "roic": 0.0618,
-      "roe": 0.0889,
-      "capitale_base": "media",
-      "patrimonio_base": "media"
-     },
-     {
-      "al": "2024-12-31",
-      "roic": 0.0449,
-      "roe": 0.0276,
-      "capitale_base": "media",
-      "patrimonio_base": "media"
-     },
-     {
-      "al": "2023-12-31",
-      "roic": 0.0287,
-      "roe": 0.0605,
-      "capitale_base": "media",
-      "patrimonio_base": "media"
-     },
-     {
-      "al": "2022-12-31",
-      "roic": 0.0017,
-      "roe": 0.0153,
-      "capitale_base": "fine",
-      "patrimonio_base": "fine"
-     }
-    ],
-    "valuta": "CAD"
-   },
+   "rendimento": null,
    "fuori_mercato": {
     "settimane": [
      {
@@ -77451,14 +77400,6 @@
       "margine_op": 9.2
      },
      {
-      "trim": "2026-06-30",
-      "ricavi": 813772000,
-      "utile": 25219000,
-      "operativo": 74139000,
-      "margine": 3.1,
-      "margine_op": 9.1
-     },
-     {
       "trim": "2026-03-31",
       "ricavi": 845365000,
       "utile": 130751000,
@@ -77481,6 +77422,14 @@
       "operativo": 82511000,
       "margine": -0.0,
       "margine_op": 13.4
+     },
+     {
+      "trim": "2025-06-30",
+      "ricavi": 877016000,
+      "utile": 320888000,
+      "operativo": 156260000,
+      "margine": 36.6,
+      "margine_op": 17.8
      }
     ]
    },
@@ -78265,9 +78214,9 @@
     "float_pct": 99.6,
     "avg_volume_30d": 3503717.0,
     "pe_ttm": null,
-    "forward_pe": 22.818,
+    "forward_pe": 22.572,
     "eps_ttm": -1.29,
-    "eps_forward": 10.0894,
+    "eps_forward": 10.1994,
     "revenue_fy": 6409699840.0,
     "net_income_fy": -240500000.0,
     "revenue_growth": -0.156,
@@ -78319,15 +78268,15 @@
     "valuta": "USD"
    },
    "credito": {
-    "oneri_ttm": 136900000.0,
+    "oneri_ttm": 189300000.0,
     "ebit_ttm": -60700000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "copertura": -0.44,
-    "oneri_var_4trim_pct": -22.4,
+    "copertura": -0.32,
+    "oneri_var_4trim_pct": -19.3,
     "oneri_trim": [
-     38900000,
      37400000,
+     91300000,
      30400000,
      30200000
     ],
@@ -80039,7 +79988,7 @@
     "gross_margin": 0.6288,
     "enterprise_value": 206395293696.0,
     "ev_ebitda": 38.912,
-    "peg": 1.1,
+    "peg": 1.02,
     "roa": 0.1504,
     "short_float": 0.0157,
     "buyback_yield": 0.0073,
@@ -83403,7 +83352,7 @@
     "gross_margin": 0.6896,
     "enterprise_value": 300766953472.0,
     "ev_ebitda": 185.087,
-    "peg": 11.84,
+    "peg": 11.93,
     "roa": 0.0106,
     "short_float": 0.0246,
     "buyback_yield": 0.0033,
@@ -86202,7 +86151,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 4.74,
-   "pe": 230.2,
+   "pe": 221.0,
    "ath": 300.68,
    "ath_dist_pct": -44.9,
    "sma200_dist_pct": -18.5,
@@ -86612,7 +86561,7 @@
      163.45,
      164.87,
      163.87,
-     163.63
+     163.7
     ]
    },
    "earnings_date": "2027-02-11",
@@ -86639,7 +86588,7 @@
     "target_mediana": 275.0
    },
    "health": 18,
-   "eps": 0.72,
+   "eps": 0.75,
    "beta": 1.51,
    "sharpe_1y": -0.0,
    "sortino_1y": -0.0,
@@ -86660,10 +86609,10 @@
     "float_shares": 335509616.0,
     "float_pct": 99.5,
     "avg_volume_30d": 3834519.0,
-    "pe_ttm": 230.2083,
-    "forward_pe": 52.0752,
-    "eps_ttm": 0.72,
-    "eps_forward": 3.1829,
+    "pe_ttm": 221.0,
+    "forward_pe": 51.9808,
+    "eps_ttm": 0.75,
+    "eps_forward": 3.1887,
     "revenue_fy": 4278163968.0,
     "net_income_fy": 262015008.0,
     "revenue_growth": 0.352,
@@ -86678,7 +86627,7 @@
     "gross_margin": 0.7961,
     "enterprise_value": 55916449792.0,
     "ev_ebitda": 328.393,
-    "peg": 5.33,
+    "peg": 4.99,
     "roa": 0.0091,
     "short_float": 0.0373,
     "buyback_yield": -0.0,
@@ -87784,7 +87733,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 1.33,
-   "pe": 16.5,
+   "pe": 16.3,
    "ath": 187.32,
    "ath_dist_pct": -14.5,
    "sma200_dist_pct": 3.3,
@@ -88636,7 +88585,7 @@
     "target_mediana": 184.5
    },
    "health": 30,
-   "eps": 9.72,
+   "eps": 9.85,
    "beta": 0.14,
    "sharpe_1y": 1.15,
    "sortino_1y": 1.64,
@@ -88657,9 +88606,9 @@
     "float_shares": 4067841413.0,
     "float_pct": 99.7,
     "avg_volume_30d": 13705385.0,
-    "pe_ttm": 16.4794,
+    "pe_ttm": 16.2619,
     "forward_pe": 12.8295,
-    "eps_ttm": 9.72,
+    "eps_ttm": 9.85,
     "eps_forward": 12.4852,
     "revenue_fy": 388231987200.0,
     "net_income_fy": 40621998080.0,
@@ -90851,9 +90800,9 @@
     "float_pct": 95.2,
     "avg_volume_30d": 8619249.0,
     "pe_ttm": 15.5984,
-    "forward_pe": 12.8964,
+    "forward_pe": 12.8751,
     "eps_ttm": 13.62,
-    "eps_forward": 16.4736,
+    "eps_forward": 16.5009,
     "revenue_fy": 226256994304.0,
     "net_income_fy": 26976000000.0,
     "revenue_growth": 0.348,
@@ -90868,7 +90817,7 @@
     "gross_margin": 0.4438,
     "enterprise_value": 440923848704.0,
     "ev_ebitda": 7.59,
-    "peg": 0.71,
+    "peg": 0.73,
     "roa": 0.0647,
     "short_float": 0.0119,
     "buyback_yield": 0.0291,
@@ -93051,9 +93000,9 @@
     "float_pct": 99.8,
     "avg_volume_30d": 6711661.0,
     "pe_ttm": 14.4152,
-    "forward_pe": 11.9025,
+    "forward_pe": 12.0724,
     "eps_ttm": 9.49,
-    "eps_forward": 11.4934,
+    "eps_forward": 11.3316,
     "revenue_fy": 68965998592.0,
     "net_income_fy": 11521000448.0,
     "revenue_growth": 0.293,
@@ -93068,7 +93017,7 @@
     "gross_margin": 0.4901,
     "enterprise_value": 175076442112.0,
     "ev_ebitda": 5.868,
-    "peg": 0.61,
+    "peg": 0.62,
     "roa": 0.0898,
     "short_float": 0.0154,
     "buyback_yield": 0.0294,
@@ -93974,7 +93923,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.75,
+      "mediana": 1.76,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -94933,7 +94882,7 @@
     "gross_margin": 0.7372,
     "enterprise_value": 586519871488.0,
     "ev_ebitda": 18.414,
-    "peg": 7.03,
+    "peg": 7.18,
     "roa": 0.1074,
     "short_float": 0.0105,
     "buyback_yield": 0.0019,
@@ -96228,7 +96177,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.73,
-   "pe": 142.7,
+   "pe": 141.3,
    "ath": 156.0,
    "ath_dist_pct": -9.4,
    "sma200_dist_pct": 9.8,
@@ -97080,7 +97029,7 @@
     "target_mediana": 165.0
    },
    "health": 50,
-   "eps": 0.99,
+   "eps": 1.0,
    "beta": 0.12,
    "sharpe_1y": 1.0,
    "sortino_1y": 1.64,
@@ -97101,10 +97050,10 @@
     "float_shares": 2461227338.0,
     "float_pct": 99.8,
     "avg_volume_30d": 9786815.0,
-    "pe_ttm": 142.7475,
-    "forward_pe": 15.7636,
-    "eps_ttm": 0.99,
-    "eps_forward": 8.965,
+    "pe_ttm": 141.32,
+    "forward_pe": 15.7795,
+    "eps_ttm": 1.0,
+    "eps_forward": 8.9559,
     "revenue_fy": 67377999872.0,
     "net_income_fy": 2452999936.0,
     "revenue_growth": 0.047,
@@ -97119,7 +97068,7 @@
     "gross_margin": 0.752,
     "enterprise_value": 392694530048.0,
     "ev_ebitda": 13.315,
-    "peg": 10.14,
+    "peg": 10.5,
     "roa": 0.1129,
     "short_float": 0.011,
     "buyback_yield": 0.0146,
@@ -99140,9 +99089,9 @@
     "float_pct": 99.8,
     "avg_volume_30d": 6075001.0,
     "pe_ttm": null,
-    "forward_pe": 17.44,
+    "forward_pe": 17.4854,
     "eps_ttm": -3.13,
-    "eps_forward": 10.1491,
+    "eps_forward": 10.1227,
     "revenue_fy": 30987999232.0,
     "net_income_fy": -3862000128.0,
     "revenue_growth": 0.068,
@@ -101282,7 +101231,7 @@
     "gross_margin": 0.7246,
     "enterprise_value": 297252323328.0,
     "ev_ebitda": 16.859,
-    "peg": 2.13,
+    "peg": 2.23,
     "roa": 0.0891,
     "short_float": 0.0248,
     "buyback_yield": -0.0,
@@ -103184,9 +103133,9 @@
     "float_pct": 98.6,
     "avg_volume_30d": 6455606.0,
     "pe_ttm": 34.8669,
-    "forward_pe": 25.0613,
+    "forward_pe": 25.0727,
     "eps_ttm": 12.32,
-    "eps_forward": 17.1404,
+    "eps_forward": 17.1326,
     "revenue_fy": 45902999552.0,
     "net_income_fy": 23311998976.0,
     "revenue_growth": 0.132,
@@ -103201,7 +103150,7 @@
     "gross_margin": 0.9768,
     "enterprise_value": 796118679552.0,
     "ev_ebitda": 25.004,
-    "peg": 1.96,
+    "peg": 2.03,
     "roa": 0.1961,
     "short_float": 0.0126,
     "buyback_yield": 0.0255,
@@ -105060,7 +105009,7 @@
     "gross_margin": 1.0,
     "enterprise_value": 594500648960.0,
     "ev_ebitda": 25.815,
-    "peg": 1.78,
+    "peg": 1.85,
     "roa": 0.2445,
     "short_float": 0.0088,
     "buyback_yield": 0.0202,
@@ -106898,7 +106847,7 @@
     "gross_margin": 0.677,
     "enterprise_value": 335745515520.0,
     "ev_ebitda": 16.689,
-    "peg": 7.4,
+    "peg": 7.48,
     "roa": 0.1688,
     "short_float": 0.009,
     "buyback_yield": -0.0,
@@ -107884,7 +107833,7 @@
      {
       "mese": 12,
       "media": 1.11,
-      "mediana": 2.91,
+      "mediana": 2.92,
       "positivi_pct": 78,
       "campione": 18,
       "peggio": -21.7,
@@ -108712,9 +108661,9 @@
      250.07,
      268.43,
      324.5,
-     348.61,
+     348.6,
      345.54,
-     336.45,
+     336.46,
      329.49,
      337.78,
      353.14,
@@ -108958,17 +108907,17 @@
     "upside_pct": 6.9
    },
    "analisti": {
-    "eps_ora": 26.8883,
-    "eps_90g_fa": 28.1388,
+    "eps_ora": 26.8599,
+    "eps_90g_fa": 28.0965,
     "eps_7g_fa": 28.6389,
-    "eps_anno_corrente": 19.537,
-    "revisione_90g_pct": -4.44,
-    "revisione_7g_pct": -6.11,
+    "eps_anno_corrente": 19.5377,
+    "revisione_90g_pct": -4.4,
+    "revisione_7g_pct": -6.21,
     "su_30g": 2,
     "giu_30g": 0,
     "eps_min": 22.56,
     "eps_max": 38.0281,
-    "eps_n": 18,
+    "eps_n": 19,
     "target_min": 590.0,
     "target_max": 830.0,
     "target_mediana": 702.0
@@ -108996,9 +108945,9 @@
     "float_pct": 99.8,
     "avg_volume_30d": 1292969.0,
     "pe_ttm": 36.3669,
-    "forward_pe": 28.5561,
+    "forward_pe": 28.5393,
     "eps_ttm": 17.99,
-    "eps_forward": 22.9107,
+    "eps_forward": 22.9242,
     "revenue_fy": 47703998464.0,
     "net_income_fy": 4860000256.0,
     "revenue_growth": -0.018,
@@ -109013,7 +108962,7 @@
     "gross_margin": 0.2611,
     "enterprise_value": 232274100224.0,
     "ev_ebitda": 25.932,
-    "peg": 41.71,
+    "peg": 42.33,
     "roa": 0.039,
     "short_float": 0.02,
     "buyback_yield": 0.0061,
@@ -109929,7 +109878,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 55,
+      "positivi_pct": 57,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -110323,7 +110272,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 1.31,
-   "pe": 22.6,
+   "pe": 22.3,
    "ath": 196.84,
    "ath_dist_pct": -35.4,
    "sma200_dist_pct": 22.3,
@@ -111175,7 +111124,7 @@
     "target_mediana": 135.0
    },
    "health": 90,
-   "eps": 5.63,
+   "eps": 5.7,
    "beta": 1.43,
    "sharpe_1y": 0.67,
    "sortino_1y": 0.99,
@@ -111196,9 +111145,9 @@
     "float_shares": 1705330981.0,
     "float_pct": 99.8,
     "avg_volume_30d": 9007153.0,
-    "pe_ttm": 22.6004,
+    "pe_ttm": 22.3228,
     "forward_pe": 14.8777,
-    "eps_ttm": 5.63,
+    "eps_ttm": 5.7,
     "eps_forward": 8.5524,
     "revenue_fy": 102343999488.0,
     "net_income_fy": 9898999808.0,
@@ -111214,7 +111163,7 @@
     "gross_margin": 0.3802,
     "enterprise_value": 265641689088.0,
     "ev_ebitda": 11.776,
-    "peg": 0.56,
+    "peg": 0.58,
     "roa": 0.0525,
     "short_float": 0.0128,
     "buyback_yield": 0.0414,
@@ -113397,9 +113346,9 @@
     "float_pct": 99.9,
     "avg_volume_30d": 33239776.0,
     "pe_ttm": 40.7429,
-    "forward_pe": 9.6544,
+    "forward_pe": 9.6572,
     "eps_ttm": 0.7,
-    "eps_forward": 2.9541,
+    "eps_forward": 2.9533,
     "revenue_fy": 63623999488.0,
     "net_income_fy": 4038000128.0,
     "revenue_growth": -0.004,
@@ -113414,7 +113363,7 @@
     "gross_margin": 0.749,
     "enterprise_value": 211987824640.0,
     "ev_ebitda": 8.501,
-    "peg": 13.59,
+    "peg": 14.12,
     "roa": 0.0559,
     "short_float": 0.0259,
     "buyback_yield": -0.0,
@@ -114718,7 +114667,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 1.48,
-   "pe": 11.7,
+   "pe": 11.5,
    "ath": 1148.37,
    "ath_dist_pct": -29.2,
    "sma200_dist_pct": -14.1,
@@ -115398,7 +115347,7 @@
     "target_mediana": 1000.0
    },
    "health": 19,
-   "eps": 69.55,
+   "eps": 70.58,
    "beta": 1.27,
    "sharpe_1y": -0.1,
    "sortino_1y": -0.13,
@@ -115419,9 +115368,9 @@
     "float_shares": 298414334.0,
     "float_pct": null,
     "avg_volume_30d": 2277360.0,
-    "pe_ttm": 11.6876,
+    "pe_ttm": 11.517,
     "forward_pe": 10.9331,
-    "eps_ttm": 69.55,
+    "eps_ttm": 70.58,
     "eps_forward": 74.3492,
     "revenue_fy": 71036002304.0,
     "net_income_fy": 21241999360.0,
@@ -115437,7 +115386,7 @@
     "gross_margin": 0.8129,
     "enterprise_value": 45828157440.0,
     "ev_ebitda": null,
-    "peg": 4.28,
+    "peg": 4.16,
     "roa": 0.0111,
     "short_float": 0.0226,
     "buyback_yield": 0.0446,
@@ -115463,25 +115412,25 @@
     "debito": 480188000000.0,
     "patrimonio": 124929000000.0,
     "bilancio_al": "2026-09-30",
-    "ocf_ttm": -37858000000.0,
-    "capex_ttm": -2123000000.0,
+    "ocf_ttm": -41283000000.0,
+    "capex_ttm": -2179000000.0,
     "trimestri": 4,
     "cashflow_al": "2026-09-30",
-    "fcf_ttm": -39981000000.0,
-    "mesi_capex": 1142.5,
-    "mesi_operativi": 64.1,
+    "fcf_ttm": -43462000000.0,
+    "mesi_capex": 1113.2,
+    "mesi_operativi": 58.8,
     "debito_netto": 278057000000.0,
     "valuta": "USD"
    },
    "credito": {
-    "oneri_ttm": 70869000000.0,
+    "oneri_ttm": 69746000000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "oneri_var_4trim_pct": 14.1,
+    "oneri_var_4trim_pct": 12.1,
     "oneri_trim": [
+     16970000000,
      16671000000,
      17082000000,
-     18093000000,
      19023000000
     ],
     "debito_corrente": 114076000000.0,
@@ -115500,10 +115449,10 @@
     },
     "ocf_ultimo_trim": 4181000000.0,
     "ocf_ultimo_al": "2026-09-30",
-    "utile_12m": 22169000000.0,
-    "ricavi_12m": 69698000000.0,
-    "riacquisti_12m": -17875000000.0,
-    "dividendi_12m": -6307000000.0,
+    "utile_12m": 19639000000.0,
+    "ricavi_12m": 64544000000.0,
+    "riacquisti_12m": -15200000000.0,
+    "dividendi_12m": -6180000000.0,
     "trimestri": {
      "utile_12m": 4,
      "ricavi_12m": 4,
@@ -116565,14 +116514,6 @@
       "margine_op": null
      },
      {
-      "trim": "2026-06-30",
-      "ricavi": 20338000000,
-      "utile": 6628000000,
-      "operativo": null,
-      "margine": 32.6,
-      "margine_op": null
-     },
-     {
       "trim": "2026-03-31",
       "ricavi": 17227000000,
       "utile": 5630000000,
@@ -116594,6 +116535,14 @@
       "utile": 4098000000,
       "operativo": null,
       "margine": 27.0,
+      "margine_op": null
+     },
+     {
+      "trim": "2025-06-30",
+      "ricavi": 14583000000,
+      "utile": 3723000000,
+      "operativo": null,
+      "margine": 25.5,
       "margine_op": null
      }
     ]
@@ -119140,7 +119089,7 @@
      81.14,
      86.82,
      85.79,
-     92.87,
+     92.86,
      82.12,
      85.55,
      79.4,
@@ -119213,7 +119162,7 @@
      137.15,
      142.3,
      133.05,
-     118.61,
+     118.62,
      119.02,
      119.32,
      124.66,
@@ -119307,7 +119256,7 @@
      427.74,
      448.72,
      393.97,
-     377.21,
+     377.2,
      430.42,
      453.23,
      469.58,
@@ -119335,7 +119284,7 @@
      559.58,
      599.35,
      549.48,
-     603.74,
+     603.73,
      601.22,
      500.17,
      587.09,
@@ -119620,7 +119569,7 @@
     "gross_margin": 0.4828,
     "enterprise_value": 188654960640.0,
     "ev_ebitda": 15.719,
-    "peg": 8.22,
+    "peg": 8.2,
     "roa": 0.0385,
     "short_float": 0.0164,
     "buyback_yield": 0.0108,
@@ -121319,7 +121268,7 @@
      27.21,
      26.54,
      27.08,
-     26.91,
+     26.9,
      26.52,
      26.65,
      27.5,
@@ -121442,7 +121391,7 @@
      246.53,
      220.53,
      243.16,
-     237.52,
+     237.51,
      264.5,
      234.98,
      240.34,
@@ -121735,7 +121684,7 @@
     "gross_margin": 0.8363,
     "enterprise_value": 1284873519104.0,
     "ev_ebitda": 27.638,
-    "peg": 1.22,
+    "peg": 1.24,
     "roa": 0.2106,
     "short_float": 0.0083,
     "buyback_yield": 0.0033,
@@ -123456,9 +123405,9 @@
     "float_pct": 92.5,
     "avg_volume_30d": 9272950.0,
     "pe_ttm": 18.4279,
-    "forward_pe": 10.3429,
+    "forward_pe": 10.3757,
     "eps_ttm": 17.2,
-    "eps_forward": 30.6453,
+    "eps_forward": 30.5484,
     "revenue_fy": 179129008128.0,
     "net_income_fy": 15502999552.0,
     "revenue_growth": 1.034,
@@ -123473,7 +123422,7 @@
     "gross_margin": 0.2012,
     "enterprise_value": 225413595136.0,
     "ev_ebitda": 9.884,
-    "peg": 0.53,
+    "peg": 0.47,
     "roa": 0.1082,
     "short_float": 0.035,
     "buyback_yield": 0.0318,
@@ -125264,7 +125213,7 @@
     "target_mediana": 1066.0
    },
    "health": 20,
-   "eps": -105.94,
+   "eps": -89.62,
    "beta": 1.65,
    "sharpe_1y": 0.42,
    "sortino_1y": 0.58,
@@ -125286,9 +125235,9 @@
     "float_pct": 99.5,
     "avg_volume_30d": 5236515.0,
     "pe_ttm": null,
-    "forward_pe": 12.8226,
-    "eps_ttm": -105.94,
-    "eps_forward": 40.1345,
+    "forward_pe": 12.8662,
+    "eps_ttm": -89.62,
+    "eps_forward": 39.9986,
     "revenue_fy": 3742799872.0,
     "net_income_fy": -6578999808.0,
     "revenue_growth": 1.365,
@@ -127019,7 +126968,7 @@
     "gross_margin": 0.3811,
     "enterprise_value": 68459347968.0,
     "ev_ebitda": 21.473,
-    "peg": 0.53,
+    "peg": 0.49,
     "roa": 0.1194,
     "short_float": 0.032,
     "buyback_yield": -0.0,
@@ -128251,7 +128200,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.24,
-   "pe": 10.4,
+   "pe": 10.3,
    "ath": 136.81,
    "ath_dist_pct": -70.0,
    "sma200_dist_pct": -2.6,
@@ -129148,7 +129097,7 @@
     "target_mediana": 43.53
    },
    "health": 70,
-   "eps": 3.96,
+   "eps": 3.97,
    "beta": 0.37,
    "sharpe_1y": -0.37,
    "sortino_1y": -0.48,
@@ -129169,9 +129118,9 @@
     "float_shares": 3155652643.0,
     "float_pct": 94.7,
     "avg_volume_30d": 12513033.0,
-    "pe_ttm": 10.3712,
+    "pe_ttm": 10.3451,
     "forward_pe": 11.6927,
-    "eps_ttm": 3.96,
+    "eps_ttm": 3.97,
     "eps_forward": 3.5124,
     "revenue_fy": null,
     "net_income_fy": null,
@@ -129187,7 +129136,7 @@
     "gross_margin": 0.8333,
     "enterprise_value": null,
     "ev_ebitda": null,
-    "peg": 0.48,
+    "peg": 0.5,
     "roa": 0.1905,
     "short_float": 0.0128,
     "buyback_yield": 0.0077,
@@ -131310,7 +131259,7 @@
     "gross_margin": 0.6017,
     "enterprise_value": 299363139584.0,
     "ev_ebitda": 22.339,
-    "peg": 0.42,
+    "peg": 0.43,
     "roa": 0.0241,
     "short_float": 0.0,
     "buyback_yield": -0.0114,
@@ -132237,7 +132186,7 @@
      {
       "mese": 5,
       "media": 2.24,
-      "mediana": 2.14,
+      "mediana": 2.15,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -11.1,
@@ -134301,7 +134250,7 @@
   },
   {
    "ticker": "ANT",
-   "name": "Anthropic, PBC",
+   "name": "Anthropic, PBC Class A Common Stock",
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
@@ -134830,7 +134779,7 @@
   },
   "fedwatch": {
    "target_range": "3.75–4.00%",
-   "implied_rate": 3.878,
+   "implied_rate": 3.88,
    "delta_bp": 0,
    "next_cut_prob": null,
    "next_hike_prob": 99,
@@ -134862,8 +134811,8 @@
     {
      "mese": "2026-11",
      "simbolo": "ZQX26.CBT",
-     "prezzo": 96.12249755859375,
-     "tasso": 3.8775
+     "prezzo": 96.12000274658203,
+     "tasso": 3.88
     },
     {
      "mese": "2026-12",
@@ -142427,516 +142376,516 @@
     "symbol": "HG=F",
     "label": "Rame",
     "unita": "$/lb",
-    "value": 5.517,
-    "change_pct": 3.46,
-    "var_1y": 6.4,
-    "pos_range_1y": 21.7,
+    "value": 5.601,
+    "change_pct": 5.03,
+    "var_1y": 7.3,
+    "pos_range_1y": 26.8,
     "min_1y": 5.161,
     "max_1y": 6.804,
     "history": [
      {
-      "d": "2025-11-28",
-      "v": 5.186
+      "d": "2025-12-01",
+      "v": 5.219
      },
      {
-      "d": "2025-12-02",
-      "v": 5.161
+      "d": "2025-12-03",
+      "v": 5.308
      },
      {
-      "d": "2025-12-04",
-      "v": 5.292
+      "d": "2025-12-05",
+      "v": 5.382
      },
      {
-      "d": "2025-12-08",
-      "v": 5.365
+      "d": "2025-12-09",
+      "v": 5.24
      },
      {
-      "d": "2025-12-10",
-      "v": 5.275
+      "d": "2025-12-11",
+      "v": 5.427
      },
      {
-      "d": "2025-12-12",
-      "v": 5.284
+      "d": "2025-12-15",
+      "v": 5.339
      },
      {
-      "d": "2025-12-16",
-      "v": 5.287
+      "d": "2025-12-17",
+      "v": 5.364
      },
      {
-      "d": "2025-12-18",
-      "v": 5.366
+      "d": "2025-12-19",
+      "v": 5.439
      },
      {
-      "d": "2025-12-22",
-      "v": 5.438
-     },
-     {
-      "d": "2025-12-24",
-      "v": 5.498
-     },
-     {
-      "d": "2025-12-29",
-      "v": 5.49
-     },
-     {
-      "d": "2025-12-31",
-      "v": 5.63
-     },
-     {
-      "d": "2026-01-05",
-      "v": 5.924
-     },
-     {
-      "d": "2026-01-07",
-      "v": 5.809
-     },
-     {
-      "d": "2026-01-09",
-      "v": 5.856
-     },
-     {
-      "d": "2026-01-13",
-      "v": 5.97
-     },
-     {
-      "d": "2026-01-15",
-      "v": 5.948
-     },
-     {
-      "d": "2026-01-20",
-      "v": 5.773
-     },
-     {
-      "d": "2026-01-22",
-      "v": 5.742
-     },
-     {
-      "d": "2026-01-26",
-      "v": 5.984
-     },
-     {
-      "d": "2026-01-28",
-      "v": 5.892
-     },
-     {
-      "d": "2026-01-30",
-      "v": 5.897
-     },
-     {
-      "d": "2026-02-03",
-      "v": 6.062
-     },
-     {
-      "d": "2026-02-05",
-      "v": 5.799
-     },
-     {
-      "d": "2026-02-09",
-      "v": 5.945
-     },
-     {
-      "d": "2026-02-11",
-      "v": 5.949
-     },
-     {
-      "d": "2026-02-13",
-      "v": 5.793
-     },
-     {
-      "d": "2026-02-18",
-      "v": 5.793
-     },
-     {
-      "d": "2026-02-20",
-      "v": 5.831
-     },
-     {
-      "d": "2026-02-24",
-      "v": 5.923
-     },
-     {
-      "d": "2026-02-26",
-      "v": 5.947
-     },
-     {
-      "d": "2026-03-02",
-      "v": 5.894
-     },
-     {
-      "d": "2026-03-04",
-      "v": 5.855
-     },
-     {
-      "d": "2026-03-06",
-      "v": 5.757
-     },
-     {
-      "d": "2026-03-10",
-      "v": 5.904
-     },
-     {
-      "d": "2026-03-12",
-      "v": 5.825
-     },
-     {
-      "d": "2026-03-16",
-      "v": 5.791
-     },
-     {
-      "d": "2026-03-18",
-      "v": 5.554
-     },
-     {
-      "d": "2026-03-20",
-      "v": 5.343
-     },
-     {
-      "d": "2026-03-24",
-      "v": 5.423
-     },
-     {
-      "d": "2026-03-26",
-      "v": 5.446
-     },
-     {
-      "d": "2026-03-30",
+      "d": "2025-12-23",
       "v": 5.476
      },
      {
-      "d": "2026-04-01",
-      "v": 5.624
+      "d": "2025-12-26",
+      "v": 5.766
      },
      {
-      "d": "2026-04-06",
-      "v": 5.583
+      "d": "2025-12-30",
+      "v": 5.727
      },
      {
-      "d": "2026-04-08",
-      "v": 5.76
+      "d": "2026-01-02",
+      "v": 5.64
      },
      {
-      "d": "2026-04-10",
-      "v": 5.871
+      "d": "2026-01-06",
+      "v": 6.01
      },
      {
-      "d": "2026-04-14",
-      "v": 6.07
+      "d": "2026-01-08",
+      "v": 5.747
      },
      {
-      "d": "2026-04-16",
-      "v": 6.067
+      "d": "2026-01-12",
+      "v": 5.985
      },
      {
-      "d": "2026-04-20",
-      "v": 6.036
+      "d": "2026-01-14",
+      "v": 6.009
      },
      {
-      "d": "2026-04-22",
-      "v": 6.12
+      "d": "2026-01-16",
+      "v": 5.788
      },
      {
-      "d": "2026-04-24",
-      "v": 6.023
+      "d": "2026-01-21",
+      "v": 5.729
      },
      {
-      "d": "2026-04-28",
-      "v": 5.915
+      "d": "2026-01-23",
+      "v": 5.911
      },
      {
-      "d": "2026-04-30",
-      "v": 5.926
+      "d": "2026-01-27",
+      "v": 5.828
      },
      {
-      "d": "2026-05-04",
-      "v": 5.795
+      "d": "2026-01-29",
+      "v": 6.175
      },
      {
-      "d": "2026-05-06",
-      "v": 6.136
+      "d": "2026-02-02",
+      "v": 5.801
      },
      {
-      "d": "2026-05-08",
-      "v": 6.249
+      "d": "2026-02-04",
+      "v": 5.826
      },
      {
-      "d": "2026-05-12",
-      "v": 6.485
+      "d": "2026-02-06",
+      "v": 5.864
      },
      {
-      "d": "2026-05-14",
-      "v": 6.568
+      "d": "2026-02-10",
+      "v": 5.896
      },
      {
-      "d": "2026-05-18",
-      "v": 6.272
+      "d": "2026-02-12",
+      "v": 5.771
      },
      {
-      "d": "2026-05-20",
-      "v": 6.291
+      "d": "2026-02-17",
+      "v": 5.633
      },
      {
-      "d": "2026-05-22",
-      "v": 6.342
+      "d": "2026-02-19",
+      "v": 5.73
      },
      {
-      "d": "2026-05-27",
-      "v": 6.305
+      "d": "2026-02-23",
+      "v": 5.773
      },
      {
-      "d": "2026-05-29",
-      "v": 6.359
+      "d": "2026-02-25",
+      "v": 5.979
      },
      {
-      "d": "2026-06-02",
-      "v": 6.649
+      "d": "2026-02-27",
+      "v": 6.004
      },
      {
-      "d": "2026-06-04",
-      "v": 6.511
+      "d": "2026-03-03",
+      "v": 5.773
      },
      {
-      "d": "2026-06-08",
-      "v": 6.33
+      "d": "2026-03-05",
+      "v": 5.753
      },
      {
-      "d": "2026-06-10",
-      "v": 6.249
+      "d": "2026-03-09",
+      "v": 5.8
      },
      {
-      "d": "2026-06-12",
-      "v": 6.431
+      "d": "2026-03-11",
+      "v": 5.845
      },
      {
-      "d": "2026-06-16",
-      "v": 6.489
+      "d": "2026-03-13",
+      "v": 5.714
      },
      {
-      "d": "2026-06-18",
-      "v": 6.374
+      "d": "2026-03-17",
+      "v": 5.727
      },
      {
-      "d": "2026-06-23",
-      "v": 6.141
+      "d": "2026-03-19",
+      "v": 5.433
      },
      {
-      "d": "2026-06-25",
-      "v": 6.07
+      "d": "2026-03-23",
+      "v": 5.439
      },
      {
-      "d": "2026-06-29",
-      "v": 6.097
+      "d": "2026-03-25",
+      "v": 5.529
      },
      {
-      "d": "2026-07-01",
-      "v": 6.123
+      "d": "2026-03-27",
+      "v": 5.467
      },
      {
-      "d": "2026-07-06",
-      "v": 6.178
+      "d": "2026-03-31",
+      "v": 5.588
      },
      {
-      "d": "2026-07-08",
-      "v": 6.055
+      "d": "2026-04-02",
+      "v": 5.563
      },
      {
-      "d": "2026-07-10",
-      "v": 6.234
+      "d": "2026-04-07",
+      "v": 5.544
      },
      {
-      "d": "2026-07-14",
-      "v": 6.33
+      "d": "2026-04-09",
+      "v": 5.748
      },
      {
-      "d": "2026-07-16",
-      "v": 6.296
+      "d": "2026-04-13",
+      "v": 5.976
      },
      {
-      "d": "2026-07-20",
-      "v": 6.299
+      "d": "2026-04-15",
+      "v": 6.072
      },
      {
-      "d": "2026-07-22",
-      "v": 6.451
+      "d": "2026-04-17",
+      "v": 6.103
      },
      {
-      "d": "2026-07-24",
-      "v": 6.32
+      "d": "2026-04-21",
+      "v": 6.002
      },
      {
-      "d": "2026-07-28",
-      "v": 6.322
+      "d": "2026-04-23",
+      "v": 6.076
      },
      {
-      "d": "2026-07-30",
-      "v": 6.444
+      "d": "2026-04-27",
+      "v": 6.018
      },
      {
-      "d": "2026-08-03",
-      "v": 6.514
+      "d": "2026-04-29",
+      "v": 5.878
      },
      {
-      "d": "2026-08-05",
-      "v": 6.703
+      "d": "2026-05-01",
+      "v": 5.932
      },
      {
-      "d": "2026-08-07",
-      "v": 6.57
+      "d": "2026-05-05",
+      "v": 5.943
      },
      {
-      "d": "2026-08-11",
-      "v": 6.612
+      "d": "2026-05-07",
+      "v": 6.128
      },
      {
-      "d": "2026-08-13",
-      "v": 6.593
+      "d": "2026-05-11",
+      "v": 6.413
      },
      {
-      "d": "2026-08-17",
-      "v": 6.604
+      "d": "2026-05-13",
+      "v": 6.635
      },
      {
-      "d": "2026-08-19",
-      "v": 6.488
+      "d": "2026-05-15",
+      "v": 6.252
      },
      {
-      "d": "2026-08-21",
-      "v": 6.58
+      "d": "2026-05-19",
+      "v": 6.165
      },
      {
-      "d": "2026-08-25",
-      "v": 6.709
+      "d": "2026-05-21",
+      "v": 6.257
      },
      {
-      "d": "2026-08-27",
-      "v": 6.587
+      "d": "2026-05-26",
+      "v": 6.361
      },
      {
-      "d": "2026-08-31",
-      "v": 6.594
+      "d": "2026-05-28",
+      "v": 6.396
      },
      {
-      "d": "2026-09-02",
-      "v": 6.501
+      "d": "2026-06-01",
+      "v": 6.524
      },
      {
-      "d": "2026-09-04",
-      "v": 6.597
+      "d": "2026-06-03",
+      "v": 6.481
      },
      {
-      "d": "2026-09-09",
-      "v": 6.804
+      "d": "2026-06-05",
+      "v": 6.264
      },
      {
-      "d": "2026-09-11",
-      "v": 6.47
+      "d": "2026-06-09",
+      "v": 6.302
      },
      {
-      "d": "2026-09-15",
-      "v": 6.369
+      "d": "2026-06-11",
+      "v": 6.259
      },
      {
-      "d": "2026-09-17",
-      "v": 6.587
+      "d": "2026-06-15",
+      "v": 6.483
      },
      {
-      "d": "2026-09-21",
-      "v": 6.687
-     },
-     {
-      "d": "2026-09-23",
-      "v": 6.678
-     },
-     {
-      "d": "2026-09-25",
-      "v": 6.695
-     },
-     {
-      "d": "2026-09-29",
-      "v": 6.543
-     },
-     {
-      "d": "2026-10-01",
+      "d": "2026-06-17",
       "v": 6.482
      },
      {
-      "d": "2026-10-05",
-      "v": 6.585
+      "d": "2026-06-22",
+      "v": 6.357
      },
      {
-      "d": "2026-10-07",
-      "v": 6.596
+      "d": "2026-06-24",
+      "v": 5.943
      },
      {
-      "d": "2026-10-09",
-      "v": 6.642
+      "d": "2026-06-26",
+      "v": 6.141
      },
      {
-      "d": "2026-10-13",
-      "v": 6.678
+      "d": "2026-06-30",
+      "v": 6.193
      },
      {
-      "d": "2026-10-15",
-      "v": 6.511
+      "d": "2026-07-02",
+      "v": 6.115
      },
      {
-      "d": "2026-10-19",
-      "v": 6.538
+      "d": "2026-07-07",
+      "v": 6.172
      },
      {
-      "d": "2026-10-21",
-      "v": 6.543
+      "d": "2026-07-09",
+      "v": 6.215
      },
      {
-      "d": "2026-10-23",
-      "v": 6.476
+      "d": "2026-07-13",
+      "v": 6.233
      },
      {
-      "d": "2026-10-27",
-      "v": 6.622
+      "d": "2026-07-15",
+      "v": 6.293
      },
      {
-      "d": "2026-10-29",
-      "v": 6.581
-     },
-     {
-      "d": "2026-11-02",
-      "v": 6.543
-     },
-     {
-      "d": "2026-11-04",
-      "v": 6.403
-     },
-     {
-      "d": "2026-11-06",
-      "v": 6.218
-     },
-     {
-      "d": "2026-11-10",
+      "d": "2026-07-17",
       "v": 6.22
      },
      {
-      "d": "2026-11-12",
-      "v": 6.182
+      "d": "2026-07-21",
+      "v": 6.511
      },
      {
-      "d": "2026-11-16",
-      "v": 5.997
+      "d": "2026-07-23",
+      "v": 6.305
      },
      {
-      "d": "2026-11-18",
-      "v": 5.66
+      "d": "2026-07-27",
+      "v": 6.339
      },
      {
-      "d": "2026-11-20",
-      "v": 5.477
+      "d": "2026-07-29",
+      "v": 6.273
      },
      {
-      "d": "2026-11-24",
-      "v": 5.363
+      "d": "2026-07-31",
+      "v": 6.436
+     },
+     {
+      "d": "2026-08-04",
+      "v": 6.619
+     },
+     {
+      "d": "2026-08-06",
+      "v": 6.687
+     },
+     {
+      "d": "2026-08-10",
+      "v": 6.595
+     },
+     {
+      "d": "2026-08-12",
+      "v": 6.597
+     },
+     {
+      "d": "2026-08-14",
+      "v": 6.6
+     },
+     {
+      "d": "2026-08-18",
+      "v": 6.483
+     },
+     {
+      "d": "2026-08-20",
+      "v": 6.46
+     },
+     {
+      "d": "2026-08-24",
+      "v": 6.599
+     },
+     {
+      "d": "2026-08-26",
+      "v": 6.595
+     },
+     {
+      "d": "2026-08-28",
+      "v": 6.562
+     },
+     {
+      "d": "2026-09-01",
+      "v": 6.506
+     },
+     {
+      "d": "2026-09-03",
+      "v": 6.577
+     },
+     {
+      "d": "2026-09-08",
+      "v": 6.739
+     },
+     {
+      "d": "2026-09-10",
+      "v": 6.467
+     },
+     {
+      "d": "2026-09-14",
+      "v": 6.33
+     },
+     {
+      "d": "2026-09-16",
+      "v": 6.431
+     },
+     {
+      "d": "2026-09-18",
+      "v": 6.615
+     },
+     {
+      "d": "2026-09-22",
+      "v": 6.76
+     },
+     {
+      "d": "2026-09-24",
+      "v": 6.719
+     },
+     {
+      "d": "2026-09-28",
+      "v": 6.566
+     },
+     {
+      "d": "2026-09-30",
+      "v": 6.559
+     },
+     {
+      "d": "2026-10-02",
+      "v": 6.492
+     },
+     {
+      "d": "2026-10-06",
+      "v": 6.595
+     },
+     {
+      "d": "2026-10-08",
+      "v": 6.519
+     },
+     {
+      "d": "2026-10-12",
+      "v": 6.699
+     },
+     {
+      "d": "2026-10-14",
+      "v": 6.611
+     },
+     {
+      "d": "2026-10-16",
+      "v": 6.531
+     },
+     {
+      "d": "2026-10-20",
+      "v": 6.567
+     },
+     {
+      "d": "2026-10-22",
+      "v": 6.363
+     },
+     {
+      "d": "2026-10-26",
+      "v": 6.508
+     },
+     {
+      "d": "2026-10-28",
+      "v": 6.641
+     },
+     {
+      "d": "2026-10-30",
+      "v": 6.458
+     },
+     {
+      "d": "2026-11-03",
+      "v": 6.378
+     },
+     {
+      "d": "2026-11-05",
+      "v": 6.249
+     },
+     {
+      "d": "2026-11-09",
+      "v": 6.328
+     },
+     {
+      "d": "2026-11-11",
+      "v": 6.274
+     },
+     {
+      "d": "2026-11-13",
+      "v": 6.08
+     },
+     {
+      "d": "2026-11-17",
+      "v": 5.976
+     },
+     {
+      "d": "2026-11-19",
+      "v": 5.625
+     },
+     {
+      "d": "2026-11-23",
+      "v": 5.627
+     },
+     {
+      "d": "2026-11-25",
+      "v": 5.332
      },
      {
       "d": "2026-11-27",
-      "v": 5.517
+      "v": 5.601
      }
     ]
    },
@@ -142946,510 +142895,510 @@
     "unita": "$",
     "value": 83.08,
     "change_pct": -0.72,
-    "var_1y": 41.9,
+    "var_1y": 40.1,
     "pos_range_1y": 48.2,
     "min_1y": 55.27,
     "max_1y": 112.95,
     "history": [
      {
-      "d": "2025-11-28",
-      "v": 58.55
+      "d": "2025-12-01",
+      "v": 59.32
      },
      {
-      "d": "2025-12-02",
-      "v": 58.64
+      "d": "2025-12-03",
+      "v": 58.95
      },
      {
-      "d": "2025-12-04",
-      "v": 59.67
+      "d": "2025-12-05",
+      "v": 60.08
      },
      {
-      "d": "2025-12-08",
-      "v": 58.88
+      "d": "2025-12-09",
+      "v": 58.25
      },
      {
-      "d": "2025-12-10",
-      "v": 58.46
+      "d": "2025-12-11",
+      "v": 57.6
      },
      {
-      "d": "2025-12-12",
-      "v": 57.44
+      "d": "2025-12-15",
+      "v": 56.82
      },
      {
-      "d": "2025-12-16",
-      "v": 55.27
+      "d": "2025-12-17",
+      "v": 55.94
      },
      {
-      "d": "2025-12-18",
-      "v": 56.15
+      "d": "2025-12-19",
+      "v": 56.66
      },
      {
-      "d": "2025-12-22",
-      "v": 58.01
+      "d": "2025-12-23",
+      "v": 58.38
      },
      {
-      "d": "2025-12-24",
-      "v": 58.35
+      "d": "2025-12-26",
+      "v": 56.74
      },
      {
-      "d": "2025-12-29",
-      "v": 58.08
+      "d": "2025-12-30",
+      "v": 57.95
      },
      {
-      "d": "2025-12-31",
-      "v": 57.42
+      "d": "2026-01-02",
+      "v": 57.32
      },
      {
-      "d": "2026-01-05",
-      "v": 58.32
+      "d": "2026-01-06",
+      "v": 57.13
      },
      {
-      "d": "2026-01-07",
-      "v": 55.99
+      "d": "2026-01-08",
+      "v": 57.76
      },
      {
-      "d": "2026-01-09",
-      "v": 59.12
+      "d": "2026-01-12",
+      "v": 59.5
      },
      {
-      "d": "2026-01-13",
-      "v": 61.15
+      "d": "2026-01-14",
+      "v": 62.02
      },
      {
-      "d": "2026-01-15",
-      "v": 59.19
+      "d": "2026-01-16",
+      "v": 59.44
      },
      {
-      "d": "2026-01-20",
-      "v": 60.34
+      "d": "2026-01-21",
+      "v": 60.62
      },
      {
-      "d": "2026-01-22",
-      "v": 59.36
+      "d": "2026-01-23",
+      "v": 61.07
      },
      {
-      "d": "2026-01-26",
-      "v": 60.63
+      "d": "2026-01-27",
+      "v": 62.39
      },
      {
-      "d": "2026-01-28",
-      "v": 63.21
+      "d": "2026-01-29",
+      "v": 65.42
      },
      {
-      "d": "2026-01-30",
-      "v": 65.21
+      "d": "2026-02-02",
+      "v": 62.14
      },
      {
-      "d": "2026-02-03",
-      "v": 63.21
+      "d": "2026-02-04",
+      "v": 65.14
      },
      {
-      "d": "2026-02-05",
-      "v": 63.29
+      "d": "2026-02-06",
+      "v": 63.55
      },
      {
-      "d": "2026-02-09",
-      "v": 64.36
+      "d": "2026-02-10",
+      "v": 63.96
      },
      {
-      "d": "2026-02-11",
-      "v": 64.63
+      "d": "2026-02-12",
+      "v": 62.84
      },
      {
-      "d": "2026-02-13",
-      "v": 62.89
+      "d": "2026-02-17",
+      "v": 62.33
      },
      {
-      "d": "2026-02-18",
-      "v": 65.19
+      "d": "2026-02-19",
+      "v": 66.43
      },
      {
-      "d": "2026-02-20",
-      "v": 66.39
+      "d": "2026-02-23",
+      "v": 66.31
      },
      {
-      "d": "2026-02-24",
-      "v": 65.63
+      "d": "2026-02-25",
+      "v": 65.42
      },
      {
-      "d": "2026-02-26",
-      "v": 65.21
+      "d": "2026-02-27",
+      "v": 67.02
      },
      {
-      "d": "2026-03-02",
-      "v": 71.23
+      "d": "2026-03-03",
+      "v": 74.56
      },
      {
-      "d": "2026-03-04",
-      "v": 74.66
+      "d": "2026-03-05",
+      "v": 81.01
      },
      {
-      "d": "2026-03-06",
-      "v": 90.9
+      "d": "2026-03-09",
+      "v": 94.77
      },
      {
-      "d": "2026-03-10",
-      "v": 83.45
+      "d": "2026-03-11",
+      "v": 87.25
      },
      {
-      "d": "2026-03-12",
-      "v": 95.73
+      "d": "2026-03-13",
+      "v": 98.71
      },
      {
-      "d": "2026-03-16",
-      "v": 93.5
+      "d": "2026-03-17",
+      "v": 96.21
      },
      {
-      "d": "2026-03-18",
-      "v": 96.32
+      "d": "2026-03-19",
+      "v": 96.14
      },
      {
-      "d": "2026-03-20",
-      "v": 98.32
+      "d": "2026-03-23",
+      "v": 88.13
      },
      {
-      "d": "2026-03-24",
-      "v": 92.35
+      "d": "2026-03-25",
+      "v": 90.32
      },
      {
-      "d": "2026-03-26",
-      "v": 94.48
+      "d": "2026-03-27",
+      "v": 99.64
      },
      {
-      "d": "2026-03-30",
-      "v": 102.88
+      "d": "2026-03-31",
+      "v": 101.38
      },
      {
-      "d": "2026-04-01",
-      "v": 100.12
+      "d": "2026-04-02",
+      "v": 111.54
      },
      {
-      "d": "2026-04-06",
-      "v": 112.41
+      "d": "2026-04-07",
+      "v": 112.95
      },
      {
-      "d": "2026-04-08",
-      "v": 94.41
+      "d": "2026-04-09",
+      "v": 97.87
      },
      {
-      "d": "2026-04-10",
-      "v": 96.57
+      "d": "2026-04-13",
+      "v": 99.08
      },
      {
-      "d": "2026-04-14",
-      "v": 91.28
+      "d": "2026-04-15",
+      "v": 91.29
      },
      {
-      "d": "2026-04-16",
-      "v": 94.69
+      "d": "2026-04-17",
+      "v": 83.85
      },
      {
-      "d": "2026-04-20",
-      "v": 89.61
+      "d": "2026-04-21",
+      "v": 92.13
      },
      {
-      "d": "2026-04-22",
-      "v": 92.96
+      "d": "2026-04-23",
+      "v": 95.85
      },
      {
-      "d": "2026-04-24",
-      "v": 94.4
+      "d": "2026-04-27",
+      "v": 96.37
      },
      {
-      "d": "2026-04-28",
-      "v": 99.93
+      "d": "2026-04-29",
+      "v": 106.88
      },
      {
-      "d": "2026-04-30",
-      "v": 105.07
+      "d": "2026-05-01",
+      "v": 101.94
      },
      {
-      "d": "2026-05-04",
-      "v": 106.42
+      "d": "2026-05-05",
+      "v": 102.27
      },
      {
-      "d": "2026-05-06",
-      "v": 95.08
+      "d": "2026-05-07",
+      "v": 94.81
      },
      {
-      "d": "2026-05-08",
-      "v": 95.42
+      "d": "2026-05-11",
+      "v": 98.07
      },
      {
-      "d": "2026-05-12",
-      "v": 102.18
+      "d": "2026-05-13",
+      "v": 101.02
      },
      {
-      "d": "2026-05-14",
-      "v": 101.17
+      "d": "2026-05-15",
+      "v": 105.42
      },
      {
-      "d": "2026-05-18",
-      "v": 108.66
+      "d": "2026-05-19",
+      "v": 107.77
      },
      {
-      "d": "2026-05-20",
-      "v": 98.26
+      "d": "2026-05-21",
+      "v": 96.35
      },
      {
-      "d": "2026-05-22",
-      "v": 96.6
+      "d": "2026-05-26",
+      "v": 93.89
      },
      {
-      "d": "2026-05-27",
-      "v": 88.68
+      "d": "2026-05-28",
+      "v": 88.9
      },
      {
-      "d": "2026-05-29",
-      "v": 87.36
-     },
-     {
-      "d": "2026-06-02",
-      "v": 93.76
-     },
-     {
-      "d": "2026-06-04",
-      "v": 93.04
-     },
-     {
-      "d": "2026-06-08",
-      "v": 91.3
-     },
-     {
-      "d": "2026-06-10",
-      "v": 90.03
-     },
-     {
-      "d": "2026-06-12",
-      "v": 84.88
-     },
-     {
-      "d": "2026-06-16",
-      "v": 76.05
-     },
-     {
-      "d": "2026-06-18",
-      "v": 76.6
-     },
-     {
-      "d": "2026-06-23",
-      "v": 73.21
-     },
-     {
-      "d": "2026-06-25",
-      "v": 71.92
-     },
-     {
-      "d": "2026-06-29",
-      "v": 70.75
-     },
-     {
-      "d": "2026-07-01",
-      "v": 68.58
-     },
-     {
-      "d": "2026-07-06",
-      "v": 68.55
-     },
-     {
-      "d": "2026-07-08",
-      "v": 73.52
-     },
-     {
-      "d": "2026-07-10",
-      "v": 71.41
-     },
-     {
-      "d": "2026-07-14",
-      "v": 79.34
-     },
-     {
-      "d": "2026-07-16",
-      "v": 78.95
-     },
-     {
-      "d": "2026-07-20",
-      "v": 83.23
-     },
-     {
-      "d": "2026-07-22",
-      "v": 86.83
-     },
-     {
-      "d": "2026-07-24",
-      "v": 89.31
-     },
-     {
-      "d": "2026-07-28",
-      "v": 79.26
-     },
-     {
-      "d": "2026-07-30",
-      "v": 83.59
-     },
-     {
-      "d": "2026-08-03",
-      "v": 80.34
-     },
-     {
-      "d": "2026-08-05",
-      "v": 75.22
-     },
-     {
-      "d": "2026-08-07",
-      "v": 78.18
-     },
-     {
-      "d": "2026-08-11",
-      "v": 83.2
-     },
-     {
-      "d": "2026-08-13",
-      "v": 81.25
-     },
-     {
-      "d": "2026-08-17",
-      "v": 84.5
-     },
-     {
-      "d": "2026-08-19",
-      "v": 85.83
-     },
-     {
-      "d": "2026-08-21",
-      "v": 87.06
-     },
-     {
-      "d": "2026-08-25",
-      "v": 82.36
-     },
-     {
-      "d": "2026-08-27",
-      "v": 83.53
-     },
-     {
-      "d": "2026-08-31",
-      "v": 85.76
-     },
-     {
-      "d": "2026-09-02",
-      "v": 91.01
-     },
-     {
-      "d": "2026-09-04",
-      "v": 91.48
-     },
-     {
-      "d": "2026-09-09",
-      "v": 96.05
-     },
-     {
-      "d": "2026-09-11",
-      "v": 100.05
-     },
-     {
-      "d": "2026-09-15",
-      "v": 105.83
-     },
-     {
-      "d": "2026-09-17",
-      "v": 101.91
-     },
-     {
-      "d": "2026-09-21",
-      "v": 95.78
-     },
-     {
-      "d": "2026-09-23",
+      "d": "2026-06-01",
       "v": 92.16
      },
      {
-      "d": "2026-09-25",
-      "v": 92.41
+      "d": "2026-06-03",
+      "v": 96.02
      },
      {
-      "d": "2026-09-29",
-      "v": 89.38
+      "d": "2026-06-05",
+      "v": 90.54
      },
      {
-      "d": "2026-10-01",
-      "v": 92.87
+      "d": "2026-06-09",
+      "v": 88.2
      },
      {
-      "d": "2026-10-05",
-      "v": 89.43
+      "d": "2026-06-11",
+      "v": 87.71
      },
      {
-      "d": "2026-10-07",
-      "v": 88.28
+      "d": "2026-06-15",
+      "v": 80.75
      },
      {
-      "d": "2026-10-09",
-      "v": 91.85
+      "d": "2026-06-17",
+      "v": 76.79
      },
      {
-      "d": "2026-10-13",
-      "v": 94.14
+      "d": "2026-06-22",
+      "v": 74.82
      },
      {
-      "d": "2026-10-15",
-      "v": 97.97
+      "d": "2026-06-24",
+      "v": 70.34
      },
      {
-      "d": "2026-10-19",
-      "v": 103.66
+      "d": "2026-06-26",
+      "v": 69.23
      },
      {
-      "d": "2026-10-21",
-      "v": 97.15
+      "d": "2026-06-30",
+      "v": 69.5
      },
      {
-      "d": "2026-10-23",
-      "v": 103.27
+      "d": "2026-07-02",
+      "v": 68.69
      },
      {
-      "d": "2026-10-27",
-      "v": 99.9
+      "d": "2026-07-07",
+      "v": 70.44
      },
      {
-      "d": "2026-10-29",
-      "v": 102.0
+      "d": "2026-07-09",
+      "v": 72.08
      },
      {
-      "d": "2026-11-02",
-      "v": 96.46
+      "d": "2026-07-13",
+      "v": 78.14
      },
      {
-      "d": "2026-11-04",
-      "v": 88.12
+      "d": "2026-07-15",
+      "v": 79.6
      },
      {
-      "d": "2026-11-06",
-      "v": 90.83
+      "d": "2026-07-17",
+      "v": 82.49
      },
      {
-      "d": "2026-11-10",
-      "v": 86.04
+      "d": "2026-07-21",
+      "v": 84.91
      },
      {
-      "d": "2026-11-12",
-      "v": 88.74
+      "d": "2026-07-23",
+      "v": 92.19
      },
      {
-      "d": "2026-11-16",
-      "v": 85.72
+      "d": "2026-07-27",
+      "v": 82.61
      },
      {
-      "d": "2026-11-18",
-      "v": 83.26
+      "d": "2026-07-29",
+      "v": 84.46
      },
      {
-      "d": "2026-11-20",
-      "v": 83.98
+      "d": "2026-07-31",
+      "v": 84.67
      },
      {
-      "d": "2026-11-24",
-      "v": 82.05
+      "d": "2026-08-04",
+      "v": 75.77
+     },
+     {
+      "d": "2026-08-06",
+      "v": 77.29
+     },
+     {
+      "d": "2026-08-10",
+      "v": 82.13
+     },
+     {
+      "d": "2026-08-12",
+      "v": 83.27
+     },
+     {
+      "d": "2026-08-14",
+      "v": 82.4
+     },
+     {
+      "d": "2026-08-18",
+      "v": 84.94
+     },
+     {
+      "d": "2026-08-20",
+      "v": 87.83
+     },
+     {
+      "d": "2026-08-24",
+      "v": 85.01
+     },
+     {
+      "d": "2026-08-26",
+      "v": 82.23
+     },
+     {
+      "d": "2026-08-28",
+      "v": 83.4
+     },
+     {
+      "d": "2026-09-01",
+      "v": 90.22
+     },
+     {
+      "d": "2026-09-03",
+      "v": 91.3
+     },
+     {
+      "d": "2026-09-08",
+      "v": 93.03
+     },
+     {
+      "d": "2026-09-10",
+      "v": 102.48
+     },
+     {
+      "d": "2026-09-14",
+      "v": 101.39
+     },
+     {
+      "d": "2026-09-16",
+      "v": 102.43
+     },
+     {
+      "d": "2026-09-18",
+      "v": 100.3
+     },
+     {
+      "d": "2026-09-22",
+      "v": 94.59
+     },
+     {
+      "d": "2026-09-24",
+      "v": 94.61
+     },
+     {
+      "d": "2026-09-28",
+      "v": 92.6
+     },
+     {
+      "d": "2026-09-30",
+      "v": 90.42
+     },
+     {
+      "d": "2026-10-02",
+      "v": 91.11
+     },
+     {
+      "d": "2026-10-06",
+      "v": 89.44
+     },
+     {
+      "d": "2026-10-08",
+      "v": 91.49
+     },
+     {
+      "d": "2026-10-12",
+      "v": 93.74
+     },
+     {
+      "d": "2026-10-14",
+      "v": 95.09
+     },
+     {
+      "d": "2026-10-16",
+      "v": 101.41
+     },
+     {
+      "d": "2026-10-20",
+      "v": 101.79
+     },
+     {
+      "d": "2026-10-22",
+      "v": 99.47
+     },
+     {
+      "d": "2026-10-26",
+      "v": 101.76
+     },
+     {
+      "d": "2026-10-28",
+      "v": 102.78
+     },
+     {
+      "d": "2026-10-30",
+      "v": 104.12
+     },
+     {
+      "d": "2026-11-03",
+      "v": 96.09
+     },
+     {
+      "d": "2026-11-05",
+      "v": 90.52
+     },
+     {
+      "d": "2026-11-09",
+      "v": 86.85
+     },
+     {
+      "d": "2026-11-11",
+      "v": 86.53
+     },
+     {
+      "d": "2026-11-13",
+      "v": 88.56
+     },
+     {
+      "d": "2026-11-17",
+      "v": 86.01
+     },
+     {
+      "d": "2026-11-19",
+      "v": 83.21
+     },
+     {
+      "d": "2026-11-23",
+      "v": 80.17
+     },
+     {
+      "d": "2026-11-25",
+      "v": 83.68
      },
      {
       "d": "2026-11-27",
@@ -143461,522 +143410,536 @@
     "symbol": "GC=F",
     "label": "Oro",
     "unita": "$/oz",
-    "value": 3640,
-    "change_pct": 2.94,
-    "var_1y": -14.5,
-    "pos_range_1y": 6.9,
+    "value": 3668,
+    "change_pct": 3.75,
+    "var_1y": -14.2,
+    "pos_range_1y": 8.5,
     "min_1y": 3515,
     "max_1y": 5318,
     "history": [
      {
-      "d": "2025-11-28",
-      "v": 4254.9
+      "d": "2025-12-01",
+      "v": 4274.8
      },
      {
-      "d": "2025-12-02",
-      "v": 4220.8
+      "d": "2025-12-03",
+      "v": 4232.5
      },
      {
-      "d": "2025-12-04",
+      "d": "2025-12-05",
       "v": 4243.0
      },
      {
-      "d": "2025-12-08",
-      "v": 4217.7
+      "d": "2025-12-09",
+      "v": 4236.2
      },
      {
-      "d": "2025-12-10",
-      "v": 4224.7
+      "d": "2025-12-11",
+      "v": 4313.0
      },
      {
-      "d": "2025-12-12",
-      "v": 4328.3
+      "d": "2025-12-15",
+      "v": 4335.2
      },
      {
-      "d": "2025-12-16",
-      "v": 4332.3
+      "d": "2025-12-17",
+      "v": 4373.9
      },
      {
-      "d": "2025-12-18",
-      "v": 4364.5
+      "d": "2025-12-19",
+      "v": 4387.3
      },
      {
-      "d": "2025-12-22",
-      "v": 4469.4
+      "d": "2025-12-23",
+      "v": 4505.7
      },
      {
-      "d": "2025-12-24",
-      "v": 4502.8
+      "d": "2025-12-26",
+      "v": 4552.7
      },
      {
-      "d": "2025-12-29",
-      "v": 4343.6
+      "d": "2025-12-30",
+      "v": 4386.3
      },
      {
-      "d": "2025-12-31",
-      "v": 4341.1
+      "d": "2026-01-02",
+      "v": 4329.6
      },
      {
-      "d": "2026-01-05",
-      "v": 4451.5
+      "d": "2026-01-06",
+      "v": 4496.1
      },
      {
-      "d": "2026-01-07",
-      "v": 4462.5
-     },
-     {
-      "d": "2026-01-09",
-      "v": 4500.9
-     },
-     {
-      "d": "2026-01-13",
-      "v": 4599.1
-     },
-     {
-      "d": "2026-01-15",
-      "v": 4623.7
-     },
-     {
-      "d": "2026-01-20",
-      "v": 4765.8
-     },
-     {
-      "d": "2026-01-22",
-      "v": 4913.4
-     },
-     {
-      "d": "2026-01-26",
-      "v": 5082.5
-     },
-     {
-      "d": "2026-01-28",
-      "v": 5303.6
-     },
-     {
-      "d": "2026-01-30",
-      "v": 4745.1
-     },
-     {
-      "d": "2026-02-03",
-      "v": 4935.0
-     },
-     {
-      "d": "2026-02-05",
-      "v": 4889.5
-     },
-     {
-      "d": "2026-02-09",
-      "v": 5079.4
-     },
-     {
-      "d": "2026-02-11",
-      "v": 5098.5
-     },
-     {
-      "d": "2026-02-13",
-      "v": 5046.3
-     },
-     {
-      "d": "2026-02-18",
-      "v": 5009.5
-     },
-     {
-      "d": "2026-02-20",
-      "v": 5080.9
-     },
-     {
-      "d": "2026-02-24",
-      "v": 5176.3
-     },
-     {
-      "d": "2026-02-26",
-      "v": 5194.2
-     },
-     {
-      "d": "2026-03-02",
-      "v": 5311.6
-     },
-     {
-      "d": "2026-03-04",
-      "v": 5134.7
-     },
-     {
-      "d": "2026-03-06",
-      "v": 5158.7
-     },
-     {
-      "d": "2026-03-10",
-      "v": 5242.1
-     },
-     {
-      "d": "2026-03-12",
-      "v": 5125.8
-     },
-     {
-      "d": "2026-03-16",
-      "v": 5002.2
-     },
-     {
-      "d": "2026-03-18",
-      "v": 4896.2
-     },
-     {
-      "d": "2026-03-20",
-      "v": 4574.9
-     },
-     {
-      "d": "2026-03-24",
-      "v": 4402.0
-     },
-     {
-      "d": "2026-03-26",
-      "v": 4376.3
-     },
-     {
-      "d": "2026-03-30",
-      "v": 4526.0
-     },
-     {
-      "d": "2026-04-01",
-      "v": 4813.1
-     },
-     {
-      "d": "2026-04-06",
-      "v": 4684.7
-     },
-     {
-      "d": "2026-04-08",
-      "v": 4777.2
-     },
-     {
-      "d": "2026-04-10",
-      "v": 4787.4
-     },
-     {
-      "d": "2026-04-14",
-      "v": 4850.1
-     },
-     {
-      "d": "2026-04-16",
-      "v": 4808.3
-     },
-     {
-      "d": "2026-04-20",
-      "v": 4828.8
-     },
-     {
-      "d": "2026-04-22",
-      "v": 4753.0
-     },
-     {
-      "d": "2026-04-24",
-      "v": 4740.9
-     },
-     {
-      "d": "2026-04-28",
-      "v": 4608.4
-     },
-     {
-      "d": "2026-04-30",
-      "v": 4629.6
-     },
-     {
-      "d": "2026-05-04",
-      "v": 4533.3
-     },
-     {
-      "d": "2026-05-06",
-      "v": 4694.3
-     },
-     {
-      "d": "2026-05-08",
-      "v": 4730.7
-     },
-     {
-      "d": "2026-05-12",
-      "v": 4686.7
-     },
-     {
-      "d": "2026-05-14",
-      "v": 4685.3
-     },
-     {
-      "d": "2026-05-18",
-      "v": 4558.0
-     },
-     {
-      "d": "2026-05-20",
-      "v": 4535.3
-     },
-     {
-      "d": "2026-05-22",
-      "v": 4523.2
-     },
-     {
-      "d": "2026-05-27",
-      "v": 4448.4
-     },
-     {
-      "d": "2026-05-29",
-      "v": 4593.0
-     },
-     {
-      "d": "2026-06-02",
-      "v": 4519.9
-     },
-     {
-      "d": "2026-06-04",
-      "v": 4505.0
-     },
-     {
-      "d": "2026-06-08",
-      "v": 4363.4
-     },
-     {
-      "d": "2026-06-10",
-      "v": 4133.3
-     },
-     {
-      "d": "2026-06-12",
-      "v": 4238.8
-     },
-     {
-      "d": "2026-06-16",
-      "v": 4354.4
-     },
-     {
-      "d": "2026-06-18",
-      "v": 4245.9
-     },
-     {
-      "d": "2026-06-23",
-      "v": 4149.4
-     },
-     {
-      "d": "2026-06-25",
-      "v": 4047.6
-     },
-     {
-      "d": "2026-06-29",
-      "v": 4038.9
-     },
-     {
-      "d": "2026-07-01",
-      "v": 4082.4
-     },
-     {
-      "d": "2026-07-06",
-      "v": 4167.5
-     },
-     {
-      "d": "2026-07-08",
-      "v": 4082.4
-     },
-     {
-      "d": "2026-07-10",
-      "v": 4113.7
-     },
-     {
-      "d": "2026-07-14",
-      "v": 4069.7
-     },
-     {
-      "d": "2026-07-16",
-      "v": 3992.1
-     },
-     {
-      "d": "2026-07-20",
-      "v": 4015.9
-     },
-     {
-      "d": "2026-07-22",
-      "v": 4151.9
-     },
-     {
-      "d": "2026-07-24",
-      "v": 4070.8
-     },
-     {
-      "d": "2026-07-28",
-      "v": 4038.7
-     },
-     {
-      "d": "2026-07-30",
-      "v": 4100.1
-     },
-     {
-      "d": "2026-08-03",
-      "v": 4090.5
-     },
-     {
-      "d": "2026-08-05",
-      "v": 4305.2
-     },
-     {
-      "d": "2026-08-07",
-      "v": 4399.7
-     },
-     {
-      "d": "2026-08-11",
-      "v": 4441.1
-     },
-     {
-      "d": "2026-08-13",
-      "v": 4420.4
-     },
-     {
-      "d": "2026-08-17",
-      "v": 4473.7
-     },
-     {
-      "d": "2026-08-19",
-      "v": 4545.3
-     },
-     {
-      "d": "2026-08-21",
-      "v": 4680.6
-     },
-     {
-      "d": "2026-08-25",
-      "v": 4694.5
-     },
-     {
-      "d": "2026-08-27",
-      "v": 4664.0
-     },
-     {
-      "d": "2026-08-31",
-      "v": 4481.5
-     },
-     {
-      "d": "2026-09-02",
-      "v": 4414.6
-     },
-     {
-      "d": "2026-09-04",
-      "v": 4476.6
-     },
-     {
-      "d": "2026-09-09",
+      "d": "2026-01-08",
       "v": 4460.7
      },
      {
-      "d": "2026-09-11",
-      "v": 4408.9
+      "d": "2026-01-12",
+      "v": 4614.7
      },
      {
-      "d": "2026-09-15",
-      "v": 4332.8
+      "d": "2026-01-14",
+      "v": 4635.7
      },
      {
-      "d": "2026-09-17",
-      "v": 4399.7
+      "d": "2026-01-16",
+      "v": 4595.4
      },
      {
-      "d": "2026-09-21",
-      "v": 4383.9
+      "d": "2026-01-21",
+      "v": 4837.5
      },
      {
-      "d": "2026-09-23",
-      "v": 4318.4
+      "d": "2026-01-23",
+      "v": 4979.7
      },
      {
-      "d": "2026-09-25",
-      "v": 4321.2
+      "d": "2026-01-27",
+      "v": 5082.6
      },
      {
-      "d": "2026-09-29",
-      "v": 4179.7
+      "d": "2026-01-29",
+      "v": 5318.4
      },
      {
-      "d": "2026-10-01",
-      "v": 4202.3
+      "d": "2026-02-02",
+      "v": 4652.6
      },
      {
-      "d": "2026-10-05",
-      "v": 4156.8
+      "d": "2026-02-04",
+      "v": 4950.8
      },
      {
-      "d": "2026-10-07",
-      "v": 4140.7
+      "d": "2026-02-06",
+      "v": 4979.8
      },
      {
-      "d": "2026-10-09",
-      "v": 4216.3
+      "d": "2026-02-10",
+      "v": 5031.0
      },
      {
-      "d": "2026-10-13",
-      "v": 4177.3
+      "d": "2026-02-12",
+      "v": 4948.4
      },
      {
-      "d": "2026-10-15",
-      "v": 4170.1
+      "d": "2026-02-17",
+      "v": 4905.9
      },
      {
-      "d": "2026-10-19",
-      "v": 4160.1
+      "d": "2026-02-19",
+      "v": 4997.4
      },
      {
-      "d": "2026-10-21",
-      "v": 4150.0
+      "d": "2026-02-23",
+      "v": 5225.6
      },
      {
-      "d": "2026-10-23",
-      "v": 4007.9
+      "d": "2026-02-25",
+      "v": 5226.2
      },
      {
-      "d": "2026-10-27",
-      "v": 4074.6
+      "d": "2026-02-27",
+      "v": 5247.9
      },
      {
-      "d": "2026-10-29",
-      "v": 4031.4
+      "d": "2026-03-03",
+      "v": 5123.7
      },
      {
-      "d": "2026-11-02",
-      "v": 3969.6
+      "d": "2026-03-05",
+      "v": 5078.7
      },
      {
-      "d": "2026-11-04",
-      "v": 4073.0
+      "d": "2026-03-09",
+      "v": 5103.7
      },
      {
-      "d": "2026-11-06",
-      "v": 4074.9
+      "d": "2026-03-11",
+      "v": 5179.1
      },
      {
-      "d": "2026-11-10",
-      "v": 4030.2
+      "d": "2026-03-13",
+      "v": 5061.7
      },
      {
-      "d": "2026-11-12",
-      "v": 3885.3
+      "d": "2026-03-17",
+      "v": 5008.2
      },
      {
-      "d": "2026-11-16",
-      "v": 3853.0
+      "d": "2026-03-19",
+      "v": 4605.7
      },
      {
-      "d": "2026-11-18",
-      "v": 3741.9
+      "d": "2026-03-23",
+      "v": 4407.3
      },
      {
-      "d": "2026-11-20",
-      "v": 3515.4
+      "d": "2026-03-25",
+      "v": 4552.3
      },
      {
-      "d": "2026-11-24",
-      "v": 3561.9
+      "d": "2026-03-27",
+      "v": 4492.5
+     },
+     {
+      "d": "2026-03-31",
+      "v": 4647.6
+     },
+     {
+      "d": "2026-04-02",
+      "v": 4679.7
+     },
+     {
+      "d": "2026-04-07",
+      "v": 4684.7
+     },
+     {
+      "d": "2026-04-09",
+      "v": 4818.0
+     },
+     {
+      "d": "2026-04-13",
+      "v": 4767.4
+     },
+     {
+      "d": "2026-04-15",
+      "v": 4823.6
+     },
+     {
+      "d": "2026-04-17",
+      "v": 4879.6
+     },
+     {
+      "d": "2026-04-21",
+      "v": 4719.6
+     },
+     {
+      "d": "2026-04-23",
+      "v": 4724.0
+     },
+     {
+      "d": "2026-04-27",
+      "v": 4693.7
+     },
+     {
+      "d": "2026-04-29",
+      "v": 4561.5
+     },
+     {
+      "d": "2026-05-01",
+      "v": 4644.5
+     },
+     {
+      "d": "2026-05-05",
+      "v": 4568.5
+     },
+     {
+      "d": "2026-05-07",
+      "v": 4710.9
+     },
+     {
+      "d": "2026-05-11",
+      "v": 4728.7
+     },
+     {
+      "d": "2026-05-13",
+      "v": 4706.7
+     },
+     {
+      "d": "2026-05-15",
+      "v": 4561.9
+     },
+     {
+      "d": "2026-05-19",
+      "v": 4511.2
+     },
+     {
+      "d": "2026-05-21",
+      "v": 4542.5
+     },
+     {
+      "d": "2026-05-26",
+      "v": 4502.3
+     },
+     {
+      "d": "2026-05-28",
+      "v": 4499.3
+     },
+     {
+      "d": "2026-06-01",
+      "v": 4506.3
+     },
+     {
+      "d": "2026-06-03",
+      "v": 4466.9
+     },
+     {
+      "d": "2026-06-05",
+      "v": 4365.3
+     },
+     {
+      "d": "2026-06-09",
+      "v": 4286.4
+     },
+     {
+      "d": "2026-06-11",
+      "v": 4114.0
+     },
+     {
+      "d": "2026-06-15",
+      "v": 4351.6
+     },
+     {
+      "d": "2026-06-17",
+      "v": 4381.4
+     },
+     {
+      "d": "2026-06-22",
+      "v": 4202.7
+     },
+     {
+      "d": "2026-06-24",
+      "v": 4008.8
+     },
+     {
+      "d": "2026-06-26",
+      "v": 4096.3
+     },
+     {
+      "d": "2026-06-30",
+      "v": 4038.5
+     },
+     {
+      "d": "2026-07-02",
+      "v": 4125.7
+     },
+     {
+      "d": "2026-07-07",
+      "v": 4157.4
+     },
+     {
+      "d": "2026-07-09",
+      "v": 4140.8
+     },
+     {
+      "d": "2026-07-13",
+      "v": 4005.7
+     },
+     {
+      "d": "2026-07-15",
+      "v": 4051.8
+     },
+     {
+      "d": "2026-07-17",
+      "v": 4018.8
+     },
+     {
+      "d": "2026-07-21",
+      "v": 4076.4
+     },
+     {
+      "d": "2026-07-23",
+      "v": 4050.2
+     },
+     {
+      "d": "2026-07-27",
+      "v": 4077.0
+     },
+     {
+      "d": "2026-07-29",
+      "v": 4036.3
+     },
+     {
+      "d": "2026-07-31",
+      "v": 4107.0
+     },
+     {
+      "d": "2026-08-04",
+      "v": 4152.6
+     },
+     {
+      "d": "2026-08-06",
+      "v": 4299.6
+     },
+     {
+      "d": "2026-08-10",
+      "v": 4419.7
+     },
+     {
+      "d": "2026-08-12",
+      "v": 4467.5
+     },
+     {
+      "d": "2026-08-14",
+      "v": 4437.3
+     },
+     {
+      "d": "2026-08-18",
+      "v": 4420.6
+     },
+     {
+      "d": "2026-08-20",
+      "v": 4571.4
+     },
+     {
+      "d": "2026-08-24",
+      "v": 4697.8
+     },
+     {
+      "d": "2026-08-26",
+      "v": 4653.3
+     },
+     {
+      "d": "2026-08-28",
+      "v": 4529.9
+     },
+     {
+      "d": "2026-09-01",
+      "v": 4396.4
+     },
+     {
+      "d": "2026-09-03",
+      "v": 4539.9
+     },
+     {
+      "d": "2026-09-08",
+      "v": 4439.0
+     },
+     {
+      "d": "2026-09-10",
+      "v": 4407.3
+     },
+     {
+      "d": "2026-09-14",
+      "v": 4351.9
+     },
+     {
+      "d": "2026-09-16",
+      "v": 4387.5
+     },
+     {
+      "d": "2026-09-18",
+      "v": 4424.9
+     },
+     {
+      "d": "2026-09-22",
+      "v": 4376.4
+     },
+     {
+      "d": "2026-09-24",
+      "v": 4298.0
+     },
+     {
+      "d": "2026-09-28",
+      "v": 4168.4
+     },
+     {
+      "d": "2026-09-30",
+      "v": 4186.7
+     },
+     {
+      "d": "2026-10-02",
+      "v": 4162.3
+     },
+     {
+      "d": "2026-10-06",
+      "v": 4187.1
+     },
+     {
+      "d": "2026-10-08",
+      "v": 4157.0
+     },
+     {
+      "d": "2026-10-12",
+      "v": 4190.6
+     },
+     {
+      "d": "2026-10-14",
+      "v": 4107.9
+     },
+     {
+      "d": "2026-10-16",
+      "v": 4181.1
+     },
+     {
+      "d": "2026-10-20",
+      "v": 4142.6
+     },
+     {
+      "d": "2026-10-22",
+      "v": 4060.4
+     },
+     {
+      "d": "2026-10-26",
+      "v": 4038.4
+     },
+     {
+      "d": "2026-10-28",
+      "v": 4051.6
+     },
+     {
+      "d": "2026-10-30",
+      "v": 3898.9
+     },
+     {
+      "d": "2026-11-03",
+      "v": 3940.4
+     },
+     {
+      "d": "2026-11-05",
+      "v": 4113.5
+     },
+     {
+      "d": "2026-11-09",
+      "v": 4114.5
+     },
+     {
+      "d": "2026-11-11",
+      "v": 4000.5
+     },
+     {
+      "d": "2026-11-13",
+      "v": 3886.3
+     },
+     {
+      "d": "2026-11-17",
+      "v": 3864.2
+     },
+     {
+      "d": "2026-11-19",
+      "v": 3685.5
+     },
+     {
+      "d": "2026-11-23",
+      "v": 3651.4
+     },
+     {
+      "d": "2026-11-25",
+      "v": 3535.8
      },
      {
       "d": "2026-11-27",
-      "v": 3639.6
+      "v": 3668.5
      }
     ]
    }
   },
   "news": {
    "voci": [
+    {
+     "titolo": "Rwanda Plans Motorsport Academy, Bets on F1 for Jobs",
+     "riassunto": "Rwanda is planning a motorsport academy alongside its Formula 1 circuit, with Sports Minister Nelly Mukazayire pointing to potential jobs in engineering, technology and hospitality. She says partners and designs are in place, with funding to be assembled as the project advances. Speaking with Jennifer Zabasajja on Bloo",
+     "fonte": "Bloomberg",
+     "quando": "2026-11-29T05:03:34Z",
+     "url": "https://www.bloomberg.com/news/videos/2026-11-29/rwanda-plans-motorsport-academy-alongside-f1-circuit-video"
+    },
+    {
+     "titolo": "Australia’s Home Auction Clearance Rate Drops to Six-Year Low",
+     "riassunto": "Australia’s home auction clearance rate fell to its lowest level in more than six years as the slump in the nation’s once-booming housing market continues.",
+     "fonte": "Bloomberg",
+     "quando": "2026-11-29T04:48:39Z",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-29/australia-s-home-auction-clearance-rate-drops-to-six-year-low"
+    },
     {
      "titolo": "Nigeria Central Bank Plans 2027 Launch of Repo and Swap Markets",
      "riassunto": "Nigeria’s central bank is targeting the launch of a repo and overnight index swap market in the first quarter of 2027, as it seeks to strengthen liquidity management and improve the transmission of policy decisions.",
@@ -144088,20 +144051,6 @@
      "fonte": "CNBC Economia",
      "quando": "2026-11-20T01:49:03Z",
      "url": "https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html"
-    },
-    {
-     "titolo": "Peterson: Nvidia’s leadership crisis tests the chipmaker’s role as the ‘central bank of AI’",
-     "riassunto": "The tech giant's web of ties to other companies is raising the possibility that it could do far-reaching economic and financial damage.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-11-19T20:21:10Z",
-     "url": "https://www.cnbc.com/2026/11/11/nvidia-jensen-huang-ai-financial-system-risk.html"
-    },
-    {
-     "titolo": "Southeast Asia’s data center boom leaned on Chinese demand. New U.S. rules put that pipeline at risk",
-     "riassunto": "The rules require data centers in Southeast Asia to seek U.S. approval to buy advanced AI chips, threatening to slow a build-out fueled heavily on Chinese demand.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-11-18T14:09:26Z",
-     "url": "https://www.cnbc.com/2026/11/18/nvidia-us-ai-chip-export-controls-data-centers-.html"
     }
    ],
    "fonti": [
@@ -152209,7 +152158,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 38
+     "score": 44
     },
     {
      "label": "Treasury 10A",
@@ -152439,7 +152388,7 @@
       "qqq": 66.0
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 197415008,
     "asof": "2026-11-27",
     "price": 184.2,
     "d1": 0.28,
@@ -152522,7 +152471,7 @@
       "qqq": 66.0
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 120253000,
     "asof": "2026-11-27",
     "price": 119.97,
     "d1": 2.11,
@@ -152771,7 +152720,7 @@
       "qqq": 66.0
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 69700000,
     "asof": "2026-11-27",
     "price": 219.6,
     "d1": 0.61,
@@ -153103,7 +153052,7 @@
       "qqq": 66.0
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 2800000,
     "asof": "2026-11-27",
     "price": 82.57,
     "d1": 0.98,
@@ -153684,7 +153633,7 @@
       "qqq": 66.0
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 272056000,
     "asof": "2026-11-27",
     "price": 160.15,
     "d1": 2.8,
@@ -153990,7 +153939,7 @@
       "qqq": 66.0
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 11670900,
     "asof": "2026-11-27",
     "price": 440.06,
     "d1": 4.17,
@@ -157618,7 +157567,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T01:25:15Z",
+      "quando": "2026-11-29T10:42:35Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -157750,7 +157699,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T01:25:15Z",
+      "quando": "2026-11-29T10:42:35Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -157794,7 +157743,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T01:25:15Z",
+      "quando": "2026-11-29T10:42:35Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -157882,8 +157831,15 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T01:25:15Z",
+      "quando": "2026-11-29T10:42:35Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
+     },
+     {
+      "titolo": "Micron Stock Has Fallen About 47% Since June. Here's My Price Target for the End of 2030.",
+      "riassunto": "Key PointsMicron's adjusted earnings per share grew around ninefold in fiscal 2026.",
+      "fonte": "Nasdaq",
+      "quando": "2026-11-29T09:07:02Z",
+      "url": "https://www.nasdaq.com/articles/micron-stock-has-fallen-about-47-june-heres-my-price-target-end-2030"
      },
      {
       "titolo": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
@@ -157912,16 +157868,30 @@
       "fonte": "Nasdaq",
       "quando": "2026-11-27T19:58:02Z",
       "url": "https://www.nasdaq.com/articles/nvidia-micron-and-sandisk-trade-half-sp-500s-forward-p-e-they-are-all-genius-buys"
-     },
-     {
-      "titolo": "Stock Indices Finish Off Their Lows as Dip Buyers Step In",
-      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed down by -0.25% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +0.33%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -0.64%. December E-mini S&P futures (ESZ26 ) fell -0.27%, and December E-mini Nasdaq...",
-      "fonte": "Nasdaq",
-      "quando": "2026-11-27T18:10:43Z",
-      "url": "https://www.nasdaq.com/articles/stock-indices-finish-their-lows-dip-buyers-step"
      }
     ],
     "NVDA": [
+     {
+      "titolo": "Prediction: Dec. 1 Will Be a Big Day for the Stock Market (for 2 Reasons Related to Nvidia)",
+      "riassunto": "Key PointsNvidia chief Jensen Huang briefly stepped down following allegations of affairs. The board has since reinstated him.",
+      "fonte": "Nasdaq",
+      "quando": "2026-11-29T11:05:02Z",
+      "url": "https://www.nasdaq.com/articles/prediction-dec-1-will-be-big-day-stock-market-2-reasons-related-nvidia"
+     },
+     {
+      "titolo": "Prediction: This Will Be Nvidia’s Stock Price by the End of 2028",
+      "riassunto": "Key PointsNvidia's stock is back near where it traded two years ago, despite earnings that more than doubled last quarter.",
+      "fonte": "Nasdaq",
+      "quando": "2026-11-29T10:04:02Z",
+      "url": "https://www.nasdaq.com/articles/prediction-will-be-nvidias-stock-price-end-2028"
+     },
+     {
+      "titolo": "Prediction: This Is What Nvidia Will Be Worth in 2030",
+      "riassunto": "Key PointsThe AI infrastructure build-out is projected to remain strong in the coming years.",
+      "fonte": "Nasdaq",
+      "quando": "2026-11-29T06:20:02Z",
+      "url": "https://www.nasdaq.com/articles/prediction-what-nvidia-will-be-worth-2030"
+     },
      {
       "titolo": "Nvidia Is Headed for Its Worst Month Since April 2022. History Says What the Stock Usually Did Next.",
       "riassunto": "Key PointsNvidia shares fell around 26% in November through the Nov. 27 close.",
@@ -157942,27 +157912,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-11-28T18:31:02Z",
       "url": "https://www.nasdaq.com/articles/jensen-huangs-return-ceo-doesnt-fix-all-nvidias-problems-it-gives-it-fighting-chance"
-     },
-     {
-      "titolo": "What Nvidia Investors Should Watch During Jensen Huang's Senate Hearing",
-      "riassunto": "Key PointsNvidia reinstated its CEO on Nov. 23, and he testifies before Senate Banking on Dec. 3.",
-      "fonte": "Nasdaq",
-      "quando": "2026-11-28T16:55:06Z",
-      "url": "https://www.nasdaq.com/articles/what-nvidia-investors-should-watch-during-jensen-huangs-senate-hearing"
-     },
-     {
-      "titolo": "Prediction: Palantir and Nvidia Will Be Worth This Much by Year-end 2027 (Hint: Only 1 Is a Buy)",
-      "riassunto": "Key PointsNvidia and Palantir have been growing at solid rates due to the growing demand for their AI hardware and software offerings.",
-      "fonte": "Nasdaq",
-      "quando": "2026-11-28T14:44:02Z",
-      "url": "https://www.nasdaq.com/articles/prediction-palantir-and-nvidia-will-be-worth-much-year-end-2027-hint-only-1-buy"
-     },
-     {
-      "titolo": "Nvidia Faces Yet Another Risk. Here's What It Means for Investors.",
-      "riassunto": "Key PointsS&P Global Ratings has put Nvidia's credit rating under review for a possible downgrade.",
-      "fonte": "Nasdaq",
-      "quando": "2026-11-28T12:25:02Z",
-      "url": "https://www.nasdaq.com/articles/nvidia-faces-yet-another-risk-heres-what-it-means-investors"
      }
     ],
     "ORCL": [
@@ -157970,7 +157919,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T01:25:15Z",
+      "quando": "2026-11-29T10:42:35Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -158102,8 +158051,15 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T01:25:15Z",
+      "quando": "2026-11-29T10:42:35Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
+     },
+     {
+      "titolo": "Billionaire Stanley Druckenmiller Sells Alphabet Stock and Buys an AI Storage Stock That Could Soar 112% (Hint: Not Micron)",
+      "riassunto": "Key PointsStanley Druckenmiller, one of the most successful hedge fund managers in history, sold Alphabet and bought Western Digital in the third quarter.",
+      "fonte": "Nasdaq",
+      "quando": "2026-11-29T09:32:02Z",
+      "url": "https://www.nasdaq.com/articles/billionaire-stanley-druckenmiller-sells-alphabet-stock-and-buys-ai-storage-stock-could"
      },
      {
       "titolo": "Stocks Supported by a Recovery in the AI Trade",
@@ -158132,13 +158088,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-11-26T11:55:00Z",
       "url": "https://www.nasdaq.com/articles/seagate-shares-tumble-46-6-months-buy-sell-or-hold-stx-now"
-     },
-     {
-      "titolo": "4 Memory and Storage Stocks Cut by More Than 30% That I'd Buy Now and Hold for the Next Decade",
-      "riassunto": "Key PointsSandisk produced $6.3 billion of free cash flow in its last quarter and has no debt.",
-      "fonte": "Nasdaq",
-      "quando": "2026-11-26T10:01:02Z",
-      "url": "https://www.nasdaq.com/articles/4-memory-and-storage-stocks-cut-more-30-id-buy-now-and-hold-next-decade"
      }
     ]
    },
@@ -158165,7 +158114,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-11-29T01:58:41Z"
+   "letto_il": "2026-11-29T13:02:40Z"
   }
  },
  "broker": null,
@@ -158176,7 +158125,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T01:25:15Z",
+     "quando": "2026-11-29T10:42:35Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158308,7 +158257,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T01:25:15Z",
+     "quando": "2026-11-29T10:42:35Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158352,7 +158301,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T01:25:15Z",
+     "quando": "2026-11-29T10:42:35Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158440,8 +158389,15 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T01:25:15Z",
+     "quando": "2026-11-29T10:42:35Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
+    },
+    {
+     "titolo": "Micron Stock Has Fallen About 47% Since June. Here's My Price Target for the End of 2030.",
+     "riassunto": "Key PointsMicron's adjusted earnings per share grew around ninefold in fiscal 2026.",
+     "fonte": "Nasdaq",
+     "quando": "2026-11-29T09:07:02Z",
+     "url": "https://www.nasdaq.com/articles/micron-stock-has-fallen-about-47-june-heres-my-price-target-end-2030"
     },
     {
      "titolo": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
@@ -158470,16 +158426,30 @@
      "fonte": "Nasdaq",
      "quando": "2026-11-27T19:58:02Z",
      "url": "https://www.nasdaq.com/articles/nvidia-micron-and-sandisk-trade-half-sp-500s-forward-p-e-they-are-all-genius-buys"
-    },
-    {
-     "titolo": "Stock Indices Finish Off Their Lows as Dip Buyers Step In",
-     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed down by -0.25% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +0.33%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -0.64%. December E-mini S&P futures (ESZ26 ) fell -0.27%, and December E-mini Nasdaq...",
-     "fonte": "Nasdaq",
-     "quando": "2026-11-27T18:10:43Z",
-     "url": "https://www.nasdaq.com/articles/stock-indices-finish-their-lows-dip-buyers-step"
     }
    ],
    "NVDA": [
+    {
+     "titolo": "Prediction: Dec. 1 Will Be a Big Day for the Stock Market (for 2 Reasons Related to Nvidia)",
+     "riassunto": "Key PointsNvidia chief Jensen Huang briefly stepped down following allegations of affairs. The board has since reinstated him.",
+     "fonte": "Nasdaq",
+     "quando": "2026-11-29T11:05:02Z",
+     "url": "https://www.nasdaq.com/articles/prediction-dec-1-will-be-big-day-stock-market-2-reasons-related-nvidia"
+    },
+    {
+     "titolo": "Prediction: This Will Be Nvidia’s Stock Price by the End of 2028",
+     "riassunto": "Key PointsNvidia's stock is back near where it traded two years ago, despite earnings that more than doubled last quarter.",
+     "fonte": "Nasdaq",
+     "quando": "2026-11-29T10:04:02Z",
+     "url": "https://www.nasdaq.com/articles/prediction-will-be-nvidias-stock-price-end-2028"
+    },
+    {
+     "titolo": "Prediction: This Is What Nvidia Will Be Worth in 2030",
+     "riassunto": "Key PointsThe AI infrastructure build-out is projected to remain strong in the coming years.",
+     "fonte": "Nasdaq",
+     "quando": "2026-11-29T06:20:02Z",
+     "url": "https://www.nasdaq.com/articles/prediction-what-nvidia-will-be-worth-2030"
+    },
     {
      "titolo": "Nvidia Is Headed for Its Worst Month Since April 2022. History Says What the Stock Usually Did Next.",
      "riassunto": "Key PointsNvidia shares fell around 26% in November through the Nov. 27 close.",
@@ -158500,27 +158470,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-11-28T18:31:02Z",
      "url": "https://www.nasdaq.com/articles/jensen-huangs-return-ceo-doesnt-fix-all-nvidias-problems-it-gives-it-fighting-chance"
-    },
-    {
-     "titolo": "What Nvidia Investors Should Watch During Jensen Huang's Senate Hearing",
-     "riassunto": "Key PointsNvidia reinstated its CEO on Nov. 23, and he testifies before Senate Banking on Dec. 3.",
-     "fonte": "Nasdaq",
-     "quando": "2026-11-28T16:55:06Z",
-     "url": "https://www.nasdaq.com/articles/what-nvidia-investors-should-watch-during-jensen-huangs-senate-hearing"
-    },
-    {
-     "titolo": "Prediction: Palantir and Nvidia Will Be Worth This Much by Year-end 2027 (Hint: Only 1 Is a Buy)",
-     "riassunto": "Key PointsNvidia and Palantir have been growing at solid rates due to the growing demand for their AI hardware and software offerings.",
-     "fonte": "Nasdaq",
-     "quando": "2026-11-28T14:44:02Z",
-     "url": "https://www.nasdaq.com/articles/prediction-palantir-and-nvidia-will-be-worth-much-year-end-2027-hint-only-1-buy"
-    },
-    {
-     "titolo": "Nvidia Faces Yet Another Risk. Here's What It Means for Investors.",
-     "riassunto": "Key PointsS&P Global Ratings has put Nvidia's credit rating under review for a possible downgrade.",
-     "fonte": "Nasdaq",
-     "quando": "2026-11-28T12:25:02Z",
-     "url": "https://www.nasdaq.com/articles/nvidia-faces-yet-another-risk-heres-what-it-means-investors"
     }
    ],
    "ORCL": [
@@ -158528,7 +158477,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T01:25:15Z",
+     "quando": "2026-11-29T10:42:35Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158660,8 +158609,15 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T01:25:15Z",
+     "quando": "2026-11-29T10:42:35Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
+    },
+    {
+     "titolo": "Billionaire Stanley Druckenmiller Sells Alphabet Stock and Buys an AI Storage Stock That Could Soar 112% (Hint: Not Micron)",
+     "riassunto": "Key PointsStanley Druckenmiller, one of the most successful hedge fund managers in history, sold Alphabet and bought Western Digital in the third quarter.",
+     "fonte": "Nasdaq",
+     "quando": "2026-11-29T09:32:02Z",
+     "url": "https://www.nasdaq.com/articles/billionaire-stanley-druckenmiller-sells-alphabet-stock-and-buys-ai-storage-stock-could"
     },
     {
      "titolo": "Stocks Supported by a Recovery in the AI Trade",
@@ -158690,13 +158646,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-11-26T11:55:00Z",
      "url": "https://www.nasdaq.com/articles/seagate-shares-tumble-46-6-months-buy-sell-or-hold-stx-now"
-    },
-    {
-     "titolo": "4 Memory and Storage Stocks Cut by More Than 30% That I'd Buy Now and Hold for the Next Decade",
-     "riassunto": "Key PointsSandisk produced $6.3 billion of free cash flow in its last quarter and has no debt.",
-     "fonte": "Nasdaq",
-     "quando": "2026-11-26T10:01:02Z",
-     "url": "https://www.nasdaq.com/articles/4-memory-and-storage-stocks-cut-more-30-id-buy-now-and-hold-next-decade"
     }
    ]
   },
@@ -158723,7 +158672,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-11-29T01:58:41Z"
+  "letto_il": "2026-11-29T13:02:40Z"
  },
  "predictions": [
   {
@@ -158737,24 +158686,24 @@
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-50-bps-after-the-december-2026-meeting-20260729232808637"
   },
   {
-   "question": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-   "yes": 13,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573"
-  },
-  {
    "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
    "yes": 94,
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636"
   },
   {
-   "question": "Will Bitcoin reach $62,500 in November?",
-   "yes": 14,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-62pt5k-in-november-2026-from-november-23"
+   "question": "Will the price of Bitcoin be above $58,000 on November 29?",
+   "yes": 92,
+   "link": "https://polymarket.com/event/bitcoin-above-58k-on-november-29-2026"
   },
   {
-   "question": "Will Bitcoin dip to $54,000 November 23-29?",
-   "yes": 3,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-54k-november-23-29-2026"
+   "question": "Will the price of Bitcoin be above $60,000 on November 29?",
+   "yes": 6,
+   "link": "https://polymarket.com/event/bitcoin-above-60k-on-november-29-2026"
+  },
+  {
+   "question": "Will Bitcoin dip to $55,000 on November 29?",
+   "yes": 4,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-55k-on-november-29-2026"
   }
  ],
  "options": {
@@ -170858,7 +170807,7 @@
      ],
      "call_wall": 200.0,
      "put_wall": 150.0,
-     "opt_volume": 14616
+     "opt_volume": 14613
     }
    ]
   },
@@ -171941,9 +171890,9 @@
       },
       {
        "strike": 1380.0,
-       "bid": 0.0,
-       "ask": 0.0,
-       "iv": null,
+       "bid": 368.4,
+       "ask": 376.0,
+       "iv": 214.2,
        "vol": 0,
        "oi": 0
       }
@@ -180442,7 +180391,7 @@
      ],
      "call_wall": 70.0,
      "put_wall": 40.0,
-     "opt_volume": 26506
+     "opt_volume": 26507
     }
    ]
   },
@@ -182738,7 +182687,7 @@
      ],
      "call_wall": 230.0,
      "put_wall": 125.0,
-     "opt_volume": 3960
+     "opt_volume": 3958
     }
    ]
   },
@@ -189618,7 +189567,7 @@
      ],
      "call_wall": 1000.0,
      "put_wall": 700.0,
-     "opt_volume": 8962
+     "opt_volume": 8942
     }
    ]
   },
@@ -208954,7 +208903,7 @@
      ],
      "call_wall": 64.0,
      "put_wall": 60.0,
-     "opt_volume": 91066
+     "opt_volume": 91060
     }
    ]
   },
@@ -210166,7 +210115,7 @@
      ],
      "call_wall": 40.0,
      "put_wall": 35.0,
-     "opt_volume": 7256
+     "opt_volume": 7258
     }
    ]
   },
@@ -213786,7 +213735,7 @@
      ],
      "call_wall": 50.0,
      "put_wall": 35.0,
-     "opt_volume": 4343
+     "opt_volume": 4514
     }
    ]
   },
@@ -221926,7 +221875,7 @@
      ],
      "call_wall": 12.0,
      "put_wall": 5.0,
-     "opt_volume": 2036
+     "opt_volume": 2056
     }
    ]
   },
@@ -231694,7 +231643,7 @@
      ],
      "call_wall": 410.0,
      "put_wall": 380.0,
-     "opt_volume": 3363
+     "opt_volume": 3362
     }
    ]
   },
@@ -240873,7 +240822,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 11 ore"
+    "note": "18 voci, la piu' recente di 8 ore"
    },
    {
     "key": "sec_calendario",
@@ -240957,6 +240906,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-11-29T01:58:42Z"
+  "generated_at": "2026-11-29T13:02:40Z"
  }
 }
