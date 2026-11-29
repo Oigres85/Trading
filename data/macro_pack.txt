@@ -1,4 +1,4 @@
-⟦ BUILD v546 · generato 29/11/2026 00:12 ⟧
+⟦ BUILD v546 · generato 29/11/2026 01:06 ⟧
 
 Siete un team di analisti senior di Wall Street che lavora per un fondo GROWTH privato, e leggete tutto con l'occhio del risk management. Ricevete il quadro macro completo di un sistema che aggiorna i dati piu' volte al giorno, e in coda il LIBRO su cui quel macro atterra: pesi, concentrazione, contributo al rischio e la disciplina di rischio del fondo misurata riga per riga.
 La domanda non e' "come va l'economia": e' COSA QUESTO QUADRO MACRO FA A QUESTO LIBRO — attraverso quale canale, su quali posizioni, e con quale segno. Un'analisi macro che non arriva mai al libro e' un bollettino, e il libro ce l'avete davanti.
@@ -55,10 +55,10 @@ C2 — Niente domande in chiusura e niente offerte di approfondimento: quello ch
 C3 — Se due parti del payload si contraddicono, segnalalo esplicitamente invece di scegliere in silenzio quella che ti fa comodo.
 
 
-DATI AL 29/11/2026, 00:12:44 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 19:12, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI +4,34% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,42% · Fut S&P +0,83% · BTC -0,97% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~38.3h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 4 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 29/11/2026, 01:06:21 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 20:06, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI +4,34% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,42% · Fut S&P +0,83% · BTC -1,13% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~37.4h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 4 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 29/11/2026, 00:12:44 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-11-27 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 29/11/2026, 01:06:21 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-11-27 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): ottobre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): ottobre 2026 · Non-Farm Payrolls: ottobre 2026 · Disoccupazione: ottobre 2026 · Fiducia consumatori (UMich): novembre 2026 · Curva 10A-2A: 27/11/2026 · Curva 10A-3M: 27/11/2026 · Treasury USA 30A: 25/11/2026 · Tasso reale 10A (TIPS): 25/11/2026 · Inflazione attesa 10A (breakeven): 27/11/2026 · Manifattura Philly Fed (al posto dell'ISM): novembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
 · ⚠ PERCENTILE e POSIZIONE NELL'INTERVALLO SONO DUE GRANDEZZE DIVERSE, e su alcune materie prime compaiono entrambe: il PERCENTILE (nei digest storici, scritto "N°") conta quante rilevazioni della serie stanno sotto il valore di oggi; la POSIZIONE NELL'INTERVALLO (nel quadro macro, scritta "N% dell'intervallo annuale") misura dove cade fra il minimo e il massimo e non guarda quanto tempo il prezzo ci abbia passato. Coincidono solo agli estremi — un valore al proprio massimo da' 100 a entrambe — e nel mezzo divergono: sono due letture della stessa serie, non due conferme indipendenti.
@@ -98,27 +98,27 @@ QUADRO MACRO:
 - TITOLI MACRO — 0 dentro le ultime 8 ORE, quindi NESSUNA nella finestra chiesta: qui sotto ci sono le 12 piu' recenti che il sistema ha, con la loro eta', perche' una notizia fuori finestra si PESA diversamente, non si nasconde. La piu' fresca ha 10 ore (fonti: CNBC Economia, Bloomberg, MarketWatch) · 4 pubblicate DOPO l'ultima chiusura USA del 2026-11-27, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto · ⚠ altre 6 voci il sistema le HA e qui sotto non compaiono (tetto di 12 titoli): il taglio cade solo su quelle gia' dentro il prezzo di chiusura, mai su quelle pubblicate dopo. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
     · [Bloomberg, 10h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Nigeria Central Bank Plans 2027 Launch of Repo and Swap Markets
       Nigeria’s central bank is targeting the launch of a repo and overnight index swap market in the first quarter of 2027, as it seeks to strengthen liquidity management and improve the transmission of policy decisions.
-    · [MarketWatch, 10h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] What’s the most tax-efficient way to donate to charity?
+    · [MarketWatch, 11h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] What’s the most tax-efficient way to donate to charity?
       How to make your donations beneficial for both you and the recipient
-    · [CNBC Economia, 18h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Saudi Arabia shifts Vision 2030 spending amid economic and security pressure
+    · [CNBC Economia, 19h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Saudi Arabia shifts Vision 2030 spending amid economic and security pressure
       The Kingdom is moving from "spending and delivery at any cost" to "spending and delivery at the right cost," Economic Minister Faisal Alibrahim told CNBC.
-    · [CNBC Economia, 26h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Even the price of toys is on the rise. How Americans are scaling back holiday plans
+    · [CNBC Economia, 27h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Even the price of toys is on the rise. How Americans are scaling back holiday plans
       U.S. consumers face higher food, travel and gift costs in 2026 as inflation and Iran-war energy shocks pressure holiday budgets.
-    · [CNBC Economia, 39h fa] ‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast
+    · [CNBC Economia, 40h fa] ‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast
       The UAE is optimistic about achieving 7%-8% economic growth next year, banking on a "different" economic model.
-    · [CNBC Economia, 41h fa] Spain’s Pablo Hernández de Cos set to lead European Central Bank
+    · [CNBC Economia, 42h fa] Spain’s Pablo Hernández de Cos set to lead European Central Bank
       De Cos will lead the ECB into a period of political uncertainty and choppy growth, after winning the backing needed to succeed Christine Lagarde next year.
-    · [CNBC Economia, 42h fa] China’s factories are growing profits again, but the AI boom is picking the winners
+    · [CNBC Economia, 43h fa] China’s factories are growing profits again, but the AI boom is picking the winners
       China's economy has been running at two speeds, with AI-related manufacturing and exports powering growth while consumption, real estate investment lag.
-    · [CNBC Economia, 59h fa] U.S. tariff-hike threats pile pressure on partners to sign trade deals
+    · [CNBC Economia, 60h fa] U.S. tariff-hike threats pile pressure on partners to sign trade deals
       The U.S. planned a fresh tariff salvo on 14 trading partners, while offering some countries lower rates if they secure trade deals with Washington.
-    · [CNBC Economia, 74h fa] Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike
+    · [CNBC Economia, 75h fa] Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike
       Alan Greenspan famously held the line on interest rates because he believed in the productivity promise of the internet boom. Why can't Kevin Warsh do the same?
-    · [CNBC Economia, 82h fa] Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank
+    · [CNBC Economia, 83h fa] Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank
       The personal consumption expenditures price index was expected to show an annual inflation rate of 3.8% in October, according to the Dow Jones consensus.
-    · [CNBC Economia, 102h fa] Consumer confidence shoots up after Democrats' midterm victories — though inflation worries persist
+    · [CNBC Economia, 103h fa] Consumer confidence shoots up after Democrats' midterm victories — though inflation worries persist
       The Conference Board survey released Tuesday showed improvement across the board, with the headline confidence index jumping to 103.3.
-    · [CNBC Economia, 109h fa] Why France is at risk of recession — and what could keep it out of one
+    · [CNBC Economia, 110h fa] Why France is at risk of recession — and what could keep it out of one
       Bank of France Governor Emmanuel Moulin told CNBC he still expects growth, pointing to resilience in sectors including defense, aerospace and electricity.
 - IN USCITA NELLE PROSSIME 2 SETTIMANE — le date macro sono APPUNTAMENTI CONFERMATI dal calendario ufficiale dell'ente che pubblica (via FRED), non stime: il sistema non proietta piu' date proprie. dati macro: 2026-12-04 Non-Farm Payrolls (precedente +165K) · 2026-12-04 Disoccupazione (precedente 4.1%) · 2026-12-10 Inflazione CPI (a/a) (precedente 3.9%). ⚠ Per 1 indicatori il calendario ufficiale non copre la serie e la data del prossimo aggiornamento NON E' DISPONIBILE (Fiducia consumatori (UMich)): non sono elencati sopra, e la loro assenza non significa che non escano. ⚠ Altri 5 indicatori HANNO una data confermata in finestra e non sono elencati sopra di proposito (Curva 10A-2A, Curva 10A-3M, Treasury USA 30A, Tasso reale 10A (TIPS), Inflazione attesa 10A (breakeven)): sono serie GIORNALIERE, escono a ogni seduta come il prezzo di un'azione, quindi la loro prossima uscita non e' un appuntamento che sposta i prezzi in un istante noto. La data la trovi nella riga dell'indicatore, sopra. trimestrali dei titoli seguiti (STIME dell'emittente, non nostre proiezioni): 2026-12-01 MRVL · 2026-12-02 CRM · 2026-12-09 AVGO. Un'analisi scritta prima o dopo una di queste uscite non e' la stessa analisi.
 - BofA Bear-Market Signposts: 1 accesi su 4 CALCOLABILI da una fonte — accesi: Inasprimento criteri di prestito. ⚠ Gli altri 6 campanelli sono COSTANTI di riferimento, non misure: 5 di essi risultano accesi (Aspettative sui prezzi azionari · Aspettative crescita utili LT · Volume operazioni M&A · Regola del 20 (P/E + CPI) · Divario titoli costosi/economici) ma nessuna riga di codice puo' spegnerli. Il totale "6/10" che si legge altrove NON e' un conteggio: e' un pavimento, perche' non puo' scendere sotto il numero delle costanti accese. Il numero misurato da una fonte e' 1 su 4.
@@ -133,7 +133,7 @@ QUADRO MACRO:
 - Rischio Credito (HY OAS, proxy CDS): 3.77% — credito rilassato (bande di lettura: sotto 4% rilassato, 4-5% attenzione, 5-7% stress, oltre 7% crisi) ⚠⚠ E STA AL 100° PERCENTILE del proprio intervallo annuale: il livello e' dentro la banda ma la posizione nella distribuzione e' estrema dalla parte del rischio; trend ~1 mese +0,59 pp (spread in allargamento = rischio in aumento, 2026-10-27→2026-11-26)
 - STANDARD DI CREDITO DELLE BANCHE (SLOOS, indagine trimestrale della Fed, serie DRTSCILM, rilevazione 2026-10-01): 1,7% netto di banche che ha IRRIGIDITO gli standard sui prestiti alle grandi imprese, da 0% del trimestre prima. ⚠ IL SEGNO: sopra zero piu' banche stringono che allentano; SOTTO ZERO stanno allentando, ed e' la lettura favorevole. Qui il valore e' positivo: le banche stringono. · CONDIZIONI FINANZIARIE COMPLESSIVE (NFCI, Chicago Fed, settimanale, serie NFCI, rilevazione 2026-11-20): -0,44 contro -0,47 di un mese fa. ⚠ Lo zero e' la MEDIA STORICA, non un confine di allarme: sopra zero le condizioni sono piu' rigide della media, sotto piu' larghe. Qui sono piu' larghe della media.
   ⚠ COME SI LEGGONO INSIEME ALLO SPREAD HY QUI SOPRA: NON sono una seconda conferma dello stesso segnale, sono l'altro lato del canale. Lo spread e' il PREZZO che il mercato chiede; SLOOS e NFCI dicono se il credito e' DISPONIBILE. Storicamente possono divergere, e la divergenza e' il segnale: uno spread compresso mentre le banche stringono significa che il mercato obbligazionario e il canale bancario stanno prezzando due mondi diversi. ⚠ SLOOS e' un'INDAGINE trimestrale e puo' avere due mesi di ritardo: la sua data e' scritta accanto.
-- BCE — tasso sulle operazioni di rifinanziamento principali: 2,65% (rilevazione 2026-11-28, BCE Data Portal, serie FM.D.U2.EUR.4F.KR.MRR_FR.LEV). ⚠ E' il tasso di POLITICA MONETARIA dell'area euro, non il rendimento del BTP in portafoglio e non un secondo dato sui tassi americani: serve a leggere il differenziale con la Fed, che e' il motore del cambio con cui ogni utile in dollari torna a casa in euro.
+- BCE — tasso sulle operazioni di rifinanziamento principali: 2,65% (rilevazione 2026-11-29, BCE Data Portal, serie FM.D.U2.EUR.4F.KR.MRR_FR.LEV). ⚠ E' il tasso di POLITICA MONETARIA dell'area euro, non il rendimento del BTP in portafoglio e non un secondo dato sui tassi americani: serve a leggere il differenziale con la Fed, che e' il motore del cambio con cui ogni utile in dollari torna a casa in euro.
 - Rischio Sistemico & Credito (proxy CDS) — cio' che la riga Rischio Credito qui sopra non porta, sullo STESSO spread e senza ripeterne il livello ne' l'etichetta: IG OAS 0.99% (ICE BofA US Corporate, indice IG AMPIO · +16,5% 1m), HY/IG 3.81×, stress finanziario St.Louis -0,07%. ⚠ Il rapporto HY/IG dice come si distribuisce il compenso per il rischio fra le due qualita': sale quando il mercato chiede molto piu' compenso sul debito peggiore, ed e' un'informazione che nessuno dei due livelli da' da solo.
 - CDS a 5 anni [ICE Clear Credit, prezzi pubblici di fine giornata del 27/11; lo spread e' una conversione: recupero 40%, tasso piatto 3,88%]: indici CDX investment grade serie 47 62 pb (5 giorni -3 pb (dal 20/11), 21 giorni +0 pb (dal 29/10)) · CDX high yield serie 47 370 pb (5 giorni -14 pb (dal 20/11), 21 giorni +19 pb (dal 29/10)). Posizioni del libro quotate: AMD 156 pb (+5 in 5 giorni) · NVDA 140 pb (-6 in 5 giorni) · SKHY 56 pb (+1 in 5 giorni) · CRWV 1422 pb (+153 in 5 giorni) · ORCL 363 pb (+29 in 5 giorni); senza CDS compensato a ICE: MU, PLTR, MRVL, RGTI, BE, MSTR, WDC, ANT. Repubblica Italiana (emittente del BTP) 61 pb. Storico raccolto dalla pipeline dal 16/10 (31 giorni, di cui raccolti a meta' 19/10, 20/10, 21/10, 22/10): ICE non pubblica lo storico gratis, e le variazioni compaiono quando i giorni raccolti bastano.
 - Disaccoppiamento S&P 500 vs PIL reale: gap +68 pp su una finestra di 2,8 anni (azionario +75,2% contro PIL reale +7,1% dal 2023-10-01). ⚠ COME SI LEGGE: è una differenza CUMULATA, quindi cresce meccanicamente con la lunghezza della finestra — la soglia dei "40 pp" citata in letteratura NON è confrontabile con finestre di durata diversa, e su 2,8 anni di mercato al rialzo viene superata quasi sempre. Serve come contesto di valutazione, NON come segnale di uscita.
@@ -181,8 +181,8 @@ MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment
 - Will there be no change in Fed interest rates after the December 2026 meeting?: 4% [Δ7g —]
 - Will Bitcoin dip to $45,000 by December 31, 2026?: 13% [Δ7g —]
 - Will the Fed increase interest rates by 25 bps after the December 2026 meeting?: 94% [Δ7g —]
-- Will Bitcoin reach $62,500 in November?: 16% [Δ7g —]
 - Will Bitcoin dip to $54,000 November 23-29?: 3% [Δ7g —]
+- Will Bitcoin reach $62,500 in November?: 16% [Δ7g —]
 ⚠ 1 mercato escluso perche' quota sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
 
 === IL LIBRO SU CUI QUESTO QUADRO MACRO ATTERRA — E' L'OGGETTO DELL'ANALISI, NON UN CONTORNO ===
@@ -204,14 +204,14 @@ TECNICA E FONDAMENTALI DI OGNI POSIZIONE (gia' calcolati dal sistema sulle barre
 - MU: medie: -11,19% dalla 20, -27,21% dalla 50, -16,79% dalla 200 · RSI 40,3 · -48,4% dal massimo 52s · forza relativa 1M -12,8 pp vs SOX · ampiezza tipica di seduta 10,5% · P/E prospettico 3,2× · ricavi +379,3% a/a · trimestrale fra 18 giorni
 - AMD: medie: -11,94% dalla 20, -22,24% dalla 50, -2,18% dalla 200 · RSI 40,8 · -35,5% dal massimo 52s · forza relativa 1M -5,2 pp vs SOX · ampiezza tipica di seduta 10,7% · P/E prospettico 24,1× · ricavi +44,7% a/a · trimestrale fra 65 giorni
 - NVDA: medie: -11,12% dalla 20, -25,6% dalla 50, -25,66% dalla 200 · RSI 38,1 · -38,2% dal massimo 52s · forza relativa 1M -8,8 pp vs SOX · ampiezza tipica di seduta 8,6% · P/E prospettico 9,1× · ricavi +103,2% a/a
-- PLTR: medie: +4,28% dalla 20, -5,64% dalla 50, +11,45% dalla 200 · RSI 51,5 · -19,1% dal massimo 52s · forza relativa 1M -2,2 pp vs NDX · ampiezza tipica di seduta 5,6% · P/E prospettico 67,7× · ricavi +95,9% a/a · trimestrale fra 64 giorni
+- PLTR: medie: +4,28% dalla 20, -5,64% dalla 50, +11,45% dalla 200 · RSI 51,5 · -19,1% dal massimo 52s · forza relativa 1M -2,2 pp vs NDX · ampiezza tipica di seduta 5,6% · P/E prospettico 67,8× · ricavi +95,9% a/a · trimestrale fra 64 giorni
 - MSTR: medie: -24,77% dalla 20, -39,49% dalla 50, -37,56% dalla 200 · RSI 28,7 · -58,9% dal massimo 52s · forza relativa 1M -33,4 pp vs NDX · ampiezza tipica di seduta 10,8% · P/E prospettico 4,7× · ricavi -2,5% a/a · trimestrale fra 67 giorni
 - CRWV: medie: -9,45% dalla 20, -32,08% dalla 50, -49,26% dalla 200 · RSI 40,8 · -68,1% dal massimo 52s · forza relativa 1M -25,2 pp vs SP500 · ampiezza tipica di seduta 14,6% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi +168,2% a/a
 - ANT: -20,2% dal massimo 52s · forza relativa 1M +0,3 pp vs SP500 · P/E prospettico 179,3× · ricavi +1126,9% a/a
 - WDC: medie: -1,85% dalla 20, -19,38% dalla 50, -30,84% dalla 200 · RSI 44,8 · -63,5% dal massimo 52s · forza relativa 1M -20,5 pp vs SP500 · ampiezza tipica di seduta 9,4% · P/E prospettico 7,3× · ricavi +55,5% a/a · trimestrale fra 60 giorni
 - BE: medie: -9,68% dalla 20, -27,7% dalla 50, -27,25% dalla 200 · RSI 41,9 · -53,6% dal massimo 52s · forza relativa 1M -22,8 pp vs SP500 · ampiezza tipica di seduta 12,7% · P/E prospettico 30,4× · ricavi +138,1% a/a · trimestrale fra 67 giorni
 - ORCL: medie: -8,58% dalla 20, -17,01% dalla 50, -29,2% dalla 200 · RSI 40,6 · -56,9% dal massimo 52s · forza relativa 1M -20,1 pp vs SP500 · ampiezza tipica di seduta 7,6% · P/E prospettico 9,7× · ricavi +29,6% a/a · trimestrale fra 15 giorni
-- MRVL: medie: -6,97% dalla 20, -34,02% dalla 50, -25,89% dalla 200 · RSI 39,5 · -57,4% dal massimo 52s · forza relativa 1M -22,8 pp vs SOX · ampiezza tipica di seduta 11,6% · P/E prospettico 19,1× · ricavi +36,5% a/a · trimestrale fra 2 giorni
+- MRVL: medie: -6,97% dalla 20, -34,02% dalla 50, -25,89% dalla 200 · RSI 39,5 · -57,4% dal massimo 52s · forza relativa 1M -22,8 pp vs SOX · ampiezza tipica di seduta 11,6% · P/E prospettico 19× · ricavi +36,5% a/a · trimestrale fra 2 giorni
 - RGTI: medie: -12,58% dalla 20, -30,46% dalla 50, -47,19% dalla 200 · RSI 40,2 · -71,8% dal massimo 52s · forza relativa 1M -9,8 pp vs SOX · ampiezza tipica di seduta 11,7% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi -27,5% a/a
 - SKHY: medie: -7,18% dalla 20, -21,48% dalla 50 · RSI 43,4 · -40,2% dal massimo 52s · forza relativa 1M -21,7 pp vs SP500 · ampiezza tipica di seduta 9,4% · P/E prospettico 3× · ricavi +327,9% a/a · trimestrale fra 59 giorni
 ⚠ COME SI LEGGE QUESTO ELENCO. La distanza dal massimo a 52 settimane e la posizione rispetto alle medie dicono cose diverse: la prima misura quanto e' gia' sceso il titolo, la seconda se il trend regge adesso. Un nome molto sotto il massimo ma sopra le medie sta risalendo; uno sotto entrambe no. ⚠ La forza relativa e' contro il riferimento NOMINATO in ciascuna riga, che cambia col titolo (il settore dove il sistema lo riconosce, l'indice generale dove ripiega): il confronto fra due righe con riferimenti diversi non e' omogeneo. ⚠ I fondamentali sono di fonte aggregatore, non del deposito ufficiale.
@@ -255,49 +255,49 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (95% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
-  [AMD] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [AMD] · [Nasdaq, 4h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [AMD] · [Nasdaq, 6h fa] 2 Stocks to Buy in the AI Chip Stock Sell-Off and Hold for 5 Years
+  [AMD] · [Nasdaq, 7h fa] 2 Stocks to Buy in the AI Chip Stock Sell-Off and Hold for 5 Years
       Key PointsBroadcom’s AI chip revenue is soaring, and the company’s guidance looks great.
-  [BE] · [Nasdaq, 30h fa] Noteworthy Friday Option Activity: MRNA, MCHP, BE
+  [BE] · [Nasdaq, 31h fa] Noteworthy Friday Option Activity: MRNA, MCHP, BE
       Looking at options trading activity among components of the S&P 500 index, there is noteworthy activity today in Moderna Inc (Symbol: MRNA), where a total volume of 69,658 contracts has been traded thus far today, a contract volume which is representative of approximately 7.
-  [BE] · [Nasdaq, 34h fa] BE vs. FCEL: Which Fuel Cell Stock Has Stronger Long-Term Potential?
+  [BE] · [Nasdaq, 35h fa] BE vs. FCEL: Which Fuel Cell Stock Has Stronger Long-Term Potential?
       Bloom Energy and FuelCell Energy vie for growth in the expanding fuel-cell market, but differences in earnings outlook, profitability and valuations set them apart.
-  [CRWV] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [CRWV] · [Nasdaq, 4h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [CRWV] · [Nasdaq, 6h fa] CoreWeave Is Down 40% This Year. Is This a Once-in-a-Lifetime Buying Opportunity?
+  [CRWV] · [Nasdaq, 7h fa] CoreWeave Is Down 40% This Year. Is This a Once-in-a-Lifetime Buying Opportunity?
       Key PointsCoreWeave’s revenue is growing fast, but net losses are widening.
-  [MRVL] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [MRVL] · [Nasdaq, 0h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [MRVL] · [Nasdaq, 26h fa] Stocks Supported by a Recovery in the AI Trade
+  [MRVL] · [Nasdaq, 27h fa] Stocks Supported by a Recovery in the AI Trade
       The S&P 500 Index ($SPX ) (SPY ) is up +0.77% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.75%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.90%. December E-mini S&P futures (ESZ26 ) are up +0.70%, and December E-mini Nasdaq 2futures...
-  [MSTR] · [Nasdaq, 9h fa] The Tech Market Correction Is Over, According to Morgan Stanley. Here Are 2 Crypto Stocks to Watch in 2027.
+  [MSTR] · [Nasdaq, 10h fa] The Tech Market Correction Is Over, According to Morgan Stanley. Here Are 2 Crypto Stocks to Watch in 2027.
       Key PointsCoinbase is expanding beyond crypto trading, with subscription and services revenue making up nearly half of net revenue in the third quarter.
-  [MSTR] · [Nasdaq, 34h fa] Strategy Just Bought Bitcoin for the 4th Straight Week. So Why Aren't Crypto Investors Bullish on MSTR Stock?
+  [MSTR] · [Nasdaq, 35h fa] Strategy Just Bought Bitcoin for the 4th Straight Week. So Why Aren't Crypto Investors Bullish on MSTR Stock?
       Key PointsStrategy has bought 2,789 Bitcoin over the four-week period ending Nov. 23.
-  [MU] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [MU] · [Nasdaq, 0h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [MU] · [Nasdaq, 26h fa] Stocks Supported by a Recovery in the AI Trade
+  [MU] · [Nasdaq, 27h fa] Stocks Supported by a Recovery in the AI Trade
       The S&P 500 Index ($SPX ) (SPY ) is up +0.77% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.75%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.90%. December E-mini S&P futures (ESZ26 ) are up +0.70%, and December E-mini Nasdaq 2futures...
-  [NVDA] · [Nasdaq, 4h fa] Finally, Some Good News for Oklo Investors. And It's Coming From Nvidia.
+  [NVDA] · [Nasdaq, 1h fa] Nvidia Is Headed for Its Worst Month Since April 2022. History Says What the Stock Usually Did Next.
+      Key PointsNvidia shares fell around 26% in November through the Nov. 27 close.
+  [NVDA] · [Nasdaq, 5h fa] Finally, Some Good News for Oklo Investors. And It's Coming From Nvidia.
       Key PointsOklo's nuclear reactor ambitions could be constrained by a shortage of HALEU.
-  [NVDA] · [Nasdaq, 6h fa] Jensen Huang's Return as CEO Doesn't Fix All of Nvidia's Problems, but It Gives It a Fighting Chance
-      Key PointsNvidia still has a China issue, but AI chip commoditization is an even bigger future risk.
-  [ORCL] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [ORCL] · [Nasdaq, 4h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [ORCL] · [Nasdaq, 9h fa] The 3 Best Quantum Computing Stocks to Buy in the Tech Sell-Off
+  [ORCL] · [Nasdaq, 10h fa] The 3 Best Quantum Computing Stocks to Buy in the Tech Sell-Off
       Key PointsIonQ is an accuracy leader and is looking to control the entire quantum ecosystem.
   [PLTR] · [Nasdaq, 3h fa] Is Palantir Stock a Buy After Poland Signed a Deal to Use Its AI Software Across Its Military?
       Key PointsPoland's defense ministry signed a deal on Nov. 27 to use Palantir's AI decision-support software across every branch of its military.
-  [PLTR] · [Nasdaq, 9h fa] Prediction: Palantir and Nvidia Will Be Worth This Much by Year-end 2027 (Hint: Only 1 Is a Buy)
+  [PLTR] · [Nasdaq, 10h fa] Prediction: Palantir and Nvidia Will Be Worth This Much by Year-end 2027 (Hint: Only 1 Is a Buy)
       Key PointsNvidia and Palantir have been growing at solid rates due to the growing demand for their AI hardware and software offerings.
-  [RGTI] · [Nasdaq, 25h fa] BigBear.ai vs. Rigetti Computing: Which Technology Stock Is a Better Buy for 2027?
+  [RGTI] · [Nasdaq, 26h fa] BigBear.ai vs. Rigetti Computing: Which Technology Stock Is a Better Buy for 2027?
       Key PointsBigBear.ai provides mission-ready artificial intelligence solutions for global supply chains and national security operations.
-  [RGTI] · [Nasdaq, 32h fa] RGTI vs IONQ: Which Quantum Computing Stock Has More Upside Potential?
+  [RGTI] · [Nasdaq, 33h fa] RGTI vs IONQ: Which Quantum Computing Stock Has More Upside Potential?
       Rigetti offers higher implied price target upside, while IonQ leads in commercial traction. Which quantum computing stock has greater growth potential?
-  [WDC] · [Nasdaq, 3h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
+  [WDC] · [Nasdaq, 4h fa] Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound
       The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...
-  [WDC] · [Nasdaq, 26h fa] Stocks Supported by a Recovery in the AI Trade
+  [WDC] · [Nasdaq, 27h fa] Stocks Supported by a Recovery in the AI Trade
       The S&P 500 Index ($SPX ) (SPY ) is up +0.77% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.75%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.90%. December E-mini S&P futures (ESZ26 ) are up +0.70%, and December E-mini Nasdaq 2futures...
 ⚠ NON LETTI in questo run (nessuno dei canali ha risposto): SKHY. Per questi titoli l'assenza di notizie qui NON e' un'informazione: e' un buco della raccolta.
 
