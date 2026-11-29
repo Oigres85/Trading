@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T01:06:21Z",
+ "updated_at": "2026-11-29T01:58:41Z",
  "eurusd": 1.0972,
  "totals": {
   "usd_value": 0,
@@ -18317,27 +18317,27 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 59186.99,
+   "price": 59194.0,
    "price_asof": "2026-11-29",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -1.13,
+   "change_pct": -1.12,
    "pe": null,
    "ath": 126198.07,
    "ath_dist_pct": -53.1,
-   "sma200_dist_pct": -17.5,
+   "sma200_dist_pct": -17.4,
    "sma50_dist_pct": -19.8,
    "w52_high": 97860.6,
    "w52_low": 55149.57,
    "w52_dist_pct": -39.5,
    "day_high": 59322.45,
-   "day_low": 59141.6,
+   "day_low": 59113.0,
    "support": 55149.57,
    "resistance": 75505.34,
    "rsi": 25.8,
-   "volume": 13173194752,
+   "volume": 13023033344,
    "vol_ratio": 0.99,
-   "atr_14": 2791.71,
+   "atr_14": 2793.75,
    "atr_pct": 4.72,
    "signal": "Ipervenduto",
    "signal_class": "info",
@@ -18347,7 +18347,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59186.99
+     59194.0
     ],
     "m6": [
      65340.3,
@@ -18475,7 +18475,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59186.99
+     59194.0
     ],
     "all": [
      386.94,
@@ -18624,7 +18624,7 @@
      78548.63,
      83553.85,
      77434.75,
-     59186.99
+     59194.0
     ],
     "m1": [
      75747.58,
@@ -18648,7 +18648,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59186.99
+     59194.0
     ],
     "m3": [
      84379.06,
@@ -18716,7 +18716,7 @@
      60378.2,
      60494.71,
      59866.37,
-     59186.99
+     59194.0
     ],
     "y1": [
      90851.76,
@@ -18800,7 +18800,12 @@
      59160.88,
      59132.66,
      59171.66,
-     59180.76
+     59191.8,
+     59150.73,
+     59097.36,
+     59144.37,
+     59166.99,
+     59194.0
     ]
    },
    "earnings_date": null,
@@ -18814,7 +18819,7 @@
    "sharpe_6m": -0.59,
    "sortino_6m": -0.85,
    "prepost": null,
-   "prezzo_limite_aggiustato": 59186.99,
+   "prezzo_limite_aggiustato": 59194.0,
    "risk_reward": "1:2.9",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -18830,22 +18835,22 @@
     "w1": {
      "support": 57241.84,
      "resistance": 62104.9,
-     "change_pct": -0.94
+     "change_pct": -0.93
     },
     "m1": {
      "support": 55149.57,
      "resistance": 76138.68,
-     "change_pct": -21.86
+     "change_pct": -21.85
     },
     "m3": {
      "support": 55149.57,
      "resistance": 87146.35,
-     "change_pct": -29.86
+     "change_pct": -29.85
     },
     "y1": {
      "support": 55149.57,
      "resistance": 87363.76,
-     "change_pct": -12.76
+     "change_pct": -12.75
     }
    },
    "financials": [],
@@ -18868,54 +18873,54 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 59186.99,
+     "prezzo": 59194.0,
      "medie": {
       "sma10": {
-       "liv": 60284.18,
-       "dist_pct": -1.82
+       "liv": 60284.88,
+       "dist_pct": -1.81
       },
       "ema10": {
-       "liv": 61113.28,
-       "dist_pct": -3.15
+       "liv": 61114.56,
+       "dist_pct": -3.14
       },
       "sma20": {
-       "liv": 64375.6,
-       "dist_pct": -8.06
+       "liv": 64375.95,
+       "dist_pct": -8.05
       },
       "ema20": {
-       "liv": 64302.51,
-       "dist_pct": -7.96
+       "liv": 64303.18,
+       "dist_pct": -7.95
       },
       "sma30": {
-       "liv": 68561.41,
-       "dist_pct": -13.67
+       "liv": 68561.64,
+       "dist_pct": -13.66
       },
       "ema30": {
-       "liv": 67079.78,
-       "dist_pct": -11.77
+       "liv": 67080.23,
+       "dist_pct": -11.76
       },
       "sma50": {
-       "liv": 73775.16,
-       "dist_pct": -19.77
+       "liv": 73775.3,
+       "dist_pct": -19.76
       },
       "ema50": {
-       "liv": 70557.43,
-       "dist_pct": -16.12
+       "liv": 70557.71,
+       "dist_pct": -16.11
       },
       "sma100": {
-       "liv": 77246.85,
-       "dist_pct": -23.38
+       "liv": 77246.92,
+       "dist_pct": -23.37
       },
       "ema100": {
-       "liv": 73060.15,
-       "dist_pct": -18.99
+       "liv": 73060.29,
+       "dist_pct": -18.98
       },
       "sma200": {
-       "liv": 71704.48,
-       "dist_pct": -17.46
+       "liv": 71704.51,
+       "dist_pct": -17.45
       },
       "ema200": {
-       "liv": 73840.25,
+       "liv": 73840.32,
        "dist_pct": -19.84
       }
      },
@@ -18924,18 +18929,18 @@
      "oscillatori": {
       "rsi14": 25.8,
       "macd": {
-       "linea": -4336.19,
-       "segnale": -4429.19,
-       "istogramma": 93.01
+       "linea": -4335.63,
+       "segnale": -4429.08,
+       "istogramma": 93.46
       },
-      "stoch_k": 37.0,
+      "stoch_k": 37.1,
       "stoch_d": 35.2,
-      "williams_r": -63.0,
-      "cci20": -45.7,
+      "williams_r": -62.9,
+      "cci20": -45.8,
       "adx14": 49.3,
       "di_su": 11.5,
-      "di_giu": 35.8,
-      "momentum10": -3800.28
+      "di_giu": 35.7,
+      "momentum10": -3793.27
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19427,20 +19432,20 @@
       "d": "2026-11-29",
       "o": 59322.45,
       "h": 59322.45,
-      "l": 59141.6,
-      "c": 59186.99
+      "l": 59113.0,
+      "c": 59194.0
      }
     ],
     "performance": {
-     "s1": -3.31,
-     "m1": -21.86,
-     "m3": -29.86,
-     "m6": -7.97,
-     "a1": -13.86,
-     "ytd": -33.3,
-     "a3": 56.94,
-     "a5": 3.83,
-     "a10": 7837.2
+     "s1": -3.3,
+     "m1": -21.85,
+     "m3": -29.85,
+     "m6": -7.96,
+     "a1": -13.85,
+     "ytd": -33.29,
+     "a3": 56.96,
+     "a5": 3.84,
+     "a10": 7838.14
     },
     "stagionalita": [
      {
@@ -44293,7 +44298,7 @@
      "s1": 0.36,
      "m1": -19.12,
      "m3": -15.12,
-     "m6": -15.14,
+     "m6": -15.13,
      "ytd": 11.42,
      "a1": 22.49,
      "a3": 277.92,
@@ -63052,7 +63057,7 @@
      "ytd": -21.31,
      "a1": -13.29,
      "a3": -19.81,
-     "a5": -29.11,
+     "a5": -29.12,
      "a10": 180.55
     },
     "stagionalita": [
@@ -68790,7 +68795,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.63,
+      "mediana": 1.64,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -70877,7 +70882,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.42,
+      "mediana": 1.43,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -93969,7 +93974,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.76,
+      "mediana": 1.75,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -100041,7 +100046,7 @@
      "ytd": 48.18,
      "a1": 44.13,
      "a3": 153.98,
-     "a5": 206.83,
+     "a5": 206.84,
      "a10": 242.08
     },
     "stagionalita": [
@@ -100995,7 +101000,7 @@
      211.27,
      198.17,
      237.69,
-     253.53,
+     253.54,
      232.5,
      223.44,
      206.89,
@@ -101016,7 +101021,7 @@
      284.33,
      290.47,
      309.08,
-     312.51,
+     312.5,
      301.63,
      299.71,
      266.92,
@@ -107879,7 +107884,7 @@
      {
       "mese": 12,
       "media": 1.11,
-      "mediana": 2.92,
+      "mediana": 2.91,
       "positivi_pct": 78,
       "campione": 18,
       "peggio": -21.7,
@@ -114997,7 +115002,7 @@
      126.32,
      126.21,
      125.6,
-     110.63,
+     110.64,
      116.57,
      127.22,
      108.26,
@@ -115129,7 +115134,7 @@
      164.55,
      200.71,
      230.8,
-     237.33,
+     237.32,
      279.61,
      287.31,
      306.16,
@@ -115154,7 +115159,7 @@
      352.96,
      313.87,
      334.37,
-     321.42,
+     321.43,
      301.14,
      316.17,
      300.45,
@@ -119208,7 +119213,7 @@
      137.15,
      142.3,
      133.05,
-     118.62,
+     118.61,
      119.02,
      119.32,
      124.66,
@@ -119302,7 +119307,7 @@
      427.74,
      448.72,
      393.97,
-     377.2,
+     377.21,
      430.42,
      453.23,
      469.58,
@@ -119330,7 +119335,7 @@
      559.58,
      599.35,
      549.48,
-     603.73,
+     603.74,
      601.22,
      500.17,
      587.09,
@@ -121433,11 +121438,11 @@
      173.12,
      190.03,
      218.36,
-     231.66,
+     231.67,
      246.53,
      220.53,
      243.16,
-     237.51,
+     237.52,
      264.5,
      234.98,
      240.34,
@@ -132232,7 +132237,7 @@
      {
       "mese": 5,
       "media": 2.24,
-      "mediana": 2.15,
+      "mediana": 2.14,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -11.1,
@@ -152204,7 +152209,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 39
+     "score": 38
     },
     {
      "label": "Treasury 10A",
@@ -157613,7 +157618,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-28T21:00:55Z",
+      "quando": "2026-11-29T01:25:15Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -157745,7 +157750,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-28T21:00:55Z",
+      "quando": "2026-11-29T01:25:15Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -157789,7 +157794,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T00:55:52Z",
+      "quando": "2026-11-29T01:25:15Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -157877,8 +157882,15 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-29T00:55:52Z",
+      "quando": "2026-11-29T01:25:15Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
+     },
+     {
+      "titolo": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
+      "riassunto": "Key PointsMicron reports fiscal first-quarter results on Dec. 17 after guiding to $61.5 billion in revenue.",
+      "fonte": "Nasdaq",
+      "quando": "2026-11-29T00:57:02Z",
+      "url": "https://www.nasdaq.com/articles/microns-dec-17-report-matters-less-its-forecast-next-quarter"
      },
      {
       "titolo": "Stocks Supported by a Recovery in the AI Trade",
@@ -157907,13 +157919,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-11-27T18:10:43Z",
       "url": "https://www.nasdaq.com/articles/stock-indices-finish-their-lows-dip-buyers-step"
-     },
-     {
-      "titolo": "Why Micron Investors Are Giving Thanks After Thanksgiving",
-      "riassunto": "Key PointsMarket pundits say memory stocks got \"oversold.\"",
-      "fonte": "Nasdaq",
-      "quando": "2026-11-27T17:05:35Z",
-      "url": "https://www.nasdaq.com/articles/why-micron-investors-are-giving-thanks-after-thanksgiving"
      }
     ],
     "NVDA": [
@@ -157965,7 +157970,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-28T21:00:55Z",
+      "quando": "2026-11-29T01:25:15Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -158097,7 +158102,7 @@
       "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-11-28T21:00:55Z",
+      "quando": "2026-11-29T01:25:15Z",
       "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
      },
      {
@@ -158160,7 +158165,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-11-29T01:06:21Z"
+   "letto_il": "2026-11-29T01:58:41Z"
   }
  },
  "broker": null,
@@ -158171,7 +158176,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-28T21:00:55Z",
+     "quando": "2026-11-29T01:25:15Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158303,7 +158308,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-28T21:00:55Z",
+     "quando": "2026-11-29T01:25:15Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158347,7 +158352,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T00:55:52Z",
+     "quando": "2026-11-29T01:25:15Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158435,8 +158440,15 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-29T00:55:52Z",
+     "quando": "2026-11-29T01:25:15Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
+    },
+    {
+     "titolo": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
+     "riassunto": "Key PointsMicron reports fiscal first-quarter results on Dec. 17 after guiding to $61.5 billion in revenue.",
+     "fonte": "Nasdaq",
+     "quando": "2026-11-29T00:57:02Z",
+     "url": "https://www.nasdaq.com/articles/microns-dec-17-report-matters-less-its-forecast-next-quarter"
     },
     {
      "titolo": "Stocks Supported by a Recovery in the AI Trade",
@@ -158465,13 +158477,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-11-27T18:10:43Z",
      "url": "https://www.nasdaq.com/articles/stock-indices-finish-their-lows-dip-buyers-step"
-    },
-    {
-     "titolo": "Why Micron Investors Are Giving Thanks After Thanksgiving",
-     "riassunto": "Key PointsMarket pundits say memory stocks got \"oversold.\"",
-     "fonte": "Nasdaq",
-     "quando": "2026-11-27T17:05:35Z",
-     "url": "https://www.nasdaq.com/articles/why-micron-investors-are-giving-thanks-after-thanksgiving"
     }
    ],
    "NVDA": [
@@ -158523,7 +158528,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-28T21:00:55Z",
+     "quando": "2026-11-29T01:25:15Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158655,7 +158660,7 @@
      "titolo": "Stocks Settle Sharply Higher as Chipmakers and AI Stocks Rebound",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +1.60% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.18%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +2.61%. December E-mini S&P futures (ESZ26 ) rose +1.57%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-11-28T21:00:55Z",
+     "quando": "2026-11-29T01:25:15Z",
      "url": "https://www.nasdaq.com/articles/stocks-settle-sharply-higher-chipmakers-and-ai-stocks-rebound"
     },
     {
@@ -158718,7 +158723,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-11-29T01:06:21Z"
+  "letto_il": "2026-11-29T01:58:41Z"
  },
  "predictions": [
   {
@@ -158742,14 +158747,14 @@
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636"
   },
   {
+   "question": "Will Bitcoin reach $62,500 in November?",
+   "yes": 14,
+   "link": "https://polymarket.com/event/will-bitcoin-reach-62pt5k-in-november-2026-from-november-23"
+  },
+  {
    "question": "Will Bitcoin dip to $54,000 November 23-29?",
    "yes": 3,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-54k-november-23-29-2026"
-  },
-  {
-   "question": "Will Bitcoin reach $62,500 in November?",
-   "yes": 16,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-62pt5k-in-november-2026-from-november-23"
   }
  ],
  "options": {
@@ -240868,7 +240873,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 10 ore"
+    "note": "18 voci, la piu' recente di 11 ore"
    },
    {
     "key": "sec_calendario",
@@ -240952,6 +240957,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-11-29T01:06:21Z"
+  "generated_at": "2026-11-29T01:58:42Z"
  }
 }
