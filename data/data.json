@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T13:03:57Z",
+ "updated_at": "2026-12-05T13:57:39Z",
  "eurusd": 1.0813,
  "totals": {
   "usd_value": 0,
@@ -482,7 +482,7 @@
      33.88,
      30.71,
      34.61,
-     44.62,
+     44.63,
      33.36,
      40.49,
      44.24,
@@ -1966,7 +1966,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -18566,28 +18566,28 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 41447.96,
+   "price": 41951.89,
    "price_asof": "2026-12-05",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -8.62,
+   "change_pct": -7.51,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -67.2,
-   "sma200_dist_pct": -41.5,
-   "sma50_dist_pct": -40.6,
+   "ath_dist_pct": -66.8,
+   "sma200_dist_pct": -40.8,
+   "sma50_dist_pct": -39.9,
    "w52_high": 97860.6,
-   "w52_low": 41348.75,
-   "w52_dist_pct": -57.6,
+   "w52_low": 41185.41,
+   "w52_dist_pct": -57.1,
    "day_high": 45419.41,
-   "day_low": 41348.75,
-   "support": 41348.75,
+   "day_low": 41185.41,
+   "support": 41185.41,
    "resistance": 65604.6,
-   "rsi": 10.9,
-   "volume": 109260537856,
+   "rsi": 11.1,
+   "volume": 111796871168,
    "vol_ratio": 2.66,
-   "atr_14": 3767.8,
-   "atr_pct": 9.09,
+   "atr_14": 3779.47,
+   "atr_pct": 9.01,
    "signal": "Ipervenduto",
    "signal_class": "info",
    "sparks": {
@@ -18596,7 +18596,7 @@
      58867.99,
      52760.89,
      45358.29,
-     41447.96
+     41951.89
     ],
     "m6": [
      63482.0,
@@ -18724,7 +18724,7 @@
      58867.99,
      52760.89,
      45358.29,
-     41447.96
+     41951.89
     ],
     "all": [
      386.94,
@@ -18874,7 +18874,7 @@
      83553.85,
      77434.75,
      59535.66,
-     41447.96
+     41951.89
     ],
     "m1": [
      64128.05,
@@ -18898,7 +18898,7 @@
      58867.99,
      52760.89,
      45358.29,
-     41447.96
+     41951.89
     ],
     "m3": [
      84853.1,
@@ -18966,7 +18966,7 @@
      58867.99,
      52760.89,
      45358.29,
-     41447.96
+     41951.89
     ],
     "y1": [
      89387.76,
@@ -19042,7 +19042,7 @@
      58798.98,
      60378.2,
      59535.66,
-     41447.96
+     41951.89
     ],
     "d1": [
      45141.61,
@@ -19122,7 +19122,13 @@
      42313.7,
      42113.04,
      42479.76,
-     41686.17
+     41686.17,
+     41420.44,
+     41629.17,
+     41659.2,
+     41520.99,
+     42261.7,
+     41951.89
     ]
    },
    "earnings_date": null,
@@ -19131,13 +19137,13 @@
    "health": 10,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.41,
-   "sortino_1y": -1.77,
-   "sharpe_6m": -1.95,
-   "sortino_6m": -2.32,
+   "sharpe_1y": -1.4,
+   "sortino_1y": -1.76,
+   "sharpe_6m": -1.92,
+   "sortino_6m": -2.29,
    "prepost": null,
-   "prezzo_limite_aggiustato": 41447.96,
-   "risk_reward": "1:3.2",
+   "prezzo_limite_aggiustato": 41951.89,
+   "risk_reward": "1:3.1",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -19150,24 +19156,24 @@
    "short_flusso": null,
    "tech_by_range": {
     "w1": {
-     "support": 41348.75,
+     "support": 41185.41,
      "resistance": 61417.12,
-     "change_pct": -30.48
+     "change_pct": -29.64
     },
     "m1": {
-     "support": 41348.75,
+     "support": 41185.41,
      "resistance": 68377.54,
-     "change_pct": -35.37
+     "change_pct": -34.58
     },
     "m3": {
-     "support": 41348.75,
+     "support": 41185.41,
      "resistance": 87146.35,
-     "change_pct": -51.15
+     "change_pct": -50.56
     },
     "y1": {
-     "support": 41348.75,
+     "support": 41185.41,
      "resistance": 87363.76,
-     "change_pct": -37.16
+     "change_pct": -36.39
     }
    },
    "financials": [],
@@ -19190,74 +19196,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 41447.96,
+     "prezzo": 41951.89,
      "medie": {
       "sma10": {
-       "liv": 55723.44,
-       "dist_pct": -25.62
+       "liv": 55773.83,
+       "dist_pct": -24.78
       },
       "ema10": {
-       "liv": 53670.22,
-       "dist_pct": -22.77
+       "liv": 53761.85,
+       "dist_pct": -21.97
       },
       "sma20": {
-       "liv": 58663.26,
-       "dist_pct": -29.35
+       "liv": 58688.45,
+       "dist_pct": -28.52
       },
       "ema20": {
-       "liv": 58415.87,
-       "dist_pct": -29.05
+       "liv": 58463.86,
+       "dist_pct": -28.24
       },
       "sma30": {
-       "liv": 63042.58,
-       "dist_pct": -34.25
+       "liv": 63059.38,
+       "dist_pct": -33.47
       },
       "ema30": {
-       "liv": 61853.31,
-       "dist_pct": -32.99
+       "liv": 61885.83,
+       "dist_pct": -32.21
       },
       "sma50": {
-       "liv": 69795.8,
-       "dist_pct": -40.62
+       "liv": 69805.88,
+       "dist_pct": -39.9
       },
       "ema50": {
-       "liv": 66373.39,
-       "dist_pct": -37.55
+       "liv": 66393.15,
+       "dist_pct": -36.81
       },
       "sma100": {
-       "liv": 75523.83,
-       "dist_pct": -45.12
+       "liv": 75528.87,
+       "dist_pct": -44.46
       },
       "ema100": {
-       "liv": 70528.9,
-       "dist_pct": -41.23
+       "liv": 70538.88,
+       "dist_pct": -40.53
       },
       "sma200": {
-       "liv": 70849.61,
-       "dist_pct": -41.5
+       "liv": 70852.13,
+       "dist_pct": -40.79
       },
       "ema200": {
-       "liv": 72449.47,
-       "dist_pct": -42.79
+       "liv": 72454.49,
+       "dist_pct": -42.1
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 10.9,
+      "rsi14": 11.1,
       "macd": {
-       "linea": -5774.59,
-       "segnale": -4553.99,
-       "istogramma": -1220.6
+       "linea": -5734.39,
+       "segnale": -4545.95,
+       "istogramma": -1188.44
       },
-      "stoch_k": 0.4,
-      "stoch_d": 10.0,
-      "williams_r": -99.6,
-      "cci20": -139.6,
+      "stoch_k": 3.3,
+      "stoch_d": 11.0,
+      "williams_r": -96.7,
+      "cci20": -138.8,
       "adx14": 52.1,
       "di_su": 7.1,
-      "di_giu": 46.8,
-      "momentum10": -18930.24
+      "di_giu": 46.9,
+      "momentum10": -18426.31
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19749,20 +19755,20 @@
       "d": "2026-12-05",
       "o": 45419.41,
       "h": 45419.41,
-      "l": 41348.75,
-      "c": 41447.96
+      "l": 41185.41,
+      "c": 41951.89
      }
     ],
     "performance": {
-     "s1": -30.38,
-     "m1": -39.27,
-     "m3": -50.39,
-     "m6": -33.96,
-     "a1": -37.5,
-     "ytd": -53.29,
-     "a3": -1.93,
-     "a5": -10.49,
-     "a10": 4200.73
+     "s1": -29.53,
+     "m1": -38.53,
+     "m3": -49.79,
+     "m6": -33.16,
+     "a1": -36.74,
+     "ytd": -52.72,
+     "a3": -0.74,
+     "a5": -9.4,
+     "a10": 4253.02
     },
     "stagionalita": [
      {
@@ -19875,9 +19881,9 @@
      }
     ]
    },
-   "rs_1m": -30.3,
+   "rs_1m": -29.5,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -29.9,
+   "rs_ndx_1m": -29.2,
    "beta_ndx": 0.59,
    "avg_corr": 0.34,
    "max_corr": 0.75,
@@ -41259,7 +41265,7 @@
      643.28,
      674.82,
      585.95,
-     651.32,
+     651.33,
      638.18,
      597.86,
      538.54,
@@ -69904,7 +69910,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.63,
+      "mediana": 1.64,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -69949,7 +69955,7 @@
      {
       "mese": 12,
       "media": 2.95,
-      "mediana": 4.33,
+      "mediana": 4.32,
       "positivi_pct": 71,
       "campione": 31,
       "peggio": -25.0,
@@ -70802,7 +70808,7 @@
      108.51,
      112.35,
      116.08,
-     96.42,
+     96.43,
      101.44,
      101.46,
      93.48,
@@ -72015,7 +72021,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.42,
+      "mediana": 1.43,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -72911,7 +72917,7 @@
      89.67,
      84.81,
      81.51,
-     76.13,
+     76.14,
      71.27,
      77.61,
      69.12,
@@ -91795,7 +91801,7 @@
      40.75,
      41.92,
      40.05,
-     36.23,
+     36.22,
      38.7,
      36.23,
      34.54,
@@ -96076,7 +96082,7 @@
      123.58,
      115.79,
      115.57,
-     127.36,
+     127.35,
      140.21,
      140.59,
      129.75,
@@ -102496,7 +102502,7 @@
      211.27,
      198.17,
      237.69,
-     253.54,
+     253.53,
      232.5,
      223.44,
      206.89,
@@ -110581,7 +110587,7 @@
     "target_mediana": 702.0
    },
    "health": 67,
-   "eps": 17.99,
+   "eps": 17.95,
    "beta": 0.9,
    "sharpe_1y": 0.97,
    "sortino_1y": 1.58,
@@ -110602,10 +110608,10 @@
     "float_shares": 269039232.0,
     "float_pct": 99.8,
     "avg_volume_30d": 1255409.0,
-    "pe_ttm": 37.2518,
-    "forward_pe": 29.2509,
-    "eps_ttm": 17.99,
-    "eps_forward": 22.9107,
+    "pe_ttm": 37.3348,
+    "forward_pe": 25.3245,
+    "eps_ttm": 17.95,
+    "eps_forward": 26.463,
     "revenue_fy": 47703998464.0,
     "net_income_fy": 4860000256.0,
     "revenue_growth": -0.018,
@@ -110614,7 +110620,7 @@
     "roe": 0.1789,
     "debt_to_equity": 216.659,
     "dividend_yield": 0.0101,
-    "price_to_book": 6.4556,
+    "price_to_book": 6.3961,
     "target_mean": 701.36,
     "fcf": 3985125120.0,
     "gross_margin": 0.2611,
@@ -116757,7 +116763,7 @@
      198.48,
      203.34,
      209.18,
-     219.97,
+     219.96,
      216.5,
      207.38,
      196.24,
@@ -120920,7 +120926,7 @@
      137.15,
      142.3,
      133.05,
-     118.61,
+     118.62,
      119.02,
      119.32,
      124.66,
@@ -145947,11 +145953,18 @@
   "news": {
    "voci": [
     {
-     "titolo": "Fed likely to forge ahead with rate hikes despite warnings from Wall Street",
-     "riassunto": "The central bank has been struggling for several years to bring inflation back to its 2% annual target.",
+     "titolo": "Housing costs aren’t just a Gen Z problem — their parents also pay a price when young adults buy homes",
+     "riassunto": "Unexpected home expenses, and their impact on both homebuyers and their parents, is one area policymakers should look at closer",
      "fonte": "MarketWatch",
-     "quando": "2026-12-05T12:30:00Z",
-     "url": "https://www.marketwatch.com/story/fed-likely-to-forge-ahead-with-rate-hikes-despite-warnings-from-wall-street-b21eb808?mod=mw_rss_topstories"
+     "quando": "2026-12-05T13:16:00Z",
+     "url": "https://www.marketwatch.com/story/housing-costs-arent-just-a-gen-z-problem-their-parents-also-pay-a-price-when-young-adults-buy-homes-41dcd092?mod=mw_rss_topstories"
+    },
+    {
+     "titolo": "AI is changing the labor market — even if it’s not killing jobs",
+     "riassunto": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
+     "fonte": "CNBC Economia",
+     "quando": "2026-12-05T13:00:01Z",
+     "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html"
     },
     {
      "titolo": "Philippines Central Bank Says May Raise Benchmark Rate Further",
@@ -145966,13 +145979,6 @@
      "fonte": "Bloomberg",
      "quando": "2026-12-05T03:15:20Z",
      "url": "https://www.bloomberg.com/news/articles/2026-12-05/bofa-s-kiremidjian-sees-miami-finance-growth-filling-new-towers"
-    },
-    {
-     "titolo": "I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?",
-     "riassunto": "“I’ve read that this strategy is not always as successful as it sounds.”",
-     "fonte": "MarketWatch",
-     "quando": "2026-12-05T01:45:00Z",
-     "url": "https://www.marketwatch.com/story/i-have-a-700-000-investment-account-my-adviser-wants-me-to-sell-my-mutual-funds-and-start-tax-loss-harvesting-is-that-wise-16ee8191?mod=mw_rss_topstories"
     },
     {
      "titolo": "Wall Street Week | Jensen's Second Term, Denver Housing Paradox, Buffett's Lasting Lessons",
@@ -160098,7 +160104,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-05T13:03:57Z"
+   "letto_il": "2026-12-05T13:57:39Z"
   }
  },
  "broker": null,
@@ -160656,12 +160662,12 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-05T13:03:57Z"
+  "letto_il": "2026-12-05T13:57:39Z"
  },
  "predictions": [
   {
    "question": "Will Satoshi move any Bitcoin in 2026?",
-   "yes": 31,
+   "yes": 23,
    "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
   },
   {
@@ -160675,19 +160681,19 @@
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636"
   },
   {
-   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 50,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
-  },
-  {
    "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-   "yes": 84,
+   "yes": 82,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
   },
   {
-   "question": "Another Fed rate hike in 2026?",
-   "yes": 98,
-   "link": "https://polymarket.com/event/another-fed-rate-hike-in-2026"
+   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+   "yes": 46,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
+  },
+  {
+   "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
+   "yes": 30,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237"
   }
  ],
  "options": {
@@ -242254,6 +242260,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-05T13:03:58Z"
+  "generated_at": "2026-12-05T13:57:39Z"
  }
 }
