@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T22:09:56Z",
+ "updated_at": "2026-12-05T22:41:32Z",
  "eurusd": 1.0813,
  "totals": {
   "usd_value": 0,
@@ -18566,28 +18566,28 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 43856.52,
+   "price": 43346.13,
    "price_asof": "2026-12-05",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -3.31,
+   "change_pct": -4.44,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -65.2,
-   "sma200_dist_pct": -38.1,
-   "sma50_dist_pct": -37.2,
+   "ath_dist_pct": -65.7,
+   "sma200_dist_pct": -38.8,
+   "sma50_dist_pct": -37.9,
    "w52_high": 97860.6,
    "w52_low": 41185.41,
-   "w52_dist_pct": -55.2,
+   "w52_dist_pct": -55.7,
    "day_high": 45419.41,
    "day_low": 41185.41,
    "support": 41185.41,
    "resistance": 65604.6,
-   "rsi": 11.9,
-   "volume": 102153838592,
-   "vol_ratio": 2.7,
+   "rsi": 11.7,
+   "volume": 100324507648,
+   "vol_ratio": 2.65,
    "atr_14": 3779.47,
-   "atr_pct": 8.62,
+   "atr_pct": 8.72,
    "signal": "Ipervenduto",
    "signal_class": "info",
    "sparks": {
@@ -18596,7 +18596,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43856.52
+     43346.13
     ],
     "m6": [
      63482.0,
@@ -18724,7 +18724,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43856.52
+     43346.13
     ],
     "all": [
      386.94,
@@ -18874,7 +18874,7 @@
      83553.85,
      77434.75,
      59535.66,
-     43856.52
+     43346.13
     ],
     "m1": [
      64128.05,
@@ -18898,7 +18898,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43856.52
+     43346.13
     ],
     "m3": [
      84853.1,
@@ -18966,7 +18966,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43856.52
+     43346.13
     ],
     "y1": [
      89387.76,
@@ -19042,7 +19042,7 @@
      58798.98,
      60378.2,
      59535.66,
-     43856.52
+     43346.13
     ],
     "d1": [
      45141.61,
@@ -19177,7 +19177,10 @@
      43765.79,
      43677.01,
      43624.89,
-     43810.15
+     43810.15,
+     43657.61,
+     43565.07,
+     43349.36
     ]
    },
    "earnings_date": null,
@@ -19186,12 +19189,12 @@
    "health": 11,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.33,
-   "sortino_1y": -1.69,
-   "sharpe_6m": -1.76,
-   "sortino_6m": -2.12,
+   "sharpe_1y": -1.35,
+   "sortino_1y": -1.71,
+   "sharpe_6m": -1.8,
+   "sortino_6m": -2.17,
    "prepost": null,
-   "prezzo_limite_aggiustato": 43856.52,
+   "prezzo_limite_aggiustato": 43346.13,
    "risk_reward": "1:2.9",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -19207,22 +19210,22 @@
     "w1": {
      "support": 41185.41,
      "resistance": 61417.12,
-     "change_pct": -26.44
+     "change_pct": -27.3
     },
     "m1": {
      "support": 41185.41,
      "resistance": 68377.54,
-     "change_pct": -31.61
+     "change_pct": -32.41
     },
     "m3": {
      "support": 41185.41,
      "resistance": 87146.35,
-     "change_pct": -48.31
+     "change_pct": -48.92
     },
     "y1": {
      "support": 41185.41,
      "resistance": 87363.76,
-     "change_pct": -33.51
+     "change_pct": -34.28
     }
    },
    "financials": [],
@@ -19245,74 +19248,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 43856.52,
+     "prezzo": 43346.13,
      "medie": {
       "sma10": {
-       "liv": 55964.29,
-       "dist_pct": -21.63
+       "liv": 55913.25,
+       "dist_pct": -22.48
       },
       "ema10": {
-       "liv": 54108.14,
-       "dist_pct": -18.95
+       "liv": 54015.34,
+       "dist_pct": -19.75
       },
       "sma20": {
-       "liv": 58783.69,
-       "dist_pct": -25.39
+       "liv": 58758.17,
+       "dist_pct": -26.23
       },
       "ema20": {
-       "liv": 58645.26,
-       "dist_pct": -25.22
+       "liv": 58596.65,
+       "dist_pct": -26.03
       },
       "sma30": {
-       "liv": 63122.87,
-       "dist_pct": -30.52
+       "liv": 63105.85,
+       "dist_pct": -31.31
       },
       "ema30": {
-       "liv": 62008.7,
-       "dist_pct": -29.27
+       "liv": 61975.78,
+       "dist_pct": -30.06
       },
       "sma50": {
-       "liv": 69843.98,
-       "dist_pct": -37.21
+       "liv": 69833.77,
+       "dist_pct": -37.93
       },
       "ema50": {
-       "liv": 66467.84,
-       "dist_pct": -34.02
+       "liv": 66447.83,
+       "dist_pct": -34.77
       },
       "sma100": {
-       "liv": 75547.92,
-       "dist_pct": -41.95
+       "liv": 75542.81,
+       "dist_pct": -42.62
       },
       "ema100": {
-       "liv": 70576.6,
-       "dist_pct": -37.86
+       "liv": 70566.49,
+       "dist_pct": -38.57
       },
       "sma200": {
-       "liv": 70861.65,
-       "dist_pct": -38.11
+       "liv": 70859.1,
+       "dist_pct": -38.83
       },
       "ema200": {
-       "liv": 72473.44,
-       "dist_pct": -39.49
+       "liv": 72468.36,
+       "dist_pct": -40.19
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 11.9,
+      "rsi14": 11.7,
       "macd": {
-       "linea": -5582.45,
-       "segnale": -4515.56,
-       "istogramma": -1066.89
+       "linea": -5623.17,
+       "segnale": -4523.71,
+       "istogramma": -1099.46
       },
-      "stoch_k": 11.5,
-      "stoch_d": 13.7,
-      "williams_r": -88.5,
-      "cci20": -134.1,
+      "stoch_k": 9.3,
+      "stoch_d": 12.9,
+      "williams_r": -90.7,
+      "cci20": -135.3,
       "adx14": 52.1,
       "di_su": 7.1,
       "di_giu": 46.9,
-      "momentum10": -16521.68
+      "momentum10": -17032.07
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19805,19 +19808,19 @@
       "o": 45419.41,
       "h": 45419.41,
       "l": 41185.41,
-      "c": 43856.52
+      "c": 43346.13
      }
     ],
     "performance": {
-     "s1": -26.34,
-     "m1": -35.74,
-     "m3": -47.51,
-     "m6": -30.12,
-     "a1": -33.87,
-     "ytd": -50.57,
-     "a3": 3.77,
-     "a5": -5.29,
-     "a10": 4450.64
+     "s1": -27.19,
+     "m1": -36.49,
+     "m3": -48.12,
+     "m6": -30.94,
+     "a1": -34.64,
+     "ytd": -51.15,
+     "a3": 2.56,
+     "a5": -6.39,
+     "a10": 4397.69
     },
     "stagionalita": [
      {
@@ -19930,9 +19933,9 @@
      }
     ]
    },
-   "rs_1m": -26.5,
+   "rs_1m": -27.3,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -26.2,
+   "rs_ndx_1m": -27.0,
    "beta_ndx": 0.59,
    "avg_corr": 0.34,
    "max_corr": 0.75,
@@ -37796,7 +37799,7 @@
      98.35,
      84.39,
      94.22,
-     99.64,
+     99.65,
      83.74,
      89.74,
      116.26,
@@ -41314,7 +41317,7 @@
      643.28,
      674.82,
      585.95,
-     651.33,
+     651.32,
      638.18,
      597.86,
      538.54,
@@ -90990,7 +90993,7 @@
      "a1": 38.44,
      "a3": 78.64,
      "a5": 213.83,
-     "a10": 176.27
+     "a10": 176.28
     },
     "stagionalita": [
      {
@@ -106357,7 +106360,7 @@
      344.76,
      305.88,
      342.21,
-     344.33,
+     344.34,
      369.93,
      349.13,
      353.5,
@@ -110356,7 +110359,7 @@
      324.5,
      348.61,
      345.54,
-     336.45,
+     336.46,
      329.49,
      337.78,
      353.14,
@@ -120902,7 +120905,7 @@
      81.14,
      86.82,
      85.79,
-     92.86,
+     92.87,
      82.12,
      85.55,
      79.4,
@@ -120975,7 +120978,7 @@
      137.15,
      142.3,
      133.05,
-     118.62,
+     118.61,
      119.02,
      119.32,
      124.66,
@@ -121069,7 +121072,7 @@
      427.74,
      448.72,
      393.97,
-     377.21,
+     377.2,
      430.42,
      453.23,
      469.58,
@@ -121088,7 +121091,7 @@
      764.78,
      831.91,
      742.87,
-     835.7,
+     835.69,
      801.28,
      814.72,
      732.3,
@@ -121097,7 +121100,7 @@
      559.58,
      599.35,
      549.48,
-     603.74,
+     603.73,
      601.22,
      500.17,
      587.09,
@@ -154197,7 +154200,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 14
+     "score": 7
     },
     {
      "label": "Treasury 10A",
@@ -159647,6 +159650,13 @@
     ],
     "ANT": [
      {
+      "titolo": "Better AI Stock: Anthropic vs. Nvidia",
+      "riassunto": "Key PointsAnthropic’s run-rate revenue reached about $81 billion, but a market value near $1.5 trillion and roughly $901 billion in compute commitments leave the stock little room for error.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-05T21:30:02Z",
+      "url": "https://www.nasdaq.com/articles/better-ai-stock-anthropic-vs-nvidia"
+     },
+     {
       "titolo": "SpaceX and Anthropic Were the 2 Biggest IPOs This Year. Here’s the One I’d Buy Today",
       "riassunto": "Key PointsSpaceX and Anthropic raised more than $150 billion combined in the two largest IPOs ever.",
       "fonte": "Nasdaq",
@@ -159680,13 +159690,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-05T06:13:02Z",
       "url": "https://www.nasdaq.com/articles/adobe-and-microsoft-both-have-answer-anthropic-only-1-looks-well-protected-me"
-     },
-     {
-      "titolo": "Is Broadcom Stock a Buy After OpenAI Reportedly Fell Short of Its Sales Target?",
-      "riassunto": "Key PointsOpenAI finished November at around $50 billion in annualized revenue, almost 20% under its own fourth-quarter target, The Wall Street Journal said.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-05T04:01:02Z",
-      "url": "https://www.nasdaq.com/articles/broadcom-stock-buy-after-openai-reportedly-fell-short-its-sales-target"
      }
     ],
     "BE": [
@@ -159911,6 +159914,13 @@
     ],
     "NVDA": [
      {
+      "titolo": "Better AI Stock: Anthropic vs. Nvidia",
+      "riassunto": "Key PointsAnthropic’s run-rate revenue reached about $81 billion, but a market value near $1.5 trillion and roughly $901 billion in compute commitments leave the stock little room for error.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-05T21:30:02Z",
+      "url": "https://www.nasdaq.com/articles/better-ai-stock-anthropic-vs-nvidia"
+     },
+     {
       "titolo": "Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's What Investors Should Do",
       "riassunto": "Key PointsMicrosoft stock fell 8.7% this week, wiping out about $320 billion in market value.",
       "fonte": "Nasdaq",
@@ -159944,13 +159954,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-05T15:25:02Z",
       "url": "https://www.nasdaq.com/articles/spacex-wants-launch-1-million-data-centers-space-heres-when-investors-should-expect-happen"
-     },
-     {
-      "titolo": "Amazon Just Launched a Frontier AI Model That Runs Entirely on Its Own Chips. Here's What That Means For Nvidia Investors.",
-      "riassunto": "Key PointsAmazon released Ergo, an open-weight AI model built for coding, at re:Invent on Dec. 1 and serves it on its Bedrock service using its own Trainium3 chips instead of Nvidia GPUs.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-05T14:21:02Z",
-      "url": "https://www.nasdaq.com/articles/amazon-just-launched-frontier-ai-model-runs-entirely-its-own-chips-heres-what-means-nvidia"
      }
     ],
     "ORCL": [
@@ -160153,7 +160156,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-05T22:09:56Z"
+   "letto_il": "2026-12-05T22:41:32Z"
   }
  },
  "broker": null,
@@ -160205,6 +160208,13 @@
    ],
    "ANT": [
     {
+     "titolo": "Better AI Stock: Anthropic vs. Nvidia",
+     "riassunto": "Key PointsAnthropic’s run-rate revenue reached about $81 billion, but a market value near $1.5 trillion and roughly $901 billion in compute commitments leave the stock little room for error.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-05T21:30:02Z",
+     "url": "https://www.nasdaq.com/articles/better-ai-stock-anthropic-vs-nvidia"
+    },
+    {
      "titolo": "SpaceX and Anthropic Were the 2 Biggest IPOs This Year. Here’s the One I’d Buy Today",
      "riassunto": "Key PointsSpaceX and Anthropic raised more than $150 billion combined in the two largest IPOs ever.",
      "fonte": "Nasdaq",
@@ -160238,13 +160248,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-05T06:13:02Z",
      "url": "https://www.nasdaq.com/articles/adobe-and-microsoft-both-have-answer-anthropic-only-1-looks-well-protected-me"
-    },
-    {
-     "titolo": "Is Broadcom Stock a Buy After OpenAI Reportedly Fell Short of Its Sales Target?",
-     "riassunto": "Key PointsOpenAI finished November at around $50 billion in annualized revenue, almost 20% under its own fourth-quarter target, The Wall Street Journal said.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-05T04:01:02Z",
-     "url": "https://www.nasdaq.com/articles/broadcom-stock-buy-after-openai-reportedly-fell-short-its-sales-target"
     }
    ],
    "BE": [
@@ -160469,6 +160472,13 @@
    ],
    "NVDA": [
     {
+     "titolo": "Better AI Stock: Anthropic vs. Nvidia",
+     "riassunto": "Key PointsAnthropic’s run-rate revenue reached about $81 billion, but a market value near $1.5 trillion and roughly $901 billion in compute commitments leave the stock little room for error.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-05T21:30:02Z",
+     "url": "https://www.nasdaq.com/articles/better-ai-stock-anthropic-vs-nvidia"
+    },
+    {
      "titolo": "Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's What Investors Should Do",
      "riassunto": "Key PointsMicrosoft stock fell 8.7% this week, wiping out about $320 billion in market value.",
      "fonte": "Nasdaq",
@@ -160502,13 +160512,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-05T15:25:02Z",
      "url": "https://www.nasdaq.com/articles/spacex-wants-launch-1-million-data-centers-space-heres-when-investors-should-expect-happen"
-    },
-    {
-     "titolo": "Amazon Just Launched a Frontier AI Model That Runs Entirely on Its Own Chips. Here's What That Means For Nvidia Investors.",
-     "riassunto": "Key PointsAmazon released Ergo, an open-weight AI model built for coding, at re:Invent on Dec. 1 and serves it on its Bedrock service using its own Trainium3 chips instead of Nvidia GPUs.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-05T14:21:02Z",
-     "url": "https://www.nasdaq.com/articles/amazon-just-launched-frontier-ai-model-runs-entirely-its-own-chips-heres-what-means-nvidia"
     }
    ],
    "ORCL": [
@@ -160711,38 +160714,38 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-05T22:09:56Z"
+  "letto_il": "2026-12-05T22:41:32Z"
  },
  "predictions": [
   {
    "question": "Will Satoshi move any Bitcoin in 2026?",
-   "yes": 48,
+   "yes": 51,
    "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
   },
   {
    "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
-   "yes": 96,
+   "yes": 97,
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636"
   },
   {
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "yes": 2,
+   "link": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635"
+  },
+  {
    "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-   "yes": 66,
+   "yes": 67,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
   },
   {
    "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 35,
+   "yes": 36,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
   },
   {
    "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
-   "yes": 19,
+   "yes": 18,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237"
-  },
-  {
-   "question": "Will Bitcoin dip to $40,000 November 30-December 6?",
-   "yes": 27,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-40k-november-30-december-6-2026"
   }
  ],
  "options": {
@@ -242225,7 +242228,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 2 ore"
+    "note": "18 voci, la piu' recente di 3 ore"
    },
    {
     "key": "sec_calendario",
@@ -242309,6 +242312,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-05T22:09:56Z"
+  "generated_at": "2026-12-05T22:41:33Z"
  }
 }
