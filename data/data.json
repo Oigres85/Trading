@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T12:58:54Z",
+ "updated_at": "2026-12-06T14:04:42Z",
  "eurusd": 1.0813,
  "totals": {
   "usd_value": 0,
@@ -1962,7 +1962,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.3
+      "meglio": 31.2
      },
      {
       "mese": 4,
@@ -18526,28 +18526,28 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 46674.73,
+   "price": 46010.5,
    "price_asof": "2026-12-06",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 8.5,
+   "change_pct": 6.96,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -63.0,
-   "sma200_dist_pct": -34.0,
-   "sma50_dist_pct": -32.5,
+   "ath_dist_pct": -63.5,
+   "sma200_dist_pct": -34.9,
+   "sma50_dist_pct": -33.4,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -52.3,
+   "w52_dist_pct": -53.0,
    "day_high": 47126.23,
    "day_low": 42935.33,
    "support": 40863.93,
    "resistance": 65365.13,
-   "rsi": 23.5,
-   "volume": 51373268992,
+   "rsi": 21.6,
+   "volume": 47344930816,
    "vol_ratio": 2.23,
    "atr_14": 3858.39,
-   "atr_pct": 8.27,
+   "atr_pct": 8.39,
    "signal": "Ipervenduto",
    "signal_class": "info",
    "sparks": {
@@ -18556,7 +18556,7 @@
      52760.89,
      45358.29,
      43018.34,
-     46674.73
+     46010.5
     ],
     "m6": [
      63460.9,
@@ -18684,7 +18684,7 @@
      52760.89,
      45358.29,
      43018.34,
-     46674.73
+     46010.5
     ],
     "all": [
      386.94,
@@ -18834,7 +18834,7 @@
      83553.85,
      77434.75,
      59535.66,
-     46674.73
+     46010.5
     ],
     "m1": [
      65305.06,
@@ -18858,7 +18858,7 @@
      52760.89,
      45358.29,
      43018.34,
-     46674.73
+     46010.5
     ],
     "m3": [
      84497.21,
@@ -18926,7 +18926,7 @@
      52760.89,
      45358.29,
      43018.34,
-     46674.73
+     46010.5
     ],
     "y1": [
      89272.38,
@@ -19002,7 +19002,7 @@
      60094.09,
      60494.71,
      59621.58,
-     46674.73
+     46010.5
     ],
     "d1": [
      43264.34,
@@ -19082,7 +19082,14 @@
      45340.64,
      46428.83,
      47101.47,
-     46674.73
+     46643.33,
+     46660.83,
+     46623.03,
+     46529.15,
+     46585.78,
+     45909.63,
+     46081.12,
+     46010.5
     ]
    },
    "earnings_date": null,
@@ -19091,13 +19098,13 @@
    "health": 14,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.2,
-   "sortino_1y": -1.54,
-   "sharpe_6m": -1.45,
-   "sortino_6m": -1.81,
+   "sharpe_1y": -1.23,
+   "sortino_1y": -1.57,
+   "sharpe_6m": -1.53,
+   "sortino_6m": -1.89,
    "prepost": null,
-   "prezzo_limite_aggiustato": 46674.73,
-   "risk_reward": "1:2.4",
+   "prezzo_limite_aggiustato": 46010.5,
+   "risk_reward": "1:2.5",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -19112,22 +19119,22 @@
     "w1": {
      "support": 40863.93,
      "resistance": 60655.29,
-     "change_pct": -20.71
+     "change_pct": -21.84
     },
     "m1": {
      "support": 40863.93,
      "resistance": 66055.1,
-     "change_pct": -28.53
+     "change_pct": -29.55
     },
     "m3": {
      "support": 40863.93,
      "resistance": 87146.35,
-     "change_pct": -44.76
+     "change_pct": -45.55
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -30.01
+     "change_pct": -31.01
     }
    },
    "financials": [],
@@ -19150,74 +19157,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 46674.73,
+     "prezzo": 46010.5,
      "medie": {
       "sma10": {
-       "liv": 54498.48,
-       "dist_pct": -14.36
+       "liv": 54432.05,
+       "dist_pct": -15.47
       },
       "ema10": {
-       "liv": 52631.92,
-       "dist_pct": -11.32
+       "liv": 52511.15,
+       "dist_pct": -12.38
       },
       "sma20": {
-       "liv": 57832.72,
-       "dist_pct": -19.29
+       "liv": 57799.51,
+       "dist_pct": -20.4
       },
       "ema20": {
-       "liv": 57432.98,
-       "dist_pct": -18.73
+       "liv": 57369.72,
+       "dist_pct": -19.8
       },
       "sma30": {
-       "liv": 62125.85,
-       "dist_pct": -24.87
+       "liv": 62103.71,
+       "dist_pct": -25.91
       },
       "ema30": {
-       "liv": 60968.83,
-       "dist_pct": -23.44
+       "liv": 60925.97,
+       "dist_pct": -24.48
       },
       "sma50": {
-       "liv": 69133.06,
-       "dist_pct": -32.49
+       "liv": 69119.78,
+       "dist_pct": -33.43
       },
       "ema50": {
-       "liv": 65660.06,
-       "dist_pct": -28.91
+       "liv": 65634.02,
+       "dist_pct": -29.9
       },
       "sma100": {
-       "liv": 75227.98,
-       "dist_pct": -37.96
+       "liv": 75221.34,
+       "dist_pct": -38.83
       },
       "ema100": {
-       "liv": 70086.95,
-       "dist_pct": -33.4
+       "liv": 70073.79,
+       "dist_pct": -34.34
       },
       "sma200": {
-       "liv": 70703.54,
-       "dist_pct": -33.99
+       "liv": 70700.22,
+       "dist_pct": -34.92
       },
       "ema200": {
-       "liv": 72205.51,
-       "dist_pct": -35.36
+       "liv": 72198.9,
+       "dist_pct": -36.27
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 23.5,
+      "rsi14": 21.6,
       "macd": {
-       "linea": -5899.45,
-       "segnale": -4803.04,
-       "istogramma": -1096.41
+       "linea": -5952.43,
+       "segnale": -4813.64,
+       "istogramma": -1138.8
       },
-      "stoch_k": 24.6,
-      "stoch_d": 16.3,
-      "williams_r": -75.4,
-      "cci20": -105.5,
+      "stoch_k": 21.8,
+      "stoch_d": 15.3,
+      "williams_r": -78.2,
+      "cci20": -107.1,
       "adx14": 53.1,
       "di_su": 8.8,
       "di_giu": 43.3,
-      "momentum10": -13819.98
+      "momentum10": -14484.21
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19710,19 +19717,19 @@
       "o": 43019.67,
       "h": 47126.23,
       "l": 42935.33,
-      "c": 46674.73
+      "c": 46010.5
      }
     ],
     "performance": {
-     "s1": -21.72,
-     "m1": -27.22,
-     "m3": -44.99,
-     "m6": -26.48,
-     "a1": -29.23,
-     "ytd": -47.4,
-     "a3": 10.43,
-     "a5": 0.8,
-     "a10": 4743.07
+     "s1": -22.83,
+     "m1": -28.25,
+     "m3": -45.78,
+     "m6": -27.52,
+     "a1": -30.24,
+     "ytd": -48.15,
+     "a3": 8.86,
+     "a5": -0.64,
+     "a10": 4674.15
     },
     "stagionalita": [
      {
@@ -19835,9 +19842,9 @@
      }
     ]
    },
-   "rs_1m": -23.4,
+   "rs_1m": -24.5,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -23.1,
+   "rs_ndx_1m": -24.1,
    "beta_ndx": 0.59,
    "avg_corr": 0.34,
    "max_corr": 0.75,
@@ -62517,7 +62524,7 @@
      252.61,
      254.68,
      248.87,
-     269.77,
+     269.78,
      287.18,
      325.25,
      329.9,
@@ -69517,7 +69524,7 @@
      {
       "mese": 12,
       "media": 2.95,
-      "mediana": 4.32,
+      "mediana": 4.33,
       "positivi_pct": 71,
       "campione": 31,
       "peggio": -25.0,
@@ -74692,7 +74699,7 @@
      213.11,
      217.04,
      217.4,
-     238.25,
+     238.26,
      230.59,
      218.76,
      221.0,
@@ -91319,7 +91326,7 @@
      40.75,
      41.92,
      40.05,
-     36.22,
+     36.23,
      38.7,
      36.23,
      34.54,
@@ -94915,7 +94922,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.75,
+      "mediana": 1.76,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -105798,7 +105805,7 @@
      344.76,
      305.88,
      342.21,
-     344.33,
+     344.34,
      369.93,
      349.13,
      353.5,
@@ -109789,7 +109796,7 @@
      324.5,
      348.61,
      345.54,
-     336.45,
+     336.46,
      329.49,
      337.78,
      353.14,
@@ -111024,7 +111031,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -120315,7 +120322,7 @@
      81.14,
      86.82,
      85.79,
-     92.86,
+     92.87,
      82.12,
      85.55,
      79.4,
@@ -120333,7 +120340,7 @@
      99.51,
      97.2,
      108.68,
-     129.7,
+     129.69,
      124.73,
      136.32,
      138.59,
@@ -120482,7 +120489,7 @@
      427.74,
      448.72,
      393.97,
-     377.21,
+     377.2,
      430.42,
      453.23,
      469.58,
@@ -120501,7 +120508,7 @@
      764.78,
      831.91,
      742.87,
-     835.7,
+     835.69,
      801.28,
      814.72,
      732.3,
@@ -122514,7 +122521,7 @@
      27.21,
      26.54,
      27.08,
-     26.91,
+     26.9,
      26.52,
      26.65,
      27.5,
@@ -130418,7 +130425,7 @@
    "rating": {
     "key": "hold",
     "n": 13,
-    "target": 44.57,
+    "target": 44.58,
     "upside_pct": 8.1
    },
    "analisti": {
@@ -130472,7 +130479,7 @@
     "debt_to_equity": 61.744,
     "dividend_yield": 0.0437,
     "price_to_book": null,
-    "target_mean": 44.5723,
+    "target_mean": 44.583,
     "fcf": null,
     "gross_margin": 0.8333,
     "enterprise_value": null,
@@ -133547,7 +133554,7 @@
      {
       "mese": 5,
       "media": 2.24,
-      "mediana": 2.15,
+      "mediana": 2.14,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -11.1,
@@ -145379,6 +145386,27 @@
   "news": {
    "voci": [
     {
+     "titolo": "Stocks face two big headaches: fresh AI doubts and the Fed’s next decision on interest rates",
+     "riassunto": "AI’s giant role in markets and the economy mean it has big implications on the job market, inflation and interest rates.",
+     "fonte": "MarketWatch",
+     "quando": "2026-12-06T14:00:00Z",
+     "url": "https://www.marketwatch.com/story/stocks-face-two-big-headaches-fresh-ai-doubts-and-the-feds-next-decision-on-interest-rates-2a3b6a5c?mod=mw_rss_topstories"
+    },
+    {
+     "titolo": "Could Change Affordable Housing in America",
+     "riassunto": "In Denver, something unexpected is happening: market-rate apartments are renting for less than subsidized affordable housing units, leaving government-supported properties with rising vacancies. A post-Covid building boom added nearly 20,000 units to the metro area in 2024 alone, pushing rents down almost 3% year over ",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-06T13:00:37Z",
+     "url": "https://www.bloomberg.com/news/videos/2026-12-06/could-change-affordable-housing-in-america"
+    },
+    {
+     "titolo": "U.S. dollar rally faces a major test as the Fed and a key inflation report loom",
+     "riassunto": "The dollar is at its highest level since March 2025. Here’s why the rally might not be over yet.",
+     "fonte": "MarketWatch",
+     "quando": "2026-12-06T13:00:00Z",
+     "url": "https://www.marketwatch.com/story/u-s-dollar-rally-faces-a-major-test-as-the-fed-and-a-key-inflation-report-loom-ee34db5d?mod=mw_rss_topstories"
+    },
+    {
      "titolo": "Analysts see record S&P 500 earnings next year. But history shows they tend to overestimate growth.",
      "riassunto": "Earnings are due from Adobe and Broadcom this week.",
      "fonte": "MarketWatch",
@@ -145482,27 +145510,6 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-02T09:18:21Z",
      "url": "https://www.cnbc.com/2026/12/02/china-north-korea-kim-jong-un-xi-jinping.html"
-    },
-    {
-     "titolo": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
-     "riassunto": "The weaker-than-expected growth complicates the case for the central bank to press ahead with its policy tightening in the bid to curb inflation.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-02T08:28:24Z",
-     "url": "https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html"
-    },
-    {
-     "titolo": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
-     "riassunto": "U.S. GDP growth will be reduced by about 0.2 percentage points this year as fewer immigrants come to the country and more people leave, according to the team.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-01T19:57:38Z",
-     "url": "https://www.cnbc.com/2026/12/01/trump-immigration-gdp-population-growth.html"
-    },
-    {
-     "titolo": "Job openings rose in October to highest level in more than two years",
-     "riassunto": "Available positions rose to 7.74 million, up by 214,000 from September to reach their highest since May 2024.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-01T17:01:17Z",
-     "url": "https://www.cnbc.com/2026/12/01/job-openings-report-october-2026.html"
     }
    ],
    "fonti": [
@@ -158968,7 +158975,7 @@
       "titolo": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-06T12:23:12Z",
+      "quando": "2026-12-06T13:55:05Z",
       "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
      },
      {
@@ -159053,6 +159060,13 @@
     ],
     "BE": [
      {
+      "titolo": "Bloom Energy vs. Constellation Energy: Which Energy Stock Is a Better Buy?",
+      "riassunto": "Key PointsBloom Energy is expanding its presence in the data center market through high-efficiency fuel cell technology for on-site power generation.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-06T13:13:56Z",
+      "url": "https://www.nasdaq.com/articles/bloom-energy-vs-constellation-energy-which-energy-stock-better-buy"
+     },
+     {
       "titolo": "Elon Musk and Jensen Huang Agree on AI's Biggest Bottleneck. 2 Industrial Stocks That Sell the Fix.",
       "riassunto": "Key PointsElon Musk and Jensen Huang have both highlighted the power problem that AI faces today.",
       "fonte": "Nasdaq",
@@ -159074,25 +159088,18 @@
       "url": "https://www.nasdaq.com/articles/why-bloom-energy-stock-surged-week"
      },
      {
+      "titolo": "Bloom Energy’s Potential $15 Billion Deal Highlights an Even Bigger Opportunity",
+      "riassunto": "Call it a stretch, if you like, but NVIDIA’s (NASDAQ: NVDA) push to dominate open-weight AI modeling could drive demand for Bloom Energy (NYSE: BE). While NVIDIA doesn’t build data centers or operate AI infrastructure as its primary business, it is a key driver of modern AI, whi",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-05T12:55:00Z",
+      "url": "https://www.nasdaq.com/articles/bloom-energys-potential-15-billion-deal-highlights-even-bigger-opportunity"
+     },
+     {
       "titolo": "Gas Turbines Are Sold Out. That’s Bloom Energy’s Opening, and Its Biggest Risk.",
       "riassunto": "Key PointsGE Vernova's backlog grew to $197 billion in the third quarter of 2026.",
       "fonte": "Nasdaq",
       "quando": "2026-12-05T03:05:02Z",
       "url": "https://www.nasdaq.com/articles/gas-turbines-are-sold-out-thats-bloom-energys-opening-and-its-biggest-risk"
-     },
-     {
-      "titolo": "Notable Friday Option Activity: GS, CAR, BE",
-      "riassunto": "Among the underlying components of the Russell 3000 index, we saw noteworthy options trading volume today in Goldman Sachs Group Inc (Symbol: GS), where a total of 18,327 contracts have traded so far, representing approximately 1.8 million underlying shares. That amounts to abo",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-04T20:40:41Z",
-      "url": "https://www.nasdaq.com/articles/notable-friday-option-activity-gs-car-be"
-     },
-     {
-      "titolo": "Bloom Energy Has the Demand. Can It Build Fast Enough to Take Advantage?",
-      "riassunto": "Key PointsBloom Energy shares have soared 33% since news of a SpaceX filing emerged.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-04T19:17:17Z",
-      "url": "https://www.nasdaq.com/articles/bloom-energy-has-demand-can-it-build-fast-enough-take-advantage"
      }
     ],
     "CRWV": [
@@ -159100,7 +159107,7 @@
       "titolo": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-06T12:23:12Z",
+      "quando": "2026-12-06T13:55:05Z",
       "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
      },
      {
@@ -159118,6 +159125,13 @@
       "url": "https://www.nasdaq.com/articles/federal-reserve-december-rate-hike-looks-almost-certain-heres-how-im-investing-through-it"
      },
      {
+      "titolo": "CoreWeave Sees Under $5 Billion in New Capital Needed for 2027 Backlog as AI Prices Rise",
+      "riassunto": "If NVIDIA Tightens Its Wallet, These 3 Stocks Could Feel ItCoreWeave (NASDAQ:CRWV) Chief Financial Officer Nitin Agrawal said the company is marketing a new secured financing facility and expects to need less than $5 billion in incremental parent-level capital to fund its existin",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-05T12:12:09Z",
+      "url": "https://www.nasdaq.com/articles/coreweave-sees-under-5-billion-new-capital-needed-2027-backlog-ai-prices-rise"
+     },
+     {
       "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2026",
       "riassunto": "Key PointsNvidia's business is highly uncertain, and the return of Jensen Huang does not help.",
       "fonte": "Nasdaq",
@@ -159130,13 +159144,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-05T00:29:12Z",
       "url": "https://www.nasdaq.com/articles/stocks-retreat-concerns-over-profitability-ai-trade"
-     },
-     {
-      "titolo": "Stocks Slump as the Rout in Tech and Bitcoin Deepens",
-      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -1.16% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.06%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -2.37%. December E-mini S&P futures (ESZ26 ) are down -1.19%, and December E-mini Nasdaq futures...",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-05T00:24:50Z",
-      "url": "https://www.nasdaq.com/articles/stocks-slump-rout-tech-and-bitcoin-deepens"
      }
     ],
     "MRVL": [
@@ -159331,6 +159338,13 @@
       "url": "https://www.nasdaq.com/articles/microsoft-stock-just-lost-320-billion-week-more-nvidia-heres-what-investors-should-do"
      },
      {
+      "titolo": "Bloom Energy’s Potential $15 Billion Deal Highlights an Even Bigger Opportunity",
+      "riassunto": "Call it a stretch, if you like, but NVIDIA’s (NASDAQ: NVDA) push to dominate open-weight AI modeling could drive demand for Bloom Energy (NYSE: BE). While NVIDIA doesn’t build data centers or operate AI infrastructure as its primary business, it is a key driver of modern AI, whi",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-05T12:55:00Z",
+      "url": "https://www.nasdaq.com/articles/bloom-energys-potential-15-billion-deal-highlights-even-bigger-opportunity"
+     },
+     {
       "titolo": "Stocks Retreat on Concerns Over Profitability of the AI Trade",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -1.06% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.08%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -1.90%. December E-mini S&P futures (ESZ26 ) are down -0.90%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
@@ -159350,13 +159364,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-04T22:19:02Z",
       "url": "https://www.nasdaq.com/articles/openai-missing-its-growth-target-could-be-terrible-news-oracle-stock"
-     },
-     {
-      "titolo": "OpenAI Is Reportedly 20% Behind Its Revenue Target. Here's the Stock With the Most to Lose.",
-      "riassunto": "Key Points\"The Wall Street Journal\" reported that OpenAI ended November at about $50 billion in annualized revenue, nearly 20% below its internal target.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-04T22:17:46Z",
-      "url": "https://www.nasdaq.com/articles/openai-reportedly-20-behind-its-revenue-target-heres-stock-most-lose"
      }
     ],
     "PLTR": [
@@ -159515,7 +159522,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-06T12:58:54Z"
+   "letto_il": "2026-12-06T14:04:42Z"
   }
  },
  "broker": null,
@@ -159526,7 +159533,7 @@
      "titolo": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-06T12:23:12Z",
+     "quando": "2026-12-06T13:55:05Z",
      "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
     },
     {
@@ -159611,6 +159618,13 @@
    ],
    "BE": [
     {
+     "titolo": "Bloom Energy vs. Constellation Energy: Which Energy Stock Is a Better Buy?",
+     "riassunto": "Key PointsBloom Energy is expanding its presence in the data center market through high-efficiency fuel cell technology for on-site power generation.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-06T13:13:56Z",
+     "url": "https://www.nasdaq.com/articles/bloom-energy-vs-constellation-energy-which-energy-stock-better-buy"
+    },
+    {
      "titolo": "Elon Musk and Jensen Huang Agree on AI's Biggest Bottleneck. 2 Industrial Stocks That Sell the Fix.",
      "riassunto": "Key PointsElon Musk and Jensen Huang have both highlighted the power problem that AI faces today.",
      "fonte": "Nasdaq",
@@ -159632,25 +159646,18 @@
      "url": "https://www.nasdaq.com/articles/why-bloom-energy-stock-surged-week"
     },
     {
+     "titolo": "Bloom Energy’s Potential $15 Billion Deal Highlights an Even Bigger Opportunity",
+     "riassunto": "Call it a stretch, if you like, but NVIDIA’s (NASDAQ: NVDA) push to dominate open-weight AI modeling could drive demand for Bloom Energy (NYSE: BE). While NVIDIA doesn’t build data centers or operate AI infrastructure as its primary business, it is a key driver of modern AI, whi",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-05T12:55:00Z",
+     "url": "https://www.nasdaq.com/articles/bloom-energys-potential-15-billion-deal-highlights-even-bigger-opportunity"
+    },
+    {
      "titolo": "Gas Turbines Are Sold Out. That’s Bloom Energy’s Opening, and Its Biggest Risk.",
      "riassunto": "Key PointsGE Vernova's backlog grew to $197 billion in the third quarter of 2026.",
      "fonte": "Nasdaq",
      "quando": "2026-12-05T03:05:02Z",
      "url": "https://www.nasdaq.com/articles/gas-turbines-are-sold-out-thats-bloom-energys-opening-and-its-biggest-risk"
-    },
-    {
-     "titolo": "Notable Friday Option Activity: GS, CAR, BE",
-     "riassunto": "Among the underlying components of the Russell 3000 index, we saw noteworthy options trading volume today in Goldman Sachs Group Inc (Symbol: GS), where a total of 18,327 contracts have traded so far, representing approximately 1.8 million underlying shares. That amounts to abo",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-04T20:40:41Z",
-     "url": "https://www.nasdaq.com/articles/notable-friday-option-activity-gs-car-be"
-    },
-    {
-     "titolo": "Bloom Energy Has the Demand. Can It Build Fast Enough to Take Advantage?",
-     "riassunto": "Key PointsBloom Energy shares have soared 33% since news of a SpaceX filing emerged.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-04T19:17:17Z",
-     "url": "https://www.nasdaq.com/articles/bloom-energy-has-demand-can-it-build-fast-enough-take-advantage"
     }
    ],
    "CRWV": [
@@ -159658,7 +159665,7 @@
      "titolo": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-06T12:23:12Z",
+     "quando": "2026-12-06T13:55:05Z",
      "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
     },
     {
@@ -159676,6 +159683,13 @@
      "url": "https://www.nasdaq.com/articles/federal-reserve-december-rate-hike-looks-almost-certain-heres-how-im-investing-through-it"
     },
     {
+     "titolo": "CoreWeave Sees Under $5 Billion in New Capital Needed for 2027 Backlog as AI Prices Rise",
+     "riassunto": "If NVIDIA Tightens Its Wallet, These 3 Stocks Could Feel ItCoreWeave (NASDAQ:CRWV) Chief Financial Officer Nitin Agrawal said the company is marketing a new secured financing facility and expects to need less than $5 billion in incremental parent-level capital to fund its existin",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-05T12:12:09Z",
+     "url": "https://www.nasdaq.com/articles/coreweave-sees-under-5-billion-new-capital-needed-2027-backlog-ai-prices-rise"
+    },
+    {
      "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2026",
      "riassunto": "Key PointsNvidia's business is highly uncertain, and the return of Jensen Huang does not help.",
      "fonte": "Nasdaq",
@@ -159688,13 +159702,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-05T00:29:12Z",
      "url": "https://www.nasdaq.com/articles/stocks-retreat-concerns-over-profitability-ai-trade"
-    },
-    {
-     "titolo": "Stocks Slump as the Rout in Tech and Bitcoin Deepens",
-     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -1.16% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.06%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -2.37%. December E-mini S&P futures (ESZ26 ) are down -1.19%, and December E-mini Nasdaq futures...",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-05T00:24:50Z",
-     "url": "https://www.nasdaq.com/articles/stocks-slump-rout-tech-and-bitcoin-deepens"
     }
    ],
    "MRVL": [
@@ -159889,6 +159896,13 @@
      "url": "https://www.nasdaq.com/articles/microsoft-stock-just-lost-320-billion-week-more-nvidia-heres-what-investors-should-do"
     },
     {
+     "titolo": "Bloom Energy’s Potential $15 Billion Deal Highlights an Even Bigger Opportunity",
+     "riassunto": "Call it a stretch, if you like, but NVIDIA’s (NASDAQ: NVDA) push to dominate open-weight AI modeling could drive demand for Bloom Energy (NYSE: BE). While NVIDIA doesn’t build data centers or operate AI infrastructure as its primary business, it is a key driver of modern AI, whi",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-05T12:55:00Z",
+     "url": "https://www.nasdaq.com/articles/bloom-energys-potential-15-billion-deal-highlights-even-bigger-opportunity"
+    },
+    {
      "titolo": "Stocks Retreat on Concerns Over Profitability of the AI Trade",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -1.06% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.08%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -1.90%. December E-mini S&P futures (ESZ26 ) are down -0.90%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
@@ -159908,13 +159922,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-04T22:19:02Z",
      "url": "https://www.nasdaq.com/articles/openai-missing-its-growth-target-could-be-terrible-news-oracle-stock"
-    },
-    {
-     "titolo": "OpenAI Is Reportedly 20% Behind Its Revenue Target. Here's the Stock With the Most to Lose.",
-     "riassunto": "Key Points\"The Wall Street Journal\" reported that OpenAI ended November at about $50 billion in annualized revenue, nearly 20% below its internal target.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-04T22:17:46Z",
-     "url": "https://www.nasdaq.com/articles/openai-reportedly-20-behind-its-revenue-target-heres-stock-most-lose"
     }
    ],
    "PLTR": [
@@ -160073,12 +160080,12 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-06T12:58:54Z"
+  "letto_il": "2026-12-06T14:04:42Z"
  },
  "predictions": [
   {
    "question": "Will Satoshi move any Bitcoin in 2026?",
-   "yes": 6,
+   "yes": 5,
    "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
   },
   {
@@ -160087,23 +160094,23 @@
    "link": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635"
   },
   {
-   "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-   "yes": 45,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
-  },
-  {
    "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
    "yes": 97,
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636"
   },
   {
    "question": "Will Bitcoin dip to $40,000 November 30-December 6?",
-   "yes": 4,
+   "yes": 5,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-40k-november-30-december-6-2026"
   },
   {
+   "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+   "yes": 53,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
+  },
+  {
    "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 20,
+   "yes": 24,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
   }
  ],
@@ -241621,7 +241628,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 1 ore"
+    "note": "18 voci, la piu' recente di 0 ore"
    },
    {
     "key": "sec_calendario",
@@ -241705,6 +241712,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-06T12:58:54Z"
+  "generated_at": "2026-12-06T14:04:42Z"
  }
 }
