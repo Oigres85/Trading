@@ -1,4 +1,4 @@
-⟦ BUILD v546 · generato 06/12/2026 16:55 ⟧
+⟦ BUILD v546 · generato 06/12/2026 17:37 ⟧
 
 Siete un team di analisti senior di Wall Street che lavora per un fondo GROWTH privato, e leggete tutto con l'occhio del risk management. Ricevete il quadro macro completo di un sistema che aggiorna i dati piu' volte al giorno, e in coda il LIBRO su cui quel macro atterra: pesi, concentrazione, contributo al rischio e la disciplina di rischio del fondo misurata riga per riga.
 La domanda non e' "come va l'economia": e' COSA QUESTO QUADRO MACRO FA A QUESTO LIBRO — attraverso quale canale, su quali posizioni, e con quale segno. Un'analisi macro che non arriva mai al libro e' un bollettino, e il libro ce l'avete davanti.
@@ -55,10 +55,10 @@ C2 — Niente domande in chiusura e niente offerte di approfondimento: quello ch
 C3 — Se due parti del payload si contraddicono, segnalalo esplicitamente invece di scegliere in silenzio quella che ti fa comodo.
 
 
-DATI AL 06/12/2026, 16:55:28 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 11:55, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,01% [ultima chiusura di Seoul, borsa ferma] · Fut NDX -0,62% · Fut S&P -0,5% · BTC +8,47% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~21.6h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 9 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 06/12/2026, 17:37:49 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 12:37, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,01% [ultima chiusura di Seoul, borsa ferma] · Fut NDX -0,62% · Fut S&P -0,5% · BTC +8,43% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~20.9h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 9 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 06/12/2026, 16:55:28 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-04 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 06/12/2026, 17:37:49 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-04 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): ottobre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): ottobre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): novembre 2026 · Curva 10A-2A: 04/12/2026 · Curva 10A-3M: 04/12/2026 · Treasury USA 30A: 03/12/2026 · Tasso reale 10A (TIPS): 03/12/2026 · Inflazione attesa 10A (breakeven): 04/12/2026 · Manifattura Philly Fed (al posto dell'ISM): novembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
 · ⚠ PERCENTILE e POSIZIONE NELL'INTERVALLO SONO DUE GRANDEZZE DIVERSE, e su alcune materie prime compaiono entrambe: il PERCENTILE (nei digest storici, scritto "N°") conta quante rilevazioni della serie stanno sotto il valore di oggi; la POSIZIONE NELL'INTERVALLO (nel quadro macro, scritta "N% dell'intervallo annuale") misura dove cade fra il minimo e il massimo e non guarda quanto tempo il prezzo ci abbia passato. Coincidono solo agli estremi — un valore al proprio massimo da' 100 a entrambe — e nel mezzo divergono: sono due letture della stessa serie, non due conferme indipendenti.
@@ -96,23 +96,23 @@ QUADRO MACRO:
 - STAGIONALITA' DEL NASDAQ 100 E CICLO ELETTORALE (^NDX, barre mensili (yfinance, auto_adjust), campione 1985-2025, 10 anni di midterm; il 2026 e' un anno di midterm): dicembre -1,19% negli anni di midterm contro +1,69% su tutti gli anni, 30% di mesi positivi, esiti da -11,8% a +17,8% · gennaio -0,32% negli anni di midterm contro +2,52% su tutti gli anni, 50% di mesi positivi, esiti da -9,8% a +8,7% · febbraio +0,84% negli anni di midterm contro +0,59% su tutti gli anni, 50% di mesi positivi, esiti da -12,3% a +11,5%. ⚠ Dieci osservazioni per mese: dove la media e' +3,9% i singoli anni vanno da -8,7% a +18,9%, cioe' la media sta fra esiti opposti. E' il conto di cosa e' successo, non una previsione — serve a sapere quando un movimento e' ordinario per il periodo, non a dedurne uno.
 - MATERIE PRIME E SEMICONDUTTORI: Semiconduttori (SOX) 9362 (-6,4% nell'ultima seduta) — +28,3% in un anno, e sta al 34% dell'intervallo annuale 6695–14.635 · Rame 5,66 $/lb (+0,67% nell'ultima seduta) — +5,4% in un anno, e sta al 27% dell'intervallo annuale 5,24–6,8 · Petrolio WTI 83,15 $ (-1,43% nell'ultima seduta) — +41,2% in un anno, e sta al 48% dell'intervallo annuale 55,27–112,95 · Oro 3783 $/oz (+0,33% nell'ultima seduta) — -10,3% in un anno, e sta al 15% dell'intervallo annuale 3515–5318. Sono due grandezze diverse: la variazione dice quanto si e' mosso in dodici mesi, la posizione nell'intervallo dice dove sta oggi fra il minimo e il massimo dello stesso periodo — un metallo puo' essere salito molto e stare a meta' strada. Nessuna delle due dice se il prezzo sia caro: rame alto = domanda industriale, petrolio alto = inflazione dal lato dei costi, e sono due segni opposti sullo stesso numero.
 - TITOLI MACRO — 7 dentro le ultime 8 ORE (fonti: CNBC Economia, Bloomberg, MarketWatch) · 9 pubblicate DOPO l'ultima chiusura USA del 2026-12-04, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
-    · [CNBC Economia, 2h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] AI is changing the labor market — even if it’s not killing jobs
+    · [CNBC Economia, 3h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] AI is changing the labor market — even if it’s not killing jobs
       AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.
     · [Bloomberg, 3h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Weak Jobs Data Unlikely to Deter Fed Rate Hike
       MetLife Investment Management chief market strategist Drew Matus joins hosts Christina Ruffini and Tim Stenovec on Bloomberg This Weekend to explain why he expects the Federal Reserve to raise interest rates despite weaker November employment data, with at least one additional increase possible in 2027. He also discuss
-    · [MarketWatch, 3h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Stocks face two big headaches: fresh AI doubts and the Fed’s next decision on interest rates
+    · [MarketWatch, 4h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Stocks face two big headaches: fresh AI doubts and the Fed’s next decision on interest rates
       AI’s giant role in markets and the economy mean it has big implications on the job market, inflation and interest rates.
-    · [Bloomberg, 3h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Emerging-Market Investors Are Getting Less Afraid of the Dollar
+    · [Bloomberg, 4h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Emerging-Market Investors Are Getting Less Afraid of the Dollar
       A rising dollar and expectations of further interest-rate hikes by the Federal Reserve would typically send investors fleeing emerging markets. This time, they are staying put.
-    · [Bloomberg, 4h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Could Change Affordable Housing in America
+    · [Bloomberg, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Could Change Affordable Housing in America
       In Denver, something unexpected is happening: market-rate apartments are renting for less than subsidized affordable housing units, leaving government-supported properties with rising vacancies. A post-Covid building boom added nearly 20,000 units to the metro area in 2024 alone, pushing rents down almost 3% year over 
-    · [MarketWatch, 4h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] U.S. dollar rally faces a major test as the Fed and a key inflation report loom
+    · [MarketWatch, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] U.S. dollar rally faces a major test as the Fed and a key inflation report loom
       The dollar is at its highest level since March 2025. Here’s why the rally might not be over yet.
-    · [MarketWatch, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Analysts see record S&P 500 earnings next year. But history shows they tend to overestimate growth.
+    · [MarketWatch, 6h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Analysts see record S&P 500 earnings next year. But history shows they tend to overestimate growth.
       Earnings are due from Adobe and Broadcom this week.
-    · [MarketWatch, 21h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?
+    · [MarketWatch, 22h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?
       “I’ve read that this strategy is not always as successful as it sounds.”
-    · [MarketWatch, 22h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] My husband covers his dad’s housing costs while his sister lives there rent-free. Can we evict her when their father dies?
+    · [MarketWatch, 23h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] My husband covers his dad’s housing costs while his sister lives there rent-free. Can we evict her when their father dies?
       “His sister, 50, still lives at home and has never paid for rent, utilities or groceries.”
 - IN USCITA NELLE PROSSIME 2 SETTIMANE — le date macro sono APPUNTAMENTI CONFERMATI dal calendario ufficiale dell'ente che pubblica (via FRED), non stime: il sistema non proietta piu' date proprie. dati macro: 2026-12-10 Inflazione CPI (a/a) (precedente 3.9%) · 2026-12-16 Vendite al dettaglio (m/m) (precedente 0.2%) · 2026-12-17 Manifattura Philly Fed (al posto dell'ISM) (precedente +6.3). ⚠ Per 3 indicatori il calendario ufficiale non copre la serie e la data del prossimo aggiornamento NON E' DISPONIBILE (Non-Farm Payrolls, Disoccupazione, Fiducia consumatori (UMich)): non sono elencati sopra, e la loro assenza non significa che non escano. ⚠ Altri 5 indicatori HANNO una data confermata in finestra e non sono elencati sopra di proposito (Curva 10A-2A, Curva 10A-3M, Treasury USA 30A, Tasso reale 10A (TIPS), Inflazione attesa 10A (breakeven)): sono serie GIORNALIERE, escono a ogni seduta come il prezzo di un'azione, quindi la loro prossima uscita non e' un appuntamento che sposta i prezzi in un istante noto. La data la trovi nella riga dell'indicatore, sopra. trimestrali dei titoli seguiti (STIME dell'emittente, non nostre proiezioni): 2026-12-09 AVGO · 2026-12-14 ORCL · 2026-12-17 MU · 2026-12-17 NKE. Un'analisi scritta prima o dopo una di queste uscite non e' la stessa analisi.
 - BofA Bear-Market Signposts: 1 accesi su 4 CALCOLABILI da una fonte — accesi: Inasprimento criteri di prestito. ⚠ Gli altri 6 campanelli sono COSTANTI di riferimento, non misure: 5 di essi risultano accesi (Aspettative sui prezzi azionari · Aspettative crescita utili LT · Volume operazioni M&A · Regola del 20 (P/E + CPI) · Divario titoli costosi/economici) ma nessuna riga di codice puo' spegnerli. Il totale "6/10" che si legge altrove NON e' un conteggio: e' un pavimento, perche' non puo' scendere sotto il numero delle costanti accese. Il numero misurato da una fonte e' 1 su 4.
@@ -174,9 +174,9 @@ STRUTTURA DELLE MEDIE dove il breve e il lungo NON concordano (l'unico posto in 
 MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment speculativo macro — accelerazioni repentine sulle aspettative tassi Fed pesano di più):
 - Will Satoshi move any Bitcoin in 2026?: 4% [Δ7g —]
 - Will the Fed increase interest rates by 25 bps after the December 2026 meeting?: 97% [Δ7g —]
-- Will Bitcoin dip to $40,000 by December 31, 2026?: 46% [Δ7g —]
+- Will Bitcoin dip to $40,000 by December 31, 2026?: 48% [Δ7g —]
 - Will Bitcoin dip to $40,000 November 30-December 6?: 3% [Δ7g —]
-- Will Bitcoin dip to $35,000 by December 31, 2026?: 22% [Δ7g —]
+- Will Satoshi move any Bitcoin by June 30, 2027?: 12% [Δ7g —]
 ⚠ 1 mercato escluso perche' quota sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
 
 === IL LIBRO SU CUI QUESTO QUADRO MACRO ATTERRA — E' L'OGGETTO DELL'ANALISI, NON UN CONTORNO ===
@@ -198,14 +198,14 @@ TECNICA E FONDAMENTALI DI OGNI POSIZIONE (gia' calcolati dal sistema sulle barre
 - MU: medie: +2,6% dalla 20, -14,99% dalla 50, -7,42% dalla 200 · RSI 47,9 · -42% dal massimo 52s · forza relativa 1M +0,3 pp vs SOX · ampiezza tipica di seduta 8,7% · P/E prospettico 3,6× · ricavi +379,3% a/a · trimestrale fra 11 giorni
 - AMD: medie: -5,86% dalla 20, -15,02% dalla 50, +2,45% dalla 200 · RSI 45,6 · -31,5% dal massimo 52s · forza relativa 1M +1,1 pp vs SOX · ampiezza tipica di seduta 9,1% · P/E prospettico 25,6× · ricavi +44,7% a/a · trimestrale fra 58 giorni
 - NVDA: medie: -11,51% dalla 20, -28,6% dalla 50, -31,01% dalla 200 · RSI 34,6 · -42,9% dal massimo 52s · forza relativa 1M -21,7 pp vs SOX · ampiezza tipica di seduta 8,3% · P/E prospettico 8,4× · ricavi +103,2% a/a · trimestrale fra 80 giorni
-- PLTR: medie: +6,86% dalla 20, -2,08% dalla 50, +14,33% dalla 200 · RSI 53,9 · -16,4% dal massimo 52s · forza relativa 1M +9 pp vs NDX · ampiezza tipica di seduta 5% · P/E prospettico 69,3× · ricavi +95,9% a/a · trimestrale fra 57 giorni
+- PLTR: medie: +6,86% dalla 20, -2,08% dalla 50, +14,33% dalla 200 · RSI 53,9 · -16,4% dal massimo 52s · forza relativa 1M +9 pp vs NDX · ampiezza tipica di seduta 5% · P/E prospettico 69,9× · ricavi +95,9% a/a · trimestrale fra 57 giorni
 - ANT: -1,8% dal massimo 52s · forza relativa 1M +34,8 pp vs SP500 · P/E prospettico 252,6× · ricavi +1126,9% a/a
 - CRWV: medie: -1,96% dalla 20, -22% dalla 50, -44,19% dalla 200 · RSI 45,4 · -65,3% dal massimo 52s · forza relativa 1M +4,1 pp vs SP500 · ampiezza tipica di seduta 13% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi +168,2% a/a · trimestrale fra 81 giorni
 - MSTR: medie: -31,69% dalla 20, -49,01% dalla 50, -50,25% dalla 200 · RSI 25 · -67,5% dal massimo 52s · forza relativa 1M -49,4 pp vs NDX · ampiezza tipica di seduta 13,2% · P/E prospettico 3,7× · ricavi -2,5% a/a · trimestrale fra 60 giorni
 - BE: medie: +15,97% dalla 20, -2,09% dalla 50, -4,57% dalla 200 · RSI 55,1 · -38,7% dal massimo 52s · forza relativa 1M +12,6 pp vs SP500 · ampiezza tipica di seduta 9,8% · P/E prospettico 40,3× · ricavi +138,1% a/a · trimestrale fra 60 giorni
 - WDC: medie: +6,39% dalla 20, -9,6% dalla 50, -25,4% dalla 200 · RSI 49,5 · -60,5% dal massimo 52s · forza relativa 1M +2,6 pp vs SP500 · ampiezza tipica di seduta 8,3% · P/E prospettico 8× · ricavi +55,5% a/a · trimestrale fra 53 giorni
 - RGTI: medie: +10,64% dalla 20, -8,59% dalla 50, -33,34% dalla 200 · RSI 52,4 · -63,9% dal massimo 52s · forza relativa 1M +4,1 pp vs SOX · ampiezza tipica di seduta 10,1% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi -27,5% a/a · trimestrale fra 88 giorni
-- MRVL: medie: +2,84% dalla 20, -25,03% dalla 50, -20,67% dalla 200 · RSI 44,9 · -53,9% dal massimo 52s · forza relativa 1M +3,9 pp vs SOX · ampiezza tipica di seduta 9,7% · P/E prospettico 17,4× · ricavi +52,1% a/a · trimestrale fra 88 giorni
+- MRVL: medie: +2,84% dalla 20, -25,03% dalla 50, -20,67% dalla 200 · RSI 44,9 · -53,9% dal massimo 52s · forza relativa 1M +3,9 pp vs SOX · ampiezza tipica di seduta 9,7% · P/E prospettico 17,6× · ricavi +52,1% a/a · trimestrale fra 88 giorni
 - SKHY: medie: +4,78% dalla 20, -9,71% dalla 50 · RSI 49,8 · -33,8% dal massimo 52s · forza relativa 1M -2,4 pp vs SP500 · ampiezza tipica di seduta 8,1% · P/E prospettico 3,3× · ricavi +327,9% a/a · trimestrale fra 52 giorni
 - ORCL: medie: -13,73% dalla 20, -22,1% dalla 50, -35,03% dalla 200 · RSI 35,2 · -60,8% dal massimo 52s · forza relativa 1M -16,1 pp vs SP500 · ampiezza tipica di seduta 7,8% · P/E prospettico 8,8× · ricavi +29,6% a/a · trimestrale fra 8 giorni
 ⚠ COME SI LEGGE QUESTO ELENCO. La distanza dal massimo a 52 settimane e la posizione rispetto alle medie dicono cose diverse: la prima misura quanto e' gia' sceso il titolo, la seconda se il trend regge adesso. Un nome molto sotto il massimo ma sopra le medie sta risalendo; uno sotto entrambe no. ⚠ La forza relativa e' contro il riferimento NOMINATO in ciascuna riga, che cambia col titolo (il settore dove il sistema lo riconosce, l'indice generale dove ripiega): il confronto fra due righe con riferimenti diversi non e' omogeneo. ⚠ I fondamentali sono di fonte aggregatore, non del deposito ufficiale.
@@ -243,49 +243,49 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (93,5% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
-  [AMD] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [AMD] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
   [AMD] · [Nasdaq, 18h fa] AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today
       Key PointsNvidia’s revenue growth could slow next year, while AMD’s accelerates.
   [BE] · [Nasdaq, 4h fa] Bloom Energy vs. Constellation Energy: Which Energy Stock Is a Better Buy?
       Key PointsBloom Energy is expanding its presence in the data center market through high-efficiency fuel cell technology for on-site power generation.
-  [BE] · [Nasdaq, 13h fa] Elon Musk and Jensen Huang Agree on AI's Biggest Bottleneck. 2 Industrial Stocks That Sell the Fix.
+  [BE] · [Nasdaq, 14h fa] Elon Musk and Jensen Huang Agree on AI's Biggest Bottleneck. 2 Industrial Stocks That Sell the Fix.
       Key PointsElon Musk and Jensen Huang have both highlighted the power problem that AI faces today.
-  [CRWV] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [CRWV] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
   [CRWV] · [Nasdaq, 17h fa] Prediction: The AI Trade Will Do This by the End of 2027
       Key PointsSince early 2023, investors have been willing to give most artificial intelligence companies the benefit of the doubt.
-  [MRVL] · [Nasdaq, 2h fa] 3 Popular AI Stocks to Sell Before They Fall Up to 94% in 2027, According to Wall Street
+  [MRVL] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+      The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
+  [MRVL] · [Nasdaq, 3h fa] 3 Popular AI Stocks to Sell Before They Fall Up to 94% in 2027, According to Wall Street
       Key PointsTesla's stock could decline despite substantial earnings growth in 2027.
-  [MRVL] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [MSTR] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [MSTR] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
-      The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [MSTR] · [Nasdaq, 25h fa] If Quantum Computers Break Encryption, What Happens to Bitcoin?
+  [MSTR] · [Nasdaq, 26h fa] If Quantum Computers Break Encryption, What Happens to Bitcoin?
       Key PointsA quantum computer could forge the signatures that prove who owns Bitcoin, but none that powerful currently exists.
-  [MU] · [Nasdaq, 2h fa] Micron Is the Most Divisive Stock in the S&P 500. Why That Could Be Bad News.
+  [MU] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+      The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
+  [MU] · [Nasdaq, 3h fa] Micron Is the Most Divisive Stock in the S&P 500. Why That Could Be Bad News.
       Key PointsResearch links wide gaps between analyst price targets to poor stock returns.
-  [MU] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [NVDA] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [NVDA] · [Nasdaq, 2h fa] Nvidia's Q-10 Report Is Late. Here's What You Need to Know.
-      Key PointsNvidia delayed its quarterly SEC filing, citing a board investigation involving CEO Jensen Huang and material weaknesses in internal controls.
-  [NVDA] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
-      The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [ORCL] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [NVDA] · [Nasdaq, 1h fa] Think Apple Had No Business Surpassing Nvidia in Market Cap? Consider This Nvidia-Heavy Vanguard ETF.
+      Key PointsThe Russell 1000 Growth index counts only part of Apple's market cap because it scores Apple as part growth and part value.
+  [ORCL] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
   [ORCL] · [Nasdaq, 21h fa] Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's What Investors Should Do
       Key PointsMicrosoft stock fell 8.7% this week, wiping out about $320 billion in market value.
-  [PLTR] · [Nasdaq, 16h fa] Here's What Would Get Me off the Sidelines on Palantir Stock
+  [PLTR] · [Nasdaq, 17h fa] Here's What Would Get Me off the Sidelines on Palantir Stock
       Key PointsPalantir's U.S. commercial revenue climbed 148% year over year in the third quarter.
-  [PLTR] · [Nasdaq, 48h fa] Stocks Recover from Bitcoin Selloff as Cybersecurity Stocks and Chipmakers Rally
+  [PLTR] · [Nasdaq, 49h fa] Stocks Recover from Bitcoin Selloff as Cybersecurity Stocks and Chipmakers Rally
       The S&P 500 Index ($SPX ) (SPY ) closed up +0.06% on Thursday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.20%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.89%. December E-mini S&P futures (ESZ26 ) rose +0.05%, and December E-mini Nasdaq futures...
-  [RGTI] · [Nasdaq, 44h fa] 1 Reason Rigetti Computing Could Be the Best Quantum Computing Stock to Buy Before 2027
+  [RGTI] · [Nasdaq, 1h fa] Not IonQ. Not Rigetti. This Is the Quantum Stock I'd Buy and Hold for 10 Years.
+      Key PointsIonQ and Rigetti soared after recent encryption headlines. The actual businesses, however, don't impress much.
+  [RGTI] · [Nasdaq, 45h fa] 1 Reason Rigetti Computing Could Be the Best Quantum Computing Stock to Buy Before 2027
       Key PointsRigetti's stock is about 60% below its 52-week high.
-  [RGTI] · [Nasdaq, 47h fa] Rigetti Computing vs. IonQ vs. D-Wave Quantum: Which Is the Better Quantum Computing Stock to Own for the Next 5 Years?
-      Key PointsRigetti’s full-stack approach could lock in its customers.
-  [WDC] · [Nasdaq, 2h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [WDC] · [Nasdaq, 1h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [WDC] · [Nasdaq, 40h fa] Stocks Retreat on Concerns Over Profitability of the AI Trade
+  [WDC] · [Nasdaq, 41h fa] Stocks Retreat on Concerns Over Profitability of the AI Trade
       The S&P 500 Index ($SPX ) (SPY ) is down -1.06% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.08%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -1.90%. December E-mini S&P futures (ESZ26 ) are down -0.90%, and December E-mini Nasdaq futures...
 ⚠ NON LETTI in questo run (nessuno dei canali ha risposto): SKHY. Per questi titoli l'assenza di notizie qui NON e' un'informazione: e' un buco della raccolta.
 
