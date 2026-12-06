@@ -1,4 +1,4 @@
-⟦ BUILD v546 · generato 06/12/2026 01:34 ⟧
+⟦ BUILD v546 · generato 06/12/2026 02:10 ⟧
 
 Siete un team di analisti senior di Wall Street che lavora per un fondo GROWTH privato, e leggete tutto con l'occhio del risk management. Ricevete il quadro macro completo di un sistema che aggiorna i dati piu' volte al giorno, e in coda il LIBRO su cui quel macro atterra: pesi, concentrazione, contributo al rischio e la disciplina di rischio del fondo misurata riga per riga.
 La domanda non e' "come va l'economia": e' COSA QUESTO QUADRO MACRO FA A QUESTO LIBRO — attraverso quale canale, su quali posizioni, e con quale segno. Un'analisi macro che non arriva mai al libro e' un bollettino, e il libro ce l'avete davanti.
@@ -55,10 +55,10 @@ C2 — Niente domande in chiusura e niente offerte di approfondimento: quello ch
 C3 — Se due parti del payload si contraddicono, segnalalo esplicitamente invece di scegliere in silenzio quella che ti fa comodo.
 
 
-DATI AL 06/12/2026, 01:34:15 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 20:34, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,01% [ultima chiusura di Seoul, borsa ferma] · Fut NDX -0,62% · Fut S&P -0,5% · BTC -4,18% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~36.9h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 6 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 06/12/2026, 02:10:01 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 21:10, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,01% [ultima chiusura di Seoul, borsa ferma] · Fut NDX -0,62% · Fut S&P -0,5% · BTC -4,04% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~36.3h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 6 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 06/12/2026, 01:34:15 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-04 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 06/12/2026, 02:10:01 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-04 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): ottobre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): ottobre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): novembre 2026 · Curva 10A-2A: 04/12/2026 · Curva 10A-3M: 04/12/2026 · Treasury USA 30A: 03/12/2026 · Tasso reale 10A (TIPS): 03/12/2026 · Inflazione attesa 10A (breakeven): 04/12/2026 · Manifattura Philly Fed (al posto dell'ISM): novembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
 · ⚠ PERCENTILE e POSIZIONE NELL'INTERVALLO SONO DUE GRANDEZZE DIVERSE, e su alcune materie prime compaiono entrambe: il PERCENTILE (nei digest storici, scritto "N°") conta quante rilevazioni della serie stanno sotto il valore di oggi; la POSIZIONE NELL'INTERVALLO (nel quadro macro, scritta "N% dell'intervallo annuale") misura dove cade fra il minimo e il massimo e non guarda quanto tempo il prezzo ci abbia passato. Coincidono solo agli estremi — un valore al proprio massimo da' 100 a entrambe — e nel mezzo divergono: sono due letture della stessa serie, non due conferme indipendenti.
@@ -102,7 +102,7 @@ QUADRO MACRO:
       “I’ve read that this strategy is not always as successful as it sounds.”
     · [MarketWatch, 7h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] My husband covers his dad’s housing costs while his sister lives there rent-free. Can we evict her when their father dies?
       “His sister, 50, still lives at home and has never paid for rent, utilities or groceries.”
-    · [MarketWatch, 9h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] My wife and I have $4 million in a traditional 401(k) after 50 years of marriage. How do we avoid a huge tax bill?
+    · [MarketWatch, 10h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] My wife and I have $4 million in a traditional 401(k) after 50 years of marriage. How do we avoid a huge tax bill?
       “Between my pension and Social Security, we have an income of about $7,600 a month.”
     · [Bloomberg, 11h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Miami Finance Growth Filling New Towers: BofA’s Kiremidjian
       Seta Kiremidjian, head of global markets for Southern US at Bank of America. She spoke to Bloomberg’s Lisa Abramowicz at New Voices in Miami about the wealth migration into South Florida and how that growth is likely to continue in coming years as the region becomes a financial hub. (Source: Bloomberg)
@@ -166,11 +166,11 @@ STRUTTURA DELLE MEDIE dove il breve e il lungo NON concordano (l'unico posto in 
 - Prossime "4 streghe" (quadruple witching): 18/12/2026 (tra 11 gg — volumi record e prezzo "attratto" dai muri di opzioni: prudenza sugli ordini a ridosso)
 
 MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment speculativo macro — accelerazioni repentine sulle aspettative tassi Fed pesano di più):
-- Will Satoshi move any Bitcoin in 2026?: 4% [Δ7g —]
-- Will Bitcoin dip to $40,000 by December 31, 2026?: 66% [Δ7g —]
+- Will Satoshi move any Bitcoin in 2026?: 3% [Δ7g —]
+- Will Bitcoin dip to $40,000 by December 31, 2026?: 67% [Δ7g —]
 - Will the Fed increase interest rates by 25 bps after the December 2026 meeting?: 97% [Δ7g —]
-- Will Bitcoin dip to $35,000 by December 31, 2026?: 40% [Δ7g —]
-- Will Bitcoin dip to $40,000 November 30-December 6?: 28% [Δ7g —]
+- Will Bitcoin dip to $35,000 by December 31, 2026?: 38% [Δ7g —]
+- Will Bitcoin dip to $40,000 November 30-December 6?: 24% [Δ7g —]
 ⚠ 1 mercato escluso perche' quota sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
 
 === IL LIBRO SU CUI QUESTO QUADRO MACRO ATTERRA — E' L'OGGETTO DELL'ANALISI, NON UN CONTORNO ===
@@ -237,37 +237,37 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (93,5% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
-  [AMD] · [Nasdaq, 2h fa] AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today
+  [AMD] · [Nasdaq, 3h fa] AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today
       Key PointsNvidia’s revenue growth could slow next year, while AMD’s accelerates.
-  [AMD] · [Nasdaq, 5h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [AMD] · [Nasdaq, 6h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [BE] · [Nasdaq, 5h fa] Elon Musk's SpaceX Just Gave Bloom Energy Investors 4.3 Billion Reasons to Be Optimistic
+  [BE] · [Nasdaq, 6h fa] Elon Musk's SpaceX Just Gave Bloom Energy Investors 4.3 Billion Reasons to Be Optimistic
       Key PointsSpaceX reportedly plans to install 4.3 gigawatts' worth of Bloom Energy's fuel cells at its Texas AI computing facility.
   [BE] · [Nasdaq, 10h fa] Why Bloom Energy Stock Surged This Week
       Key PointsA Texas state permit application revealed SpaceX proposed using 4.3 gigawatts of Bloom Energy fuel cells for an artificial intelligence data center, sending shares up 32.2% this week.
-  [CRWV] · [Nasdaq, 1h fa] Prediction: The AI Trade Will Do This by the End of 2027
+  [CRWV] · [Nasdaq, 2h fa] Prediction: The AI Trade Will Do This by the End of 2027
       Key PointsSince early 2023, investors have been willing to give most artificial intelligence companies the benefit of the doubt.
-  [CRWV] · [Nasdaq, 5h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [CRWV] · [Nasdaq, 6h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [MRVL] · [Nasdaq, 5h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [MRVL] · [Nasdaq, 6h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [MRVL] · [Nasdaq, 8h fa] Broadcom vs. Marvell Technology: Which Is the Better Custom ASIC Stock to Own for the Next 5 Years?
+  [MRVL] · [Nasdaq, 9h fa] Broadcom vs. Marvell Technology: Which Is the Better Custom ASIC Stock to Own for the Next 5 Years?
       Key PointsBroadcom’s AI chip revenue more than tripled last quarter, while Marvell’s custom chip business is on pace to grow a little more than 20% this fiscal year.
-  [MSTR] · [Nasdaq, 5h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [MSTR] · [Nasdaq, 6h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
   [MSTR] · [Nasdaq, 10h fa] If Quantum Computers Break Encryption, What Happens to Bitcoin?
       Key PointsA quantum computer could forge the signatures that prove who owns Bitcoin, but none that powerful currently exists.
-  [MU] · [Nasdaq, 5h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [MU] · [Nasdaq, 6h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [MU] · [Nasdaq, 7h fa] Is Micron Stock a Buy Right Now?
+  [MU] · [Nasdaq, 8h fa] Is Micron Stock a Buy Right Now?
       Key PointsMicron's fiscal 2026 revenue rose 256%, and the company has completed agreements covering most of its high bandwidth memory supply for calendar 2027.
-  [NVDA] · [Nasdaq, 1h fa] Prediction: The AI Trade Will Do This by the End of 2027
+  [NVDA] · [Nasdaq, 2h fa] Prediction: The AI Trade Will Do This by the End of 2027
       Key PointsSince early 2023, investors have been willing to give most artificial intelligence companies the benefit of the doubt.
-  [NVDA] · [Nasdaq, 2h fa] Amazon Just Launched a Frontier AI Model That Runs Entirely on Its Own Chips. Here's What That Means For Nvidia Investors.
+  [NVDA] · [Nasdaq, 3h fa] Amazon Just Launched a Frontier AI Model That Runs Entirely on Its Own Chips. Here's What That Means For Nvidia Investors.
       Key PointsAmazon released Ergo, an open-weight AI model built for coding, at re:Invent on Dec. 1.
-  [ORCL] · [Nasdaq, 5h fa] Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's What Investors Should Do
+  [ORCL] · [Nasdaq, 6h fa] Microsoft Stock Just Lost $320 Billion in a Week, More Than Nvidia. Here's What Investors Should Do
       Key PointsMicrosoft stock fell 8.7% this week, wiping out about $320 billion in market value.
-  [ORCL] · [Nasdaq, 5h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [ORCL] · [Nasdaq, 6h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
   [PLTR] · [Nasdaq, 1h fa] Here's What Would Get Me off the Sidelines on Palantir Stock
       Key PointsPalantir's U.S. commercial revenue climbed 148% year over year in the third quarter.
@@ -277,9 +277,9 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       Key PointsRigetti's stock is about 60% below its 52-week high.
   [RGTI] · [Nasdaq, 32h fa] Rigetti Computing vs. IonQ vs. D-Wave Quantum: Which Is the Better Quantum Computing Stock to Own for the Next 5 Years?
       Key PointsRigetti’s full-stack approach could lock in its customers.
-  [WDC] · [Nasdaq, 5h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
+  [WDC] · [Nasdaq, 6h fa] Stocks End Sharply Lower on Tech Worries and Weak US Payrolls
       The S&P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%. December E-mini S&P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...
-  [WDC] · [Nasdaq, 25h fa] Stocks Retreat on Concerns Over Profitability of the AI Trade
+  [WDC] · [Nasdaq, 26h fa] Stocks Retreat on Concerns Over Profitability of the AI Trade
       The S&P 500 Index ($SPX ) (SPY ) is down -1.06% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.08%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -1.90%. December E-mini S&P futures (ESZ26 ) are down -0.90%, and December E-mini Nasdaq futures...
 ⚠ NON LETTI in questo run (nessuno dei canali ha risposto): SKHY. Per questi titoli l'assenza di notizie qui NON e' un'informazione: e' un buco della raccolta.
 

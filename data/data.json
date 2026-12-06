@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T01:34:15Z",
+ "updated_at": "2026-12-06T02:10:01Z",
  "eurusd": 1.0813,
  "totals": {
   "usd_value": 0,
@@ -1962,7 +1962,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -18526,28 +18526,28 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 43464.33,
+   "price": 43523.62,
    "price_asof": "2026-12-06",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -4.18,
+   "change_pct": -4.04,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -65.6,
-   "sma200_dist_pct": -38.7,
-   "sma50_dist_pct": -37.8,
+   "ath_dist_pct": -65.5,
+   "sma200_dist_pct": -38.6,
+   "sma50_dist_pct": -37.7,
    "w52_high": 97860.6,
    "w52_low": 41949.04,
-   "w52_dist_pct": -55.6,
-   "day_high": 43486.96,
+   "w52_dist_pct": -55.5,
+   "day_high": 43668.43,
    "day_low": 42935.33,
    "support": 41949.04,
    "resistance": 65604.6,
-   "rsi": 11.7,
-   "volume": 77754630144,
+   "rsi": 11.8,
+   "volume": 75399249920,
    "vol_ratio": 2.66,
    "atr_14": 3650.11,
-   "atr_pct": 8.4,
+   "atr_pct": 8.39,
    "signal": "Ipervenduto",
    "signal_class": "info",
    "sparks": {
@@ -18556,7 +18556,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43464.33
+     43523.62
     ],
     "m6": [
      63482.0,
@@ -18684,7 +18684,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43464.33
+     43523.62
     ],
     "all": [
      386.94,
@@ -18834,7 +18834,7 @@
      83553.85,
      77434.75,
      59535.66,
-     43436.48
+     43523.62
     ],
     "m1": [
      64128.05,
@@ -18858,7 +18858,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43464.33
+     43523.62
     ],
     "m3": [
      84853.1,
@@ -18926,7 +18926,7 @@
      58867.99,
      52760.89,
      45358.29,
-     43464.33
+     43523.62
     ],
     "y1": [
      89272.38,
@@ -19013,7 +19013,10 @@
      43047.5,
      43177.84,
      43462.91,
-     43436.48
+     43548.79,
+     43401.21,
+     43328.46,
+     43659.21
     ]
    },
    "earnings_date": null,
@@ -19023,11 +19026,11 @@
    "eps": null,
    "beta": null,
    "sharpe_1y": -1.35,
-   "sortino_1y": -1.71,
+   "sortino_1y": -1.7,
    "sharpe_6m": -1.79,
    "sortino_6m": -2.16,
    "prepost": null,
-   "prezzo_limite_aggiustato": 43464.33,
+   "prezzo_limite_aggiustato": 43523.62,
    "risk_reward": "1:3.0",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -19043,22 +19046,22 @@
     "w1": {
      "support": 41949.04,
      "resistance": 61417.12,
-     "change_pct": -27.1
+     "change_pct": -27.0
     },
     "m1": {
      "support": 41949.04,
      "resistance": 68377.54,
-     "change_pct": -32.22
+     "change_pct": -32.13
     },
     "m3": {
      "support": 41949.04,
      "resistance": 87146.35,
-     "change_pct": -48.78
+     "change_pct": -48.71
     },
     "y1": {
      "support": 41949.04,
      "resistance": 87363.76,
-     "change_pct": -34.1
+     "change_pct": -34.01
     }
    },
    "financials": [],
@@ -19072,7 +19075,7 @@
     "bear_fvg": 5,
     "last_fvg": {
      "dir": "ribassista",
-     "lo": 43486.96,
+     "lo": 43668.43,
      "hi": 50785.41
     },
     "liq_above": 61417.12,
@@ -19081,74 +19084,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 43464.33,
+     "prezzo": 43523.62,
      "medie": {
       "sma10": {
-       "liv": 55925.07,
-       "dist_pct": -22.28
+       "liv": 55931.0,
+       "dist_pct": -22.18
       },
       "ema10": {
-       "liv": 54036.83,
-       "dist_pct": -19.57
+       "liv": 54047.61,
+       "dist_pct": -19.47
       },
       "sma20": {
-       "liv": 58764.08,
-       "dist_pct": -26.04
+       "liv": 58767.04,
+       "dist_pct": -25.94
       },
       "ema20": {
-       "liv": 58607.9,
-       "dist_pct": -25.84
+       "liv": 58613.55,
+       "dist_pct": -25.74
       },
       "sma30": {
-       "liv": 63109.79,
-       "dist_pct": -31.13
+       "liv": 63111.77,
+       "dist_pct": -31.04
       },
       "ema30": {
-       "liv": 61983.4,
-       "dist_pct": -29.88
+       "liv": 61987.23,
+       "dist_pct": -29.79
       },
       "sma50": {
-       "liv": 69836.13,
-       "dist_pct": -37.76
+       "liv": 69837.32,
+       "dist_pct": -37.68
       },
       "ema50": {
-       "liv": 66452.46,
-       "dist_pct": -34.59
+       "liv": 66454.79,
+       "dist_pct": -34.51
       },
       "sma100": {
-       "liv": 75544.0,
-       "dist_pct": -42.46
+       "liv": 75544.59,
+       "dist_pct": -42.39
       },
       "ema100": {
-       "liv": 70568.75,
-       "dist_pct": -38.41
+       "liv": 70569.93,
+       "dist_pct": -38.33
       },
       "sma200": {
-       "liv": 70859.69,
-       "dist_pct": -38.66
+       "liv": 70859.99,
+       "dist_pct": -38.58
       },
       "ema200": {
-       "liv": 72466.54,
-       "dist_pct": -40.02
+       "liv": 72467.13,
+       "dist_pct": -39.94
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 11.7,
+      "rsi14": 11.8,
       "macd": {
-       "linea": -5613.74,
-       "segnale": -4521.82,
-       "istogramma": -1091.92
+       "linea": -5609.01,
+       "segnale": -4520.87,
+       "istogramma": -1088.13
       },
-      "stoch_k": 6.7,
-      "stoch_d": 12.1,
-      "williams_r": -93.3,
-      "cci20": -135.5,
+      "stoch_k": 7.0,
+      "stoch_d": 12.2,
+      "williams_r": -93.0,
+      "cci20": -134.9,
       "adx14": 52.1,
       "di_su": 7.4,
       "di_giu": 47.1,
-      "momentum10": -16913.87
+      "momentum10": -16854.58
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19639,21 +19642,21 @@
      {
       "d": "2026-12-06",
       "o": 43019.67,
-      "h": 43486.96,
+      "h": 43668.43,
       "l": 42935.33,
-      "c": 43464.33
+      "c": 43523.62
      }
     ],
     "performance": {
-     "s1": -26.99,
-     "m1": -36.32,
-     "m3": -47.98,
-     "m6": -30.75,
-     "a1": -34.46,
-     "ytd": -51.02,
-     "a3": 2.84,
-     "a5": -6.14,
-     "a10": 4409.95
+     "s1": -26.89,
+     "m1": -36.23,
+     "m3": -47.91,
+     "m6": -30.65,
+     "a1": -34.37,
+     "ytd": -50.95,
+     "a3": 2.98,
+     "a5": -6.01,
+     "a10": 4416.1
     },
     "stagionalita": [
      {
@@ -19766,9 +19769,9 @@
      }
     ]
    },
-   "rs_1m": -27.1,
+   "rs_1m": -27.0,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -26.8,
+   "rs_ndx_1m": -26.7,
    "beta_ndx": 0.59,
    "avg_corr": 0.34,
    "max_corr": 0.75,
@@ -41130,7 +41133,7 @@
      643.28,
      674.82,
      585.95,
-     651.32,
+     651.33,
      638.18,
      597.86,
      538.54,
@@ -62753,7 +62756,7 @@
      247.18,
      258.21,
      275.82,
-     303.03,
+     303.04,
      295.92,
      264.25,
      230.35,
@@ -68495,7 +68498,7 @@
      702.69,
      704.46,
      696.35,
-     643.47,
+     643.46,
      573.45,
      583.34,
      667.8,
@@ -90702,7 +90705,7 @@
      "a1": 38.44,
      "a3": 78.64,
      "a5": 213.83,
-     "a10": 176.27
+     "a10": 176.28
     },
     "stagionalita": [
      {
@@ -93844,7 +93847,7 @@
      45.14,
      48.09,
      47.75,
-     46.33,
+     46.34,
      42.6,
      44.08,
      46.63,
@@ -95835,7 +95838,7 @@
      123.58,
      115.79,
      115.57,
-     127.36,
+     127.35,
      140.21,
      140.59,
      129.75,
@@ -102264,7 +102267,7 @@
      284.33,
      290.47,
      309.08,
-     312.51,
+     312.5,
      301.63,
      299.71,
      266.92,
@@ -110030,7 +110033,7 @@
      250.07,
      268.43,
      324.5,
-     348.6,
+     348.61,
      345.54,
      336.45,
      329.49,
@@ -111267,7 +111270,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -116476,7 +116479,7 @@
      198.48,
      203.34,
      209.18,
-     219.96,
+     219.97,
      216.5,
      207.38,
      196.24,
@@ -120525,7 +120528,7 @@
      26.78,
      26.72,
      26.52,
-     26.6,
+     26.59,
      26.77,
      28.98,
      30.36,
@@ -120753,7 +120756,7 @@
      559.58,
      599.35,
      549.48,
-     603.74,
+     603.73,
      601.22,
      500.17,
      587.09,
@@ -122757,7 +122760,7 @@
      27.21,
      26.54,
      27.08,
-     26.91,
+     26.9,
      26.52,
      26.65,
      27.5,
@@ -153802,7 +153805,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 11
+     "score": 13
     },
     {
      "label": "Treasury 10A",
@@ -159252,6 +159255,13 @@
     ],
     "ANT": [
      {
+      "titolo": "Here's What Would Get Me off the Sidelines on Palantir Stock",
+      "riassunto": "Key PointsPalantir's U.S. commercial revenue climbed 148% year over year in the third quarter.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-06T01:01:02Z",
+      "url": "https://www.nasdaq.com/articles/heres-what-would-get-me-sidelines-palantir-stock"
+     },
+     {
       "titolo": "Amazon Just Launched a Frontier AI Model That Runs Entirely on Its Own Chips. Here's What That Means For Nvidia Investors.",
       "riassunto": "Key PointsAmazon released Ergo, an open-weight AI model built for coding, at re:Invent on Dec. 1.",
       "fonte": "Nasdaq",
@@ -159285,13 +159295,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-05T16:50:01Z",
       "url": "https://www.nasdaq.com/articles/openais-pain-anthropics-gain"
-     },
-     {
-      "titolo": "Adobe and Microsoft Both Have to Answer Anthropic. Only 1 Looks Well Protected to Me.",
-      "riassunto": "Key PointsAnthropic made its Claude Design app for designers and marketers, the customers behind most of Adobe's subscription revenue.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-05T06:13:02Z",
-      "url": "https://www.nasdaq.com/articles/adobe-and-microsoft-both-have-answer-anthropic-only-1-looks-well-protected-me"
      }
     ],
     "BE": [
@@ -159758,7 +159761,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-06T01:34:15Z"
+   "letto_il": "2026-12-06T02:10:01Z"
   }
  },
  "broker": null,
@@ -159810,6 +159813,13 @@
    ],
    "ANT": [
     {
+     "titolo": "Here's What Would Get Me off the Sidelines on Palantir Stock",
+     "riassunto": "Key PointsPalantir's U.S. commercial revenue climbed 148% year over year in the third quarter.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-06T01:01:02Z",
+     "url": "https://www.nasdaq.com/articles/heres-what-would-get-me-sidelines-palantir-stock"
+    },
+    {
      "titolo": "Amazon Just Launched a Frontier AI Model That Runs Entirely on Its Own Chips. Here's What That Means For Nvidia Investors.",
      "riassunto": "Key PointsAmazon released Ergo, an open-weight AI model built for coding, at re:Invent on Dec. 1.",
      "fonte": "Nasdaq",
@@ -159843,13 +159853,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-05T16:50:01Z",
      "url": "https://www.nasdaq.com/articles/openais-pain-anthropics-gain"
-    },
-    {
-     "titolo": "Adobe and Microsoft Both Have to Answer Anthropic. Only 1 Looks Well Protected to Me.",
-     "riassunto": "Key PointsAnthropic made its Claude Design app for designers and marketers, the customers behind most of Adobe's subscription revenue.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-05T06:13:02Z",
-     "url": "https://www.nasdaq.com/articles/adobe-and-microsoft-both-have-answer-anthropic-only-1-looks-well-protected-me"
     }
    ],
    "BE": [
@@ -160316,12 +160319,12 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-06T01:34:15Z"
+  "letto_il": "2026-12-06T02:10:01Z"
  },
  "predictions": [
   {
    "question": "Will Satoshi move any Bitcoin in 2026?",
-   "yes": 4,
+   "yes": 3,
    "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
   },
   {
@@ -160331,7 +160334,7 @@
   },
   {
    "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-   "yes": 66,
+   "yes": 67,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
   },
   {
@@ -160341,12 +160344,12 @@
   },
   {
    "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 40,
+   "yes": 38,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
   },
   {
    "question": "Will Bitcoin dip to $40,000 November 30-December 6?",
-   "yes": 28,
+   "yes": 24,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-40k-november-30-december-6-2026"
   }
  ],
@@ -241948,6 +241951,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-06T01:34:15Z"
+  "generated_at": "2026-12-06T02:10:02Z"
  }
 }
