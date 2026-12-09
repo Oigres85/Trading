@@ -1,54 +1,54 @@
 {
  "al": "2026-12-07",
  "sedute": 104,
- "generato": "2026-12-09T01:18:27+00:00",
- "quota_azionaria": 0.7706,
+ "generato": "2026-12-09T01:44:54+00:00",
+ "quota_azionaria": 0.7688,
  "posizioni_al": "2026-11-19",
  "posizioni_giorni": 20,
  "sedute_scartate": {
-  "2026-12-08": 12
+  "2026-12-08": 5
  },
  "esclusi": {
-  "ANT": 0.0632
+  "ANT": 0.0638
  },
  "perche_esclusi": {
   "ANT": "storia corta"
  },
- "volatilita": 0.6947,
- "drawdown_max": -0.4219,
- "drawdown_oggi": -0.3586,
+ "volatilita": 0.6941,
+ "drawdown_max": -0.4221,
+ "drawdown_oggi": -0.3585,
  "scommesse_effettive": 1.58,
  "correlazione_media": 0.571,
  "scommesse_effettive_ribassi": 1.69,
  "correlazione_ribassi": 0.522,
  "sedute_ribassi": 36,
  "pesi": {
-  "MU": 0.2306,
-  "AMD": 0.2082,
-  "NVDA": 0.1716,
-  "PLTR": 0.0862,
-  "MRVL": 0.0299,
-  "RGTI": 0.035,
-  "BE": 0.0379,
-  "SKHY": 0.0273,
+  "MU": 0.2285,
+  "AMD": 0.2056,
+  "NVDA": 0.1721,
+  "PLTR": 0.0871,
+  "MRVL": 0.0303,
+  "RGTI": 0.0354,
+  "BE": 0.0383,
+  "SKHY": 0.0275,
   "MSTR": 0.0547,
-  "CRWV": 0.056,
-  "ORCL": 0.0276,
-  "WDC": 0.0348
+  "CRWV": 0.0566,
+  "ORCL": 0.0286,
+  "WDC": 0.0352
  },
  "contributo_rischio": {
-  "MU": 0.2792,
-  "AMD": 0.2181,
-  "NVDA": 0.1287,
-  "PLTR": 0.0465,
-  "MRVL": 0.0359,
-  "RGTI": 0.0356,
-  "BE": 0.0527,
-  "SKHY": 0.0348,
-  "MSTR": 0.0356,
-  "CRWV": 0.0782,
-  "ORCL": 0.0193,
-  "WDC": 0.0353
+  "MU": 0.2769,
+  "AMD": 0.2154,
+  "NVDA": 0.1293,
+  "PLTR": 0.0471,
+  "MRVL": 0.0363,
+  "RGTI": 0.036,
+  "BE": 0.0533,
+  "SKHY": 0.0351,
+  "MSTR": 0.0357,
+  "CRWV": 0.0791,
+  "ORCL": 0.0201,
+  "WDC": 0.0356
  },
  "volatilita_nome": {
   "MU": 0.893,
@@ -235,18 +235,18 @@
   }
  },
  "prezzi": {
-  "MU": 678.12,
-  "AMD": 428.69,
-  "NVDA": 130.87,
+  "MU": 665.15,
+  "AMD": 418.96,
+  "NVDA": 129.86,
   "PLTR": 177.56,
-  "MRVL": 146.71,
+  "MRVL": 146.79,
   "RGTI": 10.88,
   "BE": 195.27,
   "SKHY": 124.67,
-  "MSTR": 65.07,
+  "MSTR": 64.4,
   "CRWV": 45.23,
-  "ORCL": 94.8,
-  "WDC": 298.83,
+  "ORCL": 97.18,
+  "WDC": 298.52,
   "ANT": 115.68
  },
  "carico": {
