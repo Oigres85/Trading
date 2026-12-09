@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-09T23:11:57Z",
- "eurusd": 1.0893,
+ "updated_at": "2026-12-09T23:52:12Z",
+ "eurusd": 1.0897,
  "totals": {
   "usd_value": 0,
   "usd_gain": 0,
@@ -482,7 +482,7 @@
      33.88,
      30.71,
      34.61,
-     44.63,
+     44.62,
      33.36,
      40.49,
      44.24,
@@ -1014,10 +1014,10 @@
    "sortino_6m": -0.61,
    "prepost": {
     "label": "after",
-    "price": 743.69,
-    "change_pct": 0.62
+    "price": 744.5,
+    "change_pct": 0.73
    },
-   "prezzo_limite_aggiustato": 743.69,
+   "prezzo_limite_aggiustato": 744.5,
    "risk_reward": "1:0.7",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -2265,7 +2265,7 @@
    "w52_high": 658.52,
    "w52_low": 188.22,
    "w52_dist_pct": -33.5,
-   "day_high": 438.28,
+   "day_high": 438.26,
    "day_low": 414.67,
    "support": 370.4,
    "resistance": 594.0,
@@ -3137,10 +3137,10 @@
    "sortino_6m": -0.16,
    "prepost": {
     "label": "after",
-    "price": 443.55,
-    "change_pct": 1.3
+    "price": 445.93,
+    "change_pct": 1.85
    },
-   "prezzo_limite_aggiustato": 443.55,
+   "prezzo_limite_aggiustato": 445.93,
    "risk_reward": "1:2.0",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -4020,7 +4020,7 @@
      {
       "d": "2026-12-09",
       "o": 416.19,
-      "h": 438.28,
+      "h": 438.26,
       "l": 414.67,
       "c": 437.85
      }
@@ -5170,10 +5170,10 @@
    "sortino_6m": -2.05,
    "prepost": {
     "label": "after",
-    "price": 135.96,
-    "change_pct": 2.37
+    "price": 136.81,
+    "change_pct": 3.0
    },
-   "prezzo_limite_aggiustato": 135.96,
+   "prezzo_limite_aggiustato": 136.81,
    "risk_reward": "1:1.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -6494,7 +6494,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 2.16,
-   "pe": 126.4,
+   "pe": 124.0,
    "ath": 212.94,
    "ath_dist_pct": -11.5,
    "sma200_dist_pct": 20.5,
@@ -6938,7 +6938,7 @@
     "target_mediana": 235.0
    },
    "health": 87,
-   "eps": 1.49,
+   "eps": 1.52,
    "beta": 1.64,
    "sharpe_1y": -0.05,
    "sortino_1y": -0.08,
@@ -6946,11 +6946,11 @@
    "sortino_6m": 1.93,
    "prepost": {
     "label": "after",
-    "price": 189.0,
-    "change_pct": 0.31
+    "price": 188.31,
+    "change_pct": -0.05
    },
-   "prezzo_limite_aggiustato": 189.0,
-   "risk_reward": "1:0.0",
+   "prezzo_limite_aggiustato": 188.31,
+   "risk_reward": "1:0.1",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
    "stats": {
@@ -6959,10 +6959,10 @@
     "float_shares": 2115008693.0,
     "float_pct": 91.7,
     "avg_volume_30d": 23333715.0,
-    "pe_ttm": 126.4497,
-    "forward_pe": 74.0344,
-    "eps_ttm": 1.49,
-    "eps_forward": 2.5449,
+    "pe_ttm": 123.954,
+    "forward_pe": 73.4213,
+    "eps_ttm": 1.52,
+    "eps_forward": 2.5661,
     "revenue_fy": 7288260096.0,
     "net_income_fy": 3669104896.0,
     "revenue_growth": 0.959,
@@ -8060,7 +8060,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 4.83,
-   "pe": 96.2,
+   "pe": 47.8,
    "ath": 329.73,
    "ath_dist_pct": -53.3,
    "sma200_dist_pct": -20.1,
@@ -8747,7 +8747,7 @@
     "target_mediana": 250.0
    },
    "health": 38,
-   "eps": 1.6,
+   "eps": 3.22,
    "beta": 2.4,
    "sharpe_1y": 0.55,
    "sortino_1y": 0.79,
@@ -8755,11 +8755,11 @@
    "sortino_6m": -1.38,
    "prepost": {
     "label": "after",
-    "price": 156.97,
-    "change_pct": 2.01
+    "price": 157.3,
+    "change_pct": 2.22
    },
-   "prezzo_limite_aggiustato": 156.97,
-   "risk_reward": "1:0.7",
+   "prezzo_limite_aggiustato": 157.3,
+   "risk_reward": "1:0.6",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
    "stats": {
@@ -8768,10 +8768,10 @@
     "float_shares": 875170210.0,
     "float_pct": 99.7,
     "avg_volume_30d": 25922165.0,
-    "pe_ttm": 96.175,
-    "forward_pe": 17.7827,
-    "eps_ttm": 1.6,
-    "eps_forward": 8.6533,
+    "pe_ttm": 47.7888,
+    "forward_pe": 17.5806,
+    "eps_ttm": 3.22,
+    "eps_forward": 8.7528,
     "revenue_fy": 10531000320.0,
     "net_income_fy": 1431699968.0,
     "revenue_growth": 0.521,
@@ -8780,7 +8780,7 @@
     "roe": 0.0864,
     "debt_to_equity": 27.78,
     "dividend_yield": 0.0016,
-    "price_to_book": 7.0867,
+    "price_to_book": 9.1123,
     "target_mean": 254.3305,
     "fcf": 1574537472.0,
     "gross_margin": 0.5253,
@@ -10442,7 +10442,7 @@
     "target_mediana": 20.0
    },
    "health": 25,
-   "eps": -0.26,
+   "eps": -0.29,
    "beta": 2.23,
    "sharpe_1y": -0.91,
    "sortino_1y": -1.33,
@@ -10465,7 +10465,7 @@
     "avg_volume_30d": 17892595.0,
     "pe_ttm": null,
     "forward_pe": -51.5982,
-    "eps_ttm": -0.26,
+    "eps_ttm": -0.29,
     "eps_forward": -0.219,
     "revenue_fy": 12817000.0,
     "net_income_fy": -40841000.0,
@@ -11565,7 +11565,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 2.57,
-   "pe": 117.3,
+   "pe": 110.0,
    "ath": 351.28,
    "ath_dist_pct": -44.9,
    "sma200_dist_pct": -14.5,
@@ -12035,7 +12035,7 @@
     "target_mediana": 290.5
    },
    "health": 39,
-   "eps": 1.65,
+   "eps": 1.76,
    "beta": 3.62,
    "sharpe_1y": 0.55,
    "sortino_1y": 0.81,
@@ -12043,11 +12043,11 @@
    "sortino_6m": -0.51,
    "prepost": {
     "label": "after",
-    "price": 198.54,
-    "change_pct": 2.56
+    "price": 200.29,
+    "change_pct": 3.46
    },
-   "prezzo_limite_aggiustato": 198.54,
-   "risk_reward": "1:0.9",
+   "prezzo_limite_aggiustato": 200.29,
+   "risk_reward": "1:0.8",
    "risk_reward_base": "prezzo esteso",
    "sector": "Industrials",
    "stats": {
@@ -12056,9 +12056,9 @@
     "float_shares": 290293477.0,
     "float_pct": 98.2,
     "avg_volume_30d": 17243726.0,
-    "pe_ttm": 117.3273,
+    "pe_ttm": 109.9943,
     "forward_pe": 36.1576,
-    "eps_ttm": 1.65,
+    "eps_ttm": 1.76,
     "eps_forward": 5.3541,
     "revenue_fy": 3829938944.0,
     "net_income_fy": 518305984.0,
@@ -13618,11 +13618,11 @@
    "sortino_6m": -0.83,
    "prepost": {
     "label": "after",
-    "price": 134.51,
-    "change_pct": 0.53
+    "price": 135.35,
+    "change_pct": 1.17
    },
-   "prezzo_limite_aggiustato": 134.51,
-   "risk_reward": "1:0.6",
+   "prezzo_limite_aggiustato": 135.35,
+   "risk_reward": "1:0.5",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
    "stats": {
@@ -15487,10 +15487,10 @@
    "sortino_6m": -1.64,
    "prepost": {
     "label": "after",
-    "price": 70.25,
-    "change_pct": 0.21
+    "price": 71.03,
+    "change_pct": 1.33
    },
-   "prezzo_limite_aggiustato": 70.25,
+   "prezzo_limite_aggiustato": 71.03,
    "risk_reward": "1:3.4",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -17124,11 +17124,11 @@
    "sortino_6m": -1.89,
    "prepost": {
     "label": "after",
-    "price": 47.87,
-    "change_pct": 1.97
+    "price": 48.3,
+    "change_pct": 2.9
    },
-   "prezzo_limite_aggiustato": 47.87,
-   "risk_reward": "1:1.3",
+   "prezzo_limite_aggiustato": 48.3,
+   "risk_reward": "1:1.2",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
    "stats": {
@@ -18308,28 +18308,28 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 50286.08,
+   "price": 50620.86,
    "price_asof": "2026-12-09",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 6.32,
+   "change_pct": 7.03,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -60.2,
-   "sma200_dist_pct": -28.4,
-   "sma50_dist_pct": -25.0,
+   "ath_dist_pct": -59.9,
+   "sma200_dist_pct": -28.0,
+   "sma50_dist_pct": -24.6,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -48.6,
+   "w52_dist_pct": -48.3,
    "day_high": 50937.14,
    "day_low": 46837.73,
    "support": 40863.93,
    "resistance": 64478.36,
-   "rsi": 34.3,
-   "volume": 38756691968,
-   "vol_ratio": 0.94,
+   "rsi": 35.2,
+   "volume": 37786386432,
+   "vol_ratio": 0.92,
    "atr_14": 3696.62,
-   "atr_pct": 7.35,
+   "atr_pct": 7.3,
    "signal": "Trend debole",
    "signal_class": "bad",
    "sparks": {
@@ -18338,7 +18338,7 @@
      46408.95,
      47403.43,
      47297.52,
-     50286.08
+     50620.86
     ],
     "m6": [
      64262.11,
@@ -18466,7 +18466,7 @@
      46408.95,
      47403.43,
      47297.52,
-     50286.08
+     50620.86
     ],
     "all": [
      386.94,
@@ -18616,7 +18616,7 @@
      83553.85,
      77434.75,
      59535.66,
-     50286.08
+     50620.86
     ],
     "m1": [
      62987.27,
@@ -18640,7 +18640,7 @@
      46408.95,
      47403.43,
      47297.52,
-     50286.08
+     50620.86
     ],
     "m3": [
      85786.59,
@@ -18708,7 +18708,7 @@
      46408.95,
      47403.43,
      47297.52,
-     50286.08
+     50620.86
     ],
     "y1": [
      92691.71,
@@ -18784,45 +18784,45 @@
      59747.77,
      59959.48,
      45358.29,
-     50286.08
+     50620.86
     ],
     "d1": [
-     47324.58,
-     47355.42,
-     47429.11,
-     47336.77,
+     47337.0,
+     47355.41,
+     47433.98,
+     47338.87,
      47492.58,
      47464.31,
-     47407.52,
-     47431.25,
-     47377.79,
-     47466.73,
-     47429.85,
-     47640.35,
-     47685.62,
-     47425.05,
-     47360.66,
-     47107.25,
-     47071.49,
-     47131.11,
-     47001.63,
-     47076.67,
+     47407.53,
+     47431.24,
+     47376.62,
+     47469.13,
+     47426.63,
+     47648.87,
+     47685.83,
+     47424.1,
+     47369.41,
+     47108.19,
+     47076.81,
+     47131.68,
+     46999.39,
+     47078.99,
      46956.31,
-     46939.58,
-     47122.09,
-     47250.68,
-     47359.02,
-     47383.97,
-     47315.25,
-     47370.96,
-     47459.13,
+     46933.66,
+     47120.09,
+     47247.83,
+     47354.91,
+     47383.85,
+     47318.97,
+     47369.74,
+     47458.41,
      47517.94,
-     47475.81,
-     47491.8,
-     47553.2,
-     47582.98,
+     47477.66,
+     47492.86,
+     47552.98,
+     47582.99,
      47605.54,
-     47482.02,
+     47482.03,
      47484.11,
      47544.67,
      47541.22,
@@ -18830,12 +18830,12 @@
      47440.86,
      47686.91,
      47648.39,
-     48164.86,
+     48182.18,
      48242.14,
      48127.26,
-     48276.7,
-     48251.32,
-     48178.63,
+     48276.11,
+     48251.57,
+     48178.62,
      48095.37,
      48060.56,
      48348.01,
@@ -18857,75 +18857,79 @@
      48515.85,
      48474.38,
      48727.11,
-     48546.18,
-     48547.74,
-     48611.9,
-     48649.78,
-     48727.91,
-     48997.67,
-     49469.5,
-     49480.8,
-     49717.22,
+     48543.06,
+     48544.46,
+     48613.03,
+     48647.99,
+     48730.87,
+     48997.66,
+     49460.31,
+     49481.04,
+     49729.59,
      49546.82,
      49703.59,
-     49617.92,
-     49706.16,
-     49661.91,
-     49715.97,
+     49620.4,
+     49697.26,
+     49664.44,
+     49714.39,
      49601.7,
-     49497.38,
-     49831.3,
-     50232.32,
-     50737.99,
-     50475.9,
-     50549.11,
-     50628.95,
-     50674.67,
-     50644.06,
-     50544.59,
-     50603.53,
-     50650.28,
-     50782.5,
-     50702.8,
-     50729.29,
-     50749.42,
-     50855.08,
-     50941.05,
-     50773.97,
-     50386.07,
-     50784.44,
-     50798.16,
-     50910.95,
-     50838.25,
-     50743.99,
-     50873.12,
-     50695.71,
-     50917.81,
-     50263.9,
-     49648.7,
-     49511.64,
-     49600.99,
-     49826.6,
-     49788.45,
-     50031.53,
-     49854.88,
-     49630.11,
-     49717.51,
-     50022.32,
-     49938.85,
-     50134.78,
-     50149.89,
+     49493.88,
+     49815.91,
+     50217.31,
+     50739.72,
+     50476.86,
+     50551.69,
+     50652.95,
+     50680.11,
+     50655.92,
+     50545.67,
+     50600.56,
+     50647.94,
+     50783.17,
+     50709.08,
+     50734.23,
+     50750.84,
+     50838.31,
+     50950.93,
+     50773.99,
+     50395.92,
+     50784.43,
+     50798.15,
+     50937.33,
+     50841.8,
+     50744.94,
+     50873.11,
+     50697.93,
+     50912.06,
+     50259.4,
+     49630.77,
+     49510.29,
+     49607.39,
+     49807.59,
+     49787.54,
+     50038.38,
+     49854.89,
+     49647.81,
+     49721.23,
+     50016.6,
+     49941.39,
+     50119.68,
+     50157.98,
      50164.4,
-     50079.57,
-     50072.72,
-     49933.48,
+     50075.8,
+     50075.25,
+     49928.48,
      50025.86,
      50118.32,
-     50276.97,
-     50259.81,
+     50276.08,
+     50260.64,
      50265.53,
-     50429.84,
-     50294.51
+     50423.42,
+     50294.12,
+     50241.32,
+     50342.63,
+     50407.62,
+     50567.79
     ]
    },
    "earnings_date": null,
@@ -18934,12 +18938,12 @@
    "health": 18,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.13,
-   "sortino_1y": -1.46,
-   "sharpe_6m": -1.18,
-   "sortino_6m": -1.49,
+   "sharpe_1y": -1.12,
+   "sortino_1y": -1.44,
+   "sharpe_6m": -1.14,
+   "sortino_6m": -1.46,
    "prepost": null,
-   "prezzo_limite_aggiustato": 50286.08,
+   "prezzo_limite_aggiustato": 50620.86,
    "risk_reward": "1:1.9",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -18955,22 +18959,22 @@
     "w1": {
      "support": 40863.93,
      "resistance": 50937.14,
-     "change_pct": 16.89
+     "change_pct": 17.67
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64928.8,
-     "change_pct": -20.16
+     "change_pct": -19.63
     },
     "m3": {
      "support": 40863.93,
      "resistance": 86971.78,
-     "change_pct": -41.38
+     "change_pct": -40.99
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -24.82
+     "change_pct": -24.32
     }
    },
    "financials": [],
@@ -18997,74 +19001,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 50286.08,
+     "prezzo": 50620.86,
      "medie": {
       "sma10": {
-       "liv": 51055.87,
-       "dist_pct": -1.51
+       "liv": 51089.35,
+       "dist_pct": -0.92
       },
       "ema10": {
-       "liv": 50749.02,
-       "dist_pct": -0.91
+       "liv": 50809.89,
+       "dist_pct": -0.37
       },
       "sma20": {
-       "liv": 55579.63,
-       "dist_pct": -9.52
+       "liv": 55596.37,
+       "dist_pct": -8.95
       },
       "ema20": {
-       "liv": 55078.31,
-       "dist_pct": -8.7
+       "liv": 55110.19,
+       "dist_pct": -8.15
       },
       "sma30": {
-       "liv": 59431.38,
-       "dist_pct": -15.39
+       "liv": 59442.54,
+       "dist_pct": -14.84
       },
       "ema30": {
-       "liv": 58674.56,
-       "dist_pct": -14.3
+       "liv": 58696.16,
+       "dist_pct": -13.76
       },
       "sma50": {
-       "liv": 67091.25,
-       "dist_pct": -25.05
+       "liv": 67097.94,
+       "dist_pct": -24.56
       },
       "ema50": {
-       "liv": 63695.16,
-       "dist_pct": -21.05
+       "liv": 63708.29,
+       "dist_pct": -20.54
       },
       "sma100": {
-       "liv": 74330.57,
-       "dist_pct": -32.35
+       "liv": 74333.92,
+       "dist_pct": -31.9
       },
       "ema100": {
-       "liv": 68818.22,
-       "dist_pct": -26.93
+       "liv": 68824.85,
+       "dist_pct": -26.45
       },
       "sma200": {
-       "liv": 70278.65,
-       "dist_pct": -28.45
+       "liv": 70280.32,
+       "dist_pct": -27.97
       },
       "ema200": {
-       "liv": 71584.91,
-       "dist_pct": -29.75
+       "liv": 71588.24,
+       "dist_pct": -29.29
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 34.3,
+      "rsi14": 35.2,
       "macd": {
-       "linea": -5665.21,
-       "segnale": -5317.14,
-       "istogramma": -348.07
+       "linea": -5638.5,
+       "segnale": -5311.8,
+       "istogramma": -326.7
       },
-      "stoch_k": 44.4,
-      "stoch_d": 35.1,
-      "williams_r": -55.6,
-      "cci20": -54.6,
+      "stoch_k": 45.9,
+      "stoch_d": 35.7,
+      "williams_r": -54.1,
+      "cci20": -53.8,
       "adx14": 52.6,
       "di_su": 15.4,
       "di_giu": 36.1,
-      "momentum10": -9673.41
+      "momentum10": -9338.62
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19557,19 +19561,19 @@
       "o": 47294.38,
       "h": 50937.14,
       "l": 46837.73,
-      "c": 50286.08
+      "c": 50620.86
      }
     ],
     "performance": {
-     "s1": 10.86,
-     "m1": -22.51,
-     "m3": -41.85,
-     "m6": -22.15,
-     "a1": -26.14,
-     "ytd": -43.33,
-     "a3": 18.98,
-     "a5": 8.59,
-     "a10": 5117.79
+     "s1": 11.6,
+     "m1": -21.99,
+     "m3": -41.47,
+     "m6": -21.64,
+     "a1": -25.64,
+     "ytd": -42.95,
+     "a3": 19.77,
+     "a5": 9.32,
+     "a10": 5152.53
     },
     "stagionalita": [
      {
@@ -19682,9 +19686,9 @@
      }
     ]
    },
-   "rs_1m": -16.3,
+   "rs_1m": -15.8,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -16.4,
+   "rs_ndx_1m": -15.9,
    "beta_ndx": 0.59,
    "avg_corr": 0.34,
    "max_corr": 0.76,
@@ -21292,28 +21296,28 @@
    "currency": "PTS",
    "valuta_bilancio": "PTS",
    "price_src": "yahoo",
-   "price": 26928.0,
+   "price": 26992.0,
    "price_asof": "2026-12-09",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 0.8,
+   "change_pct": 1.04,
    "pe": null,
    "ath": 31616.5,
-   "ath_dist_pct": -14.8,
-   "sma200_dist_pct": -4.9,
-   "sma50_dist_pct": -5.9,
+   "ath_dist_pct": -14.6,
+   "sma200_dist_pct": -4.7,
+   "sma50_dist_pct": -5.7,
    "w52_high": 31616.5,
    "w52_low": 22961.5,
-   "w52_dist_pct": -14.8,
-   "day_high": 27049.5,
-   "day_low": 26310.0,
+   "w52_dist_pct": -14.6,
+   "day_high": 27058.0,
+   "day_low": 26932.5,
    "support": 24976.5,
    "resistance": 28697.0,
-   "rsi": 45.8,
-   "volume": 733359,
-   "vol_ratio": 0.86,
-   "atr_14": 841.56,
-   "atr_pct": 3.13,
+   "rsi": 46.3,
+   "volume": 8766,
+   "vol_ratio": 0.01,
+   "atr_14": 813.38,
+   "atr_pct": 3.01,
    "signal": "Trend debole",
    "signal_class": "bad",
    "sparks": {
@@ -21322,7 +21326,7 @@
      26937.75,
      26490.75,
      26713.0,
-     26928.0
+     26992.0
     ],
     "m6": [
      29464.75,
@@ -21450,7 +21454,7 @@
      26937.75,
      26490.75,
      26713.0,
-     26928.0
+     26992.0
     ],
     "all": [
      3621.0,
@@ -21721,7 +21725,7 @@
      29513.0,
      30698.75,
      28534.0,
-     26928.0
+     26992.0
     ],
     "m1": [
      28014.5,
@@ -21745,7 +21749,7 @@
      26937.75,
      26490.75,
      26713.0,
-     26928.0
+     26992.0
     ],
     "m3": [
      29538.75,
@@ -21813,7 +21817,7 @@
      26937.75,
      26490.75,
      26713.0,
-     26928.0
+     26992.0
     ],
     "y1": [
      25699.75,
@@ -21874,37 +21878,37 @@
      26419.75,
      26435.75,
      26427.75,
-     26443.0,
+     26442.75,
      26434.75,
-     26413.75,
-     26440.25,
+     26412.75,
+     26440.5,
      26430.25,
      26408.75,
      26429.0,
-     26483.0,
+     26484.75,
      26477.75,
      26519.5,
      26498.5,
-     26479.25,
+     26479.0,
      26506.0,
      26468.75,
      26475.0,
-     26448.75,
+     26449.0,
      26472.5,
      26503.75,
-     26507.0,
-     26487.75,
+     26507.25,
+     26488.5,
      26456.5,
-     26425.5,
-     26455.25,
+     26423.75,
+     26454.5,
      26432.25,
      26430.75,
-     26436.5,
+     26437.5,
      26420.25,
      26429.25,
      26421.5,
      26456.75,
-     26486.0,
+     26485.5,
      26479.25,
      26480.0,
      26496.0,
@@ -21915,7 +21919,7 @@
      26443.25,
      26443.25,
      26573.0,
-     26578.0,
+     26580.75,
      26553.25,
      26625.0,
      26604.25,
@@ -21924,68 +21928,72 @@
      26633.75,
      26603.25,
      26619.25,
-     26656.75,
-     26588.75,
-     26803.5,
+     26657.0,
+     26589.75,
+     26802.5,
      26820.5,
-     26870.0,
+     26868.25,
      26938.25,
      26864.0,
-     26817.75,
+     26817.5,
      26847.0,
      26902.5,
-     26865.25,
+     26864.0,
      26892.5,
      26871.25,
      26830.5,
-     26848.5,
+     26847.75,
      26806.75,
-     26732.75,
+     26733.0,
      26744.75,
      26740.0,
      26758.75,
      26746.25,
-     26757.75,
+     26758.0,
      26724.75,
-     26753.5,
-     26764.75,
+     26753.0,
+     26766.25,
      26780.0,
-     26789.75,
+     26788.75,
      26787.0,
-     26804.5,
+     26803.5,
      26652.5,
-     26589.25,
+     26588.75,
      26548.25,
      26706.0,
      26622.5,
      26729.25,
      26683.25,
      26516.25,
-     26462.25,
-     26535.0,
+     26462.5,
+     26534.75,
      26656.75,
      26885.5,
      26850.25,
-     26911.75,
+     26912.0,
      26841.5,
      26873.0,
      26906.75,
-     26928.0
+     26928.0,
+     27020.25,
+     26982.25,
+     26934.75,
+     26992.0
     ]
    },
    "earnings_date": null,
    "rating": null,
    "analisti": null,
-   "health": 32,
+   "health": 33,
    "eps": null,
    "beta": null,
-   "sharpe_1y": 0.05,
-   "sortino_1y": 0.07,
-   "sharpe_6m": -0.56,
-   "sortino_6m": -0.76,
+   "sharpe_1y": 0.06,
+   "sortino_1y": 0.08,
+   "sharpe_6m": -0.54,
+   "sortino_6m": -0.74,
    "prepost": null,
-   "prezzo_limite_aggiustato": 26928.0,
-   "risk_reward": "1:1.1",
+   "prezzo_limite_aggiustato": 26992.0,
+   "risk_reward": "1:1.0",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -21998,42 +22006,42 @@
    "short_flusso": null,
    "tech_by_range": {
     "w1": {
-     "support": 26310.0,
+     "support": 26373.5,
      "resistance": 27792.75,
-     "change_pct": -2.63
+     "change_pct": -2.4
     },
     "m1": {
      "support": 24976.5,
      "resistance": 28697.0,
-     "change_pct": -3.88
+     "change_pct": -3.65
     },
     "m3": {
      "support": 24976.5,
      "resistance": 31616.5,
-     "change_pct": -8.84
+     "change_pct": -8.62
     },
     "y1": {
      "support": 22961.5,
      "resistance": 31616.5,
-     "change_pct": 4.78
+     "change_pct": 5.03
     }
    },
    "financials": [],
    "fin_health": null,
    "smc": {
-    "bias": 42,
-    "label": "Lieve ribasso",
+    "bias": 46,
+    "label": "Neutro",
     "structure": "laterale",
     "bos": null,
-    "bull_fvg": 0,
+    "bull_fvg": 1,
     "bear_fvg": 2,
     "last_fvg": {
-     "dir": "ribassista",
-     "lo": 28891.25,
-     "hi": 29111.0
+     "dir": "rialzista",
+     "lo": 26350.75,
+     "hi": 26768.25
     },
     "liq_above": 27792.75,
-    "liq_below": 26366.5,
+    "liq_below": 26373.5,
     "order_block": {
      "dir": "rialzista",
      "lo": 27415.0,
@@ -22042,74 +22050,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 26928.0,
+     "prezzo": 26992.0,
      "medie": {
       "sma10": {
-       "liv": 26967.0,
-       "dist_pct": -0.14
+       "liv": 26973.4,
+       "dist_pct": 0.07
       },
       "ema10": {
-       "liv": 26944.57,
-       "dist_pct": -0.06
+       "liv": 26956.2,
+       "dist_pct": 0.13
       },
       "sma20": {
-       "liv": 27045.97,
-       "dist_pct": -0.44
+       "liv": 27049.17,
+       "dist_pct": -0.21
       },
       "ema20": {
-       "liv": 27198.37,
-       "dist_pct": -0.99
+       "liv": 27204.47,
+       "dist_pct": -0.78
       },
       "sma30": {
-       "liv": 27456.07,
-       "dist_pct": -1.92
+       "liv": 27458.2,
+       "dist_pct": -1.7
       },
       "ema30": {
-       "liv": 27537.55,
-       "dist_pct": -2.21
+       "liv": 27541.68,
+       "dist_pct": -2.0
       },
       "sma50": {
-       "liv": 28616.12,
-       "dist_pct": -5.9
+       "liv": 28617.4,
+       "dist_pct": -5.68
       },
       "ema50": {
-       "liv": 28065.83,
-       "dist_pct": -4.05
+       "liv": 28068.34,
+       "dist_pct": -3.83
       },
       "sma100": {
-       "liv": 29042.54,
-       "dist_pct": -7.28
+       "liv": 29043.18,
+       "dist_pct": -7.06
       },
       "ema100": {
-       "liv": 28519.85,
-       "dist_pct": -5.58
+       "liv": 28521.12,
+       "dist_pct": -5.36
       },
       "sma200": {
-       "liv": 28314.46,
-       "dist_pct": -4.9
+       "liv": 28314.78,
+       "dist_pct": -4.67
       },
       "ema200": {
-       "liv": 28233.15,
-       "dist_pct": -4.62
+       "liv": 28233.79,
+       "dist_pct": -4.4
       }
      },
-     "medie_battute": 0,
+     "medie_battute": 2,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 45.8,
+      "rsi14": 46.3,
       "macd": {
-       "linea": -426.18,
-       "segnale": -528.07,
-       "istogramma": 101.88
+       "linea": -421.08,
+       "segnale": -527.05,
+       "istogramma": 105.97
       },
-      "stoch_k": 68.2,
-      "stoch_d": 60.6,
-      "williams_r": -31.8,
-      "cci20": -23.7,
+      "stoch_k": 70.4,
+      "stoch_d": 61.3,
+      "williams_r": -29.6,
+      "cci20": -5.9,
       "adx14": 26.6,
-      "di_su": 16.9,
-      "di_giu": 24.7,
-      "momentum10": 652.25
+      "di_su": 17.5,
+      "di_giu": 25.5,
+      "momentum10": 716.25
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -22599,22 +22607,22 @@
      },
      {
       "d": "2026-12-09",
-      "o": 26692.75,
-      "h": 27049.5,
-      "l": 26310.0,
-      "c": 26928.0
+      "o": 27014.5,
+      "h": 27058.0,
+      "l": 26932.5,
+      "c": 26992.0
      }
     ],
     "performance": {
-     "s1": -1.78,
-     "m1": -0.58,
-     "m3": -8.92,
-     "m6": -5.69,
-     "ytd": 6.08,
-     "a1": 8.14,
-     "a3": 88.3,
-     "a5": 108.57,
-     "a10": 510.85
+     "s1": -1.54,
+     "m1": -0.34,
+     "m3": -8.7,
+     "m6": -5.47,
+     "ytd": 6.33,
+     "a1": 8.39,
+     "a3": 88.75,
+     "a5": 109.06,
+     "a10": 512.31
     },
     "stagionalita": [
      {
@@ -22727,9 +22735,9 @@
      }
     ]
    },
-   "rs_1m": -0.0,
+   "rs_1m": 0.2,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -0.1,
+   "rs_ndx_1m": 0.1,
    "beta_ndx": 0.99,
    "avg_corr": 0.72,
    "max_corr": 0.84,
@@ -27316,12 +27324,12 @@
    "price_asof": "2026-12-09",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 0.2,
+   "change_pct": 0.24,
    "pe": null,
    "ath": 1.6,
    "ath_dist_pct": -32.0,
-   "sma200_dist_pct": -4.9,
-   "sma50_dist_pct": -1.9,
+   "sma200_dist_pct": -4.8,
+   "sma50_dist_pct": -1.8,
    "w52_high": 1.2,
    "w52_low": 1.08,
    "w52_dist_pct": -9.4,
@@ -27329,11 +27337,11 @@
    "day_low": 1.09,
    "support": 1.08,
    "resistance": 1.11,
-   "rsi": 37.6,
+   "rsi": 38.4,
    "volume": 0,
    "vol_ratio": null,
-   "atr_14": 0.00646,
-   "atr_pct": 0.59,
+   "atr_14": 0.00649,
+   "atr_pct": 0.6,
    "signal": "Trend debole",
    "signal_class": "bad",
    "sparks": {
@@ -28036,19 +28044,23 @@
      1.09,
      1.09,
      1.09,
+     1.09,
+     1.09,
+     1.09,
+     1.09,
      1.09
     ]
    },
    "earnings_date": null,
    "rating": null,
    "analisti": null,
-   "health": 31,
+   "health": 32,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.8,
-   "sortino_1y": -2.48,
-   "sharpe_6m": -3.38,
-   "sortino_6m": -4.08,
+   "sharpe_1y": -1.79,
+   "sortino_1y": -2.47,
+   "sharpe_6m": -3.36,
+   "sortino_6m": -4.06,
    "prepost": null,
    "prezzo_limite_aggiustato": 1.09,
    "risk_reward": "1:1.6",
@@ -28066,22 +28078,22 @@
     "w1": {
      "support": 1.08,
      "resistance": 1.09,
-     "change_pct": 0.45
+     "change_pct": 0.5
     },
     "m1": {
      "support": 1.08,
      "resistance": 1.13,
-     "change_pct": -2.93
+     "change_pct": -2.89
     },
     "m3": {
      "support": 1.08,
      "resistance": 1.17,
-     "change_pct": -6.31
+     "change_pct": -6.27
     },
     "y1": {
      "support": 1.08,
      "resistance": 1.2,
-     "change_pct": -7.1
+     "change_pct": -7.06
     }
    },
    "financials": [],
@@ -28112,69 +28124,69 @@
      "medie": {
       "sma10": {
        "liv": 1.09,
-       "dist_pct": 0.07
+       "dist_pct": 0.11
       },
       "ema10": {
        "liv": 1.09,
-       "dist_pct": 0.05
+       "dist_pct": 0.08
       },
       "sma20": {
        "liv": 1.09,
-       "dist_pct": -0.43
+       "dist_pct": -0.39
       },
       "ema20": {
        "liv": 1.09,
-       "dist_pct": -0.48
+       "dist_pct": -0.44
       },
       "sma30": {
        "liv": 1.1,
-       "dist_pct": -1.18
+       "dist_pct": -1.14
       },
       "ema30": {
        "liv": 1.1,
-       "dist_pct": -0.98
+       "dist_pct": -0.94
       },
       "sma50": {
        "liv": 1.11,
-       "dist_pct": -1.87
+       "dist_pct": -1.83
       },
       "ema50": {
        "liv": 1.11,
-       "dist_pct": -1.79
+       "dist_pct": -1.75
       },
       "sma100": {
        "liv": 1.13,
-       "dist_pct": -3.75
+       "dist_pct": -3.71
       },
       "ema100": {
        "liv": 1.12,
-       "dist_pct": -3.08
+       "dist_pct": -3.04
       },
       "sma200": {
        "liv": 1.14,
-       "dist_pct": -4.85
+       "dist_pct": -4.81
       },
       "ema200": {
        "liv": 1.14,
-       "dist_pct": -4.32
+       "dist_pct": -4.27
       }
      },
      "medie_battute": 2,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 37.6,
+      "rsi14": 38.4,
       "macd": {
        "linea": -0.01,
        "segnale": -0.01,
        "istogramma": 0.0
       },
-      "stoch_k": 47.4,
-      "stoch_d": 32.4,
-      "williams_r": -52.6,
-      "cci20": -21.2,
-      "adx14": 44.3,
-      "di_su": 9.5,
-      "di_giu": 25.3,
+      "stoch_k": 49.6,
+      "stoch_d": 33.2,
+      "williams_r": -50.4,
+      "cci20": -20.0,
+      "adx14": 44.2,
+      "di_su": 9.9,
+      "di_giu": 25.2,
       "momentum10": -0.01
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
@@ -28672,15 +28684,15 @@
      }
     ],
     "performance": {
-     "s1": 0.32,
-     "m1": -2.28,
-     "m3": -6.32,
-     "m6": -6.05,
-     "a1": -7.23,
-     "ytd": -7.3,
-     "a3": -1.47,
-     "a5": -3.81,
-     "a10": 3.55
+     "s1": 0.36,
+     "m1": -2.24,
+     "m3": -6.28,
+     "m6": -6.0,
+     "a1": -7.19,
+     "ytd": -7.25,
+     "a3": -1.43,
+     "a5": -3.77,
+     "a10": 3.59
     },
     "stagionalita": [
      {
@@ -28807,28 +28819,28 @@
    "currency": "PTS",
    "valuta_bilancio": "PTS",
    "price_src": "yahoo",
-   "price": 5.69,
+   "price": 5.68,
    "price_asof": "2026-12-09",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 3.42,
+   "change_pct": 3.3,
    "pe": null,
    "ath": 6.83,
-   "ath_dist_pct": -16.7,
-   "sma200_dist_pct": -8.3,
-   "sma50_dist_pct": -7.8,
+   "ath_dist_pct": -16.8,
+   "sma200_dist_pct": -8.4,
+   "sma50_dist_pct": -7.9,
    "w52_high": 6.83,
    "w52_low": 5.21,
-   "w52_dist_pct": -16.7,
-   "day_high": 5.7,
-   "day_low": 5.54,
+   "w52_dist_pct": -16.8,
+   "day_high": 5.69,
+   "day_low": 5.66,
    "support": 5.3,
    "resistance": 6.27,
-   "rsi": 45.4,
-   "volume": 42569,
-   "vol_ratio": 17.71,
-   "atr_14": 0.13628,
-   "atr_pct": 2.39,
+   "rsi": 45.1,
+   "volume": 494,
+   "vol_ratio": 0.21,
+   "atr_14": 0.13528,
+   "atr_pct": 2.38,
    "signal": "Trend debole",
    "signal_class": "bad",
    "sparks": {
@@ -28837,7 +28849,7 @@
      5.58,
      5.47,
      5.5,
-     5.69
+     5.68
     ],
     "m6": [
      6.26,
@@ -28965,7 +28977,7 @@
      5.58,
      5.47,
      5.5,
-     5.69
+     5.68
     ],
     "all": [
      0.88,
@@ -29237,7 +29249,7 @@
      6.59,
      6.56,
      6.46,
-     5.69
+     5.68
     ],
     "m1": [
      6.33,
@@ -29261,7 +29273,7 @@
      5.58,
      5.47,
      5.5,
-     5.69
+     5.68
     ],
     "m3": [
      6.74,
@@ -29329,7 +29341,7 @@
      5.58,
      5.47,
      5.5,
-     5.69
+     5.68
     ],
     "y1": [
      5.24,
@@ -29486,7 +29498,11 @@
      5.68,
      5.68,
      5.7,
-     5.69
+     5.69,
+     5.69,
+     5.67,
+     5.68,
+     5.68
     ]
    },
    "earnings_date": null,
@@ -29496,12 +29512,12 @@
    "eps": null,
    "beta": null,
    "sharpe_1y": 0.16,
-   "sortino_1y": 0.23,
-   "sharpe_6m": -0.87,
-   "sortino_6m": -1.12,
+   "sortino_1y": 0.22,
+   "sharpe_6m": -0.88,
+   "sortino_6m": -1.14,
    "prepost": null,
-   "prezzo_limite_aggiustato": 5.69,
-   "risk_reward": "1:2.1",
+   "prezzo_limite_aggiustato": 5.68,
+   "risk_reward": "1:2.2",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -29515,23 +29531,23 @@
    "tech_by_range": {
     "w1": {
      "support": 5.43,
-     "resistance": 5.7,
-     "change_pct": 1.29
+     "resistance": 5.69,
+     "change_pct": 1.17
     },
     "m1": {
      "support": 5.3,
      "resistance": 6.34,
-     "change_pct": -10.08
+     "change_pct": -10.18
     },
     "m3": {
      "support": 5.3,
      "resistance": 6.83,
-     "change_pct": -15.56
+     "change_pct": -15.66
     },
     "y1": {
      "support": 5.21,
      "resistance": 6.83,
-     "change_pct": 8.59
+     "change_pct": 8.46
     }
    },
    "financials": [],
@@ -29546,7 +29562,7 @@
     "last_fvg": {
      "dir": "rialzista",
      "lo": 5.49,
-     "hi": 5.54
+     "hi": 5.66
     },
     "liq_above": 5.73,
     "liq_below": 5.43,
@@ -29554,74 +29570,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 5.69,
+     "prezzo": 5.68,
      "medie": {
       "sma10": {
        "liv": 5.53,
-       "dist_pct": 2.97
+       "dist_pct": 2.87
       },
       "ema10": {
        "liv": 5.58,
-       "dist_pct": 1.9
+       "dist_pct": 1.81
       },
       "sma20": {
        "liv": 5.68,
-       "dist_pct": 0.25
+       "dist_pct": 0.14
       },
       "ema20": {
        "liv": 5.71,
-       "dist_pct": -0.34
+       "dist_pct": -0.44
       },
       "sma30": {
        "liv": 5.92,
-       "dist_pct": -3.85
+       "dist_pct": -3.95
       },
       "ema30": {
        "liv": 5.84,
-       "dist_pct": -2.58
+       "dist_pct": -2.68
       },
       "sma50": {
        "liv": 6.17,
-       "dist_pct": -7.82
+       "dist_pct": -7.92
       },
       "ema50": {
        "liv": 6.02,
-       "dist_pct": -5.48
+       "dist_pct": -5.58
       },
       "sma100": {
        "liv": 6.36,
-       "dist_pct": -10.53
+       "dist_pct": -10.64
       },
       "ema100": {
        "liv": 6.18,
-       "dist_pct": -7.87
+       "dist_pct": -7.97
       },
       "sma200": {
        "liv": 6.21,
-       "dist_pct": -8.3
+       "dist_pct": -8.4
       },
       "ema200": {
        "liv": 6.13,
-       "dist_pct": -7.15
+       "dist_pct": -7.25
       }
      },
      "medie_battute": 3,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 45.4,
+      "rsi14": 45.1,
       "macd": {
        "linea": -0.19,
        "segnale": -0.22,
        "istogramma": 0.03
       },
-      "stoch_k": 89.8,
-      "stoch_d": 53.4,
-      "williams_r": -10.2,
-      "cci20": -4.6,
-      "adx14": 27.0,
-      "di_su": 33.5,
-      "di_giu": 35.3,
-      "momentum10": 0.33
+      "stoch_k": 88.2,
+      "stoch_d": 52.8,
+      "williams_r": -11.8,
+      "cci20": 0.5,
+      "adx14": 27.1,
+      "di_su": 33.0,
+      "di_giu": 35.6,
+      "momentum10": 0.32
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -30111,22 +30127,22 @@
      },
      {
       "d": "2026-12-09",
-      "o": 5.58,
-      "h": 5.7,
-      "l": 5.54,
-      "c": 5.69
+      "o": 5.69,
+      "h": 5.69,
+      "l": 5.66,
+      "c": 5.68
      }
     ],
     "performance": {
-     "s1": 1.82,
-     "m1": -8.48,
-     "m3": -13.74,
-     "m6": -8.94,
-     "ytd": 0.9,
-     "a1": 18.43,
-     "a3": 56.72,
-     "a5": 38.98,
-     "a10": 97.14
+     "s1": 1.7,
+     "m1": -8.59,
+     "m3": -13.84,
+     "m6": -9.04,
+     "ytd": 0.78,
+     "a1": 18.29,
+     "a3": 56.54,
+     "a5": 38.82,
+     "a10": 96.92
     },
     "stagionalita": [
      {
@@ -30239,9 +30255,9 @@
      }
     ]
    },
-   "rs_1m": -6.2,
+   "rs_1m": -6.4,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -6.3,
+   "rs_ndx_1m": -6.5,
    "beta_ndx": 0.59,
    "avg_corr": 0.46,
    "max_corr": 0.56,
@@ -30253,28 +30269,28 @@
    "currency": "PTS",
    "valuta_bilancio": "PTS",
    "price_src": "yahoo",
-   "price": 82.35,
+   "price": 82.3,
    "price_asof": "2026-12-09",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 0.07,
+   "change_pct": 0.01,
    "pe": null,
    "ath": 147.27,
    "ath_dist_pct": -44.1,
-   "sma200_dist_pct": -7.9,
+   "sma200_dist_pct": -8.0,
    "sma50_dist_pct": -9.4,
    "w52_high": 119.48,
    "w52_low": 54.98,
    "w52_dist_pct": -31.1,
-   "day_high": 83.34,
-   "day_low": 81.56,
+   "day_high": 82.38,
+   "day_low": 82.23,
    "support": 79.07,
    "resistance": 89.64,
-   "rsi": 41.0,
-   "volume": 163462,
-   "vol_ratio": 0.63,
-   "atr_14": 3.47,
-   "atr_pct": 4.21,
+   "rsi": 40.8,
+   "volume": 532,
+   "vol_ratio": 0.0,
+   "atr_14": 3.35,
+   "atr_pct": 4.07,
    "signal": "Trend debole",
    "signal_class": "bad",
    "sparks": {
@@ -30283,7 +30299,7 @@
      83.15,
      81.59,
      82.29,
-     82.35
+     82.3
     ],
     "m6": [
      87.71,
@@ -30411,7 +30427,7 @@
      83.15,
      81.59,
      82.29,
-     82.35
+     82.3
     ],
     "all": [
      33.1,
@@ -30683,7 +30699,7 @@
      85.76,
      90.42,
      104.12,
-     82.35
+     82.3
     ],
     "m1": [
      86.85,
@@ -30707,7 +30723,7 @@
      83.15,
      81.59,
      82.29,
-     82.35
+     82.3
     ],
     "m3": [
      93.03,
@@ -30775,7 +30791,7 @@
      83.15,
      81.59,
      82.29,
-     82.35
+     82.3
     ],
     "y1": [
      58.25,
@@ -30841,7 +30857,7 @@
      82.05,
      82.08,
      82.07,
-     81.92,
+     81.91,
      81.93,
      81.95,
      82.4,
@@ -30892,7 +30908,7 @@
      83.2,
      83.14,
      83.1,
-     83.17,
+     83.18,
      82.98,
      82.76,
      82.38,
@@ -30903,7 +30919,7 @@
      82.41,
      82.29,
      82.16,
-     82.13,
+     82.12,
      82.35,
      82.38,
      82.11,
@@ -30916,7 +30932,7 @@
      82.17,
      82.37,
      82.39,
-     82.37,
+     82.38,
      82.04,
      82.16,
      82.05,
@@ -30924,7 +30940,7 @@
      82.07,
      81.95,
      81.72,
-     81.76,
+     81.75,
      81.94,
      82.05,
      82.2,
@@ -30932,7 +30948,11 @@
      82.35,
      82.29,
      82.42,
-     82.32
+     82.32,
+     82.26,
+     82.27,
+     82.33,
+     82.29
     ]
    },
    "earnings_date": null,
@@ -30943,10 +30963,10 @@
    "beta": null,
    "sharpe_1y": 0.54,
    "sortino_1y": 0.73,
-   "sharpe_6m": -0.44,
-   "sortino_6m": -0.6,
+   "sharpe_6m": -0.45,
+   "sortino_6m": -0.61,
    "prepost": null,
-   "prezzo_limite_aggiustato": 82.35,
+   "prezzo_limite_aggiustato": 82.3,
    "risk_reward": "1:1.1",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -30962,22 +30982,22 @@
     "w1": {
      "support": 80.8,
      "resistance": 87.54,
-     "change_pct": -2.38
+     "change_pct": -2.44
     },
     "m1": {
      "support": 79.07,
      "resistance": 91.42,
-     "change_pct": -5.18
+     "change_pct": -5.24
     },
     "m3": {
      "support": 79.07,
      "resistance": 110.48,
-     "change_pct": -11.48
+     "change_pct": -11.53
     },
     "y1": {
      "support": 54.98,
      "resistance": 119.48,
-     "change_pct": 41.37
+     "change_pct": 41.29
     }
    },
    "financials": [],
@@ -31004,74 +31024,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 82.35,
+     "prezzo": 82.3,
      "medie": {
       "sma10": {
        "liv": 83.63,
-       "dist_pct": -1.53
+       "dist_pct": -1.58
       },
       "ema10": {
-       "liv": 83.41,
-       "dist_pct": -1.27
+       "liv": 83.4,
+       "dist_pct": -1.32
       },
       "sma20": {
-       "liv": 84.23,
-       "dist_pct": -2.23
+       "liv": 84.22,
+       "dist_pct": -2.28
       },
       "ema20": {
-       "liv": 85.09,
-       "dist_pct": -3.22
+       "liv": 85.08,
+       "dist_pct": -3.27
       },
       "sma30": {
        "liv": 87.61,
-       "dist_pct": -6.01
+       "dist_pct": -6.06
       },
       "ema30": {
        "liv": 86.66,
-       "dist_pct": -4.97
+       "dist_pct": -5.03
       },
       "sma50": {
        "liv": 90.85,
-       "dist_pct": -9.36
+       "dist_pct": -9.41
       },
       "ema50": {
-       "liv": 88.34,
-       "dist_pct": -6.78
+       "liv": 88.33,
+       "dist_pct": -6.83
       },
       "sma100": {
        "liv": 89.61,
-       "dist_pct": -8.1
+       "dist_pct": -8.16
       },
       "ema100": {
        "liv": 88.61,
-       "dist_pct": -7.07
+       "dist_pct": -7.12
       },
       "sma200": {
        "liv": 89.41,
-       "dist_pct": -7.9
+       "dist_pct": -7.96
       },
       "ema200": {
        "liv": 85.19,
-       "dist_pct": -3.33
+       "dist_pct": -3.39
       }
      },
      "medie_battute": 0,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 41.0,
+      "rsi14": 40.8,
       "macd": {
-       "linea": -2.39,
+       "linea": -2.4,
        "segnale": -2.6,
        "istogramma": 0.21
       },
-      "stoch_k": 36.4,
-      "stoch_d": 33.3,
-      "williams_r": -63.6,
-      "cci20": -22.7,
-      "adx14": 23.0,
-      "di_su": 17.5,
-      "di_giu": 25.7,
-      "momentum10": 0.3
+      "stoch_k": 35.8,
+      "stoch_d": 33.1,
+      "williams_r": -64.2,
+      "cci20": -23.9,
+      "adx14": 23.3,
+      "di_su": 16.6,
+      "di_giu": 26.6,
+      "momentum10": 0.25
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -31561,22 +31581,22 @@
      },
      {
       "d": "2026-12-09",
-      "o": 82.27,
-      "h": 83.34,
-      "l": 81.56,
-      "c": 82.35
+      "o": 82.36,
+      "h": 82.38,
+      "l": 82.23,
+      "c": 82.3
      }
     ],
     "performance": {
-     "s1": -5.33,
-     "m1": -9.34,
-     "m3": -9.98,
-     "m6": -8.53,
-     "ytd": 43.67,
-     "a1": 32.03,
-     "a3": 20.94,
-     "a5": 33.9,
-     "a10": 38.1
+     "s1": -5.39,
+     "m1": -9.39,
+     "m3": -10.03,
+     "m6": -8.59,
+     "ytd": 43.58,
+     "a1": 31.95,
+     "a3": 20.87,
+     "a5": 33.82,
+     "a10": 38.02
     },
     "stagionalita": [
      {
@@ -31689,9 +31709,9 @@
      }
     ]
    },
-   "rs_1m": -1.3,
+   "rs_1m": -1.4,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -1.4,
+   "rs_ndx_1m": -1.5,
    "beta_ndx": -0.74,
    "avg_corr": -0.16,
    "max_corr": -0.07,
@@ -31708,7 +31728,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 6.85,
-   "pe": 5.0,
+   "pe": 5.2,
    "ath": 122.9,
    "ath_dist_pct": -80.6,
    "sma200_dist_pct": -25.2,
@@ -32309,7 +32329,7 @@
     "target_mediana": 45.0
    },
    "health": 21,
-   "eps": 4.74,
+   "eps": 4.59,
    "beta": 2.27,
    "sharpe_1y": -0.42,
    "sortino_1y": -0.57,
@@ -32317,10 +32337,10 @@
    "sortino_6m": -0.76,
    "prepost": {
     "label": "after",
-    "price": 24.22,
-    "change_pct": 1.47
+    "price": 24.36,
+    "change_pct": 2.05
    },
-   "prezzo_limite_aggiustato": 24.22,
+   "prezzo_limite_aggiustato": 24.36,
    "risk_reward": "1:1.6",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -32330,9 +32350,9 @@
     "float_shares": 559980687.0,
     "float_pct": 84.9,
     "avg_volume_30d": 40119534.0,
-    "pe_ttm": 5.0359,
+    "pe_ttm": 5.2004,
     "forward_pe": 3.437,
-    "eps_ttm": 4.74,
+    "eps_ttm": 4.59,
     "eps_forward": 6.9451,
     "revenue_fy": 53991112704.0,
     "net_income_fy": 3294405120.0,
@@ -34006,10 +34026,10 @@
    "sortino_6m": -3.2,
    "prepost": {
     "label": "after",
-    "price": 19.86,
-    "change_pct": 0.81
+    "price": 19.94,
+    "change_pct": 1.22
    },
-   "prezzo_limite_aggiustato": 19.86,
+   "prezzo_limite_aggiustato": 19.94,
    "risk_reward": "1:1.8",
    "risk_reward_base": "prezzo esteso",
    "sector": "Utilities",
@@ -34020,9 +34040,9 @@
     "float_pct": 88.5,
     "avg_volume_30d": 9929441.0,
     "pe_ttm": null,
-    "forward_pe": -16.9333,
+    "forward_pe": -17.3345,
     "eps_ttm": -0.96,
-    "eps_forward": -1.1634,
+    "eps_forward": -1.1365,
     "revenue_fy": 3071000.0,
     "net_income_fy": -164792992.0,
     "revenue_growth": null,
@@ -35811,11 +35831,11 @@
    "sortino_6m": 0.53,
    "prepost": {
     "label": "after",
-    "price": 257.98,
-    "change_pct": 0.17
+    "price": 258.15,
+    "change_pct": 0.23
    },
-   "prezzo_limite_aggiustato": 257.98,
-   "risk_reward": "1:1.0",
+   "prezzo_limite_aggiustato": 258.15,
+   "risk_reward": "1:0.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Consumer Cyclical",
    "stats": {
@@ -37497,7 +37517,7 @@
      98.35,
      84.39,
      94.22,
-     99.65,
+     99.64,
      83.74,
      89.74,
      116.26,
@@ -37740,11 +37760,11 @@
    "sortino_6m": -1.27,
    "prepost": {
     "label": "after",
-    "price": 545.5,
-    "change_pct": 1.41
+    "price": 543.07,
+    "change_pct": 0.96
    },
-   "prezzo_limite_aggiustato": 545.5,
-   "risk_reward": "1:0.7",
+   "prezzo_limite_aggiustato": 543.07,
+   "risk_reward": "1:0.8",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
    "stats": {
@@ -37754,9 +37774,9 @@
     "float_pct": 99.7,
     "avg_volume_30d": 4996630.0,
     "pe_ttm": 28.2077,
-    "forward_pe": 8.3622,
+    "forward_pe": 8.2324,
     "eps_ttm": 19.07,
-    "eps_forward": 64.3273,
+    "eps_forward": 65.3416,
     "revenue_fy": 13799000064.0,
     "net_income_fy": 4396000256.0,
     "revenue_growth": 0.61,
@@ -39616,11 +39636,11 @@
    "sortino_6m": -1.6,
    "prepost": {
     "label": "after",
-    "price": 284.3,
-    "change_pct": 0.62
+    "price": 285.73,
+    "change_pct": 1.13
    },
-   "prezzo_limite_aggiustato": 284.3,
-   "risk_reward": "1:1.0",
+   "prezzo_limite_aggiustato": 285.73,
+   "risk_reward": "1:0.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Communication Services",
    "stats": {
@@ -41878,10 +41898,10 @@
    "sortino_6m": -1.29,
    "prepost": {
     "label": "after",
-    "price": 319.07,
-    "change_pct": 1.25
+    "price": 320.5,
+    "change_pct": 1.71
    },
-   "prezzo_limite_aggiustato": 319.07,
+   "prezzo_limite_aggiustato": 320.5,
    "risk_reward": "1:0.5",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -43847,10 +43867,10 @@
    "sortino_6m": -1.0,
    "prepost": {
     "label": "after",
-    "price": 347.94,
-    "change_pct": 1.91
+    "price": 348.5,
+    "change_pct": 2.07
    },
-   "prezzo_limite_aggiustato": 347.94,
+   "prezzo_limite_aggiustato": 348.5,
    "risk_reward": "1:1.8",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -45526,10 +45546,10 @@
    "sortino_6m": -1.93,
    "prepost": {
     "label": "after",
-    "price": 107.56,
-    "change_pct": 1.46
+    "price": 107.63,
+    "change_pct": 1.52
    },
-   "prezzo_limite_aggiustato": 107.56,
+   "prezzo_limite_aggiustato": 107.63,
    "risk_reward": "1:1.0",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -47436,10 +47456,10 @@
    "sortino_6m": -1.74,
    "prepost": {
     "label": "after",
-    "price": 57.78,
-    "change_pct": 0.41
+    "price": 57.82,
+    "change_pct": 0.47
    },
-   "prezzo_limite_aggiustato": 57.78,
+   "prezzo_limite_aggiustato": 57.82,
    "risk_reward": "1:0.7",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -49109,11 +49129,11 @@
    "sortino_6m": -0.63,
    "prepost": {
     "label": "after",
-    "price": 139.0,
-    "change_pct": 0.74
+    "price": 139.05,
+    "change_pct": 0.78
    },
-   "prezzo_limite_aggiustato": 139.0,
-   "risk_reward": "1:0.6",
+   "prezzo_limite_aggiustato": 139.05,
+   "risk_reward": "1:0.5",
    "risk_reward_base": "prezzo esteso",
    "sector": "Industrials",
    "stats": {
@@ -49123,9 +49143,9 @@
     "float_pct": 52.7,
     "avg_volume_30d": 99093180.0,
     "pe_ttm": 574.9167,
-    "forward_pe": 47.3436,
+    "forward_pe": 50.3149,
     "eps_ttm": 0.24,
-    "eps_forward": 2.9144,
+    "eps_forward": 2.7423,
     "revenue_fy": 32042999808.0,
     "net_income_fy": -3431000064.0,
     "revenue_growth": 1.614,
@@ -50245,7 +50265,7 @@
    "w52_low": 297.38,
    "w52_dist_pct": -30.0,
    "day_high": 361.2,
-   "day_low": 348.17,
+   "day_low": 348.18,
    "support": 344.33,
    "resistance": 430.5,
    "rsi": 38.3,
@@ -50811,10 +50831,10 @@
    "sortino_6m": -0.5,
    "prepost": {
     "label": "after",
-    "price": 353.55,
-    "change_pct": 1.3
+    "price": 353.9,
+    "change_pct": 1.4
    },
-   "prezzo_limite_aggiustato": 353.55,
+   "prezzo_limite_aggiustato": 353.9,
    "risk_reward": "1:1.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Consumer Cyclical",
@@ -51089,7 +51109,7 @@
    },
    "tech_by_range": {
     "w1": {
-     "support": 348.17,
+     "support": 348.18,
      "resistance": 430.5,
      "change_pct": -17.83
     },
@@ -51692,7 +51712,7 @@
       "d": "2026-12-09",
       "o": 359.58,
       "h": 361.2,
-      "l": 348.17,
+      "l": 348.18,
       "c": 349.02
      }
     ],
@@ -52560,11 +52580,11 @@
    "sortino_6m": -0.09,
    "prepost": {
     "label": "after",
-    "price": 243.26,
-    "change_pct": 0.39
+    "price": 242.88,
+    "change_pct": 0.23
    },
-   "prezzo_limite_aggiustato": 243.26,
-   "risk_reward": "1:1.7",
+   "prezzo_limite_aggiustato": 242.88,
+   "risk_reward": "1:1.8",
    "risk_reward_base": "prezzo esteso",
    "sector": "Utilities",
    "stats": {
@@ -54433,10 +54453,10 @@
    "sortino_6m": -2.38,
    "prepost": {
     "label": "after",
-    "price": 59.93,
-    "change_pct": -0.02
+    "price": 59.95,
+    "change_pct": 0.02
    },
-   "prezzo_limite_aggiustato": 59.93,
+   "prezzo_limite_aggiustato": 59.95,
    "risk_reward": "1:1.2",
    "risk_reward_base": "prezzo esteso",
    "sector": "Communication Services",
@@ -56578,7 +56598,7 @@
      455.17,
      454.79,
      456.64,
-     457.03
+     457.1
     ]
    },
    "earnings_date": "2027-01-27",
@@ -56613,10 +56633,10 @@
    "sortino_6m": 1.23,
    "prepost": {
     "label": "after",
-    "price": 458.71,
-    "change_pct": 0.18
+    "price": 459.03,
+    "change_pct": 0.25
    },
-   "prezzo_limite_aggiustato": 458.71,
+   "prezzo_limite_aggiustato": 459.03,
    "risk_reward": "1:2.3",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -56627,9 +56647,9 @@
     "float_pct": 99.9,
     "avg_volume_30d": 24789652.0,
     "pe_ttm": 23.8982,
-    "forward_pe": 18.8994,
+    "forward_pe": 18.9181,
     "eps_ttm": 19.16,
-    "eps_forward": 24.2278,
+    "eps_forward": 24.2038,
     "revenue_fy": 346444988416.0,
     "net_income_fy": 142630993920.0,
     "revenue_growth": 0.188,
@@ -56738,7 +56758,7 @@
      },
      {
       "trim": "2026-06-30",
-      "azioni": 7427000000
+      "azioni": 7428434704
      },
      {
       "trim": "2026-03-31",
@@ -56761,7 +56781,7 @@
     },
     "var_trim": {
      "da": "2026-06-30",
-     "pct": 0.0
+     "pct": -0.02
     },
     "rotazione": {
      "pct": 0.34,
@@ -58801,10 +58821,10 @@
    "sortino_6m": 1.87,
    "prepost": {
     "label": "after",
-    "price": 350.6,
-    "change_pct": -0.47
+    "price": 350.15,
+    "change_pct": -0.6
    },
-   "prezzo_limite_aggiustato": 350.6,
+   "prezzo_limite_aggiustato": 350.15,
    "risk_reward": "1:0.7",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -60107,7 +60127,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -1.43,
-   "pe": 21.5,
+   "pe": 21.9,
    "ath": 793.02,
    "ath_dist_pct": -17.9,
    "sma200_dist_pct": 3.9,
@@ -60651,7 +60671,7 @@
     "target_mediana": 850.0
    },
    "health": 54,
-   "eps": 30.31,
+   "eps": 29.76,
    "beta": 1.26,
    "sharpe_1y": -0.07,
    "sortino_1y": -0.1,
@@ -60659,11 +60679,11 @@
    "sortino_6m": 0.75,
    "prepost": {
     "label": "after",
-    "price": 651.28,
-    "change_pct": 0.02
+    "price": 653.56,
+    "change_pct": 0.37
    },
-   "prezzo_limite_aggiustato": 651.28,
-   "risk_reward": "1:0.4",
+   "prezzo_limite_aggiustato": 653.56,
+   "risk_reward": "1:0.3",
    "risk_reward_base": "prezzo esteso",
    "sector": "Communication Services",
    "stats": {
@@ -60672,9 +60692,9 @@
     "float_shares": 2211225371.0,
     "float_pct": 99.9,
     "avg_volume_30d": 20461223.0,
-    "pe_ttm": 21.4837,
+    "pe_ttm": 21.8807,
     "forward_pe": 18.3129,
-    "eps_ttm": 30.31,
+    "eps_ttm": 29.76,
     "eps_forward": 35.558,
     "revenue_fy": 241605001216.0,
     "net_income_fy": 75249000448.0,
@@ -62361,7 +62381,7 @@
      247.18,
      258.21,
      275.82,
-     303.04,
+     303.03,
      295.92,
      264.25,
      230.35,
@@ -62616,10 +62636,10 @@
    "sortino_6m": 0.06,
    "prepost": {
     "label": "after",
-    "price": 174.6,
-    "change_pct": -0.1
+    "price": 174.85,
+    "change_pct": 0.05
    },
-   "prezzo_limite_aggiustato": 174.6,
+   "prezzo_limite_aggiustato": 174.85,
    "risk_reward": "1:2.5",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -62630,9 +62650,9 @@
     "float_pct": 96.8,
     "avg_volume_30d": 8899726.0,
     "pe_ttm": 15.3039,
-    "forward_pe": 10.901,
+    "forward_pe": 10.9001,
     "eps_ttm": 11.42,
-    "eps_forward": 16.0325,
+    "eps_forward": 16.0338,
     "revenue_fy": 45309001728.0,
     "net_income_fy": 9610000384.0,
     "revenue_growth": 0.134,
@@ -63859,14 +63879,14 @@
    "w52_low": 81.24,
    "w52_dist_pct": -52.0,
    "day_high": 85.8,
-   "day_low": 83.0,
-   "support": 83.0,
+   "day_low": 83.02,
+   "support": 83.02,
    "resistance": 103.65,
    "rsi": 28.5,
    "volume": 14845585,
    "vol_ratio": 0.74,
    "atr_14": 4.79,
-   "atr_pct": 5.71,
+   "atr_pct": 5.7,
    "signal": "Ipervenduto",
    "signal_class": "info",
    "sparks": {
@@ -64401,10 +64421,10 @@
    "sortino_6m": -0.9,
    "prepost": {
     "label": "after",
-    "price": 84.56,
-    "change_pct": 0.69
+    "price": 84.83,
+    "change_pct": 1.01
    },
-   "prezzo_limite_aggiustato": 84.56,
+   "prezzo_limite_aggiustato": 84.83,
    "risk_reward": "1:2.0",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -64674,17 +64694,17 @@
    },
    "tech_by_range": {
     "w1": {
-     "support": 83.0,
+     "support": 83.02,
      "resistance": 89.55,
      "change_pct": -4.3
     },
     "m1": {
-     "support": 83.0,
+     "support": 83.02,
      "resistance": 104.52,
      "change_pct": -18.28
     },
     "m3": {
-     "support": 83.0,
+     "support": 83.02,
      "resistance": 159.5,
      "change_pct": -37.43
     },
@@ -64778,9 +64798,9 @@
        "segnale": -9.16,
        "istogramma": 0.78
       },
-      "stoch_k": 8.5,
+      "stoch_k": 8.3,
       "stoch_d": 12.6,
-      "williams_r": -91.5,
+      "williams_r": -91.7,
       "cci20": -34.7,
       "adx14": 50.3,
       "di_su": 10.5,
@@ -65277,7 +65297,7 @@
       "d": "2026-12-09",
       "o": 85.48,
       "h": 85.8,
-      "l": 83.0,
+      "l": 83.02,
       "c": 83.98
      }
     ],
@@ -66151,7 +66171,7 @@
      316.37
     ],
     "d1": [
-     316.86,
+     316.89,
      316.1,
      316.69,
      315.3,
@@ -66224,10 +66244,10 @@
    "sortino_6m": -0.87,
    "prepost": {
     "label": "after",
-    "price": 330.01,
-    "change_pct": 4.31
+    "price": 329.83,
+    "change_pct": 4.25
    },
-   "prezzo_limite_aggiustato": 330.01,
+   "prezzo_limite_aggiustato": 329.83,
    "risk_reward": "1:1.1",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -68273,7 +68293,7 @@
    "rating": {
     "key": "strong_buy",
     "n": 16,
-    "target": 2084.04,
+    "target": 2084.95,
     "upside_pct": 59.2
    },
    "analisti": {
@@ -68288,9 +68308,9 @@
     "eps_min": 37.43,
     "eps_max": 63.8912,
     "eps_n": 27,
-    "target_min": 842.75,
-    "target_max": 2864.29,
-    "target_mediana": 2160.91
+    "target_min": 843.11,
+    "target_max": 2865.54,
+    "target_mediana": 2161.86
    },
    "health": 20,
    "eps": 40.52,
@@ -68301,11 +68321,11 @@
    "sortino_6m": -1.49,
    "prepost": {
     "label": "after",
-    "price": 1316.5,
-    "change_pct": 0.55
+    "price": 1320.0,
+    "change_pct": 0.82
    },
-   "prezzo_limite_aggiustato": 1316.5,
-   "risk_reward": "1:2.1",
+   "prezzo_limite_aggiustato": 1320.0,
+   "risk_reward": "1:2.0",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
    "stats": {
@@ -68327,7 +68347,7 @@
     "debt_to_equity": 8.897,
     "dividend_yield": 0.0071,
     "price_to_book": null,
-    "target_mean": 2084.0425,
+    "target_mean": 2084.951,
     "fcf": null,
     "gross_margin": 0.5434,
     "enterprise_value": null,
@@ -70401,10 +70421,10 @@
    "sortino_6m": -1.68,
    "prepost": {
     "label": "after",
-    "price": 35.19,
-    "change_pct": -0.16
+    "price": 35.2,
+    "change_pct": -0.14
    },
-   "prezzo_limite_aggiustato": 35.19,
+   "prezzo_limite_aggiustato": 35.2,
    "risk_reward": "1:1.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Consumer Cyclical",
@@ -71325,7 +71345,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.43,
+      "mediana": 1.42,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -72221,7 +72241,7 @@
      89.67,
      84.81,
      81.51,
-     76.13,
+     76.14,
      71.27,
      77.61,
      69.12,
@@ -72501,11 +72521,11 @@
    "sortino_6m": -2.93,
    "prepost": {
     "label": "after",
-    "price": 100.9,
-    "change_pct": 1.56
+    "price": 101.0,
+    "change_pct": 1.66
    },
-   "prezzo_limite_aggiustato": 100.9,
-   "risk_reward": "1:2.2",
+   "prezzo_limite_aggiustato": 101.0,
+   "risk_reward": "1:2.1",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
    "stats": {
@@ -74698,11 +74718,11 @@
    "sortino_6m": -0.06,
    "prepost": {
     "label": "after",
-    "price": 281.45,
-    "change_pct": -0.3
+    "price": 283.0,
+    "change_pct": 0.25
    },
-   "prezzo_limite_aggiustato": 281.45,
-   "risk_reward": "1:0.7",
+   "prezzo_limite_aggiustato": 283.0,
+   "risk_reward": "1:0.5",
    "risk_reward_base": "prezzo esteso",
    "sector": "Consumer Cyclical",
    "stats": {
@@ -76718,7 +76738,7 @@
    "rating": {
     "key": "buy",
     "n": 9,
-    "target": 113.67,
+    "target": 113.72,
     "upside_pct": 72.5
    },
    "analisti": {
@@ -76733,9 +76753,9 @@
     "eps_min": 1.48,
     "eps_max": 3.86,
     "eps_n": 18,
-    "target_min": 81.99,
-    "target_max": 168.57,
-    "target_mediana": 112.6
+    "target_min": 82.03,
+    "target_max": 168.65,
+    "target_mediana": 112.66
    },
    "health": 22,
    "eps": 0.66,
@@ -76746,10 +76766,10 @@
    "sortino_6m": -2.2,
    "prepost": {
     "label": "after",
-    "price": 66.42,
-    "change_pct": 0.77
+    "price": 66.27,
+    "change_pct": 0.55
    },
-   "prezzo_limite_aggiustato": 66.42,
+   "prezzo_limite_aggiustato": 66.27,
    "risk_reward": "1:1.5",
    "risk_reward_base": "prezzo esteso",
    "sector": "Energy",
@@ -76772,7 +76792,7 @@
     "debt_to_equity": 13.949,
     "dividend_yield": 0.0026,
     "price_to_book": null,
-    "target_mean": 113.6683,
+    "target_mean": 113.724,
     "fcf": null,
     "gross_margin": 0.3383,
     "enterprise_value": null,
@@ -76784,7 +76804,7 @@
     "cross_currency": true,
     "ps": null,
     "ev_s": null,
-    "altman_z": 4.88,
+    "altman_z": 4.86,
     "altman_missing": 0,
     "altman_model": "Z''",
     "altman_al": "2026-09-30",
@@ -76792,7 +76812,7 @@
     "altman_x": [
      0.1332,
      0.3669,
-     0.059,
+     0.0561,
      2.3011
     ]
    },
@@ -76804,27 +76824,27 @@
     "debito": 996952000.0,
     "patrimonio": 7233845000.0,
     "bilancio_al": "2026-09-30",
-    "ocf_ttm": 789369000.0,
-    "capex_ttm": -430639000.0,
+    "ocf_ttm": 814052000.0,
+    "capex_ttm": -416655000.0,
     "trimestri": 4,
     "cashflow_al": "2026-09-30",
-    "fcf_ttm": 358730000.0,
-    "mesi_capex": 24.0,
+    "fcf_ttm": 397397000.0,
+    "mesi_capex": 24.8,
     "emissione_netta_pct": 0.01,
     "debito_netto": 137132000.0,
     "valuta": "CAD"
    },
    "credito": {
-    "oneri_ttm": 102460000.0,
-    "ebit_ttm": 612203000.0,
+    "oneri_ttm": 103042000.0,
+    "ebit_ttm": 582567000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "copertura": 5.98,
-    "oneri_var_4trim_pct": -76.4,
+    "copertura": 5.65,
+    "oneri_var_4trim_pct": -0.9,
     "oneri_trim": [
+     12985000,
      54438000,
      22754000,
-     12403000,
      12865000
     ],
     "debito_lungo": 996952000.0,
@@ -76848,9 +76868,9 @@
     },
     "ocf_ultimo_trim": 3287000.0,
     "ocf_ultimo_al": "2026-09-30",
-    "utile_12m": 397753000.0,
-    "ricavi_12m": 3479131000.0,
-    "var_magazzino_12m": -106596000.0,
+    "utile_12m": 372393000.0,
+    "ricavi_12m": 3279914000.0,
+    "var_magazzino_12m": -123189000.0,
     "dividendi_12m": -104480000.0,
     "trimestri": {
      "utile_12m": 4,
@@ -76875,10 +76895,6 @@
       "azioni": 435532979
      },
      {
-      "trim": "2026-06-30",
-      "azioni": 435532978
-     },
-     {
       "trim": "2026-03-31",
       "azioni": 435532978
      },
@@ -76889,6 +76905,10 @@
      {
       "trim": "2025-09-30",
       "azioni": 435407158
+     },
+     {
+      "trim": "2025-06-30",
+      "azioni": 435387448
      }
     ],
     "al": "2026-09-30",
@@ -76896,10 +76916,6 @@
     "var_anno": {
      "da": "2025-09-30",
      "pct": 0.03
-    },
-    "var_trim": {
-     "da": "2026-06-30",
-     "pct": 0.0
     },
     "rotazione": {
      "pct": 0.84,
@@ -76910,52 +76926,7 @@
     },
     "quotata_dal": "1996-03-14"
    },
-   "rendimento": {
-    "al": "2026-09-30",
-    "dal": "2025-10-01",
-    "aliquota": 0.2197,
-    "aliquota_base": "effettiva",
-    "roic": 0.0487,
-    "nopat": 389665292.2511933,
-    "capitale_medio": 8003737500.0,
-    "capitale_base": "media",
-    "roe": 0.0568,
-    "utile": 397753000.0,
-    "patrimonio_medio": 7007183500.0,
-    "patrimonio_base": "media",
-    "quota_patrimonio": 0.879,
-    "esercizi": [
-     {
-      "al": "2025-12-31",
-      "roic": 0.0618,
-      "roe": 0.0889,
-      "capitale_base": "media",
-      "patrimonio_base": "media"
-     },
-     {
-      "al": "2024-12-31",
-      "roic": 0.0449,
-      "roe": 0.0276,
-      "capitale_base": "media",
-      "patrimonio_base": "media"
-     },
-     {
-      "al": "2023-12-31",
-      "roic": 0.0287,
-      "roe": 0.0605,
-      "capitale_base": "media",
-      "patrimonio_base": "media"
-     },
-     {
-      "al": "2022-12-31",
-      "roic": 0.0017,
-      "roe": 0.0153,
-      "capitale_base": "fine",
-      "patrimonio_base": "fine"
-     }
-    ],
-    "valuta": "CAD"
-   },
+   "rendimento": null,
    "fuori_mercato": {
     "settimane": [
      {
@@ -77895,14 +77866,6 @@
       "margine_op": 9.2
      },
      {
-      "trim": "2026-06-30",
-      "ricavi": 813772000,
-      "utile": 25219000,
-      "operativo": 74139000,
-      "margine": 3.1,
-      "margine_op": 9.1
-     },
-     {
       "trim": "2026-03-31",
       "ricavi": 845365000,
       "utile": 130751000,
@@ -77925,6 +77888,14 @@
       "operativo": 82511000,
       "margine": -0.0,
       "margine_op": 13.4
+     },
+     {
+      "trim": "2025-06-30",
+      "ricavi": 877016000,
+      "utile": 320888000,
+      "operativo": 156260000,
+      "margine": 36.6,
+      "margine_op": 17.8
      }
     ]
    },
@@ -78706,7 +78677,7 @@
     "target_mediana": 294.0
    },
    "health": 78,
-   "eps": -1.31,
+   "eps": -1.29,
    "beta": 0.82,
    "sharpe_1y": -0.16,
    "sortino_1y": -0.22,
@@ -78714,11 +78685,11 @@
    "sortino_6m": 0.89,
    "prepost": {
     "label": "after",
-    "price": 238.45,
-    "change_pct": -0.86
+    "price": 240.0,
+    "change_pct": -0.21
    },
-   "prezzo_limite_aggiustato": 238.45,
-   "risk_reward": "1:0.3",
+   "prezzo_limite_aggiustato": 240.0,
+   "risk_reward": "1:0.2",
    "risk_reward_base": "prezzo esteso",
    "sector": "Communication Services",
    "stats": {
@@ -78728,9 +78699,9 @@
     "float_pct": 99.6,
     "avg_volume_30d": 3546484.0,
     "pe_ttm": null,
-    "forward_pe": 22.96,
-    "eps_ttm": -1.31,
-    "eps_forward": 10.4752,
+    "forward_pe": 23.1083,
+    "eps_ttm": -1.29,
+    "eps_forward": 10.408,
     "revenue_fy": 6409699840.0,
     "net_income_fy": -240500000.0,
     "revenue_growth": -0.156,
@@ -78782,15 +78753,15 @@
     "valuta": "USD"
    },
    "credito": {
-    "oneri_ttm": 136900000.0,
+    "oneri_ttm": 189300000.0,
     "ebit_ttm": -60700000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "copertura": -0.44,
-    "oneri_var_4trim_pct": -22.4,
+    "copertura": -0.32,
+    "oneri_var_4trim_pct": -19.3,
     "oneri_trim": [
-     38900000,
      37400000,
+     91300000,
      30400000,
      30200000
     ],
@@ -82164,10 +82135,10 @@
    "sortino_6m": 2.0,
    "prepost": {
     "label": "after",
-    "price": 249.18,
-    "change_pct": 1.14
+    "price": 248.15,
+    "change_pct": 0.72
    },
-   "prezzo_limite_aggiustato": 249.18,
+   "prezzo_limite_aggiustato": 248.15,
    "risk_reward": "1:0.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -83830,10 +83801,10 @@
    "sortino_6m": 2.86,
    "prepost": {
     "label": "after",
-    "price": 458.0,
-    "change_pct": 0.47
+    "price": 457.04,
+    "change_pct": 0.26
    },
-   "prezzo_limite_aggiustato": 458.0,
+   "prezzo_limite_aggiustato": 457.04,
    "risk_reward": "1:0.5",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -85523,10 +85494,10 @@
    "sortino_6m": 2.17,
    "prepost": {
     "label": "after",
-    "price": 352.62,
-    "change_pct": 0.87
+    "price": 352.0,
+    "change_pct": 0.69
    },
-   "prezzo_limite_aggiustato": 352.62,
+   "prezzo_limite_aggiustato": 352.0,
    "risk_reward": "1:0.8",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -87116,9 +87087,9 @@
     "float_pct": 99.4,
     "avg_volume_30d": 4053650.0,
     "pe_ttm": 256.7083,
-    "forward_pe": 58.0697,
+    "forward_pe": 57.9644,
     "eps_ttm": 0.72,
-    "eps_forward": 3.1829,
+    "eps_forward": 3.1887,
     "revenue_fy": 4278163968.0,
     "net_income_fy": 262015008.0,
     "revenue_growth": 0.352,
@@ -91294,10 +91265,10 @@
    "sortino_6m": 1.31,
    "prepost": {
     "label": "after",
-    "price": 212.38,
-    "change_pct": 0.0
+    "price": 212.0,
+    "change_pct": -0.17
    },
-   "prezzo_limite_aggiustato": 212.38,
+   "prezzo_limite_aggiustato": 212.0,
    "risk_reward": "1:0.7",
    "risk_reward_base": "prezzo esteso",
    "sector": "Energy",
@@ -91308,9 +91279,9 @@
     "float_pct": 95.2,
     "avg_volume_30d": 8568331.0,
     "pe_ttm": 15.5925,
-    "forward_pe": 12.8732,
+    "forward_pe": 12.897,
     "eps_ttm": 13.62,
-    "eps_forward": 16.497,
+    "eps_forward": 16.4667,
     "revenue_fy": 226256994304.0,
     "net_income_fy": 26976000000.0,
     "revenue_growth": 0.348,
@@ -95086,7 +95057,7 @@
      123.58,
      115.79,
      115.57,
-     127.35,
+     127.36,
      140.21,
      140.59,
      129.75,
@@ -95357,11 +95328,11 @@
    "sortino_6m": 3.53,
    "prepost": {
     "label": "after",
-    "price": 290.29,
-    "change_pct": -0.43
+    "price": 291.28,
+    "change_pct": -0.09
    },
-   "prezzo_limite_aggiustato": 290.29,
-   "risk_reward": "1:1.0",
+   "prezzo_limite_aggiustato": 291.28,
+   "risk_reward": "1:0.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Healthcare",
    "stats": {
@@ -95371,9 +95342,9 @@
     "float_pct": 99.8,
     "avg_volume_30d": 5203788.0,
     "pe_ttm": 50.0928,
-    "forward_pe": 17.9766,
+    "forward_pe": 17.9701,
     "eps_ttm": 5.82,
-    "eps_forward": 16.2177,
+    "eps_forward": 16.2236,
     "revenue_fy": 66013999104.0,
     "net_income_fy": 10302999552.0,
     "revenue_growth": 0.103,
@@ -97556,9 +97527,9 @@
     "float_pct": 99.8,
     "avg_volume_30d": 10336879.0,
     "pe_ttm": 141.91,
-    "forward_pe": 15.8294,
+    "forward_pe": 15.8453,
     "eps_ttm": 1.0,
-    "eps_forward": 8.965,
+    "eps_forward": 8.9559,
     "revenue_fy": 67377999872.0,
     "net_income_fy": 2452999936.0,
     "revenue_growth": 0.047,
@@ -101701,11 +101672,11 @@
    "sortino_6m": 3.37,
    "prepost": {
     "label": "after",
-    "price": 483.0,
-    "change_pct": 0.22
+    "price": 480.38,
+    "change_pct": -0.32
    },
-   "prezzo_limite_aggiustato": 483.0,
-   "risk_reward": "1:0.2",
+   "prezzo_limite_aggiustato": 480.38,
+   "risk_reward": "1:0.3",
    "risk_reward_base": "prezzo esteso",
    "sector": "Healthcare",
    "stats": {
@@ -103619,10 +103590,10 @@
    "sortino_6m": 4.67,
    "prepost": {
     "label": "after",
-    "price": 439.7,
-    "change_pct": -0.0
+    "price": 439.07,
+    "change_pct": -0.15
    },
-   "prezzo_limite_aggiustato": 439.7,
+   "prezzo_limite_aggiustato": 439.07,
    "risk_reward": "1:0.1",
    "risk_reward_base": "prezzo esteso",
    "sector": "Financial Services",
@@ -103633,9 +103604,9 @@
     "float_pct": 98.6,
     "avg_volume_30d": 6594309.0,
     "pe_ttm": 35.6916,
-    "forward_pe": 25.654,
+    "forward_pe": 25.6657,
     "eps_ttm": 12.32,
-    "eps_forward": 17.1404,
+    "eps_forward": 17.1326,
     "revenue_fy": 45902999552.0,
     "net_income_fy": 23311998976.0,
     "revenue_growth": 0.132,
@@ -104853,7 +104824,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -0.11,
-   "pe": 35.4,
+   "pe": 35.5,
    "ath": 682.16,
    "ath_dist_pct": -0.8,
    "sma200_dist_pct": 22.7,
@@ -105469,7 +105440,7 @@
     "target_mediana": 735.0
    },
    "health": 77,
-   "eps": 19.11,
+   "eps": 19.04,
    "beta": 0.75,
    "sharpe_1y": 0.85,
    "sortino_1y": 1.26,
@@ -105490,10 +105461,10 @@
     "float_shares": 863562035.0,
     "float_pct": 99.9,
     "avg_volume_30d": 3024550.0,
-    "pe_ttm": 35.4108,
-    "forward_pe": 29.2173,
-    "eps_ttm": 19.11,
-    "eps_forward": 23.1609,
+    "pe_ttm": 35.541,
+    "forward_pe": 29.1814,
+    "eps_ttm": 19.04,
+    "eps_forward": 23.1895,
     "revenue_fy": 36288000000.0,
     "net_income_fy": 16958000128.0,
     "revenue_growth": 0.14,
@@ -108548,7 +108519,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 1.71,
-   "pe": 37.0,
+   "pe": 37.5,
    "ath": 721.22,
    "ath_dist_pct": -8.0,
    "sma200_dist_pct": 7.9,
@@ -109051,7 +109022,7 @@
      64.33,
      64.69,
      66.58,
-     72.6,
+     72.59,
      68.33,
      68.3,
      72.59,
@@ -109420,7 +109391,7 @@
     "target_mediana": 702.0
    },
    "health": 61,
-   "eps": 17.95,
+   "eps": 17.72,
    "beta": 0.9,
    "sharpe_1y": 0.98,
    "sortino_1y": 1.6,
@@ -109428,10 +109399,10 @@
    "sortino_6m": 1.52,
    "prepost": {
     "label": "after",
-    "price": 662.0,
-    "change_pct": -0.28
+    "price": 663.0,
+    "change_pct": -0.13
    },
-   "prezzo_limite_aggiustato": 662.0,
+   "prezzo_limite_aggiustato": 663.0,
    "risk_reward": "1:0.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Industrials",
@@ -109441,10 +109412,10 @@
     "float_shares": 269039232.0,
     "float_pct": 99.8,
     "avg_volume_30d": 1251626.0,
-    "pe_ttm": 36.985,
-    "forward_pe": 25.0871,
-    "eps_ttm": 17.95,
-    "eps_forward": 26.463,
+    "pe_ttm": 37.465,
+    "forward_pe": 25.2206,
+    "eps_ttm": 17.72,
+    "eps_forward": 26.323,
     "revenue_fy": 47703998464.0,
     "net_income_fy": 4860000256.0,
     "revenue_growth": -0.018,
@@ -110354,7 +110325,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -110757,7 +110728,7 @@
    "w52_low": 91.49,
    "w52_dist_pct": -0.5,
    "day_high": 133.86,
-   "day_low": 131.97,
+   "day_low": 131.94,
    "support": 116.13,
    "resistance": 133.86,
    "rsi": 75.0,
@@ -112019,10 +111990,10 @@
       "stoch_k": 95.8,
       "stoch_d": 97.0,
       "williams_r": -4.2,
-      "cci20": 85.7,
+      "cci20": 85.6,
       "adx14": 51.8,
       "di_su": 34.4,
-      "di_giu": 7.6,
+      "di_giu": 7.7,
       "momentum10": 10.66
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
@@ -112515,7 +112486,7 @@
       "d": "2026-12-09",
       "o": 133.75,
       "h": 133.86,
-      "l": 131.97,
+      "l": 131.94,
       "c": 133.17
      }
     ],
@@ -112947,7 +112918,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -1.25,
-   "pe": 41.1,
+   "pe": 40.5,
    "ath": 47.09,
    "ath_dist_pct": -39.8,
    "sma200_dist_pct": 7.4,
@@ -113819,7 +113790,7 @@
     "target_mediana": 30.0
    },
    "health": 44,
-   "eps": 0.69,
+   "eps": 0.7,
    "beta": 0.31,
    "sharpe_1y": 0.6,
    "sortino_1y": 0.9,
@@ -113827,10 +113798,10 @@
    "sortino_6m": 1.71,
    "prepost": {
     "label": "after",
-    "price": 28.44,
-    "change_pct": 0.25
+    "price": 28.45,
+    "change_pct": 0.28
    },
-   "prezzo_limite_aggiustato": 28.44,
+   "prezzo_limite_aggiustato": 28.45,
    "risk_reward": "1:1.1",
    "risk_reward_base": "prezzo esteso",
    "sector": "Healthcare",
@@ -113840,10 +113811,10 @@
     "float_shares": 5692557920.0,
     "float_pct": 99.9,
     "avg_volume_30d": 32744947.0,
-    "pe_ttm": 41.1159,
-    "forward_pe": 9.6097,
-    "eps_ttm": 0.69,
-    "eps_forward": 2.9522,
+    "pe_ttm": 40.5286,
+    "forward_pe": 9.6064,
+    "eps_ttm": 0.7,
+    "eps_forward": 2.9533,
     "revenue_fy": 63623999488.0,
     "net_income_fy": 4038000128.0,
     "revenue_growth": -0.004,
@@ -115521,7 +115492,7 @@
      198.48,
      203.34,
      209.18,
-     219.96,
+     219.97,
      216.5,
      207.38,
      196.24,
@@ -115849,10 +115820,10 @@
    "sortino_6m": -1.64,
    "prepost": {
     "label": "after",
-    "price": 819.01,
-    "change_pct": 0.34
+    "price": 820.0,
+    "change_pct": 0.46
    },
-   "prezzo_limite_aggiustato": 819.01,
+   "prezzo_limite_aggiustato": 820.0,
    "risk_reward": "1:2.0",
    "risk_reward_base": "prezzo esteso",
    "sector": "Financial Services",
@@ -115863,9 +115834,9 @@
     "float_pct": null,
     "avg_volume_30d": 2356676.0,
     "pe_ttm": 11.7356,
-    "forward_pe": 10.9781,
+    "forward_pe": 10.977,
     "eps_ttm": 69.55,
-    "eps_forward": 74.3492,
+    "eps_forward": 74.3565,
     "revenue_fy": 71036002304.0,
     "net_income_fy": 21241999360.0,
     "revenue_growth": 0.233,
@@ -115906,25 +115877,25 @@
     "debito": 480188000000.0,
     "patrimonio": 124929000000.0,
     "bilancio_al": "2026-09-30",
-    "ocf_ttm": -37858000000.0,
-    "capex_ttm": -2123000000.0,
+    "ocf_ttm": -41283000000.0,
+    "capex_ttm": -2179000000.0,
     "trimestri": 4,
     "cashflow_al": "2026-09-30",
-    "fcf_ttm": -39981000000.0,
-    "mesi_capex": 1142.5,
-    "mesi_operativi": 64.1,
+    "fcf_ttm": -43462000000.0,
+    "mesi_capex": 1113.2,
+    "mesi_operativi": 58.8,
     "debito_netto": 278057000000.0,
     "valuta": "USD"
    },
    "credito": {
-    "oneri_ttm": 70869000000.0,
+    "oneri_ttm": 69746000000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "oneri_var_4trim_pct": 14.1,
+    "oneri_var_4trim_pct": 12.1,
     "oneri_trim": [
+     16970000000,
      16671000000,
      17082000000,
-     18093000000,
      19023000000
     ],
     "debito_corrente": 114076000000.0,
@@ -115943,10 +115914,10 @@
     },
     "ocf_ultimo_trim": 4181000000.0,
     "ocf_ultimo_al": "2026-09-30",
-    "utile_12m": 22169000000.0,
-    "ricavi_12m": 69698000000.0,
-    "riacquisti_12m": -17875000000.0,
-    "dividendi_12m": -6307000000.0,
+    "utile_12m": 19639000000.0,
+    "ricavi_12m": 64544000000.0,
+    "riacquisti_12m": -15200000000.0,
+    "dividendi_12m": -6180000000.0,
     "trimestri": {
      "utile_12m": 4,
      "ricavi_12m": 4,
@@ -116987,14 +116958,6 @@
       "margine_op": null
      },
      {
-      "trim": "2026-06-30",
-      "ricavi": 20338000000,
-      "utile": 6628000000,
-      "operativo": null,
-      "margine": 32.6,
-      "margine_op": null
-     },
-     {
       "trim": "2026-03-31",
       "ricavi": 17227000000,
       "utile": 5630000000,
@@ -117016,6 +116979,14 @@
       "utile": 4098000000,
       "operativo": null,
       "margine": 27.0,
+      "margine_op": null
+     },
+     {
+      "trim": "2025-06-30",
+      "ricavi": 14583000000,
+      "utile": 3723000000,
+      "operativo": null,
+      "margine": 25.5,
       "margine_op": null
      }
     ]
@@ -118029,10 +118000,10 @@
    "sortino_6m": 0.04,
    "prepost": {
     "label": "after",
-    "price": 313.41,
-    "change_pct": 0.23
+    "price": 313.0,
+    "change_pct": 0.1
    },
-   "prezzo_limite_aggiustato": 313.41,
+   "prezzo_limite_aggiustato": 313.0,
    "risk_reward": "1:2.3",
    "risk_reward_base": "prezzo esteso",
    "sector": "Financial Services",
@@ -119570,7 +119541,7 @@
      92.55,
      88.23,
      93.48,
-     103.24,
+     103.23,
      98.0,
      96.6,
      92.52,
@@ -122144,10 +122115,10 @@
    "sortino_6m": 2.15,
    "prepost": {
     "label": "after",
-    "price": 1408.55,
-    "change_pct": 0.06
+    "price": 1407.01,
+    "change_pct": -0.05
    },
-   "prezzo_limite_aggiustato": 1408.55,
+   "prezzo_limite_aggiustato": 1407.01,
    "risk_reward": "1:0.9",
    "risk_reward_base": "prezzo esteso",
    "sector": "Healthcare",
@@ -123376,7 +123347,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 3.51,
-   "pe": 14.9,
+   "pe": 14.6,
    "ath": 595.06,
    "ath_dist_pct": -40.5,
    "sma200_dist_pct": -1.8,
@@ -123869,7 +123840,7 @@
     "target_mediana": 500.0
    },
    "health": 43,
-   "eps": 23.72,
+   "eps": 24.28,
    "beta": 1.51,
    "sharpe_1y": 1.09,
    "sortino_1y": 1.74,
@@ -123877,10 +123848,10 @@
    "sortino_6m": -0.19,
    "prepost": {
     "label": "after",
-    "price": 361.46,
-    "change_pct": 2.11
+    "price": 361.5,
+    "change_pct": 2.12
    },
-   "prezzo_limite_aggiustato": 361.46,
+   "prezzo_limite_aggiustato": 361.5,
    "risk_reward": "1:0.4",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -123890,10 +123861,10 @@
     "float_shares": 291782500.0,
     "float_pct": 92.5,
     "avg_volume_30d": 8499455.0,
-    "pe_ttm": 14.9245,
-    "forward_pe": 10.1781,
-    "eps_ttm": 23.72,
-    "eps_forward": 34.7815,
+    "pe_ttm": 14.5803,
+    "forward_pe": 10.1258,
+    "eps_ttm": 24.28,
+    "eps_forward": 34.9611,
     "revenue_fy": 179129008128.0,
     "net_income_fy": 15502999552.0,
     "revenue_growth": 1.034,
@@ -125705,10 +125676,10 @@
    "sortino_6m": -1.0,
    "prepost": {
     "label": "after",
-    "price": 598.0,
-    "change_pct": 2.64
+    "price": 598.4,
+    "change_pct": 2.71
    },
-   "prezzo_limite_aggiustato": 598.0,
+   "prezzo_limite_aggiustato": 598.4,
    "risk_reward": "1:0.7",
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -127420,11 +127391,11 @@
    "sortino_6m": -1.35,
    "prepost": {
     "label": "after",
-    "price": 188.0,
-    "change_pct": 1.61
+    "price": 189.9,
+    "change_pct": 2.63
    },
-   "prezzo_limite_aggiustato": 188.0,
-   "risk_reward": "1:0.9",
+   "prezzo_limite_aggiustato": 189.9,
+   "risk_reward": "1:0.8",
    "risk_reward_base": "prezzo esteso",
    "sector": "Industrials",
    "stats": {
@@ -129545,7 +129516,7 @@
      41.03,
      41.0,
      41.01,
-     41.21,
+     41.2,
      41.15,
      41.28,
      41.19,
@@ -129559,8 +129530,8 @@
    "rating": {
     "key": "hold",
     "n": 13,
-    "target": 44.84,
-    "upside_pct": 8.0
+    "target": 44.86,
+    "upside_pct": 8.1
    },
    "analisti": {
     "eps_ora": 23.166,
@@ -129574,9 +129545,9 @@
     "eps_min": 17.71,
     "eps_max": 27.26,
     "eps_n": 10,
-    "target_min": 39.09,
-    "target_max": 63.51,
-    "target_mediana": 43.27
+    "target_min": 39.1,
+    "target_max": 63.53,
+    "target_mediana": 43.29
    },
    "health": 59,
    "eps": 3.95,
@@ -129587,10 +129558,10 @@
    "sortino_6m": -0.27,
    "prepost": {
     "label": "after",
-    "price": 41.45,
-    "change_pct": -0.14
+    "price": 41.41,
+    "change_pct": -0.23
    },
-   "prezzo_limite_aggiustato": 41.45,
+   "prezzo_limite_aggiustato": 41.41,
    "risk_reward": "1:0.4",
    "risk_reward_base": "prezzo esteso",
    "sector": "Healthcare",
@@ -129613,7 +129584,7 @@
     "debt_to_equity": 61.744,
     "dividend_yield": 0.0434,
     "price_to_book": null,
-    "target_mean": 44.8412,
+    "target_mean": 44.8552,
     "fcf": null,
     "gross_margin": 0.8333,
     "enterprise_value": null,
@@ -130829,7 +130800,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -0.56,
-   "pe": 15.3,
+   "pe": 15.6,
    "ath": 96.59,
    "ath_dist_pct": -12.1,
    "sma200_dist_pct": -0.8,
@@ -131701,7 +131672,7 @@
     "target_mediana": 99.0
    },
    "health": 55,
-   "eps": 5.55,
+   "eps": 5.45,
    "beta": 0.59,
    "sharpe_1y": 0.18,
    "sortino_1y": 0.26,
@@ -131722,10 +131693,10 @@
     "float_shares": 2092712949.0,
     "float_pct": 99.8,
     "avg_volume_30d": 12224700.0,
-    "pe_ttm": 15.2991,
-    "forward_pe": 19.4319,
-    "eps_ttm": 5.55,
-    "eps_forward": 4.3696,
+    "pe_ttm": 15.5798,
+    "forward_pe": 19.4261,
+    "eps_ttm": 5.45,
+    "eps_forward": 4.3709,
     "revenue_fy": 28824999936.0,
     "net_income_fy": 11637000192.0,
     "revenue_growth": 0.016,
@@ -133504,10 +133475,10 @@
    "sortino_6m": 5.15,
    "prepost": {
     "label": "after",
-    "price": 251.23,
-    "change_pct": 0.35
+    "price": 250.1,
+    "change_pct": -0.1
    },
-   "prezzo_limite_aggiustato": 251.23,
+   "prezzo_limite_aggiustato": 250.1,
    "risk_reward": "1:0.6",
    "risk_reward_base": "prezzo esteso",
    "sector": "Healthcare",
@@ -134725,7 +134696,7 @@
   },
   {
    "ticker": "ANT",
-   "name": "Anthropic, PBC",
+   "name": "Anthropic, PBC Class A Common Stock",
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
@@ -134742,7 +134713,7 @@
    "w52_high": 128.27,
    "w52_low": 73.85,
    "w52_dist_pct": -7.6,
-   "day_high": 121.54,
+   "day_high": 121.55,
    "day_low": 114.36,
    "support": 73.85,
    "resistance": 128.27,
@@ -134893,10 +134864,10 @@
    "sortino_6m": null,
    "prepost": {
     "label": "after",
-    "price": 120.09,
-    "change_pct": 1.37
+    "price": 120.32,
+    "change_pct": 1.56
    },
-   "prezzo_limite_aggiustato": 120.09,
+   "prezzo_limite_aggiustato": 120.32,
    "risk_reward": null,
    "risk_reward_base": "prezzo esteso",
    "sector": "Technology",
@@ -135176,7 +135147,7 @@
      {
       "d": "2026-12-09",
       "o": 115.86,
-      "h": 121.54,
+      "h": 121.55,
       "l": 114.36,
       "c": 118.47
      }
@@ -135348,10 +135319,10 @@
   },
   "fedwatch": {
    "target_range": "3.75–4.00%",
-   "implied_rate": 4.065,
+   "implied_rate": 4.067,
    "delta_bp": 19,
    "next_cut_prob": null,
-   "next_hike_prob": 99,
+   "next_hike_prob": 100,
    "movimenti": {
     "date": "2026-12-09",
     "riunione": "2026-12-09",
@@ -135360,15 +135331,15 @@
     "giorni_vecchio": 9,
     "giorni_nuovo": 22,
     "giorni_mese": 31,
-    "mosse_25bp": 0.99,
-    "mosse_cumulate": 0.99,
-    "tasso_atteso_fine_mese": 4.137,
+    "mosse_25bp": 1.0,
+    "mosse_cumulate": 1.0,
+    "tasso_atteso_fine_mese": 4.14,
     "base_effr": 3.89,
     "contratto": "ZQZ26.CBT",
-    "tasso_contratto": 4.065,
+    "tasso_contratto": 4.067,
     "cut_prob": null,
-    "hike_prob": 99,
-    "hold_prob": 1
+    "hike_prob": 100,
+    "hold_prob": 0
    },
    "base_effr": 3.89,
    "effr": {
@@ -135380,8 +135351,8 @@
     {
      "mese": "2026-12",
      "simbolo": "ZQZ26.CBT",
-     "prezzo": 95.93499755859375,
-     "tasso": 4.065
+     "prezzo": 95.93250274658203,
+     "tasso": 4.0675
     },
     {
      "mese": "2027-02",
@@ -135404,14 +135375,14 @@
     {
      "mese": "2027-05",
      "simbolo": "ZQK27.CBT",
-     "prezzo": 95.40499877929688,
-     "tasso": 4.595
+     "prezzo": 95.4000015258789,
+     "tasso": 4.6
     },
     {
      "mese": "2027-04",
      "simbolo": "ZQJ27.CBT",
-     "prezzo": 95.48999786376953,
-     "tasso": 4.51
+     "prezzo": 95.4800033569336,
+     "tasso": 4.52
     }
    ],
    "next_fomc": "2026-12-09",
@@ -135424,30 +135395,30 @@
      "giorni_vecchio": 9,
      "giorni_nuovo": 22,
      "giorni_mese": 31,
-     "mosse_25bp": 0.99,
-     "mosse_cumulate": 0.99,
-     "tasso_atteso_fine_mese": 4.137,
+     "mosse_25bp": 1.0,
+     "mosse_cumulate": 1.0,
+     "tasso_atteso_fine_mese": 4.14,
      "base_effr": 3.89,
      "contratto": "ZQZ26.CBT",
-     "tasso_contratto": 4.065,
+     "tasso_contratto": 4.067,
      "cut_prob": null,
-     "hike_prob": 99,
-     "hold_prob": 1
+     "hike_prob": 100,
+     "hold_prob": 0
     },
     {
      "date": "2027-01-27",
      "riunione": "2027-01-27",
      "prezzata_dal_contratto": true,
      "metodo": "mese_dopo",
-     "mosse_25bp": 0.77,
+     "mosse_25bp": 0.76,
      "mosse_cumulate": 1.76,
      "tasso_atteso_fine_mese": 4.33,
-     "base_effr": 4.137,
+     "base_effr": 4.14,
      "contratto": "ZQG27.CBT",
      "tasso_contratto": 4.33,
      "cut_prob": null,
-     "hike_prob": 77,
-     "hold_prob": 23
+     "hike_prob": 76,
+     "hold_prob": 24
     },
     {
      "date": "2027-03-17",
@@ -135472,15 +135443,15 @@
      "riunione": "2027-04-28",
      "prezzata_dal_contratto": true,
      "metodo": "mese_dopo",
-     "mosse_25bp": 0.31,
-     "mosse_cumulate": 2.82,
-     "tasso_atteso_fine_mese": 4.595,
+     "mosse_25bp": 0.33,
+     "mosse_cumulate": 2.84,
+     "tasso_atteso_fine_mese": 4.6,
      "base_effr": 4.518,
      "contratto": "ZQK27.CBT",
-     "tasso_contratto": 4.595,
+     "tasso_contratto": 4.6,
      "cut_prob": null,
-     "hike_prob": 31,
-     "hold_prob": 69
+     "hike_prob": 33,
+     "hold_prob": 67
     }
    ]
   },
@@ -142404,15 +142375,15 @@
    {
     "key": "EURUSD=X",
     "label": "EUR/USD",
-    "value": "1.0893",
-    "change_pct": 0.2,
+    "value": "1.0898",
+    "change_pct": 0.24,
     "suffix": "%"
    },
    {
     "key": "EURJPY=X",
     "label": "EUR/JPY",
-    "value": "175.42",
-    "change_pct": 0.64,
+    "value": "175.50",
+    "change_pct": 0.69,
     "suffix": "%"
    }
   ],
@@ -142938,10 +142909,10 @@
     "symbol": "HG=F",
     "label": "Rame",
     "unita": "$/lb",
-    "value": 5.69,
-    "change_pct": 3.42,
-    "var_1y": 8.6,
-    "pos_range_1y": 28.8,
+    "value": 5.686,
+    "change_pct": 3.33,
+    "var_1y": 8.5,
+    "pos_range_1y": 28.5,
     "min_1y": 5.24,
     "max_1y": 6.804,
     "history": [
@@ -143451,7 +143422,7 @@
      },
      {
       "d": "2026-12-09",
-      "v": 5.69
+      "v": 5.686
      }
     ]
    },
@@ -143459,8 +143430,8 @@
     "symbol": "CL=F",
     "label": "Petrolio WTI",
     "unita": "$",
-    "value": 82.35,
-    "change_pct": 0.07,
+    "value": 82.34,
+    "change_pct": 0.06,
     "var_1y": 41.4,
     "pos_range_1y": 46.9,
     "min_1y": 55.27,
@@ -143972,7 +143943,7 @@
      },
      {
       "d": "2026-12-09",
-      "v": 82.35
+      "v": 82.34
      }
     ]
    },
@@ -143980,10 +143951,10 @@
     "symbol": "GC=F",
     "label": "Oro",
     "unita": "$/oz",
-    "value": 3859,
-    "change_pct": 1.62,
-    "var_1y": -8.9,
-    "pos_range_1y": 19.0,
+    "value": 3862,
+    "change_pct": 1.72,
+    "var_1y": -8.8,
+    "pos_range_1y": 19.2,
     "min_1y": 3515,
     "max_1y": 5318,
     "history": [
@@ -144493,13 +144464,41 @@
      },
      {
       "d": "2026-12-09",
-      "v": 3858.8
+      "v": 3862.3
      }
     ]
    }
   },
   "news": {
    "voci": [
+    {
+     "titolo": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
+     "riassunto": "US equity-index futures and bonds rose as Federal Reserve Chair Kevin Warsh’s comments following an expected interest-rate increase fueled optimism that inflation may be brought under control without substantial further tightening.",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-09T23:05:36Z",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-09/stock-market-today-dow-s-p-live-updates"
+    },
+    {
+     "titolo": "China’s Biggest Credit Selloff in Years Sparks Contagion Fears",
+     "riassunto": "China’s worst bout of credit stress in years has investors bracing for more spillover effects as doubts grow about the ability and willingness of local governments to rescue ailing state-backed firms.",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-09T23:00:00Z",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-09/china-s-biggest-credit-selloff-in-years-sparks-contagion-fears"
+    },
+    {
+     "titolo": "Peterson: Kevin Warsh isn't riding to Wall Street's rescue — or doing Trump any favors",
+     "riassunto": "The Federal Reserve chairman defended another interest rate increase despite stock market wobbles and President Donald Trump's demands for lower rates.",
+     "fonte": "CNBC Economia",
+     "quando": "2026-12-09T22:59:12Z",
+     "url": "https://www.cnbc.com/2026/12/09/kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors.html"
+    },
+    {
+     "titolo": "Fed Raises Interest Rates and Signals More To Come",
+     "riassunto": "US Treasuries rallied after the Federal Reserve raised its benchmark interest rate and signaled more increases to come, boosting traders’ confidence in the central bank’s determination to bring down inflation. Jon Ferro, Lisa Abramowicz and Tom Keene host a special edition of “Bloomberg Surveillance: The Fed Decides.” ",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-09T22:53:35Z",
+     "url": "https://www.bloomberg.com/news/videos/2026-12-09/bloomberg-surveillance-the-fed-decides-12-9-2026-video"
+    },
     {
      "titolo": "Fed Raises Interest Rates, Signals More Hikes on the Way",
      "riassunto": "Federal Reserve officials voted unanimously to raise interest rates by a quarter percentage point and signaled more hikes are likely next year to combat persistent inflation, ignoring calls from President Donald Trump to lower borrowing costs. The Federal Open Market Committee voted to raise the benchmark federal funds",
@@ -144541,27 +144540,6 @@
      "fonte": "Bloomberg",
      "quando": "2026-12-09T21:30:53Z",
      "url": "https://www.bloomberg.com/news/videos/2026-12-09/this-fed-is-serious-about-inflation-jpm-s-michele-says-video"
-    },
-    {
-     "titolo": "World-Beating Aussie Bonds to Extend Rally in 2027, Funds Say",
-     "riassunto": "Australia’s government bonds are poised to extend their rally into 2027 as a slowing economy raises expectations the Reserve Bank will pivot to interest-rate cuts, according to money managers.",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-09T21:04:35Z",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-09/world-beating-aussie-bonds-to-extend-rally-in-2027-funds-say"
-    },
-    {
-     "titolo": "Apollo's Slok Calls Fed Rate Hike a Mistake",
-     "riassunto": "Torsten Slok, Apollo chief economist, says the Federal Reserve interest rate hike is a mistake, warning that the the Fed may be fine-tuning policy in the wrong direction. He speaks on \"The Fed Decides.\" (Source: Bloomberg)",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-09T21:04:15Z",
-     "url": "https://www.bloomberg.com/news/videos/2026-12-09/apollo-s-slok-calls-fed-rate-hike-a-mistake-video"
-    },
-    {
-     "titolo": "Fed's Warsh Reassured Bond Investors, BlackRock's Rosenberg Says",
-     "riassunto": "Jeffrey Rosenberg, systematic alternatives ETF portfolio manager at BlackRock, says Federal Reserve Chairman Kevin Warsh implied further tightening but not aggressively so during his news conference. Rosenberg says this reassured bond investors and helped the long end of the yield curve rally, but it did not materially",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-09T20:47:10Z",
-     "url": "https://www.bloomberg.com/news/videos/2026-12-09/warsh-reassured-bond-investors-blackrock-s-rosenberg-video"
     },
     {
      "titolo": "Dollar Whipsawed as Fed Hikes, Signals More Tightening Is Ahead",
@@ -144618,13 +144596,6 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-09T02:19:47Z",
      "url": "https://www.cnbc.com/2026/12/09/us-china-tech-industrial-policy.html"
-    },
-    {
-     "titolo": "Gold Rises as Warsh’s Tone Offsets Signal of More Fed Hikes",
-     "riassunto": "Gold advanced in volatile trading as investors weighed the Federal Reserve’s signal of further interest-rate hikes next year against Chair Kevin Warsh’s less-hawkish-than-expected comments.",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-08T23:26:45Z",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-08/gold-trades-in-narrow-range-ahead-of-fed-interest-rate-decision"
     }
    ],
    "fonti": [
@@ -147370,31 +147341,31 @@
     "NVDA": {
      "cik": 1045810,
      "deposito": {
-      "forma": "10-Q",
-      "data": "2026-12-09",
       "accn": "0001045810-26-000101",
+      "data": "2026-12-09",
+      "forma": "10-Q",
       "periodo": "2026-10-25"
      },
-     "letto_il": "2026-12-09",
-     "versione": 502,
+     "derivati_tassi": {
+      "n": 0,
+      "voci": []
+     },
      "equo": {
       "al": "2026-10-25",
+      "depositato": "2026-12-09",
+      "forma": "10-Q",
+      "rapporto_pct": 90.8,
       "voci": [
        "LongTermDebtFairValue",
        "LongTermDebt"
-      ],
-      "forma": "10-Q",
-      "depositato": "2026-12-09",
-      "rapporto_pct": 90.8
+      ]
      },
+     "letto_il": "2026-12-09",
      "stantii": {
-      "tasso": "2018-02-28",
-      "carta_commerciale": "2025-02-26"
+      "carta_commerciale": "2025-02-26",
+      "tasso": "2018-02-28"
      },
-     "derivati_tassi": {
-      "voci": [],
-      "n": 0
-     }
+     "versione": 502
     },
     "OKLO": {
      "cik": 1849056,
@@ -147801,9 +147772,7 @@
      "versione": 502
     }
    },
-   "letti_ora": [
-    "NVDA"
-   ],
+   "letti_ora": [],
    "in_attesa": [],
    "errori": {},
    "budget": 10,
@@ -152586,7 +152555,7 @@
    "us10": 4.94,
    "jp10": 2.72,
    "spread": 2.22,
-   "usdjpy": 161.08,
+   "usdjpy": 161.07,
    "usdjpy_chg_1m": 1.76,
    "boj_rate": null,
    "boj_rate_date": "2023-12-01",
@@ -152770,7 +152739,7 @@
       "qqq": 72.7
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 69700000,
     "asof": "2026-12-09",
     "price": 225.33,
     "d1": 0.39,
@@ -152936,7 +152905,7 @@
       "qqq": 72.7
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 197415008,
     "asof": "2026-12-09",
     "price": 183.81,
     "d1": -0.7,
@@ -153517,7 +153486,7 @@
       "qqq": 72.7
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 120253000,
     "asof": "2026-12-09",
     "price": 116.71,
     "d1": -0.41,
@@ -154015,7 +153984,7 @@
       "qqq": 72.7
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 2800000,
     "asof": "2026-12-09",
     "price": 81.22,
     "d1": 0.2,
@@ -154155,7 +154124,7 @@
       "qqq": 72.7
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 272056000,
     "asof": "2026-12-09",
     "price": 160.87,
     "d1": 0.83,
@@ -154321,7 +154290,7 @@
       "qqq": 72.7
      }
     },
-    "azioni_in_circolazione": null,
+    "azioni_in_circolazione": 11670900,
     "asof": "2026-12-09",
     "price": 435.76,
     "d1": 3.04,
@@ -157506,14 +157475,14 @@
    "nasdaq": {
     "symbol": "NQ=F",
     "label": "Futures Nasdaq 100",
-    "price": 27055.25,
-    "change_pct": 2.35
+    "price": 27006.5,
+    "change_pct": 2.17
    },
    "sp500": {
     "symbol": "ES=F",
     "label": "Futures S&P 500",
-    "price": 7292.25,
-    "change_pct": 1.07
+    "price": 7297.25,
+    "change_pct": 1.14
    }
   },
   "froth": {
@@ -157864,9 +157833,7 @@
    },
    "unione": {
     "nuove": [],
-    "completate": {
-     "2026-12-09": 361
-    },
+    "completate": {},
     "difformi": 0,
     "fuori_ordine": []
    },
@@ -158027,10 +157994,17 @@
    "per_titolo": {
     "AMD": [
      {
+      "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:24:58Z",
+      "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+     },
+     {
       "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T22:34:35Z",
+      "quando": "2026-12-09T23:06:36Z",
       "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
      },
      {
@@ -158060,13 +158034,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-09T13:38:00Z",
       "url": "https://www.nasdaq.com/articles/asml-vs-intc-which-semiconductor-stock-holds-more-promise"
-     },
-     {
-      "titolo": "Chip Stocks Plunged in November. Is It Time to Buy Semiconductor Stocks for 2027?",
-      "riassunto": "Key PointsSemiconductor stocks look cheap, but those valuations only hold up if the companies deliver on 2027 earnings expectations.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T06:27:16Z",
-      "url": "https://www.nasdaq.com/articles/chip-stocks-plunged-november-it-time-buy-semiconductor-stocks-2027"
      }
     ],
     "ANT": [
@@ -158159,10 +158126,17 @@
     ],
     "CRWV": [
      {
+      "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:24:58Z",
+      "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+     },
+     {
       "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T22:34:35Z",
+      "quando": "2026-12-09T23:06:36Z",
       "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
      },
      {
@@ -158192,21 +158166,21 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-08T18:20:00Z",
       "url": "https://www.nasdaq.com/articles/3-heavily-hyped-stocks-more-lose-if-ai-demand-slows"
-     },
-     {
-      "titolo": "Jensen Huang Has Nearly 90% of Nvidia's $48 Billion Stock Portfolio Invested in Just 3 Artificial Intelligence (AI) Stocks",
-      "riassunto": "Key PointsNvidia tends to purchase stakes in companies that are also its customers, suppliers, or partners.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-08T15:55:02Z",
-      "url": "https://www.nasdaq.com/articles/jensen-huang-has-nearly-90-nvidias-48-billion-stock-portfolio-invested-just-3-artificial"
      }
     ],
     "MRVL": [
      {
+      "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:24:58Z",
+      "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+     },
+     {
       "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T22:34:35Z",
+      "quando": "2026-12-09T23:06:36Z",
       "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
      },
      {
@@ -158236,21 +158210,21 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-08T14:27:02Z",
       "url": "https://www.nasdaq.com/articles/ai-chip-stock-just-laid-out-path-8x-eps-growth-it-buy"
-     },
-     {
-      "titolo": "AVGO Set to Report Q4 Earnings: Buy, Sell or Hold Broadcom Stock?",
-      "riassunto": "Broadcom's Q4 earnings are likely to reflect robust AI accelerator and networking demand, but margin pressure and stretched valuation warrant caution.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-08T14:21:00Z",
-      "url": "https://www.nasdaq.com/articles/avgo-set-report-q4-earnings-buy-sell-or-hold-broadcom-stock"
      }
     ],
     "MSTR": [
      {
+      "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:24:58Z",
+      "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+     },
+     {
       "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T23:00:43Z",
+      "quando": "2026-12-09T23:06:36Z",
       "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
      },
      {
@@ -158280,21 +158254,21 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-08T14:55:00Z",
       "url": "https://www.nasdaq.com/articles/cracking-code-cryptography-faces-quantum-stress-test"
-     },
-     {
-      "titolo": "Jensen Huang's Return to Nvidia Sparked the Crypto Market. Here's Why Bitcoin Is Crashing.",
-      "riassunto": "Key PointsCrypto markets got a short-lived boost.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-08T13:10:01Z",
-      "url": "https://www.nasdaq.com/articles/jensen-huangs-return-nvidia-sparked-crypto-market-heres-why-bitcoin-crashing"
      }
     ],
     "MU": [
      {
+      "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:24:58Z",
+      "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+     },
+     {
       "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T22:34:35Z",
+      "quando": "2026-12-09T23:06:36Z",
       "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
      },
      {
@@ -158324,29 +158298,43 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-09T18:38:31Z",
       "url": "https://www.nasdaq.com/articles/why-did-sandisk-stock-pop-today"
-     },
-     {
-      "titolo": "Micron's Expanded Buyback Can Start on Dec. 9. Here's What I Think of the Stock Now.",
-      "riassunto": "Key PointsMicron's $35.16 billion buyback authorization applies starting Dec. 9, two years after it signed its CHIPS Act funding agreements.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T18:05:01Z",
-      "url": "https://www.nasdaq.com/articles/microns-expanded-buyback-can-start-dec-9-heres-what-i-think-stock-now"
      }
     ],
     "NVDA": [
      {
-      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
-      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
+      "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T23:00:43Z",
-      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
+      "quando": "2026-12-09T23:47:58Z",
+      "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
      },
      {
       "titolo": "Stocks Higher as FOMC Decision Awaited",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is up +0.25%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.35%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.40%. December E-mini S&P futures (ESZ26 ) are up +0.32%, and December E-mini Nasdaq futures (NQZ26...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T23:00:43Z",
+      "quando": "2026-12-09T23:42:32Z",
       "url": "https://www.nasdaq.com/articles/stocks-higher-fomc-decision-awaited"
+     },
+     {
+      "titolo": "Meet My Top 5 AI Stocks for 2027",
+      "riassunto": "Key PointsNvidia and Broadcom are undervalued for their growth levels.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:28:02Z",
+      "url": "https://www.nasdaq.com/articles/meet-my-top-5-ai-stocks-2027"
+     },
+     {
+      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:06:36Z",
+      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
+     },
+     {
+      "titolo": "Michael Burry's Model Says Nvidia Stock Is Worth $52. Did Nvidia's Delayed Quarterly Report Just Make His Case Stronger?",
+      "riassunto": "Key PointsNvidia's 10-Q discloses that the SEC, the Justice Department, the Commerce Department, and multiple states are investigating matters tied to CEO Jensen Huang and Megaspeed.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:00:52Z",
+      "url": "https://www.nasdaq.com/articles/michael-burrys-model-says-nvidia-stock-worth-52-did-nvidias-delayed-quarterly-report-just"
      },
      {
       "titolo": "Prediction: Nvidia Stock Could Be Worth as Much as $475 in 2030. Here's What Has to Happen.",
@@ -158354,27 +158342,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-09T22:43:01Z",
       "url": "https://www.nasdaq.com/articles/prediction-nvidia-stock-could-be-worth-much-475-2030-heres-what-has-happen"
-     },
-     {
-      "titolo": "AMD, Broadcom, or Nvidia: Which AI Chip Stock Is the Best Buy for 2027?",
-      "riassunto": "Key PointsAMD looks poised to achieve the most growth among these AI accelerator designers, but a lot of its anticipated growth is already priced into the stock.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T20:50:01Z",
-      "url": "https://www.nasdaq.com/articles/amd-broadcom-or-nvidia-which-ai-chip-stock-best-buy-2027"
-     },
-     {
-      "titolo": "Prediction: This Will Be Nvidia's Stock Price by the End of 2027",
-      "riassunto": "Key PointsNvidia's growth isn't slowing down anytime soon.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T20:50:01Z",
-      "url": "https://www.nasdaq.com/articles/prediction-will-be-nvidias-stock-price-end-2027-1"
-     },
-     {
-      "titolo": "CNBC’s Jim Cramer Just Issued a Blistering Rebuke of Nvidia CEO Jensen Huang",
-      "riassunto": "Key PointsCramer, who has long been a Nvidia bull, said he thinks Huang should have been much more apologetic.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T19:33:17Z",
-      "url": "https://www.nasdaq.com/articles/cnbcs-jim-cramer-just-issued-blistering-rebuke-nvidia-ceo-jensen-huang"
      }
     ],
     "ORCL": [
@@ -158382,8 +158349,15 @@
       "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-09T22:34:35Z",
+      "quando": "2026-12-09T23:06:36Z",
       "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
+     },
+     {
+      "titolo": "Adobe Systems (ADBE) Q4 Earnings and Revenues Top Estimates",
+      "riassunto": "Adobe (ADBE) delivered earnings and revenue surprises of +0.95% and +0.42%, respectively, for the quarter ended November 2026. Do the numbers hold clues to what lies ahead for the stock?",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T21:20:02Z",
+      "url": "https://www.nasdaq.com/articles/adobe-systems-adbe-q4-earnings-and-revenues-top-estimates"
      },
      {
       "titolo": "Not Database Software. Not Cloud Computing. This Is the Real Reason Oracle Stock Could Soar.",
@@ -158412,16 +158386,16 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-09T13:15:06Z",
       "url": "https://www.nasdaq.com/articles/gear-oracle-orcl-q2-earnings-wall-street-estimates-key-metrics"
-     },
-     {
-      "titolo": "Oracle Corporation (ORCL) is Attracting Investor Attention: Here is What You Should Know",
-      "riassunto": "Zacks.com users have recently been watching Oracle (ORCL) quite a bit. Thus, it is worth knowing the facts that could determine the stock's prospects.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T13:00:07Z",
-      "url": "https://www.nasdaq.com/articles/oracle-corporation-orcl-attracting-investor-attention-here-what-you-should-know"
      }
     ],
     "PLTR": [
+     {
+      "titolo": "Palantir Technologies Inc. (PLTR) Beats Stock Market Upswing: What Investors Need to Know",
+      "riassunto": "In the latest trading session, Palantir Technologies Inc. (PLTR) closed at $188.41, marking a +2.16% move from the previous day.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T21:45:03Z",
+      "url": "https://www.nasdaq.com/articles/palantir-technologies-inc-pltr-beats-stock-market-upswing-what-investors-need-know-0"
+     },
      {
       "titolo": "Noteworthy Wednesday Option Activity: AI, PLTR, AMZN",
       "riassunto": "Looking at options trading activity among components of the Russell 3000 index, there is noteworthy activity today in C3.ai Inc (Symbol: AI), where a total volume of 60,640 contracts has been traded thus far today, a contract volume which is representative of approximately 6.1 m",
@@ -158456,13 +158430,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-09T16:20:02Z",
       "url": "https://www.nasdaq.com/articles/anthropic-will-join-nasdaq-100-dec-21-history-says-what-happens-stocks-index-inclusion"
-     },
-     {
-      "titolo": "Why Palantir Technologies Inc. (PLTR) is a Top Momentum Stock for the Long-Term",
-      "riassunto": "The Zacks Style Scores offers investors a way to easily find top-rated stocks based on their investing style. Here's why you should take advantage.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T13:50:03Z",
-      "url": "https://www.nasdaq.com/articles/why-palantir-technologies-inc-pltr-top-momentum-stock-long-term"
      }
     ],
     "RGTI": [
@@ -158511,6 +158478,13 @@
     ],
     "WDC": [
      {
+      "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-09T23:24:58Z",
+      "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+     },
+     {
       "titolo": "Arm vs. Western Digital: Which Stock Is a Better Buy for 2027?",
       "riassunto": "Key PointsArm provides the architectural blueprint for the global semiconductor industry, capturing high-margin royalties from its widely adopted designs.",
       "fonte": "Nasdaq",
@@ -158544,13 +158518,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-08T13:25:00Z",
       "url": "https://www.nasdaq.com/articles/western-digitals-neocloud-opportunity-can-it-fuel-hdd-growth"
-     },
-     {
-      "titolo": "Stocks Pressured as Nvidia Woes Weigh on Tech Stocks",
-      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.71% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.04%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -1.53%. December E-mini S&P futures (ESZ26 ) are down -0.80%, and December E-mini Nasdaq futures...",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-08T00:11:03Z",
-      "url": "https://www.nasdaq.com/articles/stocks-pressured-nvidia-woes-weigh-tech-stocks"
      }
     ]
    },
@@ -158577,7 +158544,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-09T23:11:57Z"
+   "letto_il": "2026-12-09T23:52:12Z"
   }
  },
  "broker": null,
@@ -158585,10 +158552,17 @@
   "per_titolo": {
    "AMD": [
     {
+     "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:24:58Z",
+     "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+    },
+    {
      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T22:34:35Z",
+     "quando": "2026-12-09T23:06:36Z",
      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
     },
     {
@@ -158618,13 +158592,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-09T13:38:00Z",
      "url": "https://www.nasdaq.com/articles/asml-vs-intc-which-semiconductor-stock-holds-more-promise"
-    },
-    {
-     "titolo": "Chip Stocks Plunged in November. Is It Time to Buy Semiconductor Stocks for 2027?",
-     "riassunto": "Key PointsSemiconductor stocks look cheap, but those valuations only hold up if the companies deliver on 2027 earnings expectations.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T06:27:16Z",
-     "url": "https://www.nasdaq.com/articles/chip-stocks-plunged-november-it-time-buy-semiconductor-stocks-2027"
     }
    ],
    "ANT": [
@@ -158717,10 +158684,17 @@
    ],
    "CRWV": [
     {
+     "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:24:58Z",
+     "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+    },
+    {
      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T22:34:35Z",
+     "quando": "2026-12-09T23:06:36Z",
      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
     },
     {
@@ -158750,21 +158724,21 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-08T18:20:00Z",
      "url": "https://www.nasdaq.com/articles/3-heavily-hyped-stocks-more-lose-if-ai-demand-slows"
-    },
-    {
-     "titolo": "Jensen Huang Has Nearly 90% of Nvidia's $48 Billion Stock Portfolio Invested in Just 3 Artificial Intelligence (AI) Stocks",
-     "riassunto": "Key PointsNvidia tends to purchase stakes in companies that are also its customers, suppliers, or partners.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-08T15:55:02Z",
-     "url": "https://www.nasdaq.com/articles/jensen-huang-has-nearly-90-nvidias-48-billion-stock-portfolio-invested-just-3-artificial"
     }
    ],
    "MRVL": [
     {
+     "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:24:58Z",
+     "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+    },
+    {
      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T22:34:35Z",
+     "quando": "2026-12-09T23:06:36Z",
      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
     },
     {
@@ -158794,21 +158768,21 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-08T14:27:02Z",
      "url": "https://www.nasdaq.com/articles/ai-chip-stock-just-laid-out-path-8x-eps-growth-it-buy"
-    },
-    {
-     "titolo": "AVGO Set to Report Q4 Earnings: Buy, Sell or Hold Broadcom Stock?",
-     "riassunto": "Broadcom's Q4 earnings are likely to reflect robust AI accelerator and networking demand, but margin pressure and stretched valuation warrant caution.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-08T14:21:00Z",
-     "url": "https://www.nasdaq.com/articles/avgo-set-report-q4-earnings-buy-sell-or-hold-broadcom-stock"
     }
    ],
    "MSTR": [
     {
+     "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:24:58Z",
+     "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+    },
+    {
      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T23:00:43Z",
+     "quando": "2026-12-09T23:06:36Z",
      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
     },
     {
@@ -158838,21 +158812,21 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-08T14:55:00Z",
      "url": "https://www.nasdaq.com/articles/cracking-code-cryptography-faces-quantum-stress-test"
-    },
-    {
-     "titolo": "Jensen Huang's Return to Nvidia Sparked the Crypto Market. Here's Why Bitcoin Is Crashing.",
-     "riassunto": "Key PointsCrypto markets got a short-lived boost.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-08T13:10:01Z",
-     "url": "https://www.nasdaq.com/articles/jensen-huangs-return-nvidia-sparked-crypto-market-heres-why-bitcoin-crashing"
     }
    ],
    "MU": [
     {
+     "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:24:58Z",
+     "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+    },
+    {
      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T22:34:35Z",
+     "quando": "2026-12-09T23:06:36Z",
      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
     },
     {
@@ -158882,29 +158856,43 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-09T18:38:31Z",
      "url": "https://www.nasdaq.com/articles/why-did-sandisk-stock-pop-today"
-    },
-    {
-     "titolo": "Micron's Expanded Buyback Can Start on Dec. 9. Here's What I Think of the Stock Now.",
-     "riassunto": "Key PointsMicron's $35.16 billion buyback authorization applies starting Dec. 9, two years after it signed its CHIPS Act funding agreements.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T18:05:01Z",
-     "url": "https://www.nasdaq.com/articles/microns-expanded-buyback-can-start-dec-9-heres-what-i-think-stock-now"
     }
    ],
    "NVDA": [
     {
-     "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
-     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
+     "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T23:00:43Z",
-     "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
+     "quando": "2026-12-09T23:47:58Z",
+     "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
     },
     {
      "titolo": "Stocks Higher as FOMC Decision Awaited",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is up +0.25%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.35%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.40%. December E-mini S&P futures (ESZ26 ) are up +0.32%, and December E-mini Nasdaq futures (NQZ26...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T23:00:43Z",
+     "quando": "2026-12-09T23:42:32Z",
      "url": "https://www.nasdaq.com/articles/stocks-higher-fomc-decision-awaited"
+    },
+    {
+     "titolo": "Meet My Top 5 AI Stocks for 2027",
+     "riassunto": "Key PointsNvidia and Broadcom are undervalued for their growth levels.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:28:02Z",
+     "url": "https://www.nasdaq.com/articles/meet-my-top-5-ai-stocks-2027"
+    },
+    {
+     "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:06:36Z",
+     "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
+    },
+    {
+     "titolo": "Michael Burry's Model Says Nvidia Stock Is Worth $52. Did Nvidia's Delayed Quarterly Report Just Make His Case Stronger?",
+     "riassunto": "Key PointsNvidia's 10-Q discloses that the SEC, the Justice Department, the Commerce Department, and multiple states are investigating matters tied to CEO Jensen Huang and Megaspeed.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:00:52Z",
+     "url": "https://www.nasdaq.com/articles/michael-burrys-model-says-nvidia-stock-worth-52-did-nvidias-delayed-quarterly-report-just"
     },
     {
      "titolo": "Prediction: Nvidia Stock Could Be Worth as Much as $475 in 2030. Here's What Has to Happen.",
@@ -158912,27 +158900,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-09T22:43:01Z",
      "url": "https://www.nasdaq.com/articles/prediction-nvidia-stock-could-be-worth-much-475-2030-heres-what-has-happen"
-    },
-    {
-     "titolo": "AMD, Broadcom, or Nvidia: Which AI Chip Stock Is the Best Buy for 2027?",
-     "riassunto": "Key PointsAMD looks poised to achieve the most growth among these AI accelerator designers, but a lot of its anticipated growth is already priced into the stock.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T20:50:01Z",
-     "url": "https://www.nasdaq.com/articles/amd-broadcom-or-nvidia-which-ai-chip-stock-best-buy-2027"
-    },
-    {
-     "titolo": "Prediction: This Will Be Nvidia's Stock Price by the End of 2027",
-     "riassunto": "Key PointsNvidia's growth isn't slowing down anytime soon.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T20:50:01Z",
-     "url": "https://www.nasdaq.com/articles/prediction-will-be-nvidias-stock-price-end-2027-1"
-    },
-    {
-     "titolo": "CNBC’s Jim Cramer Just Issued a Blistering Rebuke of Nvidia CEO Jensen Huang",
-     "riassunto": "Key PointsCramer, who has long been a Nvidia bull, said he thinks Huang should have been much more apologetic.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T19:33:17Z",
-     "url": "https://www.nasdaq.com/articles/cnbcs-jim-cramer-just-issued-blistering-rebuke-nvidia-ceo-jensen-huang"
     }
    ],
    "ORCL": [
@@ -158940,8 +158907,15 @@
      "titolo": "Stocks Slip on Unanimous Fed Rate Hike",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.69%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.74%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -0.24%. December E-mini S&P futures (ESZ26 ) are down -0.78%, and December E-mini Nasdaq futures (NQZ26...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-09T22:34:35Z",
+     "quando": "2026-12-09T23:06:36Z",
      "url": "https://www.nasdaq.com/articles/stocks-slip-unanimous-fed-rate-hike"
+    },
+    {
+     "titolo": "Adobe Systems (ADBE) Q4 Earnings and Revenues Top Estimates",
+     "riassunto": "Adobe (ADBE) delivered earnings and revenue surprises of +0.95% and +0.42%, respectively, for the quarter ended November 2026. Do the numbers hold clues to what lies ahead for the stock?",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T21:20:02Z",
+     "url": "https://www.nasdaq.com/articles/adobe-systems-adbe-q4-earnings-and-revenues-top-estimates"
     },
     {
      "titolo": "Not Database Software. Not Cloud Computing. This Is the Real Reason Oracle Stock Could Soar.",
@@ -158970,16 +158944,16 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-09T13:15:06Z",
      "url": "https://www.nasdaq.com/articles/gear-oracle-orcl-q2-earnings-wall-street-estimates-key-metrics"
-    },
-    {
-     "titolo": "Oracle Corporation (ORCL) is Attracting Investor Attention: Here is What You Should Know",
-     "riassunto": "Zacks.com users have recently been watching Oracle (ORCL) quite a bit. Thus, it is worth knowing the facts that could determine the stock's prospects.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T13:00:07Z",
-     "url": "https://www.nasdaq.com/articles/oracle-corporation-orcl-attracting-investor-attention-here-what-you-should-know"
     }
    ],
    "PLTR": [
+    {
+     "titolo": "Palantir Technologies Inc. (PLTR) Beats Stock Market Upswing: What Investors Need to Know",
+     "riassunto": "In the latest trading session, Palantir Technologies Inc. (PLTR) closed at $188.41, marking a +2.16% move from the previous day.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T21:45:03Z",
+     "url": "https://www.nasdaq.com/articles/palantir-technologies-inc-pltr-beats-stock-market-upswing-what-investors-need-know-0"
+    },
     {
      "titolo": "Noteworthy Wednesday Option Activity: AI, PLTR, AMZN",
      "riassunto": "Looking at options trading activity among components of the Russell 3000 index, there is noteworthy activity today in C3.ai Inc (Symbol: AI), where a total volume of 60,640 contracts has been traded thus far today, a contract volume which is representative of approximately 6.1 m",
@@ -159014,13 +158988,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-09T16:20:02Z",
      "url": "https://www.nasdaq.com/articles/anthropic-will-join-nasdaq-100-dec-21-history-says-what-happens-stocks-index-inclusion"
-    },
-    {
-     "titolo": "Why Palantir Technologies Inc. (PLTR) is a Top Momentum Stock for the Long-Term",
-     "riassunto": "The Zacks Style Scores offers investors a way to easily find top-rated stocks based on their investing style. Here's why you should take advantage.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T13:50:03Z",
-     "url": "https://www.nasdaq.com/articles/why-palantir-technologies-inc-pltr-top-momentum-stock-long-term"
     }
    ],
    "RGTI": [
@@ -159069,6 +159036,13 @@
    ],
    "WDC": [
     {
+     "titolo": "Stocks Recover as Chipmakers Rally and Bond Yields Fall",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-09T23:24:58Z",
+     "url": "https://www.nasdaq.com/articles/stocks-recover-chipmakers-rally-and-bond-yields-fall"
+    },
+    {
      "titolo": "Arm vs. Western Digital: Which Stock Is a Better Buy for 2027?",
      "riassunto": "Key PointsArm provides the architectural blueprint for the global semiconductor industry, capturing high-margin royalties from its widely adopted designs.",
      "fonte": "Nasdaq",
@@ -159102,13 +159076,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-08T13:25:00Z",
      "url": "https://www.nasdaq.com/articles/western-digitals-neocloud-opportunity-can-it-fuel-hdd-growth"
-    },
-    {
-     "titolo": "Stocks Pressured as Nvidia Woes Weigh on Tech Stocks",
-     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is down -0.71% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.04%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is down -1.53%. December E-mini S&P futures (ESZ26 ) are down -0.80%, and December E-mini Nasdaq futures...",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-08T00:11:03Z",
-     "url": "https://www.nasdaq.com/articles/stocks-pressured-nvidia-woes-weigh-tech-stocks"
     }
    ]
   },
@@ -159135,7 +159102,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-09T23:11:57Z"
+  "letto_il": "2026-12-09T23:52:12Z"
  },
  "predictions": [
   {
@@ -159165,7 +159132,7 @@
   },
   {
    "question": "Government shutdown by December 12?",
-   "yes": 19,
+   "yes": 20,
    "link": "https://polymarket.com/event/government-shutdown-by-december-12"
   }
  ],
@@ -170508,7 +170475,7 @@
      ],
      "call_wall": 200.0,
      "put_wall": 200.0,
-     "opt_volume": 20032
+     "opt_volume": 20029
     },
     {
      "date": "2026-12-24",
@@ -182396,7 +182363,7 @@
      ],
      "call_wall": 200.0,
      "put_wall": 125.0,
-     "opt_volume": 1905
+     "opt_volume": 1903
     },
     {
      "date": "2026-12-24",
@@ -189092,7 +189059,7 @@
      ],
      "call_wall": 1000.0,
      "put_wall": 750.0,
-     "opt_volume": 22952
+     "opt_volume": 22932
     },
     {
      "date": "2026-12-24",
@@ -208236,7 +208203,7 @@
      ],
      "call_wall": 70.0,
      "put_wall": 56.0,
-     "opt_volume": 190295
+     "opt_volume": 190289
     },
     {
      "date": "2026-12-24",
@@ -209464,7 +209431,7 @@
      ],
      "call_wall": 40.0,
      "put_wall": 35.0,
-     "opt_volume": 12416
+     "opt_volume": 12418
     },
     {
      "date": "2026-12-24",
@@ -212956,7 +212923,7 @@
      ],
      "call_wall": 50.0,
      "put_wall": 35.0,
-     "opt_volume": 14985
+     "opt_volume": 15156
     },
     {
      "date": "2026-12-24",
@@ -230584,7 +230551,7 @@
      ],
      "call_wall": 470.0,
      "put_wall": 380.0,
-     "opt_volume": 4937
+     "opt_volume": 4936
     },
     {
      "date": "2026-12-24",
@@ -240429,6 +240396,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-09T23:11:58Z"
+  "generated_at": "2026-12-09T23:52:14Z"
  }
 }
