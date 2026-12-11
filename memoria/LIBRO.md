@@ -34,18 +34,18 @@ calo dal massimo, l'esito della tenuta e le tesi restano MISURE: informano, non 
 | Ticker | Quantità | PMC | Valuta | Note |
 |---|---|---|---|---|
 | NVDA | 270 | **87,166704** | USD | ⚠ confermato dal CEO: `portfolio_state.json` diceva 81,167 ed era sbagliato |
-| MSTR | 263 | 138,72308 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: liquidita' e registro da verificare (§1undecies) |
-| CRWV | 325 | 68,808923 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: liquidita' e registro da verificare (§1undecies). Storia precedente: media del CEO del 23/10/2026: +50 azioni a ~54,53 $, ricavato dal carico che il broker dichiara (da 81,41 a 76,14); il 20/10/2026: +50 a ~63,86 $ (da 87,07 a 81,41); la prima il 14/10/2026: +50 a ~65,80 $ (da 97,199 a 87,07) |
+| MSTR | 263 | 138,72308 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies) |
+| CRWV | 325 | 68,808923 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies). Storia precedente: media del CEO del 23/10/2026: +50 azioni a ~54,53 $, ricavato dal carico che il broker dichiara (da 81,41 a 76,14); il 20/10/2026: +50 a ~63,86 $ (da 87,07 a 81,41); la prima il 14/10/2026: +50 a ~65,80 $ (da 97,199 a 87,07) |
 | AMD | 100 | 153,916 | USD | |
 | PLTR | 100 | 113,50 | USD | |
 | MU | 70 | 87,63 | USD | |
 | RGTI | 663 | 22,147364 | USD | media del CEO del 14/10/2026: +200 azioni a ~12,06 $ (carico da 26,5048 a 22,147) |
 | SKHY | 45 | 139,00 | USD | SK hynix, listata a Seoul — emittente estero, deposita 6-K/20-F |
-| MRVL | 62 | 187,602581 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: liquidita' e registro da verificare (§1undecies) |
+| MRVL | 62 | 187,602581 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies) |
 | BE | 40 | 214,00 | USD | |
 | ORCL | 60 | 129,60 | USD | acquisto del **30/10/2026** a mercato, con la borsa USA aperta (testuale: *"Eseguito a mercato usa aperta due ore fa circa"*). Il prezzo l'ha corretto il CEO la sera stessa (testuale: *"Scusa … aggiungi acquisto Oracle 129.6 60 azioni"*): il primo dichiarato, 126,50, stava sotto il minimo della seduta (129,00 su due fonti, pre-market e after-hours compresi); 129,60 cade nell'intervallo della seduta (129,00–135,20). Carico in euro nel registro §1decies |
 | WDC | 24 | 342,00 | USD | acquisto del **02/11/2026** dalla riserva, speculazione sul rimbalzo (testuale: *"Entrato 24 a pmc 342 Wdc"*). Carico in euro nel registro §1decies |
-| ANT | 150 | 100,40 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: liquidita' e registro da verificare (§1undecies). Anthropic — acquisto iniziale del **19/11/2026**, primo giorno di contrattazione al Nasdaq (testuale: *"Entrato in ant 120 pezzi a 105 euro"*): 105 **dollari**, confermati dal CEO il 20/11/2026 (*"Ant dollari"*); nessuno stop attivo (CEO, 20/11/2026). ⚠ Claude è un prodotto di Anthropic: solo fatti e misure, nessun giudizio (CLAUDE.md, istruzione 6). Carico in euro nel registro §1decies |
+| ANT | 150 | 100,40 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies). Anthropic — acquisto iniziale del **19/11/2026**, primo giorno di contrattazione al Nasdaq (testuale: *"Entrato in ant 120 pezzi a 105 euro"*): 105 **dollari**, confermati dal CEO il 20/11/2026 (*"Ant dollari"*); nessuno stop attivo (CEO, 20/11/2026). ⚠ Claude è un prodotto di Anthropic: solo fatti e misure, nessun giudizio (CLAUDE.md, istruzione 6). Carico in euro nel registro §1decies |
 | BTP-V28 | 40.000 nominali | 100 | EUR | BTP Valore Ott 2028 — valorizzato nominale × prezzo/100 |
 
 ⚠ **SMCI — venduta per intero il 19/10/2026**: 250 azioni a **32,81 $**, comprate il 16/10 a 31,60 con l'ordine
@@ -55,9 +55,12 @@ definitivo lo fa il broker in euro, col cambio di carico. Resta fra i sorvegliat
 storico del 31/10/2026): vendita con valuta **20/10/2026**, prezzo netto 32,75 $ (commissioni tolte), plusvalenza
 **+241,58 €**, imposte **62,81 €** — vale questo, non la stima in dollari qui sopra.
 
-⚠ **11/12/2026 — LIQUIDITA' DA VERIFICARE.** L'estratto del broker fornito dal CEO conferma quantita' e PMC delle posizioni (§1) ma non riporta la liquidita', e gli incrementi su ANT, CRWV, MRVL e MSTR rispetto alle righe precedenti non hanno data, prezzo, commissione ne' cambio annotati: la stima qui sotto (19/11/2026) e' potenzialmente stantia finche' il CEO non da' il saldo o i dati delle operazioni (§1undecies). Non si ricalcola a intuito.
-
-**Liquidità: ~19.500 €** IN TUTTO, bloccata compresa, **tutta in euro** — stima del 19/11/2026: i ~31.000 € dichiarati
+**Liquidità: 5.000 €** IN TUTTO, bloccata compresa, **tutta in euro** — dichiarata dal CEO l'11/12/2026
+(testuale: *"Liquidità 5k"*). In §1septies non c'è nessun ordine aperto: per quanto il sistema sa, è tutta libera.
+Resta da verificare solo il registro §1decies per gli incrementi su ANT, CRWV, MRVL e MSTR rettificati
+dall'estratto del broker l'11/12/2026, che non hanno data, prezzo, commissione né cambio annotati (§1undecies):
+il saldo è noto, le operazioni no, e non si ricalcolano a intuito.
+Storia della stima precedente: **~19.500 €** al 19/11/2026, i ~31.000 € dichiarati
 dal CEO il 17/11 meno l'acquisto di ANT del 19/11 (120 a 105 $ = 12.600 $, più 15 $ di commissione stimata, circa
 11.480 € al riferimento BCE del 19/11, 1,0992, meno lo scarto della banca) — da confermare col saldo del broker; la
 valuta del prezzo è confermata (dollari, CEO 20/11/2026). La riserva per la quotazione di Anthropic è stata usata. Il 17/11/2026 il CEO
@@ -1138,7 +1141,7 @@ nuova, liquidità invariata). Quando arriva la nota della banca su ANT si annota
 
 | Aperta il | Cosa | Perché conta | Come si chiude |
 |---|---|---|---|
-| 11/12/2026 | liquidita' attuale e registro §1decies per gli incrementi su ANT, CRWV, MRVL e MSTR rettificati dall'estratto del broker | senza date, prezzi, commissioni e cambio, liquidita' (§1 e config/portfolio_state.json) e carico in euro restano alla stima del 19/11/2026 e il patrimonio li legge stantii | il CEO da' il saldo di liquidita' e/o data, prezzo, commissione e cambio di ogni incremento; allora si aggiornano §1, §1decies e config/portfolio_state.json nello stesso giro |
+| 11/12/2026 | registro §1decies per gli incrementi su ANT, CRWV, MRVL e MSTR rettificati dall'estratto del broker | il saldo di liquidita' e' noto (5.000 € dichiarati dal CEO l'11/12/2026; §1 e config/portfolio_state.json allineati), ma senza date, prezzi, commissioni e cambio il carico in euro di quegli incrementi resta da registrare | il CEO da' data, prezzo, commissione e cambio di ogni incremento; allora si aggiorna §1decies |
 
 ## 1duodecies. IL CONTO DAL BROKER — fotografia, carichi in euro e operazioni chiuse (v520)
 
