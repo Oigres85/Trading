@@ -9746,10 +9746,61 @@ check("v549 i totali sommano le posizioni vere, non il solo BTP", suVeriEsito(`
   const tickAlloc = new Set((DATA.allocation || []).map(a => a.ticker));
   for (const r of pos) if (!tickAlloc.has(r.ticker)) guai.push(r.ticker + " manca da allocation");
   const sommaAlloc = (DATA.allocation || []).reduce((s, a) => s + (a.value_eur || 0), 0);
-  if (Math.abs(sommaAlloc - (DATA.totals.eur_invested + cashEur)) > 1)
+  if (Math.abs(sommaAlloc - (DATA.totals.eur_invested + liquiditaDichiarata().eur)) > 1)
     guai.push("allocation non somma a eur_invested + liquidita'");
   return guai.length ? guai.join(" · ") : true;`));
 
+
+
+/* ═══ v550 — LA LIQUIDITA' DICHIARATA ENTRA NEI TOTALI ═══════════════════════════════
+   Due derivazioni: fuoriAzionarioEur leggeva config/portfolio_state.json, i totali
+   leggevano localStorage. Stato costruito: dichiarazione nel repo, locale a zero —
+   la proprieta' e' che cash, eur_value, allocation, struttura e denominatore FX
+   vedano TUTTI la stessa cifra con la sua data. */
+check("v550 liquidita dichiarata: una derivazione per totali, pesi e pacchetto", run(`
+  const salvaStato = STATO_PTF, salvaTot = JSON.parse(JSON.stringify(DATA.totals || {}));
+  const salvaAlloc = DATA.allocation;
+  STATO_PTF = { cash: { v: 5000, at: "2026-12-11" }, btp: { v: { qty: 40000, pmc: 100 }, at: "" } };
+  recomputeTotals();
+  const liq = liquiditaDichiarata();
+  const fuori = fuoriAzionarioEur();
+  const u = strutturaUniverso();
+  const fx = fxExposure();
+  const allocCash = (DATA.allocation || []).find(a => a.ticker === "CASH");
+  const esito = liq.eur === 5000 && liq.al === "2026-12-11"
+      && DATA.totals.cash === 5000 && DATA.totals.cash_al === "2026-12-11"
+      && Math.abs(DATA.totals.eur_value - (DATA.totals.eur_invested + 5000)) < 1
+      && allocCash && allocCash.value_eur === 5000
+      && u.cash === 5000
+      && fuori && fuori.voci.some(x => x.che.indexOf("liquidit") === 0 && x.eur === 5000 && x.al === "2026-12-11")
+      && (!fx || fx.nav >= DATA.totals.eur_invested);
+  STATO_PTF = salvaStato; DATA.totals = salvaTot; DATA.allocation = salvaAlloc;
+  recomputeTotals();
+  return esito`));
+
+/* v550 — denominatori rischio per misura: confronto 120 sedute contro contributo pipeline */
+check("v550 denominatori: contributo e confronto contati separatamente", run(`
+  const m6 = (n) => ({ sparks: { m6: Array.from({ length: n }, () => 100) } });
+  const r = riconciliazionePosizioni([
+    Object.assign({ ticker: "ZZA", qta: 1, pmc: 10, controvalore: 100, risk_contrib_pct: 40 }, m6(126)),
+    Object.assign({ ticker: "ZZB", qta: 1, pmc: 10, controvalore: 100, risk_contrib_pct: 35 }, m6(109)),
+    Object.assign({ ticker: "ZZC", qta: 1, pmc: 10, controvalore: 100, risk_contrib_pct: null }, m6(15)),
+    { ticker: "BTP-V28", qta: 1000, pmc: 98 },
+  ]);
+  return r.rischio === 1 && r.contributo === 2
+      && r.esclusiRischio.some(x => x.ticker === "ZZB" && x.motivo.indexOf("109 sedute") >= 0)
+      && !r.esclusiContributo.some(x => x.ticker === "ZZB")
+      && r.esclusiContributo.some(x => x.ticker === "ZZC")`));
+
+check("v550 layout: modale vendite intera, indice a capo, schede contenute, niente -0 CDS", (() => {
+  const css = readFileSync(join(ROOT, "assets", "style.css"), "utf8");
+  return css.indexOf("#sell-modal .modal { width: min(1180px, 96vw); }") >= 0
+      && css.indexOf("#sell-table { table-layout: fixed;") >= 0
+      && css.indexOf(".sez-nav { display: flex; gap: 6px; flex-wrap: wrap;") >= 0
+      && css.indexOf("minmax(min(248px, 100%), 1fr)") >= 0
+      && src.indexOf("le dodici fanno lo stesso mestiere") < 0
+      && src.indexOf("Math.round(Number(x)) + 0") >= 0;
+})());
 
 
 /* ⚠⚠ v431 — PRIMO GIRO OPERATIVO, PRIMO DIFETTO DI CLASSE A: LA DATA DELL'ETICHETTA VENIVA

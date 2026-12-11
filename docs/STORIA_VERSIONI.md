@@ -10128,3 +10128,32 @@ Il CEO fornisce l'estratto del broker e chiede di rettificare i valori e complet
   costruisce. Classe v429/v456: lo stato si costruisce, non si aspetta.
 - File serviti al browser: versione 549. `data.json` non rigenerato a mano: i totali nuovi arrivano
   col prossimo run della pipeline; la pagina li ricalcola comunque dai dati che ha.
+
+## v550 — modale vendite intera, liquidita' dichiarata nei totali, denominatori per misura (11/12/2026)
+
+Verifica visiva post-v549, a dati rigenerati.
+- **Modale Calcolo vendite**: lo scroll interno v548 non bastava, a 1920px VENDI QTA' e
+  PLUS/MINUS restavano tagliate. Modale allargata (1180px), tabella a layout fisso con
+  colonne dichiarate, nome a capo, niente scroll orizzontale su desktop; vista a schede
+  mobile e flex-shrink anti-collasso intatti. Indice sezioni a capo invece di scroll
+  con ultima etichetta tagliata; schede indicatori contenute a ~500px (minmax con tetto
+  al contenitore, testo a capo dentro la scheda).
+- **Liquidita' dichiarata**: due derivazioni — fuoriAzionarioEur leggeva
+  config/portfolio_state.json, totali/pesi/pacchetto leggevano localStorage — e lo stato
+  cloud arrivava senza ridisegnare. Ora liquiditaDichiarata() e' la lettura sola (vince
+  la dichiarazione nel repo con la sua data; il locale resta ripiego dei soli totali,
+  il denominatore del pacchetto vuole la dichiarazione). I 5.000 euro dell'11/12/2026
+  entrano in patrimonio, allocation, struttura, FX e pacchetto, dichiarati come saldo
+  di questo conto a quella data, non come liquidita' disponibile totale. Si vede subito
+  alla pubblicazione del codice: la pagina legge portfolio_state.json dal repo, non
+  aspetta la pipeline.
+- **Denominatori rischio per misura**: confronto correlazione/drawdown su 11 nomi
+  (120 sedute comuni; fuori SKHY 109 e ANT), barre contributo su 12 (matrice pipeline).
+  Riconciliazione e nota rischio li dichiarano separatamente con gli esclusi; la frase
+  senza prime tre usa i numeri calcolati (nomi del confronto, scommesse effettive
+  prima/dopo), niente "dodici" pinnato.
+- **Grafico**: la nota senza tecnica pipeline distingue livelli dal vivo (ci sono) da
+  medie/RSI pipeline (mancano); default resta ultimo ticker, SPY al primo accesso.
+- **Dettagli**: variazione CDS senza "-0"; PMC a piena precisione dell'estratto stampato
+  a quattro decimali nel pacchetto (float grezzo v357, rosso coi dati rigenerati).
+- File serviti al browser: versione 550.

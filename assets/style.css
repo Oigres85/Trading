@@ -232,7 +232,10 @@ main { max-width: min(1900px, 96vw); margin: 0 auto; padding: 0 20px 40px; }
 .card[data-sez] > .card-head { padding-right: 92px; }
 .mg-card[data-scheda] .mg-card-head { padding-right: 30px; }  /* stessa cosa per .sk-grip */
 /* v548 — indice delle sezioni (bottoni generati da montaIndiceSezioni) */
-.sez-nav { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: thin; }
+/* v550 — nowrap + scroll tagliava l'ultima etichetta a destra: l'indice va a capo,
+   le voci restano intere. Niente sticky: la topbar lo e' gia' e due barre fisse
+   ruberebbero altezza utile; scroll-margin sulle sezioni resta. */
+.sez-nav { display: flex; gap: 6px; flex-wrap: wrap; overflow-x: visible; padding: 2px 0 12px; }
 .sez-nav-btn {
   flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px;
   background: var(--card-2); color: var(--muted); padding: 5px 12px;
@@ -741,6 +744,27 @@ table.opt-table tbody tr:hover { background: var(--card-2); }
    (colonna plus/minus fuori schermo). Lo scroll orizzontale sta DENTRO la table-wrap;
    flex-shrink:0 resta, perche' era la cura del collasso a height:0 qui sopra. */
 #sell-modal .table-wrap { max-height: none; overflow-x: auto; overflow-y: hidden; max-width: 100%; flex-shrink: 0; }
+/* v550 — lo scroll interno v548 non bastava: a 1920px le colonne VENDI QTA' e PLUS/MINUS
+   restavano tagliate e la tabella non si vedeva mai intera. La modale si allarga, la
+   tabella ha layout fisso con colonne dichiarate e il nome va a capo invece di
+   allargare la tabella oltre la modale. Niente scroll orizzontale su desktop;
+   flex-shrink:0 resta (cura del collasso a height:0), vista a schede mobile intatta. */
+#sell-modal .modal { width: min(1180px, 96vw); }
+@media (min-width: 821px) {
+  #sell-modal .table-wrap { overflow-x: hidden; }
+  #sell-table { table-layout: fixed; width: 100%; white-space: normal; }
+  #sell-table th, #sell-table td { padding: 7px 8px; font-size: 12.5px; overflow-wrap: anywhere; }
+  #sell-table th:nth-child(1), #sell-table td:nth-child(1) { width: 24%; }
+  #sell-table th:nth-child(2), #sell-table td:nth-child(2) { width: 10%; }
+  #sell-table th:nth-child(3), #sell-table td:nth-child(3) { width: 12%; }
+  #sell-table th:nth-child(4), #sell-table td:nth-child(4) { width: 18%; }
+  #sell-table th:nth-child(5), #sell-table td:nth-child(5) { width: 20%; }
+  #sell-table th:nth-child(6), #sell-table td:nth-child(6) { width: 16%; }
+  #sell-table td.name-cell, #sell-table th.sticky-col { position: static; box-shadow: none; }
+  #sell-table .sell-price { width: 82px !important; max-width: 100%; }
+  #sell-table .sell-in { width: 68px !important; max-width: 100%; }
+  #sell-table .sell-nuova input { max-width: 100%; }
+}
 /* la table-wrap non scrolla più internamente (scrolla il modal): l'header sticky resterebbe
    incollato in cima sovrapponendosi alla 1ª riga di input → lo rendo statico nel modal vendite */
 #sell-modal #sell-table thead th { position: static; }
@@ -1538,7 +1562,7 @@ th.col-over { box-shadow: inset 3px 0 0 var(--accent); }
 .obar-on .obar-val { color: var(--text); }
 
 /* card di un grafico macro */
-.mg-tris { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.mg-tris { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
 /* la leva e la stagionalità sono due grafici LARGHI: in tre colonne restava un buco e il
    margin debt si leggeva in 300px */
 /* v231 — RIMOSSA `#mg-leva { grid-template-columns: 1fr }`. Era di quando questa sezione aveva
@@ -1710,7 +1734,12 @@ svg.g-serie { cursor: crosshair; }
 
 /* v223 — MISURATORE dentro la tessera: dove sta questo valore sulla sua scala */
 /* la griglia delle tessere si stringe: molte card piccole invece di poche grandi */
-.mg-tris { grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 11px; }
+.mg-tris { grid-template-columns: repeat(auto-fit, minmax(min(248px, 100%), 1fr)); gap: 11px; }
+/* v550 — a ~500px le schede traboccavano: parole lunghe e valori nowrap spingevano
+   oltre la scheda. Il testo va a capo dentro la scheda, non fuori. */
+.mg-card { overflow-wrap: anywhere; }
+.mg-card .mg-v { white-space: normal; }
+.mg-card svg { max-width: 100%; }
 .mg-card .mg-n { font-size: 11px; margin-top: 7px; }
 /* v223 — rotazione compattata: righe più fitte, il grafico occupa meno */
 #mg-rot .obar-row { grid-template-columns: 118px minmax(0, 1fr) 150px; padding: 0 4px; }

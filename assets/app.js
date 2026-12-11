@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "549";
+const BUILD_VERSION = "550";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -538,8 +538,26 @@ const STATO_PTF_PATH = "config/portfolio_state.json";
    Difensivo per costruzione: se il file manca o e' vuoto si torna al comportamento di prima
    (rischio sul solo azionario) e il pacchetto lo DICHIARA, invece di fingere un totale. */
 let STATO_PTF = null;
+/* v550 — LA LIQUIDITA' AVEVA DUE DERIVAZIONI E LA PAGINA USAVA QUELLA VUOTA.
+   `fuoriAzionarioEur` leggeva la cassa dichiarata da config/portfolio_state.json
+   (STATO_PTF, caricato dal repo), mentre recomputeTotals/fxExposure/strutturaUniverso/
+   buildPrompt leggevano `cashEur`, cioe' localStorage di QUESTO browser: su un browser
+   senza il valore salvato a mano la liquidita' dichiarata (5.000 euro, 11/12/2026)
+   esisteva nel repo e nella pipeline ma i totali in pagina dicevano che mancava.
+   Ora la lettura e' una sola: vince la dichiarazione nel repo (con la sua data),
+   il locale resta ripiego dichiarato per quando il file non risponde. */
+function liquiditaDichiarata() {
+  const st = STATO_PTF;
+  const cloud = st ? numero((st.cash || {}).v) : null;
+  if (Number.isFinite(cloud) && cloud >= 0)
+    return { eur: cloud, al: (st.cash || {}).at || null, fonte: "config/portfolio_state.json" };
+  const locale = (typeof cashEur === "number" && Number.isFinite(cashEur) && cashEur > 0) ? cashEur : 0;
+  return { eur: locale, al: null, fonte: locale > 0 ? "questo browser (localStorage)" : null };
+}
 function fuoriAzionarioEur() {
   const st = STATO_PTF;
+  /* il denominatore del pacchetto vuole la dichiarazione nel repo: il ripiego locale
+     dei totali non basta a dichiarare un patrimonio (v371/v421) */
   if (!st) return null;
   const cassa = numero((st.cash || {}).v);
   /* ⚠⚠ v439 — IL BTP SI VALORIZZA AL PREZZO DI MERCATO, NON AL CARICO. Questa riga faceva
@@ -556,14 +574,14 @@ function fuoriAzionarioEur() {
     .find(r => String((r || {}).ticker || "").startsWith("BTP"));
   const _pBtp = numero(_rigaBtp && (_rigaBtp.price ?? _rigaBtp.prezzo));
   const _aMercato = Number.isFinite(_pBtp) && _pBtp > 0;
-  const _qBtp = st.btp && st.btp.v ? numero(st.btp.v.qty) : null;
+  const _qBtp = st && st.btp && st.btp.v ? numero(st.btp.v.qty) : null;
   const btp = Number.isFinite(_qBtp)
     ? _qBtp * (_aMercato ? _pBtp : numero(st.btp.v.pmc)) / 100
     : null;
   const voci = [];
   if (Number.isFinite(cassa) && cassa > 0) voci.push({ che: "liquidita'", eur: cassa, al: (st.cash || {}).at || null });
   if (Number.isFinite(btp) && btp > 0) voci.push({
-    che: "titoli di Stato", eur: btp, al: (st.btp || {}).at || null,
+    che: "titoli di Stato", eur: btp, al: ((st || {}).btp || {}).at || null,
     base: _aMercato ? "prezzo di mercato" : "prezzo di carico (la pipeline non pubblica la riga)" });
   if (!voci.length) return null;
   return { voci, totale: voci.reduce((a2, x) => a2 + x.eur, 0) };
@@ -874,9 +892,11 @@ function recomputeTotals() {
   const eq = posizioni.filter(r => r.currency === "USD");
   const usdValue = eq.reduce((s, r) => s + nativoUsd(r), 0);
   const usdCost = eq.reduce((s, r) => s + (numero(r.pmc) || 0) * (numero(r.qta ?? r.qty) || 0), 0);
+  const liq = liquiditaDichiarata();
   Object.assign(DATA.totals, {
     usd_value: usdValue, usd_gain: usdValue - usdCost, usd_gain_pct: usdCost ? (usdValue / usdCost - 1) * 100 : 0,
-    eur_value: investedEur + cashEur, eur_invested: investedEur, eur_cost: costEur, cash: cashEur,
+    eur_value: investedEur + liq.eur, eur_invested: investedEur, eur_cost: costEur,
+    cash: liq.eur, cash_al: liq.al, cash_fonte: liq.fonte,
     eur_gain: eurGain, eur_gain_pct: costEur ? eurGain / costEur * 100 : 0,
     eur_stock_gain: stockGainEur, eur_btp_gain: btpGainEur,
     tax_est: tax, eur_gain_net: eurGain - tax,
@@ -887,7 +907,7 @@ function recomputeTotals() {
     gain_pct: (r.gain_eur != null && r.val_eur != null && (r.val_eur - r.gain_eur) > 0)
       ? Math.round(r.gain_eur / (r.val_eur - r.gain_eur) * 1000) / 10 : null,
   }));
-  if (cashEur > 0) DATA.allocation.push({ ticker: "CASH", name: "Liquidità", sector: "Liquidità", value_eur: cashEur });
+  if (liq.eur > 0) DATA.allocation.push({ ticker: "CASH", name: "Liquidità", sector: "Liquidità", value_eur: liq.eur });
   DATA.allocation.sort((a, b) => b.value_eur - a.value_eur);
 }
 
@@ -1506,7 +1526,13 @@ async function loadStatoPtfCloud() {
     const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${STATO_PTF_PATH}?t=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) return;
     const v = await r.json();
-    if (v && typeof v === "object") STATO_PTF = v;
+    if (v && typeof v === "object") {
+      STATO_PTF = v;
+      /* v550 — lo stato arriva DOPO il primo render: senza ridisegnare, totali e pesi
+         restavano quelli calcolati senza liquidita' dichiarata finche' qualcos'altro
+         non ridisegnava la pagina. Stesso modello di loadRiskParamsCloud. */
+      if (typeof DATA !== "undefined" && DATA) { recomputeTotals(); renderAll(); }
+    }
   } catch { /* offline: si resta senza denominatore, e si dice */ }
 }
 
@@ -1803,7 +1829,7 @@ async function loadRiskParamsCloud() {
    e NON coperta — un apprezzamento dell'euro erode i guadagni in dollari a parità di prezzi. */
 function fxExposure() {
   const inv = posizioniDelLibro().filter(r => (r.val_eur || 0) > 0);   // v549: il perimetro vero
-  const nav = inv.reduce((s, r) => s + r.val_eur, 0) + cashEur;
+  const nav = inv.reduce((s, r) => s + r.val_eur, 0) + liquiditaDichiarata().eur;
   if (!nav) return null;
   const usdEur = inv.filter(r => r.currency === "USD").reduce((s, r) => s + r.val_eur, 0);
   return { pct: Math.round(usdEur / nav * 1000) / 10, usdEur, nav, eurusd: DATA?.eurusd ?? null };
@@ -2739,7 +2765,7 @@ function strutturaUniverso() {
   const somma = a => a.reduce((s, r) => s + r.val_eur, 0);
   return {
     ptf, conMcr, fuori: ptf.filter(r => r.risk_contrib_pct == null),
-    investito: somma(ptf), azionario: somma(conMcr), cash: cashEur,
+    investito: somma(ptf), azionario: somma(conMcr), cash: liquiditaDichiarata().eur,
   };
 }
 
@@ -3192,6 +3218,18 @@ function riconciliazionePosizioni(righe) {
       ? `${sedute(r)} sedute, sotto le 120 del confronto`
       : "senza controvalore misurato dalla pipeline",
   }));
+  /* v550 — il contributo al rischio (pipeline, matrice sulle serie complete) ha un
+     denominatore DIVERSO dal confronto profiliRischio (>=120 sedute comuni in pagina):
+     SKHY con 109 sedute e' fuori dal confronto ma dentro le barre. Due misure, due
+     denominatori dichiarati per misura, non un conteggio solo che li confonde. */
+  const nelContributo = azionarie.filter(r => numero(r.controvalore) > 0
+    && Number.isFinite(numero(r.risk_contrib_pct)));
+  const esclusiContributo = azionarie.filter(r => !nelContributo.includes(r)).map(r => ({
+    ticker: String(r.ticker).toUpperCase(),
+    motivo: numero(r.controvalore) > 0
+      ? "contributo al rischio non calcolato dalla pipeline per questo nome"
+      : "senza controvalore misurato dalla pipeline",
+  }));
   const nelDebito = azionarie.filter(r => r.credito && numero(r.controvalore) > 0
     && (r.credito.copertura != null || r.credito.oneri_ttm));
   const esclusiDebito = azionarie.filter(r => !nelDebito.includes(r)).map(r => ({
@@ -3205,6 +3243,7 @@ function riconciliazionePosizioni(righe) {
     obbligazioni: obbligazioni.map(r => String(r.ticker).toUpperCase()),
     conControvalore: conControvalore.length,
     rischio: nelRischio.length, esclusiRischio,
+    contributo: nelContributo.length, esclusiContributo,
     debito: nelDebito.length, esclusiDebito,
   };
 }
@@ -3217,7 +3256,8 @@ function testoRiconciliazione() {
   return `<br><b>Denominatori:</b> ${r.totale} posizioni → ${r.azionarie} azionarie`
     + `${r.obbligazioni.length ? ` (fuori ${r.obbligazioni.map(esc).join(", ")}, obbligazione)` : ""}`
     + ` → ${r.conControvalore} con controvalore misurato dalla pipeline`
-    + ` → ${r.rischio} nel confronto di rischio${fuori(r.esclusiRischio)}`
+    + ` → ${r.rischio} nel confronto di rischio (correlazione e drawdown, 120 sedute comuni)${fuori(r.esclusiRischio)}`
+    + ` · ${r.contributo} nelle barre del contributo al rischio${fuori(r.esclusiContributo)}`
     + ` · ${r.debito} nel debito${fuori(r.esclusiDebito)}. `
     + `I conteggi differiscono perche' i criteri differiscono, non perche' una sezione ha perso una posizione.`;
 }
@@ -3423,8 +3463,16 @@ function renderPortafoglio() {
       + `perché sommare dollari ed euro darebbe una percentuale senza significato. `
       + `⚠ Il BTP è un'obbligazione: il controvalore è <b>nominale × prezzo/100</b>, non quote × prezzo — `
       + `moltiplicarlo come un'azione lo farebbe risultare il 93% del portafoglio. `
-      + `Non è il suo patrimonio: manca la liquidità e il cambio di carico posizione per posizione, `
-      + `che conosce il suo broker. I guadagni percentuali sono invarianti al cambio, gli importi no.`
+      + (() => { const liq = liquiditaDichiarata();
+          return liq.eur > 0
+            ? `Il totale qui sopra e' il solo <b>investito</b>: accanto c'e' la <b>liquidita' dichiarata `
+              + `di €${fmtNum.format(Math.round(liq.eur))}</b>${liq.al ? ` (al ${esc(String(liq.al).slice(0, 10))}, ${esc(liq.fonte || "")})` : ""}, `
+              + `quindi il patrimonio e' circa €${fmtNum.format(Math.round(tot + liq.eur))}. `
+              + `Manca invece il cambio di carico posizione per posizione, che conosce il suo broker. `
+            : `Non è il suo patrimonio: manca la liquidità e il cambio di carico posizione per posizione, `
+              + `che conosce il suo broker. `;
+        })()
+      + `I guadagni percentuali sono invarianti al cambio, gli importi no.`
       + (p.non_seguite && p.non_seguite.length
           ? ` ⚠ Posizioni su titoli non seguiti dalla pipeline, quindi senza prezzo: ${esc(p.non_seguite.join(", "))}.` : "")
       + (p.senza_prezzo && p.senza_prezzo.length
@@ -5691,7 +5739,10 @@ function notaConDettaglio(nota, cadenza) {
    divergerebbe al primo ritocco (v161). Il FATTO e' il prezzo, lo spread e' una conversione
    dichiarata. Quattro stati, ciascuno detto (v406): "nessun CDS" e "il dato manca" si leggono uguali
    e non lo sono. */
-const pbTxt = (x) => (x == null || !Number.isFinite(Number(x))) ? "n.d." : fmtNum.format(Math.round(Number(x)));
+/* v550 — Math.round(-0.4) e' -0 e il formattatore lo stampa "-0": una variazione CDS
+   di frazioni di punto usciva come un segno senza numero. Lo zero non ha segno. */
+const pbTxt = (x) => (x == null || !Number.isFinite(Number(x))) ? "n.d."
+  : fmtNum.format(Math.round(Number(x)) + 0);
 const dataBreveCds = (d) => {
   const s = String(d || "").slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : (s || "n.d.");
@@ -6047,9 +6098,17 @@ function renderDisciplinaRischio() {
     + `⚠⚠ <b>Le soglie sono CONVENZIONI, non dati.</b> Nel file non esiste nessun limite di `
     + `concentrazione, nessun tetto di drawdown, nessuna soglia di liquidita': quelle cifre vengono `
     + `dal mestiere e ognuna dichiara da dove. Quello che viene dal file e' la colonna "nel tuo libro". `
-    + `⚠ <b>Nessuna riga dimensiona</b>: il sistema non conosce la liquidita' disponibile, gli altri `
-    + `conti ne' la situazione fiscale — e senza quei tre dati qualunque quantita' sarebbe un numero `
-    + `che sembra un consiglio. Ogni regola dice dove sta il libro, e si ferma li'.`;
+    + (() => { const liq = liquiditaDichiarata();
+        return liq.eur > 0
+          ? `⚠ <b>Nessuna riga dimensiona</b>: la liquidita' dichiarata di questo conto `
+            + `(€${fmtNum.format(Math.round(liq.eur))}${liq.al ? `, al ${esc(String(liq.al).slice(0, 10))}` : ""}) `
+            + `e' nel sistema ed entra in patrimonio e pesi, ma non e' tutta la liquidita' disponibile: `
+            + `gli altri conti e la situazione fiscale non ci sono, e senza quei dati qualunque quantita' `
+            + `sarebbe un numero che sembra un consiglio. Ogni regola dice dove sta il libro, e si ferma li'.`
+          : `⚠ <b>Nessuna riga dimensiona</b>: il sistema non conosce la liquidita' disponibile, gli altri `
+            + `conti ne' la situazione fiscale — e senza quei tre dati qualunque quantita' sarebbe un numero `
+            + `che sembra un consiglio. Ogni regola dice dove sta il libro, e si ferma li'.`;
+      })();
 }
 
 function renderRischio() {
@@ -6081,8 +6140,11 @@ function renderRischio() {
       + `Senza ${esc(senza.nome.replace(/^Senza le prime tre \(|\)$/g, ""))} il drawdown sarebbe stato del `
       + `${pct1(Math.abs(senza.dd))}% contro il ${pct1(Math.abs(mio.dd))}% vero.`
       + (Number.isFinite(senza.eff) && Number.isFinite(mio.eff) && senza.eff >= mio.eff - 0.15
-        ? ` E le decisioni indipendenti resterebbero ${pct1(senza.eff)}, come adesso: la concentrazione `
-          + `non sta in quelle tre posizioni, sta nel fatto che le dodici fanno lo stesso mestiere.`
+        ? ` E le decisioni indipendenti ${Math.abs(senza.eff - mio.eff) <= 0.05
+            ? `resterebbero ${pct1(senza.eff)}, come adesso`
+            : `sarebbero ${pct1(senza.eff)} contro ${pct1(mio.eff)} adesso`}: la concentrazione `
+          + `non sta in quelle tre posizioni, sta nel fatto che i ${mio.n} nomi del confronto `
+          + `fanno lo stesso mestiere.`
         : ""));
   }
   for (const b2 of idx) {
@@ -6237,11 +6299,18 @@ function renderRischio() {
      non riproduce il numero accanto e' la classe v430. E gli esclusi si nominano qui,
      non solo nel pacchetto. */
   const ricRischio = riconciliazionePosizioni();
-  if (nota) nota.innerHTML = `Misurato su <b>${pr.sedute} sedute</b> comuni, su <b>${pr.profili[0].n} nomi</b>`
+  if (nota) nota.innerHTML = `Confronto (correlazione, drawdown, scommesse effettive) misurato su `
+    + `<b>${pr.sedute} sedute</b> comuni, su <b>${pr.profili[0].n} nomi</b>`
     + (ricRischio.esclusiRischio.length
         ? ` — fuori ${ricRischio.esclusiRischio.map(x => `${esc(x.ticker)} (${esc(x.motivo)})`).join("; ")}`
         : "")
-    + `. Le <b>scommesse effettive</b> sono ${esc(FORMULA_EFFETTIVE)}: dicono quante decisioni indipendenti ci sono `
+    + `. Le barre del <b>contributo al rischio</b> qui sopra stanno su <b>${ricRischio.contributo} nomi</b>`
+    + (ricRischio.esclusiContributo.length
+        ? ` — fuori ${ricRischio.esclusiContributo.map(x => `${esc(x.ticker)} (${esc(x.motivo)})`).join("; ")}`
+        : "")
+    + `: denominatori diversi perche' i criteri differiscono (120 sedute comuni in pagina contro `
+    + `matrice della pipeline), non perche' una misura ha perso un nome. `
+    + `Le <b>scommesse effettive</b> sono ${esc(FORMULA_EFFETTIVE)}: dicono quante decisioni indipendenti ci sono `
     + `davvero dentro k posizioni. &#9888; Sono misure su una finestra passata, non previsioni, e non sono `
     + `un obiettivo: un libro di crescita concentrato ha per costruzione volatilit&agrave; e drawdown `
     + `superiori all'indice &mdash; il punto &egrave; sapere di quanto, non ridurli.`;
@@ -9192,7 +9261,7 @@ function buildPrompt(opz) {
   const lines = [];
   // difensivo: eur_invested lo calcola recomputeTotals (gira in renderAll prima di qui). Se per
   // qualsiasi motivo mancasse, ripiego su eur_value del payload — mai "NaN €" verso l'AI.
-  const patrimonio = Number.isFinite(t.eur_invested + cashEur) ? t.eur_invested + cashEur : (t.eur_value ?? 0);
+  const patrimonio = Number.isFinite(t.eur_invested + liquiditaDichiarata().eur) ? t.eur_invested + liquiditaDichiarata().eur : (t.eur_value ?? 0);
   // 🛑 TESTATA: viene da config/prompt_header.txt (via promptHeaderText). NON scrivere qui il
   //    testo delle istruzioni — editalo in config/prompt_header.txt. Coda dati INTATTA sotto. 🛑
   lines.push(promptHeaderText());
@@ -13487,9 +13556,11 @@ function montaGraficoTV(tk, intervallo) {
     };
     const o = (tec && tec.oscillatori) || {};
     const vr = numero(rTk && rTk.vol_ratio);
-    const analisi = !tec ? `<div class="tv-legenda"><div><b>Analisi tecnica</b><span>I valori di questo titolo
-        arrivano dalla pipeline e per <b>${esc(String(tk).toUpperCase())}</b> non ci sono ancora: compaiono al
-        prossimo giro. Non li stimo dal grafico — un numero plausibile inventato e' peggio di un buco dichiarato.</span></div></div>`
+    const analisi = !tec ? `<div class="tv-legenda"><div><b>Analisi tecnica</b><span>Le medie, l'RSI e gli
+        oscillatori di <b>${esc(String(tk).toUpperCase())}</b> li calcola la pipeline e per questo titolo non ci
+        sono ancora: compaiono al prossimo giro. I <b>livelli</b> qui sopra invece ci sono, perche' si leggono
+        dal vivo dalle barre del browser — due fonti diverse, e questa nota parla solo della prima.
+        Non stimo le medie dal grafico: un numero plausibile inventato e' peggio di un buco dichiarato.</span></div></div>`
       : `<div class="tv-legenda">
       <div><b>Le medie, e dove sta il prezzo</b><span>Il livello di ogni media e la distanza del prezzo da lei.
         Una convenzione sola: si scrive il <b>livello della media</b>, e poi dove sta il <b>prezzo</b> rispetto a lei.
@@ -14279,7 +14350,10 @@ function datiNostriDelTitolo(tk) {
          ⚠ Il rimedio non e' una didascalia ma il NOME della grandezza, che e' anche quello
          che il blocco del libro usa gia' ("-13% dal carico"): una formulazione sola per una
          grandezza sola (v161, v207, v316), invece di due sinonimi che divergono. */
-      + `di ${pmc}${g != null ? `, ${signTxt(Math.round(g * 10) / 10)} dal carico` : ""}`
+      /* v550 — il PMC a piena precisione dell'estratto (87,166704) usciva grezzo nel
+         pacchetto: sei decimali dichiarano una precisione che il carico non ha in
+         lettura. Quattro decimali, virgola italiana, come le altre stampe di prezzo. */
+      + `di ${fmtNum.format(Math.round(pmc * 10000) / 10000)}${g != null ? `, ${signTxt(Math.round(g * 10) / 10)} dal carico` : ""}`
       + (peso != null ? `, e vale il ${pct1(peso)}% del controvalore azionario del libro `
           + `(su ${pl.quante} posizioni, sul solo comparto azionario)` : "")
       + `. `
