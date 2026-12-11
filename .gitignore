@@ -3,10 +3,6 @@ node_modules/
 .pnp
 .pnp.js
 
-# Next.js build output
-.next/
-out/
-
 # Production
 build/
 dist/
@@ -23,7 +19,6 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
-.vercel
 __pycache__/
 .DS_Store
 .claude/*

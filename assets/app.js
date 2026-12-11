@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "546";
+const BUILD_VERSION = "549";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -808,45 +808,80 @@ async function quotaLive(symbol, range = "1d") {
 
 let cashEur = parseFloat(localStorage.getItem("cash_eur")) || 0;
 
+/* ═══ v549 — LE POSIZIONI VERE, IN UN POSTO SOLO ═══════════════════════════════════════
+   Le azioni vivono in watchlist con qta/pmc/controvalore (sovrapposizione v307), il BTP in
+   portfolio: chi somma solo `DATA.portfolio` somma il solo BTP e chiama il risultato
+   patrimonio. Era rimasto cosi' in recomputeTotals (eur_invested, allocation, usd_value),
+   fxExposure, portfolioDayPct e strutturaUniverso — quattro superfici, un perimetro solo
+   da correggere (v412: una correzione si applica a TUTTI i rami). Deduplicate per ticker:
+   se un nome stesse in entrambi gli array, contarlo due volte sarebbe un altro libro. */
+function posizioniDelLibro() {
+  const visti = new Set(), out = [];
+  for (const r of [...((DATA && DATA.portfolio) || []), ...((DATA && DATA.watchlist) || [])]) {
+    if (!r || !(numero(r.qta ?? r.qty) > 0)) continue;
+    const tk = String(r.ticker || "").toUpperCase();
+    if (tk && visti.has(tk)) continue;
+    if (tk) visti.add(tk);
+    out.push(r);
+  }
+  return out;
+}
+
 function recomputeTotals() {
   const eurusd = DATA.eurusd || 1.08;
-  // valore e guadagno per posizione in EUR: usa lo snapshot REALE del broker (bval/bgain)
-  // se presente, altrimenti calcola dai prezzi live. r.val_eur/r.gain_eur = verità mostrata.
+  /* v549 — il perimetro e' posizioniDelLibro(): watchlist con posizione + portfolio (BTP).
+     Controvalore in valuta NATIVA (prezzo x quantita', o il controvalore della pipeline),
+     conversione in euro una volta sola; il BTP si divide per 100 (nominale x prezzo
+     percentuale, trappola v307) anche nel costo. */
   let valEur = 0, costEur = 0, stockGainEur = 0, btpGainEur = 0;
-  DATA.portfolio.forEach(r => {
+  const posizioni = posizioniDelLibro();
+  posizioni.forEach(r => {
+    const q = numero(r.qta ?? r.qty), pmc = numero(r.pmc), prezzo = numero(r.price);
     let v, g;
-    const hasLive = r.price != null && r.qty;
-    // PRIORITÀ AL VIVO: prezzo live × quantità (più fresco dello snapshot broker, spesso datato).
-    // Fallback allo snapshot bval/bgain solo se manca il prezzo live.
-    if (r.currency === "EUR") { v = r.value || 0; g = r.gain || 0; }                       // BTP (già in EUR)
-    else if (hasLive) { v = (r.price * r.qty) / eurusd; g = ((r.price - r.pmc) * r.qty) / eurusd; }
-    else if (r.bval != null) { v = r.bval; g = r.bgain || 0; }
-    else { v = (r.value || 0) / eurusd; g = (r.gain || 0) / eurusd; }
+    if (r.ticker === "BTP-V28") {
+      v = numero(r.value);
+      if (!Number.isFinite(v)) v = (prezzo * q) / 100;
+      g = numero(r.gain);
+      if (!Number.isFinite(g)) g = v - (pmc * q) / 100;
+    } else if (r.currency === "EUR") {
+      v = Number.isFinite(prezzo) ? prezzo * q : numero(r.value);
+      g = Number.isFinite(prezzo) && Number.isFinite(pmc) ? (prezzo - pmc) * q : (numero(r.gain) || 0);
+    } else if (Number.isFinite(prezzo) && q) {
+      // PRIORITA' AL VIVO: prezzo x quantita' (piu' fresco dello snapshot broker)
+      v = (prezzo * q) / eurusd;
+      g = Number.isFinite(pmc) ? ((prezzo - pmc) * q) / eurusd : 0;
+    } else if (Number.isFinite(numero(r.controvalore))) {
+      v = numero(r.controvalore) / eurusd;
+      g = Number.isFinite(pmc) ? (numero(r.controvalore) - pmc * q) / eurusd : 0;
+    } else if (r.bval != null) { v = r.bval; g = r.bgain || 0; }
+    else { v = (numero(r.value) || 0) / eurusd; g = (numero(r.gain) || 0) / eurusd; }
+    if (!Number.isFinite(v)) v = 0;
+    if (!Number.isFinite(g)) g = 0;
     r.val_eur = v; r.gain_eur = g;
     valEur += v; costEur += (v - g);
     if (r.ticker === "BTP-V28") btpGainEur += g; else stockGainEur += g;
   });
-  const investedEur = valEur;                       // controvalore investimenti (liquidità esclusa)
+  const investedEur = valEur;                       // controvalore investimenti (liquidita' esclusa)
   const eurGain = stockGainEur + btpGainEur;
   const tax = 0.26 * Math.max(0, stockGainEur) + 0.125 * Math.max(0, btpGainEur);
-  // totali in USD (per la riga "azioni $…" della tabella)
-  const eq = DATA.portfolio.filter(r => r.currency === "USD");
-  const usdValue = eq.reduce((s, r) => s + (r.value || 0), 0);
-  const usdCost = eq.reduce((s, r) => s + r.pmc * r.qty, 0);
+  // totali in USD (per la riga "azioni $…" della tabella): valuta nativa, mai euro mescolati
+  const nativoUsd = (r) => {
+    const q = numero(r.qta ?? r.qty);
+    if (Number.isFinite(numero(r.price)) && q) return numero(r.price) * q;
+    if (Number.isFinite(numero(r.controvalore))) return numero(r.controvalore);
+    return numero(r.value) || 0;
+  };
+  const eq = posizioni.filter(r => r.currency === "USD");
+  const usdValue = eq.reduce((s, r) => s + nativoUsd(r), 0);
+  const usdCost = eq.reduce((s, r) => s + (numero(r.pmc) || 0) * (numero(r.qta ?? r.qty) || 0), 0);
   Object.assign(DATA.totals, {
     usd_value: usdValue, usd_gain: usdValue - usdCost, usd_gain_pct: usdCost ? (usdValue / usdCost - 1) * 100 : 0,
     eur_value: investedEur + cashEur, eur_invested: investedEur, eur_cost: costEur, cash: cashEur,
     eur_gain: eurGain, eur_gain_pct: costEur ? eurGain / costEur * 100 : 0,
     eur_stock_gain: stockGainEur, eur_btp_gain: btpGainEur,
     tax_est: tax, eur_gain_net: eurGain - tax,
-    /* v354 — `budget_operativo_spendibile` RIMOSSO. Era cassa − ES95, per un LLM che dalla
-       v247 non riceve piu' nessuna capienza di spesa: unico riferimento in tutto il file, mai
-       letto. E l'ES95 e' `null` da quando le azioni stanno in `watchlist` e il motore di
-       rischio gira a vuoto, quindi il `?? 0` faceva coincidere quel "budget" con la cassa
-       intera: la riserva di coda spariva in silenzio. Un campo che nessuno legge e che, letto,
-       direbbe il falso. */
   });
-  DATA.allocation = DATA.portfolio.map(r => ({
+  DATA.allocation = posizioni.map(r => ({
     ticker: r.ticker, name: r.name, sector: r.sector || "Altro", value_eur: r.val_eur,
     gain_eur: r.gain_eur ?? null,
     gain_pct: (r.gain_eur != null && r.val_eur != null && (r.val_eur - r.gain_eur) > 0)
@@ -1767,7 +1802,7 @@ async function loadRiskParamsCloud() {
 /* Rischio cambio EUR/USD: quota % del NAV (investito + liquidità EUR) denominata in USD
    e NON coperta — un apprezzamento dell'euro erode i guadagni in dollari a parità di prezzi. */
 function fxExposure() {
-  const inv = (DATA?.portfolio || []).filter(r => (r.val_eur || 0) > 0);
+  const inv = posizioniDelLibro().filter(r => (r.val_eur || 0) > 0);   // v549: il perimetro vero
   const nav = inv.reduce((s, r) => s + r.val_eur, 0) + cashEur;
   if (!nav) return null;
   const usdEur = inv.filter(r => r.currency === "USD").reduce((s, r) => s + r.val_eur, 0);
@@ -2630,7 +2665,7 @@ function openSignpostsModal() {
 
 /* variazione % giornaliera del portafoglio = media pesata (per controvalore) dei titoli USD */
 function portfolioDayPct() {
-  const eq = (DATA.portfolio || []).filter(r => r.currency === "USD" && r.change_pct != null && (r.val_eur || r.value));
+  const eq = posizioniDelLibro().filter(r => r.currency === "USD" && r.change_pct != null && (r.val_eur || r.value));   // v549
   const w = eq.reduce((s, r) => s + (r.val_eur || r.value || 0), 0);
   if (!w) return null;
   return eq.reduce((s, r) => s + (r.val_eur || r.value || 0) * r.change_pct, 0) / w;
@@ -2699,7 +2734,7 @@ const ALLOC_COLORS = ["#4c8dff", "#8b5cf6", "#22c55e", "#f59e0b", "#ef4444", "#2
    ═══════════════════════════════════════════════════════════════════════════════════════ */
 
 function strutturaUniverso() {
-  const ptf = (DATA?.portfolio || []).filter(r => r.qty > 0 && r.val_eur > 0);
+  const ptf = posizioniDelLibro().filter(r => r.val_eur > 0);   // v549: qta in watchlist, qty nel BTP
   const conMcr = ptf.filter(r => r.risk_contrib_pct != null);
   const somma = a => a.reduce((s, r) => s + r.val_eur, 0);
   return {
@@ -3128,6 +3163,65 @@ function posizioniCorrenti() {
                  valuta: r.currency === "EUR" ? "EUR" : "USD" }));
 }
 
+/* ═══ v548 — I DENOMINATORI, RICONCILIATI IN UN POSTO SOLO ═══════════════════════════════
+   Le sezioni contano insiemi diversi per costruzione: posizioni totali, azionarie (fuori
+   le obbligazioni), con controvalore misurato dalla pipeline, con abbastanza sedute per il
+   confronto di rischio, con bilancio leggibile per il debito. Ogni sezione dichiarava il
+   proprio denominatore, nessuna li metteva in fila: 14, 13, 11, 10 sembravano perdite.
+   Qui i conteggi si calcolano dai dati (mai scritti a mano, v410) e gli esclusi si NOMINANO
+   col motivo (v406): "il sistema non ha il dato" e "ce l'ha e non lo passa" si leggono
+   uguali finche' qualcuno non scrive quale delle due. */
+function riconciliazionePosizioni(righe) {
+  const sorgenti = righe || [...((DATA && DATA.watchlist) || []), ...((DATA && DATA.portfolio) || [])];
+  const perTk = new Map();
+  for (const r of sorgenti) {
+    if (!r || !(numero(r.qta ?? r.qty) > 0) || !(numero(r.pmc) > 0)) continue;
+    const tk = String(r.ticker || "").toUpperCase();
+    if (tk && !perTk.has(tk)) perTk.set(tk, r);
+  }
+  const tutte = [...perTk.values()];
+  const eObbl = (r) => /^BTP|^BOT|^CCT|^IT000/i.test(String(r.ticker || ""));
+  const obbligazioni = tutte.filter(eObbl);
+  const azionarie = tutte.filter(r => !eObbl(r));
+  const conControvalore = azionarie.filter(r => numero(r.controvalore) > 0);
+  const sedute = (r) => (((r.sparks || {}).m6) || []).length;
+  const nelRischio = conControvalore.filter(r => sedute(r) >= 120);
+  const esclusiRischio = azionarie.filter(r => !nelRischio.includes(r)).map(r => ({
+    ticker: String(r.ticker).toUpperCase(),
+    motivo: numero(r.controvalore) > 0
+      ? `${sedute(r)} sedute, sotto le 120 del confronto`
+      : "senza controvalore misurato dalla pipeline",
+  }));
+  const nelDebito = azionarie.filter(r => r.credito && numero(r.controvalore) > 0
+    && (r.credito.copertura != null || r.credito.oneri_ttm));
+  const esclusiDebito = azionarie.filter(r => !nelDebito.includes(r)).map(r => ({
+    ticker: String(r.ticker).toUpperCase(),
+    motivo: !(numero(r.controvalore) > 0) ? "senza controvalore misurato dalla pipeline"
+      : !r.credito ? "nessun blocco credito in questo snapshot"
+      : "bilancio senza copertura ne' oneri in questo snapshot",
+  }));
+  return {
+    totale: tutte.length, azionarie: azionarie.length,
+    obbligazioni: obbligazioni.map(r => String(r.ticker).toUpperCase()),
+    conControvalore: conControvalore.length,
+    rischio: nelRischio.length, esclusiRischio,
+    debito: nelDebito.length, esclusiDebito,
+  };
+}
+
+function testoRiconciliazione() {
+  const r = riconciliazionePosizioni();
+  if (!r.totale) return "";
+  const fuori = (lista) => lista.length
+    ? ` (fuori ${lista.map(x => `${esc(x.ticker)}: ${esc(x.motivo)}`).join("; ")})` : "";
+  return `<br><b>Denominatori:</b> ${r.totale} posizioni → ${r.azionarie} azionarie`
+    + `${r.obbligazioni.length ? ` (fuori ${r.obbligazioni.map(esc).join(", ")}, obbligazione)` : ""}`
+    + ` → ${r.conControvalore} con controvalore misurato dalla pipeline`
+    + ` → ${r.rischio} nel confronto di rischio${fuori(r.esclusiRischio)}`
+    + ` · ${r.debito} nel debito${fuori(r.esclusiDebito)}. `
+    + `I conteggi differiscono perche' i criteri differiscono, non perche' una sezione ha perso una posizione.`;
+}
+
 function leggiFormPosizioni() {
   const righe = [...document.querySelectorAll("[data-pf-edit]")];
   const out = [], errori = [];
@@ -3336,7 +3430,8 @@ function renderPortafoglio() {
       + (p.senza_prezzo && p.senza_prezzo.length
           ? ` <b>⚠ POSIZIONI CHE NON COMPAIONO QUI SOPRA</b>: ${esc(p.senza_prezzo.join(", "))} — il titolo è nella `
             + `watchlist ma la fonte non lo quota, quindi il sistema non ha nè prezzo nè controvalore e la riga `
-            + `non esiste. Nove volte su dieci è un simbolo scritto male: CoreWeave è <b>CRWV</b>, non CRVW.` : "");
+            + `non esiste. Nove volte su dieci è un simbolo scritto male: CoreWeave è <b>CRWV</b>, non CRVW.` : "")
+      + testoRiconciliazione();
   }
   /* ⚠ delega sul contenitore: le righe si ridisegnano a ogni render, e agganciare ognuna
      lascerebbe handler morti — il difetto v193/v213 che ha gia' rotto il wiring piu' volte. */
@@ -3664,10 +3759,14 @@ function renderCalendario() {
      e sul settore. Quello che sparisce e' il riquadro, non l'informazione. */
 
   if (nota) {
-    nota.innerHTML = "⚠ <b>Tutte le date sono stime, non appuntamenti confermati.</b> "
-      + "Le uscite macro le calcolo dal ritardo tipico dichiarato dalla fonte (il CPI di un mese esce "
-      + "«a metà del successivo», non il 14 esatto); le date delle trimestrali sono quelle che l'emittente "
-      + "ha comunicato a Yahoo e cambiano spesso. Per una data che conta, verifica sul sito della fonte "
+    /* v548 — la nota diceva ancora "tutte le date sono stime" mentre la logica (v396)
+       ammette in calendario solo uscite macro con data da calendario ufficiale: la
+       didascalia era rimasta indietro rispetto al codice, e una cautela che non distingue
+       e' cautela buttata via. */
+    nota.innerHTML = "⚠ <b>Le date macro sono confermate, quelle delle trimestrali sono stime.</b> "
+      + "Le uscite macro entrano qui solo se il calendario ufficiale dell'ente che pubblica le data; "
+      + "le date delle trimestrali sono quelle che l'emittente ha comunicato a Yahoo, le sposta lui "
+      + "e cambiano spesso. Per una data che conta, verifica sul sito della fonte "
       + "o su quello investor relations della società.";
   }
 }
@@ -4922,20 +5021,45 @@ const FORMA_INDICATORE = {
       return `<text x="0" y="${y + 11}" font-size="10" fill="var(--muted)">${x.d}</text>${seg}`;
     }).join("");
     const pr = rr[0];
+    /* ⚠⚠ v548 — LA PROSSIMA RIUNIONE E' meetings[0], NON LA PRIMA CON PROBABILITA'.
+       Quando la riunione piu' vicina e' prezzata sopra il movimento intero (probabilita'
+       null, movimenti presenti) e una successiva ha le probabilita', questo ramo la
+       saltava in silenzio e chiamava "prossima riunione" quella dopo: scheda e pacchetto
+       nominavano due riunioni diverse sugli stessi dati (v412, v446). Ora gli stati in
+       movimenti/non prezzate si dichiarano SOPRA le barre, la riga nomina meetings[0] per
+       quello che e', e le percentuali portano la LORO data. Lo score, che classifica la
+       prossima riunione, resta null se quella non ha probabilita': classificarla con le
+       percentuali di un'altra riunione sarebbe un numero di un altro denominatore. */
+    const prima = f.meetings[0];
+    const primaInMosse = prima && !conProb(prima) && c(prima.mosse_25bp)
+      ? { d: it(prima.date), n: Number(prima.mosse_25bp) } : null;
+    const primaNonPrezzata = prima && !prezzata(prima) ? it(prima.date) : null;
+    const extra = (rigaMosse || nonPrezzate.length)
+      ? `<div class="muted" style="font-size:11px;line-height:1.5;margin-bottom:6px">${rigaMosse}`
+        + `${nonPrezzate.length ? `<div>Non prezzate in questo run: ${nonPrezzate.join(", ")}`
+            + ` (il perche' e' nel popup e nel pacchetto).</div>` : ""}</div>`
+      : "";
+    const prob = `<b>${pr.rialzo}%</b> rialzo · <b>${pr.fermo}%</b> fermo · `
+      + `<b>${pr.taglio}%</b> taglio. <span class="muted">Dai futures sui Fed Funds a 30 giorni.</span>`;
     return {
-      g: `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img"
+      g: extra + `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img"
         aria-label="probabilita di taglio, tasso fermo o rialzo per ogni riunione della Fed">
         <text x="${L}" y="7" font-size="8.5" fill="var(--green)">taglio</text>
         <text x="${(L + R) / 2}" y="7" font-size="8.5" text-anchor="middle" fill="var(--blue)">fermo</text>
         <text x="${R}" y="7" font-size="8.5" text-anchor="end" fill="var(--red)">rialzo</text>
         ${righe}</svg>`,
-      score: punteggioDaZone(pr ? pr.rialzo : 50, [
+      score: prima && conProb(prima) ? punteggioDaZone(pr.rialzo, [
         { da: 0, a: 25, nome: "nessun rialzo prezzato", colore: "var(--green)" },
         { da: 25, a: 50, nome: "rialzo possibile", colore: "var(--muted)" },
-        { da: 50, a: 100, nome: "rialzo prezzato", colore: "var(--red)" }]),
-      n: `Prossima riunione ${pr ? pr.d : "n.d."}: <b>${pr ? pr.rialzo : "n.d."}%</b> rialzo · `
-        + `<b>${pr ? pr.fermo : "n.d."}%</b> fermo · <b>${pr ? pr.taglio : "n.d."}%</b> taglio. `
-        + `<span class="muted">Dai futures sui Fed Funds a 30 giorni.</span>`,
+        { da: 50, a: 100, nome: "rialzo prezzato", colore: "var(--red)" }]) : null,
+      n: primaInMosse
+        ? `Prossima riunione ${primaInMosse.d}: <b>${mosse2(primaInMosse.n)} movimenti da 25bp `
+          + `${primaInMosse.n > 0 ? "al rialzo" : "al taglio"}</b> impliciti — sopra il movimento `
+          + `intero non e' una probabilita'. Riunione del ${pr.d}: ${prob}`
+        : primaNonPrezzata
+          ? `Prossima riunione ${primaNonPrezzata}: non prezzata in questo run. `
+            + `Riunione del ${pr.d}: ${prob}`
+          : `Prossima riunione ${pr.d}: ${prob}`,
     };
   },
 
@@ -5697,10 +5821,19 @@ function renderCredito() {
       cds: r.cds || null,      // v497
     }))
     .filter((r) => r.cop != null || r.oneri);
+  /* v548 — chi resta fuori si nomina col motivo: una posizione senza copertura/oneri
+     spariva dalla tabella in silenzio, e l'assenza si leggeva come "niente da segnalare". */
+  const ricDebito = riconciliazionePosizioni();
+  const esclusiDebitoTxt = (ricDebito.esclusiDebito.length || ricDebito.obbligazioni.length)
+    ? `<b>Fuori da questa tabella:</b> `
+      + [...ricDebito.esclusiDebito.map(x => `${esc(x.ticker)} (${esc(x.motivo)})`),
+         ...ricDebito.obbligazioni.map(tk => `${esc(tk)} (obbligazione: non ha un bilancio societario da leggere)`)]
+        .join("; ") + `. Denominatore: ${ricDebito.debito} nomi su ${ricDebito.azionarie} azionarie.<br>`
+    : "";
   if (!righe.length) {
     box.innerHTML = `<div class="muted">Nessun dato di credito ancora: il blocco arriva col prossimo `
       + `aggiornamento della pipeline. Finche' non c'e', questa sezione tace invece di stimare.</div>`;
-    if (nota) nota.textContent = "";
+    if (nota) nota.innerHTML = esclusiDebitoTxt;
     return;
   }
   const M = (v) => v == null ? "—"
@@ -5746,7 +5879,7 @@ function renderCredito() {
       </tr>`).join("")
     + `</tbody></table>`;
   const altreValute = [...new Set(righe.filter((r) => r.val && r.val !== "USD").map((r) => r.val))];
-  if (nota) nota.innerHTML = (soloCassa.length
+  if (nota) nota.innerHTML = esclusiDebitoTxt + (soloCassa.length
       ? `<b>&#9888; Su ${soloCassa.map((r) => esc(r.tk)).join(", ")} il dato conta i soli contanti</b>: `
         + `i titoli a breve termine non sono in questo snapshot, e la liquidita' vera puo' essere maggiore. `
         + `Il prossimo aggiornamento della pipeline li porta.<br>`
@@ -6099,8 +6232,16 @@ function renderRischio() {
     }
   }
   const nota = $("#rischio-note");
-  if (nota) nota.innerHTML = `Misurato su <b>${pr.sedute} sedute</b> comuni. Le <b>scommesse effettive</b> `
-    + `sono 1/(1/k + (k&minus;1)/k&middot;correlazione media): dicono quante decisioni indipendenti ci sono `
+  /* v548 — la nota stampava ancora la formula equipesata mentre effettive() usa quella
+     pesata con Herfindahl (FORMULA_EFFETTIVE, la stessa del pacchetto): una formula che
+     non riproduce il numero accanto e' la classe v430. E gli esclusi si nominano qui,
+     non solo nel pacchetto. */
+  const ricRischio = riconciliazionePosizioni();
+  if (nota) nota.innerHTML = `Misurato su <b>${pr.sedute} sedute</b> comuni, su <b>${pr.profili[0].n} nomi</b>`
+    + (ricRischio.esclusiRischio.length
+        ? ` — fuori ${ricRischio.esclusiRischio.map(x => `${esc(x.ticker)} (${esc(x.motivo)})`).join("; ")}`
+        : "")
+    + `. Le <b>scommesse effettive</b> sono ${esc(FORMULA_EFFETTIVE)}: dicono quante decisioni indipendenti ci sono `
     + `davvero dentro k posizioni. &#9888; Sono misure su una finestra passata, non previsioni, e non sono `
     + `un obiettivo: un libro di crescita concentrato ha per costruzione volatilit&agrave; e drawdown `
     + `superiori all'indice &mdash; il punto &egrave; sapere di quanto, non ridurli.`;
@@ -6690,11 +6831,32 @@ function disponiSezioni(pane, chiavi) {
   const ancore = lista.map(el => { const c = document.createComment("sez"); el.replaceWith(c); return c; });
   nuovo.forEach((el, i) => ancore[i].after(el));
   ancore.forEach(c => c.remove());
+  montaIndiceSezioni();   // l'indice segue l'ordine vero, anche durante il trascinamento
 }
 
 function applicaOrdineSezioni() {
   const ord = caricaOrdineSezioni();
   for (const pane of Object.keys(ord)) if (Array.isArray(ord[pane])) disponiSezioni(pane, ord[pane]);
+  montaIndiceSezioni();
+}
+
+/* v548 — l'indice si genera dal DOM, nell'ordine VERO delle sezioni: un elenco scritto
+   a mano in index.html invecchierebbe al primo riordino (v410) e navigherebbe verso una
+   pagina che non esiste piu'. I nomi sono i titoli delle sezioni, letti dove stanno. */
+function montaIndiceSezioni() {
+  const nav = document.querySelector("#sez-nav");
+  if (!nav) return;
+  const sezioni = [...document.querySelectorAll(".shell-main > section[data-sez]")];
+  nav.innerHTML = sezioni.map(sez => {
+    const h = sez.querySelector(".card-head h2");
+    const nome = h ? h.textContent.trim() : sez.dataset.sez;
+    return `<button type="button" class="sez-nav-btn" data-vai="${esc(sez.dataset.sez)}">${esc(nome)}</button>`;
+  }).join("");
+  nav.querySelectorAll("[data-vai]").forEach(b => b.addEventListener("click", () => {
+    const sez = document.querySelector(`section[data-sez="${b.dataset.vai}"]`);
+    if (sez && typeof sez.scrollIntoView === "function")
+      sez.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
 }
 
 function salvaOrdineSezioni(pane) {
@@ -15488,11 +15650,34 @@ function salvaSellManuali(a) {
 
 function sellRows() {
   const eur = DATA.eurusd || 1.08;
-  return [...(DATA.portfolio || []), ...sellManuali()].map(r => {
+  /* ═══ v548 — LE RIGHE SONO LE POSIZIONI VERE, NON IL VECCHIO ARRAY ══════════════════════
+     sellRows leggeva solo DATA.portfolio, che da v272 contiene il solo BTP: le azioni
+     stanno in watchlist con qta/pmc sovrapposti dalla pipeline, e lo strumento nasceva
+     scollegato dal libro salvo inserimento manuale (la scelta v282, ora superata dal CEO).
+     Ora: posizioni dal libro (watchlist + portfolio, deduplicate per ticker) e righe
+     manuali solo per ticker NON gia' in posizione — una riga manuale doppia sommerebbe
+     due volte la stessa vendita. Senza prezzo non c'e' plus/minus da calcolare: la riga
+     resta fuori e la posizione resta dichiarata nella nota del portafoglio (senza_prezzo).
+     ⚠ L'obbligazione quota in percentuale del nominale: prezzo e PMC vanno divisi per
+     100 prima di moltiplicare per il nominale, o il plus/minus esce cento volte tanto —
+     la stessa trappola v307, qui nel calcolatore fiscale. */
+  const perTk = new Map();
+  for (const r of [...((DATA && DATA.watchlist) || []), ...((DATA && DATA.portfolio) || [])]) {
+    if (!r || !(numero(r.qta ?? r.qty) > 0) || !(numero(r.pmc) > 0) || !(numero(r.price) > 0)) continue;
+    const tk = String(r.ticker || "").toUpperCase();
+    if (tk && !perTk.has(tk)) perTk.set(tk, { ...r, ticker: tk, qty: numero(r.qta ?? r.qty),
+      name: r.name || tk, currency: r.currency || (/^BTP/.test(tk) ? "EUR" : "USD"), manuale: false });
+  }
+  const manuali = sellManuali()
+    .filter(r => !perTk.has(String(r.ticker || "").toUpperCase()))
+    .map(r => ({ ...r, ticker: String(r.ticker).toUpperCase(), manuale: true }));
+  return [...perTk.values(), ...manuali].map(r => {
+    const obbl = /^BTP|^BOT|^CCT|^IT000/i.test(r.ticker);
+    const fattore = obbl ? 0.01 : 1;   // nominale x prezzo percentuale
     const toEur = r.currency === "EUR" ? 1 : 1 / eur;
     const price = sellPriceOv[r.ticker] != null ? sellPriceOv[r.ticker] : r.price;   // override manuale
-    const plPerShare = (price - r.pmc) * toEur;   // utile/perdita per azione in €
-    return { ...r, price, plPerShare, taxRate: r.ticker === "BTP-V28" ? 0.125 : 0.26 };
+    const plPerShare = (price - r.pmc) * fattore * toEur;   // utile/perdita per azione (o per euro di nominale) in €
+    return { ...r, price, fattore, plPerShare, taxRate: obbl ? 0.125 : 0.26 };
   });
 }
 
@@ -15517,7 +15702,7 @@ function renderSellCalc() {
      solo quelle manuali: quelle che arrivano dal file non sono sue da cancellare qui. */
   const corpo = $("#sell-table tbody");
   if (corpo) {
-    const manuali = new Set(sellManuali().map(r => r.ticker));
+    const manuali = new Set(rows.filter(r => r.manuale).map(r => r.ticker));
     corpo.querySelectorAll("tr[data-tk]").forEach(tr => {
       if (!manuali.has(tr.dataset.tk)) return;
       const ultima = tr.querySelector("td:last-child");
@@ -15598,8 +15783,8 @@ function computeSell() {
       if (pl >= 0) gains += pl; else losses += pl;
       // prezzo di vendita × quantità (convertito in EUR se USD)
       const eurusd = DATA.eurusd || 1;
-      const priceEur = r.currency === "USD" ? r.price / eurusd : r.price;
-      const pmcEur   = r.currency === "USD" ? r.pmc   / eurusd : r.pmc;
+      const priceEur = (r.currency === "USD" ? r.price / eurusd : r.price) * (r.fattore || 1);
+      const pmcEur   = (r.currency === "USD" ? r.pmc   / eurusd : r.pmc) * (r.fattore || 1);
       grossProceeds += priceEur * q;
       totalCost     += pmcEur * q;
     }

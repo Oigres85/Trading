@@ -1814,14 +1814,14 @@ check("v280 put/call: il pannello non costruisce piu' tabelle sui titoli del por
    eseguibile. Non e' una funzionalita' in piu', e' cio' che serve perche' la sua scelta stia
    in piedi. */
 check("v282 vendite: si puo' inserire una posizione a mano, e resta salvata", run(`
-  const salva = DATA.portfolio;
-  DATA.portfolio = [];
+  const salva = DATA.portfolio, salvaWl = DATA.watchlist;
+  DATA.portfolio = []; DATA.watchlist = [];   /* v548: sellRows legge entrambe le sorgenti */
   const prima = sellRows().length;
   localStorage.setItem("vendite_manuali", JSON.stringify(
     [{ ticker: "ZZAPL", name: "ZZAPL", qty: 100, pmc: 150, price: 220, currency: "USD", manuale: true }]));
   const dopo = sellRows();
   localStorage.removeItem("vendite_manuali");
-  DATA.portfolio = salva;
+  DATA.portfolio = salva; DATA.watchlist = salvaWl;
   return prima === 0 && dopo.length === 1 && dopo[0].ticker === "ZZAPL" && dopo[0].plPerShare > 0`));
 
 /* ⚠ la valuta decide conversione e aliquota: una riga manuale in EUR tassata al 26% invece che
@@ -1830,6 +1830,62 @@ check("v282 vendite: la valuta di una riga manuale si deduce dal simbolo, non si
   const i = src.indexOf('$("#sn-add")?.addEventListener');
   const corpo = src.slice(i, i + 1400);
   return /\.MI\$\/\.test\(tk\)/.test(corpo) && /currency: eur \? "EUR" : "USD"/.test(corpo);
+})());
+
+/* ══ v548 — IL CALCOLO VENDITE LEGGE IL LIBRO VERO ═══════════════════════════════════════
+   sellRows leggeva solo DATA.portfolio (il solo BTP da v272): le azioni in watchlist con
+   qta/pmc non entravano. E il BTP, quotato in percentuale del nominale, usciva con un
+   plus/minus cento volte tanto. Stato costruito: un'azione in watchlist, il BTP in
+   portfolio, una riga manuale doppia (stesso ticker dell'azione) e una manuale vera. */
+check("v548 vendite: righe da watchlist+portfolio, manuale doppia scartata, BTP diviso 100", run(`
+  const salvaP = DATA.portfolio, salvaW = DATA.watchlist, salvaFx = DATA.eurusd;
+  DATA.eurusd = 1;
+  DATA.watchlist = [{ ticker: "ZZAZ", name: "Azione", currency: "USD", qta: 10, pmc: 100, price: 120 }];
+  DATA.portfolio = [{ ticker: "BTP-V28", name: "BTP", currency: "EUR", qty: 10000, qta: 10000, pmc: 98, price: 102 }];
+  localStorage.setItem("vendite_manuali", JSON.stringify([
+    { ticker: "ZZAZ", name: "ZZAZ", qty: 999, pmc: 1, price: 2, currency: "USD", manuale: true },
+    { ticker: "ZZMAN", name: "ZZMAN", qty: 5, pmc: 10, price: 12, currency: "EUR", manuale: true } ]));
+  const righe = sellRows();
+  localStorage.removeItem("vendite_manuali");
+  DATA.portfolio = salvaP; DATA.watchlist = salvaW; DATA.eurusd = salvaFx;
+  const az = righe.find(r => r.ticker === "ZZAZ"), btp = righe.find(r => r.ticker === "BTP-V28");
+  const man = righe.find(r => r.ticker === "ZZMAN");
+  return righe.length === 3 && az && az.qty === 10 && az.manuale === false
+      && Math.abs(az.plPerShare - 20) < 1e-9
+      && btp && Math.abs(btp.plPerShare - 0.04) < 1e-9 && btp.taxRate === 0.125
+      && man && man.manuale === true`));
+
+/* ══ v548 — I DENOMINATORI SI RICONCILIANO, GLI ESCLUSI SI NOMINANO ══════════════════════ */
+check("v548 riconciliazione: totali, azionarie, rischio e debito con esclusi e motivi", run(`
+  const m6 = (n) => ({ sparks: { m6: Array.from({ length: n }, () => 100) } });
+  const r = riconciliazionePosizioni([
+    Object.assign({ ticker: "ZZA", qta: 1, pmc: 10, controvalore: 100,
+      credito: { copertura: 3, oneri_ttm: 5 } }, m6(126)),
+    Object.assign({ ticker: "ZZB", qta: 1, pmc: 10, controvalore: 100,
+      credito: { copertura: null, oneri_ttm: null } }, m6(15)),
+    Object.assign({ ticker: "ZZC", qta: 1, pmc: 10, controvalore: null, credito: null }, m6(126)),
+    { ticker: "BTP-V28", qta: 1000, pmc: 98 },
+    { ticker: "ZZW", qta: 0, pmc: 10 },
+  ]);
+  return r.totale === 4 && r.azionarie === 3 && r.obbligazioni.join() === "BTP-V28"
+      && r.conControvalore === 2 && r.rischio === 1 && r.debito === 1
+      && r.esclusiRischio.length === 2
+      && r.esclusiRischio.some(x => x.ticker === "ZZB" && x.motivo.indexOf("15 sedute") >= 0)
+      && r.esclusiDebito.length === 2
+      && r.esclusiDebito.some(x => x.ticker === "ZZC")`));
+
+/* v548 — didascalie e layout: le stringhe vecchie non devono tornare, le nuove ci sono */
+check("v548 calendario: niente piu' 'tutte le date sono stime' in pagina e nel markup", (() => {
+  const html = readFileSync(join(ROOT, "index.html"), "utf8");
+  return !/Tutte le date sono stime/.test(src) && !/date stimate, non appuntamenti confermati/.test(html)
+      && /date macro sono confermate/.test(src) && /confermate da calendario ufficiale/.test(html);
+})());
+check("v548 layout: indice generato, spazio per le maniglie, modale vendite contenuta", (() => {
+  const html = readFileSync(join(ROOT, "index.html"), "utf8");
+  const css = readFileSync(join(ROOT, "assets", "style.css"), "utf8");
+  return html.indexOf('id="sez-nav"') >= 0 && src.indexOf("montaIndiceSezioni") >= 0
+      && css.indexOf(".card[data-sez] > .card-head { padding-right:") >= 0
+      && css.indexOf("#sell-modal .table-wrap { max-height: none; overflow-x: auto;") >= 0;
 })());
 
 /* ══ v284 — I MURI SI LEGGONO DOVE STANNO I CONTRATTI ════════════════════════════════════
@@ -1953,10 +2009,14 @@ check("v287 calendario: ogni evento dichiara la propria provenienza, e non mente
       && r.eventi.filter(e => e.tipo === "macro" && !e.stimata)
                  .every(e => !!cal[perNome[e.nome]]);`));
 
-check("v287 calendario: la nota dichiara che non sono appuntamenti confermati", (() => {
+/* v548 — invariante aggiornato, non zittito: la nota non dice piu' che TUTTE le date
+   sono stime (le macro entrano solo da calendario ufficiale, v396), distingue le due. */
+check("v287 calendario: la nota distingue date macro confermate e trimestrali stimate", (() => {
   const i = src.indexOf("function renderCalendario");
   const corpo = src.slice(i, src.indexOf("\nfunction ", i + 10));
-  return /non appuntamenti confermati|stime, non appuntamenti/.test(corpo)
+  return /date macro sono confermate/.test(corpo)
+      && /trimestrali sono stime/.test(corpo)
+      && !/Tutte le date sono stime/.test(corpo)
       && /verifica sul sito della fonte/.test(corpo);
 })());
 
@@ -3244,8 +3304,12 @@ check("v333 fedwatch: prezzata -> tre esiti a somma 100; non prezzata -> lo dich
     if (nudo.indexOf("37% rialzo") < 0) guai.push("prezzata: il rialzo non compare nella riga");
     if (nudo.indexOf("63% fermo") < 0) guai.push("prezzata: il fermo non compare nella riga");
     if (/Come si legge/.test(a.n)) guai.push("e' tornato il testo guida che il CEO ha chiesto di togliere");
-    /* la riunione NON prezzata non deve prendere una barra: sarebbe uno zero inventato */
-    if (String(a.g).indexOf("28/10") >= 0) guai.push("la riunione non prezzata prende comunque una barra");
+    /* la riunione NON prezzata non deve prendere una barra: sarebbe uno zero inventato.
+       v548: la sua DATA puo' comparire, ma solo nella dichiarazione "Non prezzate" sopra
+       le barre — assenza dichiarata, non barra. La sonda guarda il titolo del segmento. */
+    if (String(a.g).indexOf("<title>28/10") >= 0) guai.push("la riunione non prezzata prende comunque una barra");
+    if (String(a.g).indexOf("Non prezzate in questo run: 28/10") < 0)
+      guai.push("la riunione non prezzata non viene dichiarata sopra le barre");
   }
   /* ⚠⚠ v446 — RAMO CHE IERI NON HO VISTO. La v443 ha riparato la pipeline e il 16/09 e' tornata
      PREZZATA con 1,37 movimenti: sopra il movimento intero una probabilita' NON esiste (v441),
@@ -3280,6 +3344,26 @@ check("v333 fedwatch: prezzata -> tre esiti a somma 100; non prezzata -> lo dich
     if (rp && rp.indexOf("1,37") < 0)
       guai.push("il pacchetto rende i movimenti in un'altra forma della scheda: " + rp.slice(0, 120));
   } finally { DATA.macro = _mac; }
+
+  /* ⚠⚠ v548 — RAMO MISTO, quello dei dati veri dell'11/12/2026: la riunione piu' vicina
+     e' prezzata in MOVIMENTI (1,72) e la successiva ha le probabilita'. La scheda
+     saltava la prima e chiamava "prossima riunione" la seconda, mentre il pacchetto
+     nominava la prima: due riunioni diverse sugli stessi dati. */
+  macro.fedwatch = Object.assign({}, base, { meetings: [
+    { date: "2026-09-16", cut_prob: null, hike_prob: null, hold_prob: null, mosse_25bp: 1.72, prezzata_dal_contratto: true },
+    { date: "2026-10-28", cut_prob: 10, hike_prob: 30, hold_prob: 60, mosse_25bp: 0.2, prezzata_dal_contratto: true } ] });
+  const d = FORMA_INDICATORE["fedwatch"](macro);
+  if (!d) guai.push("misto: la scheda sparisce");
+  else {
+    const nudoD = String(d.n).replace(/<[^>]*>/g, "");
+    if (nudoD.indexOf("Prossima riunione 16/09") < 0)
+      guai.push("misto: la prossima riunione non e' meetings[0]: " + nudoD.slice(0, 90));
+    if (nudoD.indexOf("1,72 movimenti") < 0) guai.push("misto: i movimenti della prima non escono nella riga");
+    if (nudoD.indexOf("Prossima riunione 28/10") >= 0) guai.push("misto: la seconda riunione viene chiamata prossima");
+    if (String(d.g).indexOf("1,72") < 0) guai.push("misto: i movimenti non escono sopra le barre");
+    if (String(d.g).indexOf("rect") < 0) guai.push("misto: le barre della riunione con probabilita' spariscono");
+    if (d.score != null) guai.push("misto: lo score classifica la prossima riunione con le percentuali di un'altra");
+  }
 
   /* ramo B: NESSUNA riunione e' prezzata */
   macro.fedwatch = Object.assign({}, base, { meetings: [
@@ -6777,9 +6861,12 @@ check("v395 dove il calendario ufficiale esiste, la data vince sulla proiezione"
    proiettate sono uscite del tutto. Quindi non c'e' piu' una dualita' da sorvegliare: c'e' un
    insieme solo (gli appuntamenti veri) e un ELENCO DI ESCLUSI che va nominato, perche' togliere
    righe in silenzio e' peggio del difetto che si sta correggendo. */
-check("v396 la riga di cadenza porta i tre fatti e nessuna stima", suVeri(`
-  const k = (DATA.macro.calendario_uscite.per_chiave.cpi ? "cpi" : null);
-  if (!k) return false;
+/* v549 — questo check leggeva il calendario VERO e pretendeva una prossima uscita CPI:
+   l'11/12/2026 il calendario FRED non la portava (prossime vuote) e la riga diceva
+   correttamente "dato non disponibile", ma il check andava rosso su codice corretto.
+   E' la classe v429/v456: lo stato si costruisce, non si aspetta. Il ramo senza data
+   resta coperto dal check successivo. */
+check("v396 la riga di cadenza porta i tre fatti e nessuna stima", suVeri(_INIETTA_CAL + `
   const r = rigaCadenza("cpi", DATA.macro.indicators.find(i => i.key === "cpi").date);
   return r.indexOf("riferito a ") >= 0
       && r.indexOf("acquisito il ") >= 0
@@ -9601,6 +9688,15 @@ check("v430 le misure di rischio della pipeline portano la propria finestra", su
    applicata ai numeri che il pacchetto pubblica, deve dare il numero che il pacchetto pubblica. */
 check("v430 la formula delle scommesse effettive riproduce il numero pubblicato", suVeriEsito(`
   const NL = String.fromCharCode(10);
+  /* v549 — sul libro vero dell'11/12/2026 (correlazione media alta) la forma a pesi uguali
+     e quella pesata coincidono entro l'arrotondamento: il check dichiarava di non
+     discriminare e andava rosso su codice corretto. La concentrazione si COSTRUISCE
+     (controvalore del nome piu' grande x20), cosi' le due forme devono separarsi e la
+     proprieta' resta misurata in ogni stato del libro. */
+  const _pos = (DATA.watchlist || []).filter(r => r && r.qta > 0 && r.controvalore > 0);
+  if (!_pos.length) return "nessuna posizione in watchlist: il check non misura niente";
+  _pos.reduce((a, b) => (b.controvalore > a.controvalore ? b : a)).controvalore *= 20;
+  recomputeTotals();
   const p = buildCIOText();
   const guai = [];
   const rigaProfili = p.split(NL).find(r => r.indexOf("- Il tuo libro:") === 0) || "";
@@ -9624,6 +9720,34 @@ check("v430 la formula delle scommesse effettive riproduce il numero pubblicato"
     if (r.indexOf("Herfindahl") < 0)
       guai.push("un punto di stampa dichiara ancora la forma a pesi uguali, che non riproduce il numero");
   }
+  return guai.length ? guai.join(" · ") : true;`));
+
+/* ═══ v549 — I TOTALI SUL PERIMETRO VERO ═══════════════════════════════════════════════
+   eur_invested/allocation/usd_value sommavano il solo DATA.portfolio (il BTP): il
+   patrimonio del pacchetto escludeva l'azionario. La proprieta': eur_invested e' la somma
+   dei controvalori in euro di TUTTE le posizioni (watchlist con qta + portfolio), usd_value
+   la somma in valuta nativa delle sole USD, allocation le nomina tutte e somma a
+   eur_invested + liquidita'. */
+check("v549 i totali sommano le posizioni vere, non il solo BTP", suVeriEsito(`
+  const NL = String.fromCharCode(10);
+  const pos = posizioniDelLibro();
+  const az = pos.filter(r => r.currency === "USD");
+  if (!az.length) return "nessuna posizione USD nei dati veri: il check non misura niente";
+  const guai = [];
+  const attesoUsd = az.reduce((s, r) => s + (r.price && r.qta ? r.price * r.qta : (r.controvalore || 0)), 0);
+  if (Math.abs(DATA.totals.usd_value - attesoUsd) > 1)
+    guai.push("usd_value " + DATA.totals.usd_value + " contro somma nativa " + Math.round(attesoUsd));
+  const sommaValEur = pos.reduce((s, r) => s + (r.val_eur || 0), 0);
+  if (Math.abs(DATA.totals.eur_invested - sommaValEur) > 1)
+    guai.push("eur_invested non e' la somma dei val_eur delle posizioni");
+  const btp = pos.find(r => r.ticker === "BTP-V28");
+  if (btp && !(DATA.totals.eur_invested > btp.val_eur * 1.5))
+    guai.push("eur_invested resta dell'ordine del solo BTP: l'azionario non entra");
+  const tickAlloc = new Set((DATA.allocation || []).map(a => a.ticker));
+  for (const r of pos) if (!tickAlloc.has(r.ticker)) guai.push(r.ticker + " manca da allocation");
+  const sommaAlloc = (DATA.allocation || []).reduce((s, a) => s + (a.value_eur || 0), 0);
+  if (Math.abs(sommaAlloc - (DATA.totals.eur_invested + cashEur)) > 1)
+    guai.push("allocation non somma a eur_invested + liquidita'");
   return guai.length ? guai.join(" · ") : true;`));
 
 

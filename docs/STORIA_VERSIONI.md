@@ -10071,3 +10071,60 @@ era in due posti.
   controlli (la pagina non ricalibra e dichiara le date; i cinque moduli riusano la cache scaduta; le convenzioni
   contro il libro). La prova (d) del registro ha il mercato gia' scaduto: e' la condizione per interrogarlo. Iniezioni
   su copie, una per copia.
+
+## v548 — coerenza delle superfici e rimozione della vecchia app Next (11/12/2026)
+
+Code review esterna della pagina e del repo, poi batch di fix su richiesta del CEO (pubblicazione
+pubblica del libro: scelta consapevole, non un difetto; app Next/Netlify: definitivamente morta).
+- **FedWatch**: con la riunione vicina prezzata in movimenti (1,72) e la successiva in probabilita',
+  la scheda saltava la prima e chiamava "prossima riunione" la seconda, mentre il pacchetto nominava
+  la prima. Ora meetings[0] si dichiara per quello che e' sopra le barre, le percentuali portano la
+  loro data e lo score resta null se la prossima riunione non ha probabilita'. Ramo misto nel check v333.
+- **Calendario**: nota e sottotitolo dicevano ancora "tutte le date sono stime" mentre la logica v396
+  ammette solo macro da calendario ufficiale. Didascalie riallineate.
+- **Denominatori**: `riconciliazionePosizioni()` calcola dai dati totali → azionarie → controvalore
+  misurato → rischio (≥120 sedute) · debito, nominando gli esclusi col motivo nella nota portafoglio,
+  nel rischio e nel debito. La nota rischio stampa `FORMULA_EFFETTIVE` (pesata/Herfindahl), non piu'
+  la formula equipesata che non riproduceva il numero.
+- **Calcolo vendite**: `sellRows()` legge le posizioni vere (watchlist + portfolio, deduplicate;
+  righe manuali solo per ticker non in posizione) invece del solo `DATA.portfolio` col BTP; il BTP
+  si divide per 100 (nominale × prezzo percentuale, trappola v307) anche in incasso e costo.
+- **Layout**: spazio riservato ai comandi di riordino nelle testate (`.card-head`, `.mg-card-head`),
+  modale vendite con scroll orizzontale interno invece del trabocco, indice delle sezioni generato
+  dal DOM nell'ordine vero (`montaIndiceSezioni`, segue il riordino).
+- **Legacy rimossa**: `src/`, `netlify/`, `netlify.toml`, config Next/Tailwind/PostCSS/TS e
+  `package*.json` (verificato: nessun riferimento da pagina, workflow o script; i test .mjs non
+  usano npm). Con lei esce il vecchio portafoglio hardcoded.
+- **Gate e dipendenze**: coerenza, valuta e `test_analisi_libro.py` diventano passi espliciti in
+  `tests.yml` (prima solo hook locale + dentro self_check); `numpy` dichiarato in
+  `scripts/requirements.txt`; README riallineato (posizioni in `config/posizioni.json`, cadenza
+  reale ~2-4 ore, sezioni e bottoni attuali).
+- **Audit**: MCR, stop e sortino guardano le posizioni vere (watchlist + portfolio), non l'array
+  `portfolio` USD ormai vuoto.
+- **Non toccato, con piano**: `totals`/`allocation` di pipeline e `recomputeTotals()` lato pagina
+  guardano ancora il vecchio perimetro (il patrimonio nel pacchetto poggia su `eur_invested`): va
+  riagganciato in un giro suo, con gate valuta/coerenza aggiornati, perche' cambia i numeri del
+  pacchetto. File serviti al browser: versione 548.
+
+## v549 — rettifica dall'estratto del broker, totali sul perimetro vero, gate che si costruiscono lo stato (11/12/2026)
+
+Il CEO fornisce l'estratto del broker e chiede di rettificare i valori e completare i fix.
+- **Posizioni**: quantita' e PMC di `config/posizioni.json` e LIBRO §1 allineati all'estratto, PMC a
+  piena precisione (la pipeline non li arrotonda piu' a 4 decimali nell'aggancio). ANT, CRWV, MRVL e
+  MSTR erano rimasti indietro nel libro. Gli incrementi non hanno data, prezzo, commissione ne' cambio
+  annotati: liquidita' e registro §1decies sono dichiarati DA VERIFICARE (§1 e domanda aperta in
+  §1undecies), nessun numero inventato.
+- **Totali sul perimetro vero**: `recomputeTotals()`/`allocation`/`usd_value` lato pagina e
+  `usd_value`/`usd_cost`/`allocation` lato pipeline sommavano il solo array `portfolio` (il BTP) o
+  `equities` (vuoto): il patrimonio del pacchetto escludeva l'azionario e i VaR/ES in euro restavano
+  None. Ora una definizione sola per superficie (`posizioniDelLibro()` in pagina, `_pos_usd` in
+  pipeline): watchlist con posizione + portfolio, deduplicate per ticker, controvalore in valuta
+  nativa, conversione una volta sola, BTP nominale x prezzo/100 anche nel costo. Stesso perimetro
+  per `fxExposure`, `portfolioDayPct` e `strutturaUniverso`. Check v549 sui dati veri.
+- **I due rossi di baseline erano dei check, non del codice**: v396 pretendeva una prossima uscita
+  CPI dal calendario vero (l'11/12 FRED non la portava e la riga diceva correttamente «dato non
+  disponibile») — ora il calendario si inietta; v430 pretendeva che forma equipesata e pesata si
+  separassero sul libro del giorno (con correlazione alta coincidono) — ora la concentrazione si
+  costruisce. Classe v429/v456: lo stato si costruisce, non si aspetta.
+- File serviti al browser: versione 549. `data.json` non rigenerato a mano: i totali nuovi arrivano
+  col prossimo run della pipeline; la pagina li ricalcola comunque dai dati che ha.

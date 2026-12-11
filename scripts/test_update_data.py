@@ -555,6 +555,15 @@ check("v279 pipeline: nessuna divisione per il costo senza proteggersi dal costo
 check("v279 pipeline: senza costo il rendimento e' None, non zero",
       "if usd_cost else None" in _src and "if cost_eur else None" in _src)
 
+# v549 — i totali sul perimetro vero: le posizioni stanno in watchlist (controvalore nativo),
+# `equities` e' vuoto. Sommare su equities pubblicava usd_value zero e allocation col solo BTP.
+check("v549 pipeline: usd_value/allocation derivano dalle posizioni in watchlist, non da equities",
+      "_pos_usd" in _src and 'r.get("controvalore")' in _src
+      and 'sum(r["value"] for r in equities)' not in _src
+      and "_btp_qta * _btp_pmc / 100" in _src)
+check("v549 pipeline: il PMC dell'estratto non si arrotonda a 4 decimali",
+      'round(float(p["pmc"]), 4)' not in _src)
+
 # ⚠ v280 — L'INVARIANTE E' IL DOPPIONE, NON IL NOME. Il check cercava i simboli nel sorgente
 # e vietava che comparissero: cosi' scritto ha punito la richiesta successiva del CEO
 # ("rame/petrolio/oro/SOX inserisci grafico storico nella tab macro"), che li rimette — ma in

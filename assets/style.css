@@ -226,6 +226,20 @@ main { max-width: min(1900px, 96vw); margin: 0 auto; padding: 0 20px 40px; }
   display: flex; align-items: center; justify-content: space-between;
   gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
 }
+/* v548 — i comandi di riordino (.sez-cmd) stanno in assoluto in alto a destra: senza
+   spazio riservato si sovrapponevano a sottotitolo e pulsante Modifica. 92px = tre
+   bottoni da 26 + gap + margine, meno il padding della card. */
+.card[data-sez] > .card-head { padding-right: 92px; }
+.mg-card[data-scheda] .mg-card-head { padding-right: 30px; }  /* stessa cosa per .sk-grip */
+/* v548 — indice delle sezioni (bottoni generati da montaIndiceSezioni) */
+.sez-nav { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: thin; }
+.sez-nav-btn {
+  flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--card-2); color: var(--muted); padding: 5px 12px;
+  font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.sez-nav-btn:hover, .sez-nav-btn:focus-visible { color: var(--text); border-color: var(--accent); }
+section[data-sez] { scroll-margin-top: 96px; }  /* la topbar e' sticky: l'ancora non ci finisce sotto */
 .card-head h2 { font-size: 15px; font-weight: 700; }
 .card-head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .muted { color: var(--muted); font-size: 12px; }
@@ -723,7 +737,10 @@ table.opt-table tbody tr:hover { background: var(--card-2); }
    flex comprimeva .table-wrap (overflow:auto, quindi riducibile) fino a height:0, NASCONDENDO
    tutte le righe con gli input → l'utente non riusciva a digitare. Qui la tabella si dimensiona
    sul contenuto (flex-shrink:0, no scroll interno) e a scrollare è il modal intero. */
-#sell-modal .table-wrap { max-height: none; overflow: visible; flex-shrink: 0; }
+/* v548 — overflow:visible faceva traboccare la tabella fuori dalla modale su desktop
+   (colonna plus/minus fuori schermo). Lo scroll orizzontale sta DENTRO la table-wrap;
+   flex-shrink:0 resta, perche' era la cura del collasso a height:0 qui sopra. */
+#sell-modal .table-wrap { max-height: none; overflow-x: auto; overflow-y: hidden; max-width: 100%; flex-shrink: 0; }
 /* la table-wrap non scrolla più internamente (scrolla il modal): l'header sticky resterebbe
    incollato in cima sovrapponendosi alla 1ª riga di input → lo rendo statico nel modal vendite */
 #sell-modal #sell-table thead th { position: static; }
