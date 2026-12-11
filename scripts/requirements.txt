@@ -2,3 +2,6 @@ yfinance>=0.2.50
 feedparser>=6.0
 requests>=2.31
 pandas>=2.0
+# v548: importato direttamente da update_data.py, prima arrivava solo come
+# dipendenza transitiva di pandas. Limite inferiore verificato in locale (1.26.4).
+numpy>=1.26

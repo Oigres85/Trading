@@ -8482,7 +8482,7 @@ def main():
                 if not p:
                     continue
                 r["qta"] = p["qta"]
-                r["pmc"] = round(float(p["pmc"]), 4)
+                r["pmc"] = float(p["pmc"])   # v549: piena precisione dell'estratto, niente arrotondamento
                 prezzo = r.get("price")
                 if not prezzo:
                     # seguita ma non quotabile: quasi sempre un simbolo inesistente (refuso)
@@ -8495,7 +8495,7 @@ def main():
             btp_pos = per_tk.pop("BTP-V28", None)
             if btp_pos and isinstance(btp, dict):
                 btp["qta"] = btp_pos["qta"]
-                btp["pmc"] = round(float(btp_pos["pmc"]), 4)
+                btp["pmc"] = float(btp_pos["pmc"])   # v549: come sopra
                 pz = btp.get("price") or btp.get("prezzo")
                 if pz:
                     btp["gain_pct_pos"] = round((float(pz) / float(btp_pos["pmc"]) - 1) * 100, 2)
@@ -8595,10 +8595,35 @@ def main():
     except Exception:  # noqa: BLE001
         eurusd = 1.08
 
-    usd_value = sum(r["value"] for r in equities)
-    usd_cost = sum(r["pmc"] * r["qty"] for r in equities)
+    # ═══ v549 — I TOTALI SUL PERIMETRO VERO ═════════════════════════════════════════════
+    # `equities` e' vuoto da quando le azioni vivono in watchlist con qta/pmc/controvalore
+    # (sovrapposizione v307): usd_value/usd_cost/allocation sommati su `equities` pubblicavano
+    # zero e il solo BTP, e i VaR/ES in euro restavano None pur avendo la percentuale.
+    # Controvalore in valuta NATIVA (controvalore della sovrapposizione, o value/prezzo x
+    # quantita'), conversione in euro una volta sola; BTP nominale x PMC /100 (v307).
+    # Deduplicate per ticker, come posizioniDelLibro() lato pagina: una derivazione sola
+    # per superficie, stessa definizione.
+    _pos_usd, _visti = [], set()
+    for r in list(equities) + list(watchlist):
+        tk = str(r.get("ticker") or "").upper()
+        q = r.get("qta") or r.get("qty")
+        if not q or r.get("currency") != "USD" or not tk or tk in _visti:
+            continue
+        val = r.get("controvalore")
+        if val is None:
+            val = r.get("value")
+        if val is None and r.get("price"):
+            val = float(r["price"]) * float(q)
+        if val is None:
+            continue
+        _visti.add(tk)
+        _pos_usd.append((r, float(val), float(q)))
+    usd_value = sum(v for _r, v, _q in _pos_usd)
+    usd_cost = sum(float(r.get("pmc") or 0) * q for r, _v, q in _pos_usd)
+    _btp_qta = float(btp.get("qta") or BTP["nominal"])
+    _btp_pmc = float(btp.get("pmc") or BTP["pmc"])
     total_eur = usd_value / eurusd + btp["value"]
-    cost_eur = usd_cost / eurusd + BTP["nominal"] * BTP["pmc"] / 100
+    cost_eur = usd_cost / eurusd + _btp_qta * _btp_pmc / 100
 
     # stima tasse sul capital gain (solo plusvalenze)
     stock_gain_eur = (usd_value - usd_cost) / eurusd
@@ -8606,11 +8631,9 @@ def main():
     eur_gain = total_eur - cost_eur
 
     # asset allocation dettagliata (valore in EUR per posizione, con settore)
-    allocation = []
-    for r in equities:
-        allocation.append({"ticker": r["ticker"], "name": r["name"],
-                           "value_eur": round(r["value"] / eurusd, 2),
-                           "sector": r.get("sector") or "Altro"})
+    allocation = [{"ticker": r["ticker"], "name": r.get("name"),
+                   "value_eur": round(v / eurusd, 2),
+                   "sector": r.get("sector") or "Altro"} for r, v, _q in _pos_usd]
     allocation.append({"ticker": btp["ticker"], "name": btp["name"],
                        "value_eur": round(btp["value"], 2), "sector": "Obbligazioni"})
     allocation.sort(key=lambda x: x["value_eur"], reverse=True)

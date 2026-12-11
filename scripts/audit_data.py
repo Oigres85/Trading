@@ -11,6 +11,11 @@ path = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().paren
 d = json.loads(path.read_text())
 rows = [r for r in d.get("portfolio", []) if r.get("currency") == "USD"]
 wl = d.get("watchlist", [])
+# v548 — le posizioni azionarie stanno in watchlist (qta/pmc sovrapposti dalla pipeline),
+# non piu' in portfolio: MCR, stop e sortino guardavano l'array vecchio, vuoto, e i gate
+# HARD erano armati su un insieme senza elementi. Il perimetro e' chi ha una posizione.
+posizioni = [r for r in wl + (d.get("portfolio") or [])
+             if (r.get("qta") or r.get("qty")) and r.get("currency") != "EUR"]
 hard, soft = [], []
 
 # HARD 1: mai un P/E positivo con EPS TTM negativo (igiene v90)
@@ -24,7 +29,7 @@ for r in rows + wl:
             hard.append(f"{r['ticker']}: stats.pe_ttm={st['pe_ttm']} con EPS {eps}<0")
 
 # HARD 2: MCR deve sommare ~100% (se presente)
-mcr = [r["risk_contrib_pct"] for r in rows if r.get("risk_contrib_pct") is not None]
+mcr = [r["risk_contrib_pct"] for r in posizioni if r.get("risk_contrib_pct") is not None]
 if mcr and not 90 <= sum(mcr) <= 110:
     hard.append(f"MCR somma {sum(mcr):.1f}% (atteso ~100%)")
 
@@ -47,7 +52,7 @@ if pc is not None and (pc <= 0 or pc > 5):
     hard.append(f"put/call ratio {pc} fuori range plausibile (0,05–5]: simbolo sbagliato? (era BSX=singolo titolo)")
 
 # HARD 4: stop ratchet coerente (violated ⇔ prezzo < stop)
-for r in rows:
+for r in posizioni:
     if r.get("stop_atr") is not None and r.get("price"):
         expect = r["price"] < r["stop_atr"]
         if bool(r.get("stop_violated")) != expect:
@@ -110,14 +115,14 @@ t = d.get("totals", {})
 # azionario, e il BTP non ha una serie di rendimenti (la pipeline lo esclude dalla varianza —
 # e' la stessa distinzione, "denominatori diversi", gia' documentata in CLAUDE.md per v205).
 # Con il solo BTP in portafoglio quei quattro campi sono null a ragione, non per un guasto.
-_azioni = [r for r in (d.get("portfolio") or []) if r.get("qty") and r.get("currency") != "EUR"]
+_azioni = posizioni
 if _azioni:
     for k in ("portfolio_sharpe_ratio", "portfolio_sortino_ratio", "var95_hist_pct", "portfolio_beta_ndx"):
         if t.get(k) is None:
             soft.append(f"totals.{k} n.d.")
-n_sortino = sum(1 for r in rows if r.get("sortino_1y") is not None)
-if rows and n_sortino < len(rows) * 0.7:
-    soft.append(f"sortino_1y presente solo su {n_sortino}/{len(rows)} titoli")
+n_sortino = sum(1 for r in posizioni if r.get("sortino_1y") is not None)
+if posizioni and n_sortino < len(posizioni) * 0.7:
+    soft.append(f"sortino_1y presente solo su {n_sortino}/{len(posizioni)} titoli")
 
 for m in soft:
     print(f"WARN  {m}")
