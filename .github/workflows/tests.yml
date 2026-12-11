@@ -23,7 +23,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # v548: 10 -> 20 minuti. I gate espliciti duplicano cio' che self_check riesegue
+    # (test_update_data da solo misura ~4 minuti in locale): il tetto deve contenere
+    # la somma, o la CI va rossa per orologio e non per difetto.
+    timeout-minutes: 20
     steps:
       # ⚠ v444 — NODE 20 E' DEPRECATO. GitHub sta gia' FORZANDO checkout@v4 e setup-node@v4 a
       # girare su Node 24 ("are being forced to run on Node.js 24"): oggi e' un warning, il
@@ -51,6 +54,15 @@ jobs:
       - name: Red team invarianti motore
         run: node scripts/redteam.mjs
 
+      # v548 — coerenza e valuta erano gate espliciti solo nell'hook pre-push locale
+      # (in CI giravano solo dentro self_check, senza un passo col loro nome: un fallimento
+      # si leggeva come "autocontrollo rosso"). Offline: leggono data.json e config, la
+      # fetch nel vm e' stubbata a rifiutare. Nessun segreto richiesto.
+      - name: Coerenza del pacchetto (denominatori, stessa grandezza due valori)
+        run: node scripts/coherence_check.mjs
+      - name: Gate valuta (nessun dollaro col simbolo euro)
+        run: node scripts/fx_check.mjs
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -63,6 +75,11 @@ jobs:
       - run: pip install -r scripts/requirements_laboratorio.txt
       - name: Test funzioni pure pipeline (offline)
         run: python scripts/test_update_data.py
+
+      # v548 — stessa ragione dei gate qui sopra: test_analisi_libro era esplicito solo
+      # nell'hook locale. Dati sintetici, nessuna rete (TRADING_FONTI_TITOLI=spenta nel file).
+      - name: Test analisi del libro (offline)
+        run: python scripts/test_analisi_libro.py
 
       # ⚠ v285 — L'AUTOCONTROLLO STA QUI, DOPO PYTHON, E NON PRIMA. Da v277 era il primo passo
       # dopo i test JS: ma self_check ESEGUE tutte le suite, compresa test_update_data.py che
