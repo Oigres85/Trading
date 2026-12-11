@@ -89,3 +89,8 @@ e sugli indici CDX, senza autenticazione).
 **Non ottenibili gratis**: lo STORICO dei CDS e l'insieme completo dei prezzi Markit (a licenza: la pipeline
 raccoglie lo storico da sé, un giorno alla volta), la diffusione pubblica SEC dei CDS su DTCC (403 dall'ambiente
 di sviluppo), TRACE (401 senza credenziali).
+
+
+## 11/12/2026 — v551: regole decisionali revocate
+
+Su richiesta del CEO, rimossi disciplina con soglie/stati, parametri normativi risk_params, stop ratchet come prescrizione, signal/health/fin_health e compositi interni da UI/pacchetto. Restano misure nude con denominatore, controlli qualità/coerenza/freschezza, dati del libro e storia archiviata. Dashboard = lettura dati; Investing = incrocio; Muse = sintesi e scenari; decisione al CEO. Ottimizza l'obiettivo growth speculativo lungo termine perché non trasforma convenzioni in vincoli che frenano vincitori o forzano azioni, ma conserva le misure che rendono visibile il costo delle concentrazioni.

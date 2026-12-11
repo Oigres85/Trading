@@ -1,4 +1,4 @@
-# CLAUDE.md — regole d'ingaggio del progetto Trading (v527)
+# CLAUDE.md — regole d'ingaggio del progetto Trading (v551)
 
 > Leggi questo file PRIMA di modificare qualsiasi cosa. Contiene solo le **regole vive**. La storia completa — perché
 > esiste ogni regola, gate e trappola, versione per versione (v101 → v526) — è in **`docs/STORIA_VERSIONI.md`**: si
@@ -29,7 +29,7 @@ che servono, mai output interi), niente giri lunghi di iniezioni senza necessit�
    **Nessuna famiglia di dati dipende da un solo fornitore (v542)**: una fonte che rifiuta non si ritenta e non si
    aggira (niente richieste travestite) — si passa alla successiva e lo si dice: altra fonte, pipeline, ultima lettura
    riuscita datata (`riserve.py`). Una lettura nuova con una fonte sola nasce con la sua riserva.
-5. **Investimento: analisi finanziaria, non regole rigide (14/11/2026).** Il salvavita a −30% e «i rami secchi si
+5. **Investimento: nessuna regola imposta (11/12/2026, v551).** Dashboard solo lettura dati datati/provenienziati, Investing controllo incrociato, Muse motore di sintesi; misure nude senza soglie/stati, regole storiche revocate e archiviate. Analisi finanziaria, non regole rigide (14/11/2026). Il salvavita a −30% e «i rami secchi si
    tagliano dopo il recupero» sono ELIMINATI: **nessuna vendita automatica**, nessuna vendita vietata. Tenere,
    vendere o mediare si decide con l'analisi del momento (conti, valutazione, credito, macro, tecnica, rischio), e
    decide il CEO; il calo dal massimo (§1ter), la tenuta (§1sexies), gli esami (§1quinquies) e le tesi sono MISURE.

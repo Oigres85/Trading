@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "550";
+const BUILD_VERSION = "551";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -230,10 +230,6 @@ function signTxt(v, suffix = "%") {
 // [⚡ASIMM] (v136): motore di volatilità asimmetrica RIALZISTA — Sortino 1A supera lo Sharpe 1A
 // di oltre il 70% (varianza quasi tutta al rialzo) CON momentum in corso (RSI>55). Su questi
 // titoli la testata vieta le prese di beneficio da ipercomprato RSI: solo stop ratchet 2×ATR.
-function isAsimm(r) {
-  const sh = r.sharpe_1y, so = r.sortino_1y, rsi = r.rsi;
-  return sh != null && so != null && sh > 0 && so / sh > 1.7 && rsi != null && rsi > 55;
-}
 // Polymarket Δ7g (v136): storico client-side delle probabilità (localStorage, un punto/giorno)
 // → velocità del sentiment speculativo macro. Senza 7 giorni di storico → "[Δ7g —]".
 function pmHist() { try { return JSON.parse(localStorage.getItem("polymarket_hist") || "{}"); } catch { return {}; } }
@@ -1739,88 +1735,7 @@ const ORDER_SUPPORT_MAX_GAP = 0.25;   // un limite >25% sotto il mercato non è 
 // movimento è RUMORE per definizione del payload. Sorgente unica, riusata sia nell'etichetta
 // "|Δ|≥3pp = variazione RILEVANTE" sia nel gate ⚠deg (che prima scattava su -0,3pp = rumore).
 const RS_VEL_RILEVANTE_PP = 3;
-const RISK_PARAMS = {
-  capNoAdd_pct: 10,        // #1 — DIVIETO DI ACCUMULO se la posizione è già ≥ questo % del NAV
-                           //      (cap rigido SOLO sui nuovi acquisti). ⚠ QUESTO È SOLO IL DEFAULT:
-                           //      il valore OPERATIVO arriva da config/risk_params.json (editabile
-                           //      dalla card Parametri di Rischio e sincronizzato su tutti i device).
-                           //      Non dedurre dal codice quale cap sia attivo: leggilo dal config.
-  capAlert_pct: 25,        // #1 — ALERT di concentrazione singolo titolo (solo avviso, NIENTE
-                           //      trim automatico: sotto il 25% i vincenti corrono liberi)
-  sortinoVeto: -0.3,       // #2 — soglia veto VALUE TRAP sul Sortino 1A (CEO: mantieni rigido)
-  sectorAlert_frac: 0.75,  // #6 — ALERT concentrazione settoriale > 75% del capitale azionario
-                           //      (mandato tech/growth: la forte esposizione è la normalità)
-  minScore: 60,            // #8 — score quant minimo per candidato d'accumulo
-  maxLossPerPos_pct: 2,    // #11 — CAP SULLA PERDITA POTENZIALE: quanto può costare al NAV una
-                           //      singola posizione se il suo stop viene eseguito. Lega la
-                           //      DIMENSIONE allo STOP: un titolo volatile (stop lontano) può
-                           //      entrare solo con poche quote, uno tranquillo con molte. È il
-                           //      cap che il peso% non sa esprimere, perché 20% di un'utility e
-                           //      20% di un semi a beta 2,8 sono rischi incomparabili.
-  factorRiskAlert_pct: 60, // #12 — CONCENTRAZIONE DI FATTORE: quota massima della VARIANZA totale
-                           //      (somma degli MCR) attribuibile a un solo settore/fattore. Il veto
-                           //      qualità guarda un titolo alla volta ed è cieco alle correlazioni:
-                           //      N nomi tutti "sani" possono crollare insieme se condividono il
-                           //      fattore. Questa è la soglia che quel rischio non aveva.
-  // #10 riserva tail-risk (budget = cassa − ES95): confermata dal CEO, gestita in pipeline.
-  // #7 stop 2×ATR ratchet e #4 riabilitazione growth: confermati invariati.
-};
-
-/* EDITOR PARAMETRI DI RISCHIO (v143) — il CEO calibra le soglie dalla UI, senza toccare il
-   codice. Ogni parametro ha spiegazione, banda di validità e default; gli override vivono in
-   localStorage (questo browser) e MUTANO RISK_PARAMS al volo: motore, verdetto ed export AI
-   usano immediatamente il nuovo valore. I parametri Python-side (stop 2×ATR, riserva ES95)
-   NON sono qui: vivono in pipeline e restano fissi by design. */
-const RISK_PARAM_DEFS = [
-  { key: "capNoAdd_pct", label: "Cap d'ingresso singolo titolo (% NAV)", unit: "%", scale: 1, min: 1, max: 50, step: 0.5, def: 10,
-    desc: "Divieto di NUOVI acquisti quando una posizione pesa già almeno questa percentuale del NAV. Non forza vendite: la posizione può continuare a correre (Let Winners Run)." },
-  { key: "capAlert_pct", label: "Alert concentrazione singolo titolo (% NAV)", unit: "%", scale: 1, min: 5, max: 90, step: 1, def: 25,
-    desc: "Sopra questa percentuale del NAV su un solo titolo scatta l'avviso di concentrazione. Solo segnalazione: mai trim automatico." },
-  { key: "sortinoVeto", label: "Soglia veto VALUE TRAP (Sortino 12M)", unit: "", scale: 1, min: -3, max: 0, step: 0.05, def: -0.3,
-    desc: "Sortino a 12 mesi sotto questo valore = titolo escluso dai nuovi acquisti (value trap: distruzione di valore sul downside). È evidenza forte, superabile solo con tesi dichiarata; più il valore è vicino a 0, più il veto è severo." },
-  { key: "sectorAlert_frac", label: "Alert concentrazione settoriale (%)", unit: "%", scale: 100, min: 10, max: 100, step: 1, def: 75,
-    desc: "Avviso quando il primo settore supera questa percentuale del capitale AZIONARIO (liquidità e obbligazioni escluse). Il mandato growth tollera un tech alto: la soglia dice quando dichiararlo." },
-  { key: "maxLossPerPos_pct", label: "Perdita massima per posizione (% NAV allo stop)", unit: "%", scale: 1, min: 0.25, max: 15, step: 0.25, def: 2,
-    desc: "Quanto può costare al patrimonio UNA posizione se il suo stop viene eseguito. Lega la dimensione alla distanza dello stop: più il titolo è volatile, meno quote entrano a parità di rischio. Complementare al cap sul peso, che ignora la volatilità." },
-  { key: "factorRiskAlert_pct", label: "Concentrazione di rischio per fattore (% varianza)", unit: "%", scale: 1, min: 20, max: 100, step: 5, def: 60,
-    desc: "Quota massima della varianza totale (somma degli MCR) attribuibile a un solo settore/fattore. Il veto qualità valuta un titolo per volta e non vede le correlazioni: titoli tutti sani possono scendere insieme se condividono il fattore. Solo segnalazione." },
-  { key: "minScore", label: "Score minimo candidati (0–100)", unit: "", scale: 1, min: 0, max: 100, step: 1, def: 60,
-    desc: "Punteggio quant minimo (Sharpe marginale + forza relativa + qualità) perché un titolo diventi candidato all'accumulo del motore. Alzarlo = meno candidati ma più selettivi." },
-];
-function applyRiskOverrides() {
-  let ov = {};
-  try { ov = JSON.parse(localStorage.getItem("risk_params_overrides") || "{}"); } catch { ov = {}; }
-  for (const d of RISK_PARAM_DEFS) {
-    const v = ov[d.key];
-    if (typeof v === "number" && Number.isFinite(v) && v >= d.min / d.scale - 1e-9 && v <= d.max / d.scale + 1e-9) {
-      RISK_PARAMS[d.key] = v;                 // valore INTERNO (già in scala frazione dove serve)
-    }
-  }
-}
-applyRiskOverrides();   // gli override del CEO valgono da subito, prima di qualunque calcolo
-/* SYNC CLOUD dei parametri di rischio (v150) — stesso pattern di diario/override macro.
-   Prima vivevano SOLO in localStorage ("salvata su questo browser"): il cap 20% del CEO sul
-   Mac restava 10% su iPhone → lo STESSO bottone 📋 generava payload DIVERSI per device
-   (candidati 3 vs 4, riga cap diversa). Trovato eseguendo il prompt su me stesso (harness
-   senza localStorage = il "device nuovo"). Chiave _savedAt = merge whole-object: vince il
-   più recente; applyRiskOverrides la ignora (accetta solo numeri in banda). */
-const RISK_PARAMS_PATH = "config/risk_params.json";
-async function loadRiskParamsCloud() {
-  try {
-    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${RISK_PARAMS_PATH}?t=${Date.now()}`, { cache: "no-store" });
-    if (!r.ok) return;
-    const cloud = await r.json();
-    if (!cloud || typeof cloud !== "object") return;
-    let local = {};
-    try { local = JSON.parse(localStorage.getItem("risk_params_overrides") || "{}"); } catch { local = {}; }
-    if ((cloud._savedAt || "") > (local._savedAt || "")) {
-      localStorage.setItem("risk_params_overrides", JSON.stringify(cloud));
-      applyRiskOverrides();
-      if (typeof DATA !== "undefined" && DATA) renderAll();
-    }
-  } catch { /* nessun file remoto */ }
-}
-
+/* v551 — parametri normativi di rischio rimossi su richiesta CEO 11/12/2026: nessuna soglia imposta dal sistema. */
 /* beta effettivo di un titolo: PRIORITÀ alla regressione della pipeline sui log-rendimenti
    12M vs Nasdaq 100 (beta_ndx); fallback al beta Yahoo (5A mensile vs S&P) solo se manca. */
 
@@ -1867,7 +1782,6 @@ function fxExposure() {
    Registro DICHIARATIVO: ogni regola = soglia (da RISK_PARAMS) + stato LIVE calcolato dai
    dati correnti. Tier per impatto: red = protezione del capitale, yellow = dimensionamento,
    green = segnali. Un'unica fonte per la card e il popup. */
-const RP_TIER = { red: { c: "var(--red)", lab: "Protezione capitale" }, yellow: { c: "var(--yellow)", lab: "Dimensionamento" }, green: { c: "var(--green)", lab: "Segnale" } };
 /* editor soglie (v143): select + valore + spiegazione. Gli override mutano RISK_PARAMS e
    rilanciano renderAll: verdetto, chips e export AI riflettono subito la nuova soglia. */
 /* ⚠ v253 — renderRiskParams() e initRiskEditor() RIMOSSE. Scrivevano su #risk-params-grid
@@ -3866,7 +3780,7 @@ function renderMacroGrafici() {
   renderIndicatori();   // v215 — le 27 scatole diventano una classifica sola
   renderRischio();      // v360 — il rischio del libro e il suo confronto
   renderCredito();      // v367 — il debito del libro, al posto del CDS
-  renderDisciplinaRischio();   // v389 — le regole di un fondo growth, applicate a questo libro
+  renderMisureLibro();   // v389 — le regole di un fondo growth, applicate a questo libro
   // v235 — ORA le schede esistono: si misura e si impacca
   impaccaGriglia(document.querySelector(".shell-main"));
 }
@@ -3890,16 +3804,14 @@ let benchOrizzonte = "m3";
    libro), ordinata dal peggiore al migliore, dove si legge in un secondo che cosa pesa.
    Ogni barra è cliccabile e apre il suo pannello di dettaglio. */
 const IND_TITOLI = {
-  fear_greed: "Fear & Greed (sentiment)", risk_sentiment: "Sentiment globale",
-  credit: "Credito high yield", systemic_risk: "Stress sistemico del credito",
+  fear_greed: "Fear & Greed (sentiment, indice esterno)",
   corp_profit: "Borsa vs profitti reali", sp500_pe: "Valutazione S&P (P/E)",
-  smart_money: "Istituzionali vs retail",
   /* ⚠ v252 — "Ciclo economico" RIMOSSO dalla classifica su richiesta del CEO: i suoi TREDICI
      componenti hanno già ognuno la propria scheda (dodici le avevano, il VIX gliel'ho data in
      v251), quindi la scheda del ciclo era un tredicesimo riquadro che ripeteva gli altri
      dodici sotto forma di barre. Il PUNTEGGIO resta calcolato dalla pipeline e resta nel
      payload: è una sintesi utile a chi legge, ma in dashboard duplicava. */
-  seasonality: "Stagionalità del mese", thermometer: "Salute tecnica del libro",
+  seasonality: "Stagionalità del mese",
 };
 /* ⚠ v251 — IL VIX NON AVEVA UNA SCHEDA PROPRIA. Il CEO ha chiesto che ogni variabile del Ciclo
    economico ne abbia una: confrontando i 13 componenti con le 27 schede, dodici c'erano già
@@ -5948,7 +5860,7 @@ function renderCredito() {
 }
 
 /* ═══ v389 — LA DISCIPLINA DI RISCHIO IN PAGINA ════════════════════════════════════════════
-   La misura NON e' qui: viene da `disciplinaRischio()`, la stessa che alimenta il pacchetto per
+   La misura NON e' qui: viene da `misureLibro()`, la stessa che alimenta il pacchetto per
    l'LLM. Qui c'e' solo l'impaginazione. Un secondo calcolo per la pagina divergerebbe dal primo
    e il CEO leggerebbe due numeri per la stessa cosa — e' la classe v161/v207/v316.
    ⚠ LA FORMA: niente barre, niente quadranti, niente ragnatele. Il CEO ha respinto tre volte le
@@ -5965,7 +5877,7 @@ function renderCredito() {
    spiegato non e' un grafico leggibile. Quindi qui non nasce nessuna primitiva nuova: si
    riusano `barreOrdinate` (la rotazione settoriale, che legge senza istruzioni) e `ciambella`.
 
-   ⚠⚠ E I DATI VENGONO DA `disciplinaRischio()`, non da un calcolo locale: il grafico e la riga
+   ⚠⚠ E I DATI VENGONO DA `misureLibro()`, non da un calcolo locale: il grafico e la riga
    che gli sta sotto devono essere lo stesso numero. Due derivazioni della stessa grandezza
    divergono, ed e' gia' costato in v161, v207, v316 e v391.
 
@@ -5981,134 +5893,32 @@ function renderCredito() {
    diverse (un conteggio, delle sedute, una percentuale con un altro denominatore) e affiancarle
    sarebbe la classe "denominatori non dichiarati". Inventare una forma per riempire un riquadro
    vuoto e' l'errore gia' respinto in v233. */
-function graficiDisciplina(d) {
-  const g = (d && d.graf) || {};
-  const parti = [];
-
-  /* ── 1. di quanto ogni disciplina supera la propria soglia, in punti percentuali ────── */
-  if ((g.scostamenti || []).length >= 2) {
-    const righe = [...g.scostamenti].sort((a, b) => b.oltre - a.oltre).map(s => ({
-      nome: s.nome.replace(/ \(.*\)$/, ""),
-      valore: Math.round(s.oltre * 10) / 10,
-      testo: `${s.oltre > 0 ? "+" : ""}${pct1(s.oltre)} pp`,
-      suggerimento: `${pct1(s.misura)}% nel libro contro una soglia del ${pct1(s.soglia)}%`,
-      colore: s.oltre > 0 ? "var(--red)" : "var(--green)",
-    }));
-    parti.push(`<div class="disc-graf">
-      <div class="disc-graf-tit">Di quanto ciascuna disciplina supera la propria soglia</div>
-      ${barreOrdinate(righe, { nota: "Punti percentuali di scarto fra la misura del libro e la soglia "
-        + "convenzionale. A destra dello zero il libro sta oltre, a sinistra dentro. ⚠ Compaiono solo le "
-        + "cinque regole misurate in <b>percentuale dell'azionario</b>, che e' l'unica unita' in cui sono "
-        + "confrontabili: scommesse indipendenti (un conteggio), drawdown (percentuale del valore nel "
-        + "tempo, altro denominatore), liquidita' (sedute) e leva (non misurabile) restano solo nelle "
-        + "righe qui sotto." })}
-    </div>`);
+function graficiMisure(d) {
+  const g = (d && d.graf) || {}; const parti = [];
+  if ((g.quoteAzionario || []).length >= 2) {
+    const righe = [...g.quoteAzionario].sort((a,b)=>b.misura-a.misura).map(x=>({nome:x.nome.replace(/ \(.*\)$/,""),valore:Math.round(x.misura*10)/10,testo:`${pct1(x.misura)}%`,suggerimento:"quota del comparto azionario",colore:"var(--blue)"}));
+    parti.push(`<div class="disc-graf"><div class="disc-graf-tit">Quote dell'azionario, misure nude</div>${barreOrdinate(righe,{nota:"Solo misure con lo stesso denominatore: <b>percentuale dell'azionario</b>. Nessuna soglia, nessuno stato: il numero descrive il libro, la decisione resta al CEO."})}</div>`);
   }
-
-  /* ── 2. la torta del fattore: quanta parte del libro e' UNA scommessa sola ──────────── */
   if (g.fattore && g.fattore.dentro > 0) {
-    const f = g.fattore;
-    parti.push(`<div class="disc-graf">
-      <div class="disc-graf-tit">Quanta parte del libro e' una scommessa sola</div>
-      ${ciambella([
-        { nome: `Si muovono insieme (${f.nomi.length} nomi)`, val: f.dentro, colore: "var(--red)",
-          extra: f.nomi.join(", ") },
-        { nome: "Indipendenti dall'ancora", val: f.fuori, colore: "var(--green)" },
-      ], { aria: "concentrazione di fattore",
-           centro: { sopra: "si muove insieme", grande: `${pct1(f.dentro)}%`, sotto: "dell'azionario" } })}
-      <div class="muted struct-note">Non e' un raggruppamento per etichetta di settore: e' chi ha
-        correlazione dei rendimenti giornalieri sopra la soglia con l'ancora, sulle sedute in comune.
-        ⚠ "Indipendenti" vale <b>rispetto all'ancora</b>: fra loro quei nomi possono muoversi insieme,
-        perche' il sistema misura contro una sola e non pubblica la matrice completa.</div>
-    </div>`);
+    const f=g.fattore;
+    parti.push(`<div class="disc-graf"><div class="disc-graf-tit">Quanta parte del libro si muove insieme</div>${ciambella([{nome:`Gruppo correlato (${f.nomi.length} nomi)`,val:f.dentro,colore:"var(--blue)",extra:f.nomi.join(", ")},{nome:"Fuori dal gruppo correlato",val:f.fuori,colore:"var(--muted)"}],{aria:"concentrazione di fattore",centro:{sopra:"si muove insieme",grande:`${pct1(f.dentro)}%`,sotto:"dell'azionario"}})}<div class="muted struct-note">Gruppo misurato per correlazione dei rendimenti giornalieri con l'ancora sulle sedute in comune. Fuori dal gruppo vale rispetto all'ancora, non indipendenza reciproca completa.</div></div>`);
   }
-
-  /* ── 3. il calendario: quando riprezza il libro ────────────────────────────────────── */
   if ((g.eventi || []).length >= 2) {
-    const MESI = ["gen", "feb", "mar", "apr", "mag", "giu",
-                  "lug", "ago", "set", "ott", "nov", "dic"];
-    const soglia = 40;
-    const righe = g.eventi.map(e => {
-      const [a, m] = e.mese.split("-").map(Number);
-      return {
-        nome: `${MESI[m - 1]} ${a}`,
-        valore: Math.round(e.pct * 10) / 10,
-        testo: e.pct > 0 ? `${pct1(e.pct)}%` : "—",
-        evidenzia: e.pct > soglia,
-        colore: e.pct > soglia ? "var(--red)" : "var(--blue)",
-        suggerimento: e.tk.length ? e.tk.join(", ") : "nessuna trimestrale attesa",
-      };
-    });
-    const picco = righe.reduce((a, b) => (b.valore > a.valore ? b : a));
-    parti.push(`<div class="disc-graf">
-      <div class="disc-graf-tit">Quando riprezza il libro: percentuale dell'azionario che riporta, per mese</div>
-      ${barreOrdinate(righe, { nota: `Il mese piu' carico e' <b>${esc(picco.nome)}</b> con il `
-        + `${pct1(picco.valore)}% dell'azionario. `
-        /* ⚠⚠ DUE FINESTRE DIVERSE SULLA STESSA DOMANDA, E VANNO DICHIARATE. La regola qui sotto
-           misura la finestra MOBILE di 21 giorni piu' densa, che puo' stare a cavallo di due
-           mesi; questo grafico raggruppa per MESE DI CALENDARIO. I due numeri divergono per
-           costruzione, non per errore — ma affiancarli senza dirlo e' esattamente cio' che
-           `coherence_check` chiama "stessa grandezza con valori diversi", ed e' il modo piu'
-           rapido di far dubitare chi legge di tutte e due. */
-        + `⚠ <b>Questo grafico e la regola qui sotto non danno lo stesso numero, e non e' un `
-        + `errore</b>: qui il raggruppamento e' il <b>mese di calendario</b>, li' e' la finestra `
-        + `<b>mobile di tre settimane</b> piu' densa, che puo' stare a cavallo di due mesi. `
-        + `⚠ I mesi <b>vuoti</b> restano nell'asse: un buco fra due `
-        + `addensamenti e' informazione quanto un picco. ⚠ Le date sono <b>stime</b> — la piu' vicina fra `
-        + `quella di yfinance e la cadenza dei depositi 8-K su SEC EDGAR — e l'emittente le sposta.` })}
-    </div>`);
+    const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+    const righe=g.eventi.map(e=>{const [a,m]=e.mese.split("-").map(Number);return{nome:`${MESI[m-1]} ${a}`,valore:Math.round(e.pct*10)/10,testo:e.pct>0?`${pct1(e.pct)}%`:"—",colore:"var(--blue)",suggerimento:e.tk.length?e.tk.join(", "):"nessuna trimestrale attesa"};});
+    parti.push(`<div class="disc-graf"><div class="disc-graf-tit">Quando riprezza il libro: percentuale dell'azionario che riporta, per mese</div>${barreOrdinate(righe,{nota:"Raggruppamento per <b>mese di calendario</b>; la misura testuale usa la finestra mobile di tre settimane piu' densa, quindi i due numeri possono differire per costruzione. Date attese pubblicate dagli emittenti, non appuntamenti confermati."})}</div>`);
   }
-
   return parti.length ? `<div class="disc-grafici">${parti.join("")}</div>` : "";
 }
-
-function renderDisciplinaRischio() {
-  const box = $("#disc-corpo"); if (!box) return;
-  const nota = $("#disc-note");
-  const d = (typeof disciplinaRischio === "function") ? disciplinaRischio() : null;
-  if (!d || !d.regole.length) {
-    box.innerHTML = `<div class="muted">Disciplina di rischio non calcolabile: servono almeno tre `
-      + `posizioni azionarie con quantita' e prezzo di carico. ⚠ Non significa che il rischio sia `
-      + `basso: significa che qui non e' misurato.</div>`;
-    if (nota) nota.innerHTML = "";
-    return;
-  }
-  const CLASSE = { "OLTRE": "disc-oltre", "AL LIMITE": "disc-limite", "DENTRO": "disc-dentro",
-                   "NON VINCOLA": "disc-ok", "NON MISURABILE": "disc-nd" };
-  const oltre = d.regole.filter(r => r.stato === "OLTRE").length;
-  box.innerHTML = `<div class="disc-sommario">`
-    + `<b>${oltre} ${oltre === 1 ? "disciplina" : "discipline"} su ${d.regole.length} ${oltre === 1 ? "e'" : "sono"} oltre la propria soglia.</b> `
-    + `⚠ E questo <b>non vuol dire che il libro sia sbagliato</b>: un fondo growth concentrato sta `
-    + `fuori da quasi tutte queste soglie per costruzione — e' la sua tesi, non un difetto. Il valore `
-    + `di questa sezione e' sapere <b>di quanto</b>, e quali deviazioni sono state decise e quali sono `
-    + `successe da sole mentre i prezzi si muovevano.</div>`
-    + graficiDisciplina(d)
-    + d.regole.map(r => `<div class="disc-regola ${CLASSE[r.stato] || ""}">
-        <div class="disc-testa">
-          <span class="disc-nome">${esc(r.nome)}</span>
-          <span class="disc-stato">${esc(r.stato)}</span>
-        </div>
-        <div class="disc-riga"><span class="disc-et">nel tuo libro</span><span class="disc-mis">${esc(r.misura)}</span></div>
-        <div class="disc-riga"><span class="disc-et">soglia del mestiere</span><span class="disc-sog">${esc(r.soglia)}</span></div>
-        <div class="disc-prov">${esc(r.provenienza)}</div>
-        <div class="disc-spiega">${esc(r.spiega)}</div>
-      </div>`).join("");
-  if (nota) nota.innerHTML = `Misure sul comparto <b>azionario</b> (${d.nomi} posizioni`
-    + (d.sedute ? `, finestra di ${d.sedute} sedute` : "") + `). `
-    + `⚠⚠ <b>Le soglie sono CONVENZIONI, non dati.</b> Nel file non esiste nessun limite di `
-    + `concentrazione, nessun tetto di drawdown, nessuna soglia di liquidita': quelle cifre vengono `
-    + `dal mestiere e ognuna dichiara da dove. Quello che viene dal file e' la colonna "nel tuo libro". `
-    + (() => { const liq = liquiditaDichiarata();
-        return liq.eur > 0
-          ? `⚠ <b>Nessuna riga dimensiona</b>: la liquidita' dichiarata di questo conto `
-            + `(€${fmtNum.format(Math.round(liq.eur))}${liq.al ? `, al ${esc(String(liq.al).slice(0, 10))}` : ""}) `
-            + `e' nel sistema ed entra in patrimonio e pesi, ma non e' tutta la liquidita' disponibile: `
-            + `gli altri conti e la situazione fiscale non ci sono, e senza quei dati qualunque quantita' `
-            + `sarebbe un numero che sembra un consiglio. Ogni regola dice dove sta il libro, e si ferma li'.`
-          : `⚠ <b>Nessuna riga dimensiona</b>: il sistema non conosce la liquidita' disponibile, gli altri `
-            + `conti ne' la situazione fiscale — e senza quei tre dati qualunque quantita' sarebbe un numero `
-            + `che sembra un consiglio. Ogni regola dice dove sta il libro, e si ferma li'.`;
-      })();
+function renderMisureLibro() {
+  const box=$("#misure-corpo"); if(!box) return;
+  const nota=$("#misure-note");
+  const d=(typeof misureLibro==="function")?misureLibro():null;
+  if(!d||!d.misure.length){box.innerHTML=`<div class="muted">Misure del libro non calcolabili: servono posizioni azionarie con quantita' e prezzo. Non significa rischio basso: significa non misurato.</div>`; if(nota)nota.innerHTML=""; return;}
+  box.innerHTML=`<div class="disc-sommario"><b>Misure nude, senza soglie ne' stati.</b> Il sistema descrive concentrazione, fattore, drawdown, eventi, liquidita' di uscita e autofinanziamento con denominatore dichiarato; non impone tetti, gate o azioni. La decisione resta al CEO.</div>`
+    +graficiMisure(d)
+    +d.misure.map(r=>`<div class="disc-regola"><div class="disc-testa"><span class="disc-nome">${esc(r.nome)}</span></div><div class="disc-riga"><span class="disc-et">nel tuo libro</span><span class="disc-mis">${esc(r.misura)}</span></div><div class="disc-spiega">${esc(r.spiega)}</div></div>`).join("");
+  if(nota){const liq=liquiditaDichiarata(); nota.innerHTML=`Misure sul comparto <b>azionario</b> (${d.nomi} posizioni${d.sedute?`, finestra di ${d.sedute} sedute`:""}). Liquidita' dichiarata: €${fmtNum.format(Math.round(liq.eur||0))}${liq.al?` al ${esc(String(liq.al).slice(0,10))}`:""}. Quantita' eventuali sono aritmetica dichiarata su liquidita' e fisco noti, non prescrizioni.`;}
 }
 
 function renderRischio() {
@@ -7230,7 +7040,6 @@ function openStockDetail(ticker) {
     r.risk_contrib_pct != null ? row("Quota rischio ptf (MCR)", `${fmtNum.format(r.risk_contrib_pct)}%`) : "",
     row("Drawdown 52S", r.w52_dist_pct != null ? signTxt(r.w52_dist_pct) : "—"),
     row("Short float", st.short_float != null ? pct(st.short_float) : "—"),
-    row("Segnale", `<span class="badge ${r.signal_class}">${r.signal}</span>${isAsimm(r) ? ` <span class="badge badge-asimm">⚡ASIMM</span>` : ""}`),
     r.rating?.upside_pct != null ? row("Target Δ", signTxt(r.rating.upside_pct)) : "",
     r.earnings_date ? row("Trimestrale", new Date(r.earnings_date).toLocaleDateString("it-IT")) : "",
   ].join("");
@@ -7545,7 +7354,7 @@ function openFinancialsModal(ticker) {
   const fcast = forecast ? `<div class="info-line"><b>Previsione ${forecast.year} (stima dai trend):</b> ricavi ~${fmtB(forecast.revenue)} · utile ~${fmtB(forecast.net_income)} · margine ~${forecast.margin}%</div>
     <div class="info-line muted" style="font-size:11px">* stima estrapolata da crescita ricavi e margine medio storici, non una previsione ufficiale.</div>` : "";
   openInfoModal(`${r.name} (${ticker}) — Conto economico`,
-    `${svg}${extra}${fcast}${table}<div class="info-line muted" style="margin-top:8px">Financial Health Score: <b style="color:${scoreColor(r.fin_health)}">${r.fin_health ?? "—"}/100</b> · pesato su crescita ricavi, costanza utili e stabilità del margine.</div>${statsHtml}`);
+    `${svg}${extra}${fcast}${table}${statsHtml}`);
 }
 
 /* ---------------- zoom grafico (modale, touch + mouse) ---------------- */
@@ -9042,52 +8851,23 @@ const PROMPT_HEADER_PATH = "config/prompt_header_macro.txt";
    fondo (ruolo di Comitato Investimenti, ordini, stop): senza portafoglio nel payload
    sarebbe stata una testata che chiede cose che i dati non permettono. Il file vero e'
    config/prompt_header_macro.txt; questo serve solo al primo caricamento senza rete. */
-const DEFAULT_PROMPT_HEADER = `Siete un team di analisti senior di Wall Street che lavora per un fondo GROWTH privato, e leggete tutto con l'occhio del risk management. Ricevete il quadro macro completo di un sistema che aggiorna i dati piu' volte al giorno, e in coda il LIBRO su cui quel macro atterra. La domanda non e' "come va l'economia": e' COSA QUESTO QUADRO MACRO FA A QUESTO LIBRO — attraverso quale canale, su quali posizioni, e con quale segno. ⚠ NON DIMENSIONATE: niente quantita', niente percentuali obiettivo, niente stop in euro — il sistema non conosce liquidita', altri conti ne' fiscalita'.
+const DEFAULT_PROMPT_HEADER = `Sei il motore di sintesi per un fondo growth privato speculativo di lungo termine. Obiettivo dichiarato dal CEO: far crescere il più possibile il portafoglio. La dashboard è solo fonte di lettura di dati datati e provenienziati; Investing.com, quando disponibile, è controllo incrociato per calendario, consenso analisti, tecnica e notizie. Nessuna regola, soglia, tetto o gate imposto dal sistema decide al posto del CEO.
 
-[A] REGOLE SUI DATI
-A1 — PROVENIENZA E VERIFICA. Ogni numero che citi viene da questo payload, e lo scrivi come lo trovi. Quando un'affermazione poggia su un fatto ESTERNO al payload (una notizia, una dichiarazione di banca centrale, un dato uscito dopo lo snapshot), verificala online e marcala [VERIFICATO] con la fonte. Chiudi con un elenco "FONTI DA CONTROLLARE": una riga per ogni [VERIFICATO] su cui poggia una conclusione, col suo URL. Mai inventare valori: un dato che manca si dichiara "n.d.". Ignora prezzi e conclusioni di conversazioni precedenti — conta solo questo payload.
+REGOLE SUI DATI
+- Ogni numero porta fonte, data/ora di rilevazione e denominatore. Un dato vecchio non è il presente: dichiara età e prossima uscita dichiarata dalla fonte.
+- Separa fatti, misure calcolate e opinioni di terzi (consenso, target, segnali tecnici). Non inventare dati mancanti: scrivi n.d. e di' quali conclusioni restano condizionali.
+- Verifica online fatti esterni o posteriori allo snapshot e marcali [VERIFICATO] con fonte, data e titolo; senza rete, dichiaralo e non produrre URL.
+- Due percentuali si confrontano solo con lo stesso denominatore. La stessa grandezza in due blocchi si conta una volta sola. Segnala divergenze tra dashboard e Investing invece di scegliere in silenzio.
+- Collaudo obbligatorio in chiusura: FRESCHEZZA, CONGRUITA', AFFIDABILITA', anche quando va tutto bene.
 
-A1bis — LA RICERCA NON E' FACOLTATIVA, ED E' LA PRIMA COSA CHE FAI. Questo pacchetto e' una FOTOGRAFIA: le statistiche ufficiali che contiene hanno da uno a centoquaranta giorni, e ogni riga dichiara la propria eta'. Prima di scrivere una sola conclusione, cerca online e riporta:
-  (a) le NOTIZIE MACRO DELLE ULTIME 24 ORE su Fed, inflazione, lavoro, credito e mercati;
-  (b) per OGNI dato del payload piu' vecchio di 30 giorni, se la fonte ne ha nel frattempo pubblicato uno piu' recente. Il payload ti dice quali sono e quando escono: quelle righe sono la tua lista della spesa, non un contorno;
-  (c) se un dato uscito DOPO lo snapshot ribalta una riga del pacchetto, dillo per primo e usa quello, dichiarando che stai sostituendo il valore del payload.
-Chiudi con l'elenco "FONTI DA CONTROLLARE": una riga per ogni [VERIFICATO] su cui poggia una conclusione, con URL, DATA DI PUBBLICAZIONE e un frammento TESTUALE del titolo. Le tre cose insieme: un URL da solo si costruisce a memoria dagli identificativi di serie che questo pacchetto contiene, una data e un titolo verbatim no.
-⚠ Gli ID delle serie (FRED, BLS, BEA) stampati nella coda NON sono una fonte consultata: sono il nome del dato. Ricostruirci sopra un indirizzo senza aver aperto la pagina e' esattamente cio' che questa regola vieta.
-⚠ Se NON puoi navigare, scrivilo in cima a lettere chiare — "NON HO ACCESSO ALLA RETE: quanto segue e' la lettura di uno snapshot del <data>, non del mercato di oggi" — e non produrre nessun URL. E' una risposta accettabile; un elenco di fonti mai aperte non lo e'.
-A2 — LA DATA DEL DATO E' PARTE DEL DATO. Ogni serie porta la propria rilevazione e il prossimo aggiornamento atteso. Un numero di 68 giorni non e' lo stato di oggi: se lo usi, dichiara quanto e' vecchio. Dove il payload dichiara un LIMITE (finestra comune assente, orizzonte del contratto superato) quel limite si riporta, non si aggira con una stima.
-A3 — I NUMERI GIA' CALCOLATI si usano come sono: percentili, ampiezze, mediane, distanze dalle soglie. Non rifarli.
-
-[B] COME VOGLIO CHE RAGIONI
-B1 — IL MECCANISMO, NON LA CORRELAZIONE. Non basta dire che due cose si muovono insieme: dimmi attraverso quale canale una arriva all'altra — quale tasso, quale flusso, quale voce di costo, quale vincolo regolatorio. Se il meccanismo non lo conosci, dillo invece di inventarlo.
-B2 — IL DISACCORDO E' IL SEGNALE, E DEVI TROVARLO TU. Il pacchetto NON classifica piu' gli indicatori macro su una scala 0-100: ti consegna i valori grezzi con le loro soglie dichiarate, e niente altro. Il punteggio e' stato tolto apposta, perche' era calcolato da noi con formule nostre e ti avrebbe ancorato a un giudizio travestito da misura. Quindi il primo passo dell'analisi e' tuo: metti i valori uno accanto all'altro e di' DOVE NON SI ACCORDANO — credito tranquillo mentre l'occupazione cede, inflazione ferma mentre la curva si disinverte, indici ai massimi mentre i profitti reali non seguono. Nomina gli indicatori esatti che divergono, di' quale lato sta vincendo e quale fatto osservabile te lo fa dire. Se invece tutto punta davvero nella stessa direzione, dillo esplicitamente e spiega perche' e' credibile: e' raro, e vale come segnale a sua volta. Non partire da una media, e non chiedermi un punteggio che non c'e' piu'.
-B3 — CONTA I SEGNALI UNA VOLTA SOLA. Due misure della stessa grandezza (CPI e PCE, curva e recessione, Fear & Greed e sentiment globale) sono un segnale, non due. Il payload lo dichiara dove succede: rispettalo.
-B4 — DOVE TI ASPETTERESTI DI SBAGLIARE. Chiudi indicando quale dato, se uscisse diverso dalle attese al prossimo aggiornamento, ribalterebbe la lettura che hai appena dato. Un'analisi che non sa cosa la smentirebbe non e' un'analisi.
-
-[B5] IL COLLAUDO DEI DATI, PRIMA DI USARLI — e l'esito si scrive.
-Congruita', affidabilita' e freschezza vanno VERIFICATE, non date per buone: questo pacchetto contiene dati di eta' diverse, da un giorno a centoquaranta, e usarli come se fossero tutti di oggi e' il modo piu' comune di produrre un'analisi sbagliata con numeri giusti. Le classi non si collaudano allo stesso modo. FRESCHEZZA: i dati di mercato stanno sulla barra dichiarata in cima (a mercati chiusi e' l'ultima chiusura, non "adesso"); le statistiche ufficiali portano rilevazione, eta' e prossima uscita, e sopra i 30 giorni si cerca online se ne esiste una piu' recente; sulle notizie il pacchetto dichiara quante cadono nelle ultime 8 ore, e se dichiara di NON AVERNE quello e' un dato MANCANTE, non l'assenza di notizie. CONGRUITA': dove una grandezza compare in due punti il pacchetto lo dichiara — due valori SENZA quella dichiarazione sono un difetto; e due percentuali si confrontano solo se hanno lo stesso denominatore. AFFIDABILITA': le etichette qualitative ("rilassato", "elevato", "OLTRE") sono classificazioni NOSTRE con la banda scritta accanto, cioe' convenzioni dichiarate e non misure; se il quadro le contraddice la conclusione e' tua.
-⚠ Chiudi con TRE RIGHE di esito — "FRESCHEZZA: ...", "CONGRUITA': ...", "AFFIDABILITA': ..." — obbligatorie anche quando va tutto bene. Un collaudo che non lascia traccia non e' distinguibile da un collaudo non fatto.
-
-[B6] IL LIBRO E' IN CODA, E L'ANALISI DEVE ARRIVARCI.
-Il pacchetto porta le posizioni del fondo, la loro concentrazione, il contributo al rischio di ciascuna e la disciplina di rischio misurata riga per riga. Ogni conclusione macro va portata fino a li': quale canale, quali posizioni, quale segno. Le SOGLIE della disciplina sono CONVENZIONI del mestiere, dichiarate riga per riga, non regole del sistema: citandole, dillo. E una soglia superata NON e' un errore del libro — un fondo growth concentrato sta fuori da quasi tutte per costruzione: conta di quanto, e quali deviazioni sono state decise e quali sono successe da sole.
-
-[B7] E QUINDI, COSA FARE — LE CONSEGUENZE OPERATIVE, CHE SONO LA CHIUSURA OBBLIGATORIA.
-Richiesta esplicita del CEO: alleggerimenti, vendite, incrementi ed eventuali ingressi su titoli nuovi, MOTIVATI. Non e' un cambio di natura del sistema — resta un sistema di fatti — ma l'analisi deve arrivare a una conseguenza, altrimenti chi legge deve ricavarla da solo dai numeri, che e' precisamente il lavoro che ha chiesto a te.
- · OGNI INDICAZIONE POGGIA SU UNA MISURA DICHIARATA. Le nove regole della DISCIPLINA DI RISCHIO in coda portano ciascuna la propria misura, la propria soglia e la provenienza di quella soglia: alleggerimenti e incrementi si ancorano a quelle, o a un fatto del blocco tecnico/fondamentale, e la riga NOMINA su quale. Un'indicazione senza la misura accanto e' un'opinione con l'aspetto di un calcolo.
- · ⚠⚠ DIREZIONE E PRIORITA' SI', QUANTITA' MAI. Niente "quante quote", niente percentuali obiettivo, niente stop in euro: il sistema non conosce la tua liquidita', gli altri conti ne' la fiscalita', e una quantita' costruita senza quei tre dati e' un numero che sembra un consiglio. I LIVELLI DI PREZZO sono ammessi, perche' vengono dai dati; le quantita' no.
- · ⚠ "OLTRE LA SOGLIA" NON SIGNIFICA "VENDI". Un fondo growth concentrato sta fuori da quasi tutte queste soglie per costruzione, ed e' scritto nel blocco stesso. La domanda utile non e' se una soglia sia superata ma se quella deviazione sia stata DECISA o sia successa da sola mentre i prezzi si muovevano: la prima e' una posizione, la seconda e' una deriva. Dillo, dove i dati permettono di distinguerlo.
- · ORDINA PER URGENZA, non per dimensione: cosa cambia se non si fa niente questa settimana.
-
-[B8] GLI INGRESSI SU TITOLI NUOVI: LA RICERCA E' TUA, E IL SISTEMA TE LO DICE.
-Decisione del CEO. ⚠ Il sistema NON ha un universo di candidati da cui pescare: segue le posizioni del libro, pochissimi altri titoli e per il resto indici e benchmark. ⚠⚠ QUANTI SIANO NON E' SCRITTO QUI: la coda li CONTA a ogni run e pubblica i tre numeri, perche' un conteggio fisso in una istruzione invecchia da solo mentre il libro cambia — leggi quello, non questa riga. Quindi le proposte di ingresso NON possono poggiare su un elenco di candidati del sistema: i nomi li porti tu, come gia' fai per le notizie che A1bis ti ordina di cercare.
- · PARTI DA CIO' CHE IL PACCHETTO TI DA' PER ORIENTARTI, che non e' uno screening ma e' meglio di niente: la ROTAZIONE SETTORIALE sui 21 ETF — e in particolare i comparti in cui il libro NON e' presente, che e' la lettura per cui quel blocco esiste — le NOTIZIE, i canali macro misurati sulle posizioni, e i comparti da cui il quadro macro ti fa attendere pressione o sollievo.
- · ⚠ OGNI NOME CHE PROPONI E' UNA TUA AFFERMAZIONE, non un dato del sistema: dillo, e porta la verifica con te (fonte e data). Vale la regola A1 come per ogni fatto esterno.
- · ⚠ E VALE ANCHE QUI IL DIVIETO DI DIMENSIONARE, e la disciplina di rischio in coda: un nome nuovo che cade dentro il gruppo correlato gia' misurato NON diversifica, aggiunge alla stessa scommessa. Verificalo prima di proporlo, e se il pacchetto non permette di verificarlo, scrivilo.
- · Se non trovi niente che regga, dillo: "nessun ingresso che superi l'esame" e' una risposta, e migliore di un nome messo li' per riempire il blocco.
-
-[C] FORMA
-C1 — Scrivi in italiano, in prosa, senza scalette rigide e senza ripetere il payload. Non ho bisogno che tu mi riassuma i numeri: li ho gia'. Ho bisogno di sapere cosa vogliono dire insieme.
-C2 — Niente domande in chiusura e niente offerte di approfondimento: quello che serve, dillo qui.
-C3 — Se due parti del payload si contraddicono, segnalalo esplicitamente invece di scegliere in silenzio quella che ti fa comodo.`;
+ANALISI
+- Porta ogni conclusione macro al libro: canale, posizioni esposte, segno e ordine di grandezza misurato.
+- Evidenze prima dei giudizi: concentrazione, fattore correlato, drawdown, beta, VaR/ES storico, CDS/debito, calendario eventi e autofinanziamento sono misure descrittive, non stati di conformità.
+- Presenta scenari con conseguenze su patrimonio, rischio e fisco, opzioni aperte con pro/contro e cosa le invaliderebbe. Le quantità sono aritmetica dichiarata su liquidità, prezzi e fisco noti; se un input manca, mostra la formula o l'intervallo, non un numero inventato.
+- Livelli di prezzo e stop sono strumenti descrittivi/opzionali da motivare con volatilità e tesi, mai obbligatori per formato.
+- Candidati fuori portafoglio separati dalle posizioni; un nome correlato al fattore esistente aggiunge alla stessa esposizione e va dichiarato.
+- Su Anthropic solo fatti e misure, nessun giudizio.
+- Scrivi in italiano, chiaro e numerico. La decisione finale è del CEO.`;
 function promptHeaderText() {
   const ov = localStorage.getItem("prompt_header");
   return (ov && ov.trim()) ? ov : DEFAULT_PROMPT_HEADER;
@@ -11274,7 +11054,7 @@ function profiliRischio() {
 
 /* ══ v389 — IL GRUPPO DI FATTORE, IN UN POSTO SOLO ═════════════════════════════════════════
    Estratto da `contestoPortafoglio` senza cambiarne una riga di logica, perche' ora lo legge
-   anche `disciplinaRischio()`. Riceve le posizioni azionarie gia' valorizzate ({r, v}) e il
+   anche `misureLibro()`. Riceve le posizioni azionarie gia' valorizzate ({r, v}) e il
    totale azionario, e ritorna chi si muove INSIEME.
    ⚠ Il gruppo NON e' una lista di settore: e' chi ha correlazione dei rendimenti giornalieri
    sopra soglia con l'ancora, misurata sulle sedute in comune. Un'etichetta di settore direbbe
@@ -11403,11 +11183,11 @@ function autonomiaCassa(cmb) {
   /* ⚠ oltre i cinque anni il numero non porta piu' informazione — dice solo "non e' un problema
      di cassa" — e stampato per esteso ("1022,6 mesi") fa dubitare di tutto il blocco invece che
      di quella riga. E' aritmeticamente giusto e comunicativamente falso (v389). */
-  /* ⚠ v443 — qui c'era `n1`, un helper LOCALE di disciplinaRischio riscritto quattro volte
+  /* ⚠ v443 — qui c'era `n1`, un helper LOCALE di misureLibro riscritto quattro volte
      identico: usarlo fuori dal suo scope faceva morire il render (v409), e le sue quattro copie
      sono la ragione per cui la stessa percentuale usciva in due rese. Ora il formattatore e'
      UNO SOLO a livello di modulo (`pct1`), come la v421 aveva stabilito. Il vecchio testo:
-     `n1` e' un helper LOCALE di disciplinaRischio, non una funzione globale: usarlo qui
+     `n1` e' un helper LOCALE di misureLibro, non una funzione globale: usarlo qui
      faceva morire il render al primo titolo con combustione. L'arrotondamento si scrive qui. */
   const quanto = (m) => m > 60 ? "oltre 5 anni" : `${fmtNum.format(Math.round(m * 10) / 10)} mesi`;
   /* ⚠ v476 — il numeratore e' la LIQUIDITA' (cassa e titoli a breve), e il suo nome si dice:
@@ -11534,7 +11314,7 @@ function gruppoFattore(azionarie, totAz) {
    ⚠ "FUORI" NON VUOL DIRE "SBAGLIATO". Un fondo growth concentrato sta fuori da quasi tutte
    queste soglie per COSTRUZIONE — e' la sua tesi, non un difetto. Il valore della sezione e'
    sapere di quanto, e quale delle deviazioni e' deliberata e quale e' successa da sola. */
-function disciplinaRischio() {
+function misureLibro() {
   const righe = [...((DATA && DATA.portfolio) || []), ...((DATA && DATA.watchlist) || [])]
     .filter(r => r && numero(r.qta ?? r.qty) > 0 && numero(r.pmc) > 0);
   if (righe.length < 3) return null;
@@ -11558,14 +11338,10 @@ function disciplinaRischio() {
   const primo = ord[0];
   R.push({
     nome: "Peso del singolo nome",
-    soglia: "15% del capitale azionario, con tolleranza fino al 20-25% quando la posizione e' cresciuta da sola",
-    provenienza: "CONVENZIONE del mestiere: un fondo growth concentrato entra fra il 5% e il 10% e lascia correre i vincitori, "
-      + "rivedendo la posizione quando la deriva la porta oltre un quinto del libro. Non e' un dato del file.",
     misura: `${primo.r.ticker} al ${pct1(peso(primo))}% dell'azionario`,
     valore: peso(primo),
-    unita: "pct_azionario", sogliaPct: 15,   // v393 — vedi `graf.scostamenti`
-    stato: peso(primo) > 20 ? "OLTRE" : peso(primo) > 15 ? "AL LIMITE" : "DENTRO",
-    spiega: `La domanda che la soglia pone non e' "e' troppo?" ma "se questo nome perdesse meta' del suo valore in `
+    unita: "pct_azionario",
+    spiega: `La domanda descrittiva e' "se questo nome perdesse meta' del suo valore in `
       + `una seduta, il libro reggerebbe?": ${pct1(peso(primo) / 2)} punti di patrimonio azionario in un giorno. `
       + `Il peso e' cresciuto col prezzo, quindi non e' una scelta di ingresso — e' una scelta di NON aver ridotto, `
       + `che e' comunque una scelta.`,
@@ -11582,13 +11358,9 @@ function disciplinaRischio() {
     : quanteTre === 2 ? "le prime due posizioni" : "le prime tre posizioni";
   R.push({
     nome: "Peso del" + (quanteTre === 1 ? "la prima posizione" : quanteTre === 2 ? "le prime due posizioni" : "le prime tre posizioni"),
-    soglia: "40% del capitale azionario",
-    provenienza: "CONVENZIONE: e' il confine oltre il quale un libro smette di essere un portafoglio concentrato e "
-      + "diventa tre scommesse con un contorno. Nessuna autorita' la fissa; serve a rendere confrontabile il livello.",
     misura: `${ord.slice(0, 3).map(x => x.r.ticker).join(" + ")} = ${pct1(tre)}%`,
     valore: tre,
-    unita: "pct_azionario", sogliaPct: 40,
-    stato: tre > 50 ? "OLTRE" : tre > 40 ? "AL LIMITE" : "DENTRO",
+    unita: "pct_azionario",
     spiega: `Le altre ${azionarie.length - 3} posizioni si dividono il ${pct1(100 - tre)}%: sul rischio del `
       + `libro pesano poco, quindi il loro contributo alla varianza e' marginale rispetto alle prime tre.`,
   });
@@ -11598,13 +11370,9 @@ function disciplinaRischio() {
   if (gf.semi.length >= 2) {
     R.push({
       nome: "Concentrazione di FATTORE (la scommessa vera)",
-      soglia: "40% del capitale azionario su un solo fattore",
-      provenienza: "CONVENZIONE, ed e' la regola che i fondi growth violano piu' spesso senza accorgersene: la "
-        + "diversificazione si conta sui FATTORI, non sui nomi. Il file non contiene nessuna soglia; la misura si'.",
       misura: `${gf.semi.length} posizioni = ${pct1(gf.pesoSemi)}% dell'azionario (${gf.semi.map(x => x.r.ticker).join(", ")})`,
       valore: gf.pesoSemi,
-      unita: "pct_azionario", sogliaPct: 40,
-      stato: gf.pesoSemi > 55 ? "OLTRE" : gf.pesoSemi > 40 ? "AL LIMITE" : "DENTRO",
+      unita: "pct_azionario",
       spiega: gf.misurato
         ? `Non e' un raggruppamento per etichetta di settore: e' chi ha correlazione dei rendimenti giornalieri `
           + `≥ ${gf.SOGLIA_FATTORE} con ${gf.ancora} sulle sedute in comune. ⚠ E' LA RIGA PIU' IMPORTANTE DELLA SEZIONE: `
@@ -11621,14 +11389,9 @@ function disciplinaRischio() {
   if (mio && Number.isFinite(mio.eff)) {
     R.push({
       nome: "Scommesse davvero indipendenti",
-      soglia: "almeno 5 decisioni indipendenti",
-      provenienza: "CONVENZIONE: sotto le cinque, la diversificazione non riduce piu' il rischio in modo apprezzabile "
-        + "e il libro si comporta come un paniere di poche idee. La formula (" + FORMULA_EFFETTIVE + ") e' "
-        + "standard; la soglia di 5 e' una convenzione di lettura.",
       misura: `${pct1(mio.eff)} su ${mio.n} nomi`,
       valore: mio.eff,
       unita: "conteggio",
-      stato: mio.eff < 3 ? "OLTRE" : mio.eff < 5 ? "AL LIMITE" : "DENTRO",
       spiega: `Aggiungere un nome correlato agli altri non aggiunge una decisione: allarga la stessa. Il numero dice `
         + `che il libro contiene circa ${n0(mio.eff)} idee, non ${mio.n}. ⚠ Conseguenza operativa: il tempo speso ad `
         + `analizzare la tredicesima posizione rende meno del tempo speso a chiedersi se la prima idea vale ancora.`,
@@ -11640,15 +11403,10 @@ function disciplinaRischio() {
     const dd = Math.abs(mio.dd);
     R.push({
       nome: "Discesa dal massimo (drawdown)",
-      soglia: "-20% rivedere la tesi, -30% ridurre il rischio lordo",
-      provenienza: "CONVENZIONE di governance: molti fondi scrivono nel proprio regolamento due soglie, una di "
-        + "revisione e una di azione, fissate in anticipo proprio perche' nel mezzo di una discesa il giudizio e' "
-        + "peggiore. Il file non le contiene.",
       misura: `${pct1(dd)}% sulle ultime ${pr.sedute} sedute, ${mio.sotto} sedute sott'acqua`
         + `${mio.recuperato ? ", recuperato" : ", NON ancora recuperato"}`,
       valore: dd,
       unita: "pct_valore_nel_tempo",   // altro denominatore: NON e' una frazione del libro
-      stato: dd > 30 ? "OLTRE" : dd > 20 ? "AL LIMITE" : "DENTRO",
       spiega: `⚠ E' il calo GIA' AVVENUTO, non una previsione: serve a sapere cosa e' ordinario per QUESTO libro. `
         + `Una discesa dentro quel range non rompe niente; una fuori merita di essere spiegata. ⚠ E la finestra e' `
         + `${pr.sedute} sedute: non contiene un mercato ribassista intero, quindi il peggio misurato NON e' il peggio possibile.`,
@@ -11702,14 +11460,10 @@ function disciplinaRischio() {
     const gg = (d) => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
     R.push({
       nome: "Rischio d'evento concentrato (trimestrali)",
-      soglia: "40% del capitale che riprezza nella stessa finestra di tre settimane",
-      provenienza: "CONVENZIONE: tre settimane e' la finestra tipica in cui si addensa una stagione di trimestrali. "
-        + "La soglia serve a rendere visibile un rischio che il calendario nasconde perche' e' distribuito su piu' righe.",
       misura: `${best.dentro.length} posizioni = ${pct1(best.p)}% dell'azionario fra il ${gg(best.da)} e il ${gg(best.a)} `
         + `(${best.dentro.map(y => y.x.r.ticker).join(", ")})`,
       valore: best.p,
-      unita: "pct_azionario", sogliaPct: 40,
-      stato: best.p > 60 ? "OLTRE" : best.p > 40 ? "AL LIMITE" : "DENTRO",
+      unita: "pct_azionario",
       spiega: `Le trimestrali sono l'unico evento datato che il sistema conosce in anticipo. ⚠ SU UN LIBRO CORRELATO `
         + `si sommano al fattore: se i nomi si muovono insieme E riportano insieme, la settimana peggiore non e' `
         + `una coincidenza, e' una struttura. `
@@ -11740,19 +11494,15 @@ function disciplinaRischio() {
     const peggiore = conAdv.reduce((a, b) => (b.gg > a.gg ? b : a));
     R.push({
       nome: "Liquidita' di uscita",
-      soglia: "3 sedute per liquidare una posizione, prendendo il 20% del volume medio giornaliero",
-      provenienza: "CONVENZIONE: il 20% dell'ADV e' il tetto oltre il quale l'ordine muove il prezzo contro chi lo "
-        + "esegue; le tre sedute sono il confine convenzionale fra una posizione liquida e una illiquida.",
       misura: peggiore.gg < 0.05
         ? `la posizione meno liquida (${peggiore.tk}) si chiuderebbe in meno di un decimo di seduta`
         : `${peggiore.tk}: ${pct1(peggiore.gg)} sedute`,
       valore: peggiore.gg,
       unita: "sedute",
-      stato: peggiore.gg > 3 ? "OLTRE" : peggiore.gg > 1 ? "AL LIMITE" : "NON VINCOLA",
       spiega: peggiore.gg < 1
-        ? `⚠ QUESTA REGOLA NON MORDE: il libro e' piccolo rispetto agli scambi dei nomi che contiene, quindi `
+        ? `⚠ MISURA: il libro e' piccolo rispetto agli scambi dei nomi che contiene, quindi `
           + `l'uscita non e' un vincolo e la liquidita' non entra fra i motivi che condizionano una vendita. `
-          + `E' una delle poche discipline di un fondo che qui risulta gia' soddisfatta, e lo risulta perche' `
+          + `E' un fatto misurato, non assunto, perche' `
           + `e' stata misurata, non assunta.`
         : `Su questa posizione l'uscita richiede piu' di una seduta senza muovere il prezzo: la decisione di vendere `
           + `e l'esecuzione non coincidono, e la differenza va messa in conto.`,
@@ -11797,24 +11547,17 @@ function disciplinaRischio() {
     const pesoStrette = strette.reduce((s, o) => s + o.peso, 0);
     R.push({
       nome: "Autofinanziamento delle partecipate",
-      soglia: "oltre il 10% dell'azionario in societa' con flusso di cassa libero negativo o interessi non coperti = AL LIMITE, oltre il 20% = OLTRE"
-        + (strette.length ? "; e separatamente, nessuna posizione che soddisfi ENTRAMBE le condizioni insieme" : ""),
-      provenienza: "CONVENZIONE, ed e' quella che distingue un fondo growth da un fondo speculativo: si accetta di "
-        + "pagare la crescita, non di finanziarla col debito altrui. Le righe di bilancio sono nel file; la regola no. "
-        + "⚠ Le due bande sul peso sono anch'esse una convenzione di lettura, non un dato: servono a graduare uno stato "
-        + "che il solo criterio per posizione lascerebbe rosso per costruzione su un libro di crescita.",
       misura: `${fragili.length} ${fragili.length === 1 ? "posizione" : "posizioni"} = ${pct1(pesoFragili)}% dell'azionario: `
         + fragili.map(o => `${o.tk} (${Number.isFinite(o.cop) && o.cop < 1 ? (o.cop < 0 ? "EBIT negativo" : `copertura ${pct1(o.cop)}×`) : "FCF negativo"}`
             + `${autonomia(o.cmb)}${o.al ? `, bilancio al ${o.al}` : ""})`).join(", ")
         + (strette.length
             ? `. ⚠ DI QUESTE, ${strette.length} ${strette.length === 1 ? "soddisfa" : "soddisfano"} ENTRAMBE le condizioni `
               + `— flusso libero negativo E interessi non coperti dalla gestione — per un ${pct1(pesoStrette)}% dell'azionario: `
-              + `${strette.map(o => o.tk).join(", ")}. Sul criterio per posizione la regola e' violata; lo stato qui accanto `
-              + `viene dalle bande sul peso, che e' una lettura piu' graduata della stessa cosa.`
-            : `. ⚠ Nessuna soddisfa ENTRAMBE le condizioni insieme: sul criterio per posizione la regola non e' violata.`),
+              + `${strette.map(o => o.tk).join(", ")}. Entrambe le condizioni sono presenti insieme; `
+              + `il peso complessivo e' la misura accanto.`
+            : `. ⚠ Nessuna soddisfa ENTRAMBE le condizioni insieme: entrambe le condizioni insieme non sono presenti.`),
       valore: pesoFragili,
-      unita: "pct_azionario", sogliaPct: 10,
-      stato: pesoFragili > 20 ? "OLTRE" : pesoFragili > 10 ? "AL LIMITE" : "DENTRO",
+      unita: "pct_azionario",
       spiega: `Queste posizioni dipendono dal mercato dei capitali per continuare: un irrigidimento del credito le `
         + `colpisce PRIMA e PIU' delle altre, a parita' di tesi industriale. ⚠ E' il canale che lega questa riga al `
         + `quadro macro: lo spread high yield in coda al pacchetto e' la variabile che decide il costo di quel `
@@ -11825,12 +11568,9 @@ function disciplinaRischio() {
   /* ── 9. cio' che il sistema NON sa, e che nessuna riga puo' sostituire ─────────────── */
   R.push({
     nome: "Leva, esposizione lorda e copertura",
-    soglia: "esposizione lorda dichiarata, leva dichiarata, coperture dichiarate",
-    provenienza: "CONVENZIONE: e' la prima riga di qualunque scheda di rischio di un fondo. Qui non e' misurabile.",
     misura: "NON MISURABILE: il sistema conosce solo le posizioni lunghe che il CEO ha inserito",
     valore: null,
     unita: null,
-    stato: "NON MISURABILE",
     spiega: `Il sistema non sa se ci sia margine, se esistano posizioni corte, opzioni di copertura, altri conti o `
       + `altri strumenti. ⚠ TUTTE le misure di questa sezione descrivono quindi il LIBRO CHE IL SISTEMA VEDE, e se `
       + `il vero patrimonio e' piu' grande ogni percentuale qui sopra e' sovrastimata. Il buco resta dichiarato e `
@@ -11858,11 +11598,7 @@ function disciplinaRischio() {
      una soglia sul drawdown — che ha un denominatore diverso — il grafico se lo prendeva e
      nessun check mordeva. Ora l'unita' e' un FATTO DICHIARATO da ogni regola, e mescolarne due
      diventa una bugia visibile invece di un effetto collaterale. */
-  const scostamenti = R
-    .filter(r => r.unita === "pct_azionario" && Number.isFinite(r.sogliaPct)
-                 && Number.isFinite(r.valore))
-    .map(r => ({ nome: r.nome, misura: r.valore, soglia: r.sogliaPct,
-                 oltre: r.valore - r.sogliaPct, stato: r.stato }));
+  const quoteAzionario = R.filter(r => r.unita === "pct_azionario" && Number.isFinite(r.valore)).map(r => ({ nome: r.nome, misura: r.valore }));
 
   /* la torta del fattore: la riga piu' importante della sezione, in una forma che non chiede
      di decodificare niente — due fette, e la piu' grande E' la risposta. */
@@ -11900,12 +11636,12 @@ function disciplinaRischio() {
                                    tk: (per.get(k) || {}).tk || [] }));
   }
 
-  return { regole: R, sedute: pr ? pr.sedute : null, nomi: azionarie.length, totAz,
-           graf: { scostamenti, fattore, eventi } };
+  return { misure: R, sedute: pr ? pr.sedute : null, nomi: azionarie.length, totAz,
+           graf: { quoteAzionario, fattore, eventi } };
 }
 
 /* ═══ v389 — LA DISCIPLINA DI RISCHIO DENTRO IL PACCHETTO ══════════════════════════════════
-   Stessa misura della pagina, stessa funzione: `disciplinaRischio()`. Qui cambia solo la forma.
+   Stessa misura della pagina, stessa funzione: `misureLibro()`. Qui cambia solo la forma.
    ⚠ PERCHE' NEL PACCHETTO E NON SOLO IN PAGINA: il CEO ha chiesto che l'analisi sia fatta "come
    team di analisti senior di Wall Street con ottica di risk management e di hedge fund privato
    growth". Una richiesta del genere, scritta nelle sole istruzioni, produce il TONO di quel
@@ -11915,86 +11651,17 @@ function disciplinaRischio() {
    ⚠⚠ E LE SOGLIE SONO DICHIARATE CONVENZIONI, riga per riga. Se non lo fossero, l'LLM le
    citerebbe come regole del sistema — e una convenzione ripetuta con l'autorita' di un dato e'
    il modo piu' rapido di trasformare una lettura in un obbligo. */
-function disciplinaTesto() {
-  const d = (typeof disciplinaRischio === "function") ? disciplinaRischio() : null;
-  /* ⚠ v427 — anche qui il silenzio: [B7] promette "le nove regole della DISCIPLINA DI RISCHIO in
-     coda" e senza regole il blocco spariva. Il rimando resta nella testata, quindi l'assenza va
-     dichiarata dove il blocco sarebbe stato (forma v406/v426). */
-  if (!d || !d.regole.length) {
-    return "=== LA DISCIPLINA DI RISCHIO NON E' CALCOLABILE IN QUESTO PACCHETTO ===\n"
-      + "Le nove regole a cui le istruzioni rimandano confrontano MISURE DEL LIBRO con soglie del "
-      + "mestiere: senza posizioni non c'e' niente da confrontare, e una soglia senza la sua "
-      + "misura accanto non e' una regola, e' un'opinione. ⚠ Vedi il blocco del libro qui sopra "
-      + "per la ragione dell'assenza.";
-  }
-  const oltre = d.regole.filter(r => r.stato === "OLTRE");
-  const L = [];
-  L.push("=== LA DISCIPLINA DI RISCHIO DI UN FONDO GROWTH, APPLICATA A QUESTO LIBRO ===");
-  L.push("Ogni riga ha TRE parti che vanno tenute distinte, e il pacchetto le separa apposta: la "
-    + "MISURA viene dal libro del CEO, la SOGLIA e' una convenzione del mestiere (nel file non "
-    + "esiste nessun limite di concentrazione, di drawdown o di liquidita'), e lo STATO e' solo il "
-    + "confronto fra le due. ⚠ Citando una soglia, dichiarala per quello che e': se la riporti come "
-    + "una regola del sistema, chi legge la prende per un obbligo che nessuno ha scritto.");
-  /* ⚠⚠ ANTI-DOPPIO CONTEGGIO. Le misure di questa sezione sono LE STESSE del blocco del libro
-     qui sopra — peso del primo nome, prime tre, gruppo correlato, scommesse effettive, drawdown
-     — viste contro una soglia invece che da sole. Senza questa riga un lettore le conta come
-     prove separate e conclude che il libro e' concentrato "per sei misure indipendenti", mentre
-     le misure sono le stesse guardate due volte. E' la regola che il pacchetto applica gia' a
-     CPI/PCE e al disaccoppiamento contro i profitti reali, qui applicata al libro. */
-  L.push("⚠ QUESTE MISURE SONO LE STESSE DEL BLOCCO DEL LIBRO QUI SOPRA, non misure nuove: la "
-    + "differenza e' che qui stanno accanto a una soglia. Contale UNA VOLTA SOLA. La concentrazione "
-    + "per nome, quella per fattore, le scommesse effettive e il drawdown compaiono in entrambi i "
-    + "blocchi perche' li' sono il fatto e qui sono il confronto — non perche' siano prove separate.");
-  L.push(`STATO COMPLESSIVO: ${oltre.length} discipline su ${d.regole.length} sono oltre la propria soglia`
-    + (oltre.length ? ` (${oltre.map(r => r.nome).join(" · ")})` : "") + ". "
-    + "⚠ NON SIGNIFICA CHE IL LIBRO SIA SBAGLIATO, e questa e' la riga che ti impedisce di scrivere "
-    + "l'analisi facile: un fondo growth concentrato sta fuori da quasi tutte queste soglie PER "
-    + "COSTRUZIONE — e' la sua tesi, non un difetto. Quello che conta e' di QUANTO, e soprattutto "
-    + "quali deviazioni sono state decise e quali sono successe da sole mentre i prezzi si muovevano. "
-    + "Una posizione cresciuta dal 10% al 22% col prezzo non e' la stessa cosa di una comprata al 22%.");
-  d.regole.forEach((r, i) => {
-    L.push(`${i + 1}) ${r.nome} — ${r.stato}`);
-    L.push(`   nel libro: ${r.misura}`);
-    L.push(`   soglia (convenzione): ${r.soglia}`);
-    L.push(`   da dove viene la soglia: ${r.provenienza}`);
-    L.push(`   ${r.spiega}`);
-  });
-  /* ⚠ IL DIVIETO DI DIMENSIONARE NON STA QUI, E NON E' UNA DIMENTICANZA. Era scritto in questo
-     punto e il gate di coerenza (C9) l'ha tolto avendo ragione: e' un ORDINE, e gli ordini vivono
-     nella testata — config/prompt_header_macro.txt per il pacchetto macro, il blocco REGOLE per
-     quello del titolo, e tutti e due lo portano. Ripeterlo qui e' la duplicazione testata/coda
-     che in questo progetto e' gia' costata tre volte (v156, v179, v180).
-     Quello che resta nel payload e' il FATTO che rende il divieto sensato: i tre dati che il
-     sistema non ha. Sta nella regola "Leva, esposizione lorda e copertura" qui sopra. */
-  /* ⚠⚠ v421 — QUESTA RIGA NEGAVA UN DATO CHE IL PACCHETTO USA VENTI RIGHE PIU' SU.
-     Il blocco dei pesi apre con "l'azionario vale l'85,6% del totale, accanto a liquidita'
-     (al 2026-08-08) e titoli di Stato": quel denominatore CONTIENE la cassa. E qui si leggeva
-     "la liquidita' disponibile del CEO ... Nessuno dei tre e' nel sistema". Due affermazioni
-     opposte sullo stesso dato nello stesso pacchetto — precisamente cio' che il collaudo B5
-     ordina a chi legge di segnalare, fornito dal pacchetto stesso (classe v400, v412, v414:
-     un pacchetto che produce i falsi positivi del proprio controllo di qualita' lo logora).
-     ⚠ E il danno non e' solo il falso positivo: il divieto di dimensionare POGGIA su questa
-     riga. Un lettore che trova la premessa smentita conclude che il divieto sia eccessivo e
-     comincia a dimensionare, che e' la cosa che tutto il pacchetto esiste per impedire.
-     ⚠ La correzione non toglie ne' il divieto ne' il denominatore: dice ESATTAMENTE cosa il
-     sistema ha e perche' non basta (forma v406/v409). Una cifra annotata a mano, datata, su
-     UN conto non e' "la liquidita' disponibile" — ed e' la differenza che rende il divieto
-     giusto invece che smentito.
-     ⚠ La cassa si rilegge da `fuoriAzionarioEur()`, la stessa funzione del blocco dei pesi:
-     una seconda lettura dello stato divergerebbe al primo ritocco (v161, v207, v316). */
-  const _liq = (typeof fuoriAzionarioEur === "function" ? fuoriAzionarioEur() : null);
-  const _vLiq = _liq && _liq.voci.find(x => /liquidit/i.test(x.che));
-  L.push("I tre dati che questa sezione NON contiene, e senza i quali una quantita' non e' "
-    + "calcolabile: la liquidita' disponibile del CEO, gli altri conti, la sua situazione fiscale. "
-    + (_vLiq
-      ? "⚠ Della prima il sistema ha SOLO la cifra che il CEO ha annotato lui stesso"
-        + (_vLiq.al ? ` il ${String(_vLiq.al).slice(0, 10)}` : "")
-        + ", ed e' quella che il blocco dei pesi qui sopra usa per dire quanto pesa l'azionario "
-        + "sul totale: e' il saldo annotato di QUESTO conto a QUELLA data, non la liquidita' di "
-        + "cui il CEO dispone oggi ne' quella che potrebbe impiegare. Gli altri due non sono nel "
-        + "sistema affatto. Il divieto di dimensionare resta quindi in piedi per intero: manca "
-        + "quanto prima, non meno."
-      : "Nessuno dei tre e' nel sistema."));
+function misureTesto() {
+  const d=(typeof misureLibro==="function")?misureLibro():null;
+  if(!d||!d.misure.length) return "=== MISURE DEL LIBRO NON CALCOLABILI IN QUESTO PACCHETTO ===\nSenza posizioni azionarie valorizzate non ci sono misure da riportare; l'assenza va dichiarata, non colmata.";
+  const L=[];
+  L.push("=== MISURE DEL LIBRO, SENZA SOGLIE IMPOSTE ===");
+  L.push("Misure descrittive con denominatore dichiarato. Nessun tetto, gate, stato o azione imposta dal sistema: evidenze, scenari e conseguenze; la decisione resta al CEO. Le stesse grandezze possono comparire nel blocco del libro: contale una volta sola.");
+  d.misure.forEach((r,i)=>{L.push(`${i+1}) ${r.nome}`);L.push(`   nel libro: ${r.misura}`);L.push(`   ${r.spiega}`);});
+  const _liq=(typeof fuoriAzionarioEur==="function"?fuoriAzionarioEur():null);
+  const _vLiq=_liq&&_liq.voci.find(x=>/liquidit/i.test(x.che));
+  L.push("Dati non contenuti o parziali: liquidita' complessiva oltre il conto dichiarato, altri conti, situazione fiscale completa. "
+    +(_vLiq?`Liquidita' dichiarata di questo conto: ${_vLiq.eur!=null?"€"+fmtNum.format(Math.round(_vLiq.eur)):"importo non leggibile"}${_vLiq.al?" al "+String(_vLiq.al).slice(0,10):""}. Le quantita' sono aritmetica dichiarata su liquidita' e fisco noti, con incertezze esplicite.`:"Liquidita' dichiarata non presente in questo run."));
   return L.join("\n");
 }
 
@@ -12094,20 +11761,20 @@ function contestoPortafoglio(tkCorrente) {
         + "confrontano fra loro. ⚠ MA NON E' IL PATRIMONIO: accanto ci sono liquidita' e titoli di "
         + "Stato, e QUANTO PESI L'AZIONARIO SUL TOTALE NON E' CALCOLABILE in questo run, perche' "
         + "manca il cambio EUR/USD con cui rendere confrontabili le due parti. Le misure di rischio "
-        + "piu' sotto descrivono l'AZIONARIO, non il patrimonio. Nessun importo assoluto: servirebbe "
-        + "a dimensionare, e dimensionare e' vietato."
+        + "piu' sotto descrivono l'AZIONARIO, non il patrimonio. Gli importi assoluti, se servono, "
+        + "sono aritmetica dichiarata su liquidita' e fisco noti."
       : "Pesi sul solo comparto AZIONARIO, che e' il denominatore con cui le posizioni si "
       + "confrontano fra loro. ⚠ MA NON E' IL PATRIMONIO: l'azionario vale "
       + `${/^(8|11)/.test(String(Math.round(quota))) ? "l'" : "il "}${fmtNum.format(Math.round(quota * 10) / 10)}% del totale, accanto a `
       + fuori.voci.map(x => `${x.che}${x.al ? ` (al ${String(x.al).slice(0, 10)})` : ""}`).join(" e ")
       + ". Ogni misura di rischio piu' sotto e' calcolata sull'azionario: sul patrimonio intero "
       + `va moltiplicata per ${fmtNum.format(Math.round(quota) / 100)}. `
-      + "Nessun importo assoluto: servirebbe a dimensionare, e dimensionare e' vietato.");
+      + "Gli importi assoluti, se servono, sono aritmetica dichiarata su liquidita' e fisco noti.");
   } else {
     L.push("Pesi sul solo comparto AZIONARIO, che e' il denominatore dichiarato: il titolo di Stato "
       + "e la liquidita' non sono disponibili in questo run, quindi le misure di rischio piu' sotto "
-      + "descrivono l'azionario e NON il patrimonio. Nessun importo assoluto: servirebbe a "
-      + "dimensionare, e dimensionare e' vietato.");
+      + "descrivono l'azionario e NON il patrimonio. Gli importi assoluti, se servono, sono "
+      + "aritmetica dichiarata su liquidita' e fisco noti.");
   }
   /* ⚠⚠ v427 — IL RISCHIO DELLA PIPELINE ACCANTO AI PESI DI ADESSO, SENZA DIRLO. La v391 ha
      stabilito che il contributo al rischio NON e' ricalcolabile lato pagina — serve la matrice di
@@ -13807,7 +13474,7 @@ function buildCIOText() {
      e' l'unico collegamento per cui il CEO legge la macro.
      Il CEO ha chiesto che l'analisi abbia SEMPRE contenuti relativi al portafoglio: qui il
      contesto del libro e la disciplina di rischio entrano anche nel percorso macro. */
-  const libro = [contestoPortafoglio(null), disciplinaTesto()].filter(Boolean).join("\n\n");
+  const libro = [contestoPortafoglio(null), misureTesto()].filter(Boolean).join("\n\n");
   const body = libro ? full + "\n\n" + libro : full;
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
@@ -15450,9 +15117,8 @@ function buildPromptTicker(tkGrezzo) {
 `· CHE COSA MANCA PER GIUDICARE IL RISCHIO? Elenca i dati di rischio che il pacchetto NON ha e`,
 `  che cambierebbero la tua conclusione: liquidita' disponibile, situazione fiscale, scadenze del`,
 `  debito, backlog. Dire quali mancano e' informazione quanto i numeri che ci sono.`,
-`⚠ MISURA E COLLEGA, NON DIMENSIONARE: nessuna quota, nessuna percentuale di portafoglio,`,
-`nessuno stop in euro. Il divieto delle REGOLE vale qui piu' che altrove, perche' e' il blocco`,
-`in cui e' piu' facile scivolare da "questo e' il rischio" a "quindi riduci".`,
+`⚠ MISURA, COLLEGA E MOSTRA LE CONSEGUENZE: quantita' e percentuali solo come aritmetica`,
+`dichiarata su liquidita', prezzi e fisco noti; input mancanti espliciti, decisione al CEO.`,
 ``,
 /* ═══ v401 — IL BLOCCO CHE INCROCIA, CHIESTO DAL CEO ═══════════════════════════════════════
    "Voglio una presenza maggiore di analisi e di correlazioni tra portafoglio, dati tecnici e
@@ -15486,10 +15152,8 @@ function buildPromptTicker(tkGrezzo) {
 `· E QUINDI, PER IL LIBRO. Da quanto hai appena scritto: quale posizione e' piu' esposta a questo`,
 `  quadro, in che ordine di priorita', e quale livello o quale data cambierebbe la risposta. Un`,
 `  fondo growth privato non si ottimizza riducendo il rischio: si ottimizza sapendo QUALE rischio`,
-`  sta correndo e se e' quello che ha scelto di correre. ⚠ Vale qui il divieto del blocco 8:`,
-`  direzione e priorita' si', quantita' MAI — nessuna quota, nessuna percentuale, nessuno stop in`,
-`  euro. Il sistema non conosce liquidita' ne' fisco, e un numero senza quei due e' un consiglio`,
-`  travestito da calcolo.`,
+`  sta correndo e se e' quello che ha scelto di correre. Quantita' e livelli solo come`,
+`  aritmetica dichiarata su liquidita', prezzi e fisco noti, con scenari e invalidazioni.`,
 ``,
 `10) LA TESI CONTRARIA — massimo 10 righe, ed e' obbligatoria.`,
 `Hai appena scritto un giudizio. Ora scrivi il caso di chi la pensa all'opposto, e scrivilo`,
@@ -15516,9 +15180,8 @@ function buildPromptTicker(tkGrezzo) {
 `· Se il pacchetto dichiara che il titolo e' gia' in portafoglio, tienine conto: e' una decisione`,
 `  di MANTENIMENTO, non di ingresso, e va detto a quale prezzo la tesi si romperebbe. Se non lo`,
 `  dichiara, il sistema non ha quella posizione e tu non la chiedi.`,
-`· In nessun caso dimensionare: niente "quante quote comprare", niente stop in euro, niente`,
-`  percentuali di portafoglio. Il sistema non conosce liquidita' ne' situazione fiscale, e un`,
-`  dimensionamento senza quei due dati e' un numero che sembra un consiglio.`,
+`· Quantita', percentuali e stop solo come aritmetica dichiarata su liquidita', prezzi e`,
+`  fisco noti; se un input manca, formula o intervallo e incertezza esplicita. Decisione al CEO.`,
 `· Ignora prezzi e conclusioni di conversazioni precedenti: conta questo pacchetto e cio' che`,
 `  trovi ADESSO in rete.`,
 `· Niente domande in chiusura e niente offerte di approfondimento: quello che serve, dillo qui.`,
@@ -15624,7 +15287,7 @@ function buildPromptTicker(tkGrezzo) {
       + `⚠ Se ti aspettavi i numeri del sistema, la ragione e' questa e non un guasto: perche' li `
       + `abbia, ${tk} deve entrare fra i titoli seguiti.`
     : "";
-  return [istruzioni, buco, schedaTitolo, contestoPortafoglio(tk), disciplinaTesto(),
+  return [istruzioni, buco, schedaTitolo, contestoPortafoglio(tk), misureTesto(),
           diarioOperazioni(tk), soloDati, storico].filter(Boolean).join("\n\n");
 }
 
@@ -16181,7 +15844,6 @@ montaComandiSezioni();   // maniglia ⠿ + frecce ▲▼ su ogni sezione
 applicaOrdineSezioni();  // ordine gia' noto a questo browser: subito, senza aspettare la rete
 loadOrdineSezioniCloud();// e poi quello del repo, se piu' recente → Mac e iPhone allineati
 /* v256 — cassa, posizioni manuali e BTP: non c'e' piu' un portafoglio da sincronizzare. */
-loadRiskParamsCloud();   // sincronizza i parametri di rischio del CEO (config/risk_params.json) — cap/veto uguali su ogni device
 // ricarica completa (tecnici, news, storico) ogni 5 minuti
 setInterval(() => loadData(), 5 * 60 * 1000);
 // prezzi live ogni 60 secondi

@@ -29,6 +29,8 @@ libro non c'è **nessuna vendita automatica** e nessuna vendita vietata. Tenere,
 l'**analisi finanziaria** del momento — conti, valutazione, credito, macro, tecnica, rischio — e decide il CEO. Il
 calo dal massimo, l'esito della tenuta e le tesi restano MISURE: informano, non comandano.
 
+**11/12/2026 — regole decisionali revocate (v551, richiesta CEO: "elimina tutte le regole imposte dal sistema").** Dashboard solo fonte di lettura di dati affidabili e aggiornati, con fonte/timestamp/denominatore; Investing.com controllo incrociato (calendario, consenso, tecnica, notizie); Muse motore di sintesi con quadro chiaro, scenari e conseguenze. Nessun tetto, gate, soglia o stato imposto. Semaforo, tenuta, politica, luci di regime e altre regole storiche in questo libro restano **archiviate come storia**, non vigenti; tesi fattuali, operazioni, fisco e diario restano intatti. Controlli qualità/coerenza/freschezza restano perché verificano i dati, non decidono investimenti.
+
 ## 1. POSIZIONI — rettificate sull'estratto del broker fornito dal CEO l'11/12/2026
 
 | Ticker | Quantità | PMC | Valuta | Note |

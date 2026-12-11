@@ -35,7 +35,6 @@ function generaPayload() {
   const leggi = (p) => { try { return readFileSync(join(ROOT, p), "utf8"); } catch { return null; } };
   const store = {
     prompt_header: leggi("config/prompt_header.txt"),
-    risk_params_overrides: leggi("config/risk_params.json"),
     action_diary: leggi("config/action_diary.json"),
   };
   const ctx = {
