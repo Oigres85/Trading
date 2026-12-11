@@ -1,7 +1,7 @@
 {
  "_nota": "Posizioni del CEO. NON e' la lista dei simboli da seguire: quella resta config/ui_watchlist.json. Questo file e' una SOVRAPPOSIZIONE.",
  "_fonte": "modificato dalla dashboard",
- "aggiornato": "2026-11-19",
+ "aggiornato": "2026-12-11",
  "posizioni": [
   {
    "ticker": "BTP-V28",
@@ -67,8 +67,13 @@
    "ticker": "CRWV",
    "qta": 255,
    "pmc": 76.14,
-   "valuta": "USD",
-   "mercato": "NASDAQ"
+   "valuta": "USD"
+  },
+  {
+   "ticker": "WDC",
+   "qta": 24,
+   "pmc": 342,
+   "valuta": "USD"
   },
   {
    "ticker": "ORCL",
@@ -77,15 +82,9 @@
    "valuta": "USD"
   },
   {
-   "ticker": "WDC",
-   "qta": 24,
-   "pmc": 342.0,
-   "valuta": "USD"
-  },
-  {
    "ticker": "ANT",
    "qta": 120,
-   "pmc": 105.0,
+   "pmc": 105,
    "valuta": "USD"
   }
  ]
