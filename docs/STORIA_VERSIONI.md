@@ -10157,3 +10157,15 @@ Verifica visiva post-v549, a dati rigenerati.
 - **Dettagli**: variazione CDS senza "-0"; PMC a piena precisione dell'estratto stampato
   a quattro decimali nel pacchetto (float grezzo v357, rosso coi dati rigenerati).
 - File serviti al browser: versione 550.
+
+
+## v551 — misure nude, regole decisionali revocate (11/12/2026)
+
+Richiesta CEO: eliminare le regole imposte; sistema solo fonte di lettura dati affidabili/aggiornati, incrocio Investing, Muse motore di quadro chiaro. Scelta ottimizzata per obiettivo growth speculativo lungo termine: misure senza soglie/stati, storia archiviata, controlli qualità mantenuti.
+- UI/pacchetto: sezione disciplina sostituita da Misure del libro; via conteggi OLTRE, soglie, stati, grafici scostamento.
+- Rimossi RISK_PARAMS/config risk_params, stop ratchet 2xATR come prescrizione e alert stop, signal/signal_class/health/fin_health/thermometer dai generatori e dalla UI; ATR/supporti/RSI/SMA restano misure descrittive.
+- Compositi interni risk_sentiment/systemic/smart_money fuori dalla classifica; componenti grezzi e indici esterni dichiarati restano.
+- Testate LLM riscritte: provenienza, freschezza, denominatori, fatti/misure/opinioni, scenari/conseguenze, quantità come aritmetica dichiarata, decisione CEO.
+- LIBRO/CLAUDE/DECISIONI: regole storiche revocate e archiviate; posizioni, liquidita' 5.000 euro, tesi, operazioni e fisco intatti.
+- data.json non rigenerato localmente: snapshot 11/12/2026 17:42 CET resta con campi giudizio legacy finche' la pipeline CI non rigenera; UI/pacchetto non li usano piu' per signal/health/fin_health/disciplina.
+- File serviti al browser: versione 551.

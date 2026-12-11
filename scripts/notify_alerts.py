@@ -31,8 +31,7 @@ def collect_alerts(data):
     """Estrae le tre famiglie di alert correnti da data.json (liste ordinate → firma stabile).
     La condizione squeeze DUPLICA volutamente squeezeSetup() di app.js (stessa coppia
     pipeline/JS di validate_macro/validateMacroData): short ≥20% + RVol >2 + sopra SMA50."""
-    stops = sorted(r["ticker"] for r in data.get("portfolio", [])
-                   if r.get("stop_violated") and r.get("qty"))
+    stops = []  # v551: stop ratchet rimosso
     dq = sorted(data.get("data_quality", {}).get("alerts") or [])
     squeeze = sorted(
         r["ticker"] for r in data.get("watchlist", [])
@@ -56,17 +55,10 @@ def build_message(new, data):
     parts = []
     if new.get("shock"):
         parts.append("🚨 MACRO SHOCK ALERT: " + " · ".join(new["shock"])
-                     + " (Asia/futures oltre -2% con Wall Street chiusa) → SOSPENDI acquisti aggressivi, attendi l'assestamento della prima ora USA.")
-    if new["stops"]:
-        rows = {r["ticker"]: r for r in data.get("portfolio", [])}
-        det = []
-        for tk in new["stops"]:
-            r = rows.get(tk, {})
-            det.append(f"{tk} (prezzo ${r.get('price')} sotto stop ${r.get('stop_atr')})")
-        parts.append("⛔ STOP VIOLATO: " + " · ".join(det) + " → disciplina: uscita o ri-arm consapevole.")
+                     + " (Asia/futures oltre -2% con Wall Street chiusa) → evidenza macro da valutare, nessuna azione imposta.")
     if new["squeeze"]:
         parts.append("⚡ TURNAROUND SQUEEZE setup: " + ", ".join(new["squeeze"])
-                     + " (short≥20% + volumi anomali + sopra SMA50) — speculativo, sizing dimezzato.")
+                     + " (short≥20% + volumi anomali + sopra SMA50) — evidenza descrittiva, nessuna azione imposta.")
     if new["dq"]:
         parts.append("🟡 Data quality: " + ", ".join(new["dq"]))
     if not parts:

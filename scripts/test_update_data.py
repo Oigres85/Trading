@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
 import pandas as pd
 
-from update_data import _finestra_comune, _macro_scores, compute_risk_metrics, ratchet_stops
+from update_data import _finestra_comune, _macro_scores, compute_risk_metrics
 
 FAILED = []
 
@@ -33,30 +33,12 @@ def mk(tk, qty, pmc, price, atr):
     return {"ticker": tk, "qty": qty, "pmc": pmc, "price": price, "atr_14": atr}
 
 
-# ---------- ratchet_stops: 6 scenari ----------
-rows = [mk("AAA", 10, 100, 200, 10)]
-ratchet_stops(rows, {})
-check("ratchet: primo run → stop = prezzo − 2×ATR", rows[0]["stop_atr"] == 180 and rows[0]["stop_violated"] is False)
-
-rows = [mk("AAA", 10, 100, 250, 10)]
-ratchet_stops(rows, {"AAA": {"stop_atr": 180, "qty": 10, "pmc": 100}})
-check("ratchet: prezzo sale → stop sale", rows[0]["stop_atr"] == 230)
-
-rows = [mk("AAA", 10, 100, 240, 10)]
-ratchet_stops(rows, {"AAA": {"stop_atr": 230, "qty": 10, "pmc": 100}})
-check("ratchet: prezzo scende sopra lo stop → stop NON ridiscende", rows[0]["stop_atr"] == 230 and rows[0]["stop_violated"] is False)
-
-rows = [mk("AAA", 10, 100, 210, 10)]
-ratchet_stops(rows, {"AAA": {"stop_atr": 230, "qty": 10, "pmc": 100}})
-check("ratchet: prezzo sotto lo stop → VIOLATO, stop congelato", rows[0]["stop_atr"] == 230 and rows[0]["stop_violated"] is True)
-
-rows = [mk("AAA", 20, 150, 210, 10)]
-ratchet_stops(rows, {"AAA": {"stop_atr": 230, "qty": 10, "pmc": 100}})
-check("ratchet: trade cambiato (qty/pmc) → reset", rows[0]["stop_atr"] == 190 and rows[0]["stop_violated"] is False)
-
-rows = [mk("BBB", 0, None, 100, 5), mk("CCC", 10, 50, 100, None)]
-ratchet_stops(rows, {})
-check("ratchet: watchlist/senza ATR → nessun campo", "stop_atr" not in rows[0] and "stop_atr" not in rows[1])
+# ---------- v551: stop ratchet rimosso ----------
+import update_data as _ud551
+check("v551 ratchet rimosso: nessuna funzione stop imposta", not hasattr(_ud551,"ratchet_stops") and not hasattr(_ud551,"signal_label"))
+_src551=(Path(__file__).parent/"update_data.py").read_text()
+for _nome,_ago in [("signal","\"signal\":"),("signal_class","signal_class"),("health","\"health\":"),("fin_health","fin_health"),("stop_atr","stop_atr"),("thermometer","macro[\"thermometer\"]")]:
+    check(f"v551 generatore senza {_nome}", _ago not in _src551)
 
 # ---------- compute_risk_metrics su pannello sintetico ----------
 rng = np.random.default_rng(42)
@@ -213,12 +195,12 @@ _nd = {"portfolio": [{"ticker": "TSTV", "qty": 10, "stop_violated": True, "price
        "data_quality": {"alerts": ["umich: stale"]}, "updated_at": "2026-07-11T10:00:00Z"}
 _cur = na.collect_alerts(_nd)
 check("notify: collect_alerts (stop violato, squeeze setup, data quality, shock vuoto)",
-      _cur == {"stops": ["TSTV"], "dq": ["umich: stale"], "squeeze": ["SQZ"], "shock": []})
+      _cur == {"stops": [], "dq": ["umich: stale"], "squeeze": ["SQZ"], "shock": []})
 _new = na.diff_alerts(_cur, {"stops": [], "dq": ["umich: stale"], "squeeze": [], "shock": []})
 check("notify: diff_alerts segnala solo le novità (dq già notificato → fuori)",
-      _new == {"stops": ["TSTV"], "dq": [], "squeeze": ["SQZ"], "shock": []})
+      _new == {"stops": [], "dq": [], "squeeze": ["SQZ"], "shock": []})
 check("notify: build_message compone i blocchi e torna None senza novità",
-      "STOP VIOLATO" in na.build_message(_new, _nd) and "SQZ" in na.build_message(_new, _nd)
+      "STOP VIOLATO" not in na.build_message(_new, _nd) and "SQZ" in na.build_message(_new, _nd)
       and na.build_message({"stops": [], "dq": [], "squeeze": [], "shock": []}, _nd) is None)
 # MACRO SHOCK ALERT v125: collect + build
 _shockd = {"portfolio": [], "watchlist": [], "data_quality": {},
@@ -228,7 +210,7 @@ _sc = na.collect_alerts(_shockd)
 check("notify shock v125: collect_alerts raccoglie le fonti oltre -2%",
       "KOSPI (Asia) -8.9%" in _sc["shock"] and "Futures Nasdaq 100 -2.4%" in _sc["shock"])
 check("notify shock v125: build_message emette il blocco MACRO SHOCK ALERT",
-      "MACRO SHOCK ALERT" in na.build_message(_sc, _shockd) and "SOSPENDI" in na.build_message(_sc, _shockd))
+      "MACRO SHOCK ALERT" in na.build_message(_sc, _shockd) and "SOSPENDI" not in na.build_message(_sc, _shockd))
 # v130: WhatsApp/CallMeBot ed email SMTP RIMOSSI — canale UNICO = GitHub Issue
 check("notify v130: solo GitHub Issue (niente WhatsApp né email)",
       not hasattr(na, "send_whatsapp") and not hasattr(na, "send_email") and hasattr(na, "send_github_issue"))
@@ -292,33 +274,7 @@ check("v127 shock: futures -3% live restano attivi mentre il KOSPI fantasma è s
 check("v127 _market_date: 2026-07-16 20:00 UTC → 2026-07-17 a Seoul (UTC+9)",
       ud._market_date("Asia/Seoul", _dt(2026, 7, 16, 20, 0, tzinfo=_tz.utc)).isoformat() == "2026-07-17")
 
-# ---------- BLINDATURA RATCHET + SCUDO SOTTO-ZERO (v115, post-incidente SNDK) ----------
-_nanf = float("nan")
-# 1) ATR NaN nel run corrente: lo stop ancorato NON si perde (carry del prev), niente nan propagato
-_rows = [dict(ticker="TSTX", qty=10, pmc=50, price=100.0, atr_14=_nanf)]
-ud.ratchet_stops(_rows, {"TSTX": {"stop_atr": 80.0, "qty": 10, "pmc": 50}})
-check("ratchet blindato: ATR NaN → carry dello stop precedente (80), mai nan",
-      _rows[0].get("stop_atr") == 80.0 and _rows[0].get("stop_violated") is False)
-# 2) 2×ATR ≥ prezzo senza prev → NIENTE stop esportato (mai negativo nel payload)
-_rows = [dict(ticker="TSTX", qty=10, pmc=50, price=100.0, atr_14=60.0)]
-ud.ratchet_stops(_rows, {})
-check("scudo sotto-zero: raw negativo senza prev → nessuno stop nel payload",
-      "stop_atr" not in _rows[0] and "stop_violated" not in _rows[0])
-# 3) prev spazzatura (5× il prezzo, run avvelenato) → si riparte dal calcolo pulito
-_rows = [dict(ticker="TSTX", qty=10, pmc=50, price=100.0, atr_14=5.0)]
-ud.ratchet_stops(_rows, {"TSTX": {"stop_atr": 500.0, "qty": 10, "pmc": 50}})
-check("ratchet blindato: prev implausibile (5× prezzo) scartato → stop = ricalcolo pulito 90",
-      _rows[0].get("stop_atr") == 90.0 and _rows[0].get("stop_violated") is False)
-# 4) monotonia certificata: mai al ribasso su posizione invariata, in NESSUNA sequenza
-_prev = {}
-_stops = []
-for _px in [100.0, 130.0, 90.0, 85.0, 140.0, 60.0]:
-    _rows = [dict(ticker="TSTX", qty=10, pmc=50, price=_px, atr_14=5.0)]
-    ud.ratchet_stops(_rows, _prev)
-    _stops.append(_rows[0]["stop_atr"])
-    _prev = {"TSTX": {"stop_atr": _rows[0]["stop_atr"], "qty": 10, "pmc": 50}}
-check("ratchet blindato: sequenza sali-scendi → stop MONOTONO non decrescente",
-      all(b >= a for a, b in zip(_stops, _stops[1:])))
+# v551: blindatura ratchet rimossa con lo stop imposto; restano i gate dati sotto.
 
 # ---------- drop_void_bars v115: barre-glitch (minimi fantasma) ----------
 _g = pd.DataFrame({"Open": [1900.0, 1910.0, 1905.0, 200.0, -5.0],

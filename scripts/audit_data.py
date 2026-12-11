@@ -51,24 +51,15 @@ pc = (macro_pc := d.get("macro", {}).get("putcall") or {}).get("ratio")
 if pc is not None and (pc <= 0 or pc > 5):
     hard.append(f"put/call ratio {pc} fuori range plausibile (0,05–5]: simbolo sbagliato? (era BSX=singolo titolo)")
 
-# HARD 4: stop ratchet coerente (violated ⇔ prezzo < stop)
-for r in posizioni:
-    if r.get("stop_atr") is not None and r.get("price"):
-        expect = r["price"] < r["stop_atr"]
-        if bool(r.get("stop_violated")) != expect:
-            hard.append(f"{r['ticker']}: stop_violated={r.get('stop_violated')} incoerente (prezzo {r['price']} vs stop {r['stop_atr']})")
-
 # HARD 4b (v115, post-incidente SNDK limite $40/stop -$366): in borsa non esistono valori
 # ≤ 0 — stop, prezzi e supporti negativi o nulli nel payload sono SEMPRE un bug di codice.
 # E uno stop oltre 3× il prezzo è il residuo di un run avvelenato, non un ancoraggio legittimo.
 for r in rows + wl:
     px = r.get("price")
-    for k in ("price", "support", "resistance", "stop_atr", "atr_14"):
+    for k in ("price", "support", "resistance", "atr_14"):
         v = r.get(k)
         if v is not None and (not isinstance(v, (int, float)) or v != v or v <= 0):
             hard.append(f"{r['ticker']}: {k}={v} ≤ 0 o non-finito nel payload")
-    if r.get("stop_atr") is not None and px and r["stop_atr"] > px * 3:
-        hard.append(f"{r['ticker']}: stop_atr={r['stop_atr']} oltre 3× il prezzo {px} (run avvelenato?)")
     # supporto MAIN scollegato dal prezzo (>60% sotto): finestra recente rotta → warn rumoroso
     if r.get("support") and px and r["support"] < px * 0.4:
         soft.append(f"{r['ticker']}: support {r['support']} < 40% del prezzo {px} — finestra supporti da verificare")

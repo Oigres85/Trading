@@ -789,19 +789,6 @@ def smc_analysis(hist, lookback=90):
         return None
 
 
-def signal_label(price, sma50, sma200, rsi):
-    if rsi is not None and rsi >= 70:
-        return "Ipercomprato", "warn"
-    if rsi is not None and rsi <= 30:
-        return "Ipervenduto", "info"
-    if sma50 and sma200 and price > sma50 > sma200:
-        return "Trend rialzista", "good"
-    if sma50 and price > sma50:
-        return "Sopra SMA50", "good"
-    if sma200 and price < sma200:
-        return "Trend debole", "bad"
-    return "Neutrale", "neutral"
-
 
 # nomi comuni → ticker corretti (per chi inserisce "APPLE" invece di "AAPL")
 TICKER_ALIAS = {
@@ -3038,7 +3025,6 @@ def fetch_symbol(ticker, name=None, currency="USD"):
     sma50 = float(closes.rolling(50).mean().iloc[-1]) if len(closes) >= 50 else None
     sma200 = float(closes.rolling(200).mean().iloc[-1]) if len(closes) >= 200 else None
     rsi = rsi14(closes)
-    sig, sig_class = signal_label(price, sma50, sma200, rsi)
 
     # Rendimenti LOGARITMICI giornalieri (12 mesi): base unica di Sharpe, volatilità, beta
     # e correlazioni. I log-return sono additivi nel tempo e non sovrastimano il rendimento
@@ -3169,7 +3155,7 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         pe = None
 
     # conto economico annuale (ricavi, utile netto, margine) + Financial Health Score
-    financials, fin_health = [], None
+    financials = []
     if has_fundamentals(ticker, currency):
         try:
             inc = t.income_stmt
@@ -3184,17 +3170,6 @@ def fetch_symbol(ticker, name=None, currency="USD"):
                                            "net_income": round(float(ni)),
                                            "margin": round(float(ni) / float(rev) * 100, 1)})
                 financials.sort(key=lambda x: x["year"])
-            if len(financials) >= 2:
-                revs = [f["revenue"] for f in financials]
-                margins = [f["margin"] for f in financials]
-                growth = (revs[-1] / revs[0]) ** (1 / max(1, len(revs) - 1)) - 1 if revs[0] > 0 else 0
-                pos_years = sum(1 for f in financials if f["net_income"] > 0) / len(financials)
-                margin_avg = sum(margins) / len(margins)
-                margin_std = (sum((mm - margin_avg) ** 2 for mm in margins) / len(margins)) ** 0.5
-                fin_health = round(clamp(
-                    clamp(50 + growth * 250) * 0.4 +       # crescita ricavi
-                    pos_years * 100 * 0.3 +                 # costanza utili
-                    clamp(100 - margin_std * 4) * 0.3))     # stabilità margine
         except Exception as e:  # noqa: BLE001
             print(f"!! financials {ticker}: {e}", file=sys.stderr)
 
@@ -3372,17 +3347,6 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         except Exception as e:  # noqa: BLE001
             print(f"!! altman {ticker}: {e}", file=sys.stderr)
 
-    # salute tecnica 0-100 (per il termometro di portafoglio)
-    parts = []
-    if rsi is not None:
-        parts.append(rsi)
-    parts.append(100 if (sma50 and sma200 and price > sma50 > sma200) else
-                 70 if (sma50 and price > sma50) else
-                 50 if (sma200 and price > sma200) else 20)
-    m1 = sparks["m1"]
-    if len(m1) > 1 and m1[0]:
-        parts.append(clamp(50 + (m1[-1] / m1[0] - 1) * 100 * 5))
-    health = round(sum(parts) / len(parts)) if parts else None
 
     # ⚠ v447 — LA TRONCATURA ERA NOSTRA, NON DELLA FONTE. L'annotazione diceva che Yahoo
     # consegnava "Taiwan Semiconductor Manu…" gia' tagliato: falso, il taglio e' queste due
@@ -3442,13 +3406,10 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         "vol_ratio": vol_ratio,   # RVol full-day robusto (vedi sopra): n.d. se volume 0/assente
         "atr_14": arrotonda_alla_scala(atr_14, price) if atr_14 else None,
         "atr_pct": round(atr_14 / price * 100, 2) if atr_14 and price else None,
-        "signal": sig,
-        "signal_class": sig_class,
         "sparks": sparks,
         "earnings_date": earnings_date,
         "rating": rating,
         "analisti": analisti,   # v361 — revisioni, dispersione degli utili e dei target
-        "health": health,
         "eps": round(float(eps), 2) if eps is not None else None,
         "beta": round(float(beta), 2) if beta is not None else None,
         "sharpe_1y": sharpe_1y,
@@ -3486,7 +3447,6 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         "short_flusso": _short, # v367 — quota di volume venduta allo scoperto, FINRA, giornaliera.
         "tech_by_range": tech_by_range,
         "financials": financials,
-        "fin_health": fin_health,
         "smc": smc_analysis(hist),
         # v316 — la colonna di TradingView, calcolata da noi (richiesta del CEO)
         "tv": {k: v for k, v in (
@@ -3689,11 +3649,11 @@ def fetch_btp(prev=None, lettura="leggi"):
         "day_high": None, "day_low": None, "w52_dist_pct": None,
         "support": None, "resistance": None, "rsi": None,
         "volume": None, "vol_ratio": None,
-        "signal": "Cedola 4,10/4,50%", "signal_class": "info",
-        "sparks": {}, "earnings_date": None, "rating": None, "health": None,
+        "cedola": "4,10/4,50%",
+        "sparks": {}, "earnings_date": None, "rating": None,
         "eps": None, "beta": None, "prepost": None,
         "sector": "Obbligazioni", "tech_by_range": {}, "stats": None,
-        "financials": [], "fin_health": None,
+        "financials": [],
     }
 
 
@@ -8370,47 +8330,6 @@ def compute_risk_metrics(rows, watch_rows=None):
             "var95_hist_pct": var95_hist_pct, "es95_hist_pct": es95_hist_pct}
 
 
-def ratchet_stops(rows, prev_by_ticker):
-    """Trailing stop 2×ATR(14) con RATCHET: sale col prezzo, NON ridiscende quando il
-    titolo scende — uno stop che si riabbassa da solo non è uno stop. Ancoraggio:
-    stop = max(stop del run precedente, prezzo − 2×ATR). Se il prezzo chiude sotto lo
-    stop ancorato → stop_violated=True e il livello resta congelato finché il prezzo
-    non risale sopra o la posizione cambia. Il ratchet si RESETTA se qty/PMC cambiano
-    (nuovo trade → nuovo trailing). Solo posizioni possedute con ATR disponibile."""
-    for r in rows:
-        price, atr = r.get("price"), r.get("atr_14")
-        # BLINDATURA v115: NaN è truthy in Python — il vecchio guard lo lasciava passare e
-        # max(prev, nan) propagava nan sullo stop. Prezzo finito e >0 obbligatorio.
-        if not (r.get("qty") and _finite_pos(price)):
-            continue
-        prev = prev_by_ticker.get(r["ticker"]) or {}
-        prev_stop = prev.get("stop_atr")
-        # prev plausibile: finito, >0, non oltre 3× il prezzo (uno stop ancorato può stare
-        # LEGITTIMAMENTE sopra il prezzo dopo un crollo — violato e congelato — ma 3× è
-        # solo il residuo di un run avvelenato: si riparte dal calcolo pulito)
-        prev_ok = _finite_pos(prev_stop) and prev_stop <= price * 3
-        same_pos = prev.get("qty") == r.get("qty") and prev.get("pmc") == r.get("pmc")
-        raw = price - 2 * atr if _finite_pos(atr) else None
-        # ATR assente/NaN in QUESTO run: lo stop ANCORATO di una posizione aperta non si
-        # perde per un buco dati — carry del precedente (la protezione sopravvive all'outage)
-        if raw is None:
-            if prev_ok and same_pos:
-                r["stop_atr"] = round(prev_stop, 2)
-                r["stop_violated"] = bool(price < prev_stop)
-            continue
-        # INVARIANTE RATCHET: con posizione invariata e prev valido, lo stop esportato è
-        # max(prev, nuovo) → NON può MAI scendere sotto lo stop del run precedente.
-        stop = max(prev_stop, raw) if (prev_ok and same_pos) else raw
-        # SCUDO SOTTO-ZERO: mai esportare uno stop ≤ 0 (2×ATR ≥ prezzo = dato malato):
-        # meglio n.d. (il client lo dichiara) che uno stop matematicamente impossibile.
-        if stop <= 0:
-            r.pop("stop_atr", None)
-            r.pop("stop_violated", None)
-            continue
-        r["stop_atr"] = round(stop, 2)
-        r["stop_violated"] = bool(price < stop)
-
-
 def strip_private(rows):
     """Rimuove le chiavi interne (prefisso _) prima della serializzazione JSON."""
     for r in rows:
@@ -8577,18 +8496,8 @@ def main():
     strip_private(equities)
     strip_private(watchlist)
 
-    # trailing stop 2×ATR con ratchet (ancorato allo stop del run precedente)
-    prev_by_ticker = {r.get("ticker"): r for r in (prev_data.get("portfolio") or [])}
-    ratchet_stops(equities, prev_by_ticker)
+    # v551: stop ratchet rimosso; ATR/supporti restano misure descrittive.
 
-    # termometro: media della salute tecnica dei titoli in portafoglio
-    healths = [r["health"] for r in equities if r.get("health") is not None]
-    if healths:
-        score = round(sum(healths) / len(healths))
-        macro["thermometer"] = {
-            "score": score,
-            "label": "Forte" if score >= 60 else "Debole" if score <= 40 else "Neutro",
-        }
 
     try:
         eurusd = float(yf.Ticker("EURUSD=X").fast_info.last_price)

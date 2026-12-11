@@ -504,11 +504,10 @@ check("shock client v132: usRegularSessionOpen — 12:00 ET feriale aperto, 20:0
 
 
 /* ---------- v136: tag [⚡ASIMM] (volatilità asimmetrica) + Polymarket Δ7g ---------- */
-check("ASIMM: Sortino>1,7×Sharpe (entrambi>0) e RSI>55 → true; ratio basso / Sharpe≤0 / RSI≤55 → false", run(`
-  return isAsimm({ sharpe_1y: 1, sortino_1y: 2, rsi: 60 }) === true
-      && isAsimm({ sharpe_1y: 1, sortino_1y: 1.5, rsi: 60 }) === false
-      && isAsimm({ sharpe_1y: -1, sortino_1y: -2, rsi: 60 }) === false
-      && isAsimm({ sharpe_1y: 1, sortino_1y: 2, rsi: 50 }) === false`));
+check("v551 ASIMM: l'etichetta signal e' rimossa, Sharpe/Sortino/RSI restano misure nel pacchetto", suVeri(`
+  const p = buildPromptTicker("NVDA");
+  return typeof isAsimm === "undefined" && p.indexOf("ASIMM") < 0
+    && /Sharpe/.test(p) && /Sortino/.test(p) && /RSI/.test(p);`));
 /* ⚠ v252 — INVARIANTE CAMBIATO. ⚡ASIMM viveva dentro la colonna "Segnale", che è uscita dal
    payload perché era un'etichetta calcolata da RSI e distanza dalla SMA200 — due colonne già
    presenti. ASIMM è della stessa natura: deriva da Sortino > 1,7× Sharpe con RSI>55, e tutti e
@@ -588,22 +587,20 @@ check("v138 curva: riga indicators etichettata GIORNALIERA (non più 'serie mens
 
 
 
-/* ---------- v143: editor parametri di rischio (override localStorage → RISK_PARAMS) ---------- */
-check("v143 risk editor: override valido muta RISK_PARAMS (capNoAdd 10→15) e la frazione scala (sector 75→60%)", run(`
-  const saved = { cap: RISK_PARAMS.capNoAdd_pct, sec: RISK_PARAMS.sectorAlert_frac };
-  localStorage.setItem("risk_params_overrides", JSON.stringify({ capNoAdd_pct: 15, sectorAlert_frac: 0.60 }));
-  applyRiskOverrides();
-  const ok = RISK_PARAMS.capNoAdd_pct === 15 && Math.abs(RISK_PARAMS.sectorAlert_frac - 0.60) < 1e-9;
-  localStorage.removeItem("risk_params_overrides");
-  RISK_PARAMS.capNoAdd_pct = saved.cap; RISK_PARAMS.sectorAlert_frac = saved.sec;
-  return ok`));
-check("v143 risk editor: valori fuori banda o non numerici vengono IGNORATI (protezione capitale)", run(`
-  const saved = { cap: RISK_PARAMS.capNoAdd_pct, veto: RISK_PARAMS.sortinoVeto };
+/* ---------- v551 (ex v143): niente editor soglie, niente RISK_PARAMS ----------
+   Le soglie imposte sono state revocate: il sistema pubblica misure nude e la
+   decisione resta al CEO. Il check presidia il TAGLIO: se RISK_PARAMS o il suo
+   editor tornano, tornano anche tetti/gate che v551 ha tolto. */
+check("v551 misure nude: RISK_PARAMS e applyRiskOverrides non esistono, config/risk_params.json assente",
+  run(`return typeof RISK_PARAMS === "undefined" && typeof applyRiskOverrides === "undefined"`)
+  && !existsSync(join(ROOT, "config", "risk_params.json")));
+check("v551 misure nude: un override soglie in localStorage e' inerte e non crea stati", suVeri(`
+  const prima = misureTesto();
   localStorage.setItem("risk_params_overrides", JSON.stringify({ capNoAdd_pct: 99, sortinoVeto: "abc" }));
-  applyRiskOverrides();
-  const ok = RISK_PARAMS.capNoAdd_pct === saved.cap && RISK_PARAMS.sortinoVeto === saved.veto;
+  const dopo = misureTesto();
   localStorage.removeItem("risk_params_overrides");
-  return ok`));
+  return prima.length > 500 && dopo === prima
+    && !/OLTRE|AL LIMITE|capNoAdd|sortinoVeto/.test(dopo);`));
 
 /* ---------- v143.1: guardia headless dell'editor rischio (regressione log_verdict) ---------- */
 /* ⚠ v253 — INVARIANTE ROVESCIATO, non zittito. initRiskEditor() e renderRiskParams() sono
@@ -668,13 +665,13 @@ check("v145→v156→v355 shock: EVIDENZA e conferma futures, senza direttive ne
 
 
 
-check("v146 cap display: il BTP (bond, beta 0) NON compare nella lista over-cap d'ingresso", run(`
-  const saved = RISK_PARAMS.capNoAdd_pct;
-  RISK_PARAMS.capNoAdd_pct = 1;                       // cap bassissimo: ogni equity è "over", il BTP no
-  const p = buildPrompt();
-  RISK_PARAMS.capNoAdd_pct = saved;
-  const m = p.match(/SOPRA il cap d'ingresso[^\\n]*/);
-  return m == null || !/BTP/.test(m[0])`));
+check("v551 misure nude: il BTP resta fuori dalle misure azionarie e nessun over-cap nel pacchetto", suVeri(`
+  const d = misureLibro();
+  if (!d || !d.graf.fattore) return false;
+  const p = buildCIOText();
+  return !d.graf.fattore.nomi.some(t => /^BTP|^BOT|^CCT|^IT000/i.test(t))
+    && d.misure.every(r => !("soglia" in r) && !("sogliaPct" in r) && !("stato" in r))
+    && p.indexOf("SOPRA il cap") < 0 && p.indexOf("over-cap") < 0;`));
 
 /* ---------- v148: resistenza + Sortino 6M nel payload (dati calcolati ma mai stampati) ---------- */
 
@@ -701,15 +698,13 @@ check("v190 sessione: nel ramo Seoul-aperta l'etichetta del KOSPI non contraddic
   return !(diceAperta && diceFerma)`));
 
 
-/* ---------- v150: sync cloud parametri di rischio + distanza res in cella ---------- */
-check("v150 risk sync: la chiave _savedAt (stringa merge) NON inquina RISK_PARAMS né crasha applyRiskOverrides", run(`
-  const saved = RISK_PARAMS.capNoAdd_pct;
+/* ---------- v551 (ex v150): niente sync di parametri di rischio ---------- */
+check("v551 misure nude: la chiave _savedAt di un vecchio override non inquina le misure", suVeri(`
+  const prima = misureTesto();
   localStorage.setItem("risk_params_overrides", JSON.stringify({ capNoAdd_pct: 15, _savedAt: "2026-07-21T06:00:00Z" }));
-  applyRiskOverrides();
-  const ok = RISK_PARAMS.capNoAdd_pct === 15 && RISK_PARAMS._savedAt === undefined;
+  const dopo = misureTesto();
   localStorage.removeItem("risk_params_overrides");
-  RISK_PARAMS.capNoAdd_pct = saved;
-  return ok`));
+  return dopo === prima && typeof RISK_PARAMS === "undefined";`));
 
 
 /* ---------- v151: ri-arm candidato sugli stop violati + flag held-candidate ---------- */
@@ -730,34 +725,25 @@ check("v247 budget: il payload non porta più nessuna capienza di spesa", run(`
     && !p.includes("BUDGET OPERATIVO SPENDIBILE")
     && !p.includes("VINCOLO PIÙ STRETTO")
     && !/entrano max ~?\\d+ quote/.test(p)`));
-check("v167 cap sulla perdita: la quantità massima scende al crescere della distanza dallo stop", run(`
-  const p = buildPrompt();
-  const line = p.split("\\n").find(l => l.includes("Livelli calcolati dal motore"));
-  if (line == null || !line.includes("RISCHIO/OPERAZIONE")) return true;
-  // il tetto cita il parametro REALE e dichiara sempre il vincolo più stretto
-  return line.includes(fmtNum.format(RISK_PARAMS.maxLossPerPos_pct) + "% del NAV")
-      && line.includes("VINCOLO PIÙ STRETTO")`));
+/* v551 — i tre check dormienti v167/v174/v164 sorvegliavano righe rimosse
+   (cap sulla perdita, guardie settoriali, de-ratchet): verdi senza misurare.
+   Ora misurano il loro sostituto v551, e il tetto dei dormienti scende. */
+check("v551 quantita': aritmetica dichiarata, nessun cap sulla perdita ne' quote massime", suVeri(`
+  STATO_PTF = { cash: { v: 10000, at: "2026-08-08" }, btp: { v: { qty: 40000, pmc: 100 } } };
+  const t = misureTesto(), p = buildCIOText();
+  return t.indexOf("aritmetica dichiarata su liquidita' e fisco noti") >= 0
+    && p.indexOf("RISCHIO/OPERAZIONE") < 0 && p.indexOf("VINCOLO PI\u00d9 STRETTO") < 0
+    && p.indexOf("Livelli calcolati dal motore") < 0;`));
 
-check("v174 guardie settoriali: una sola sul giudizio (varianza), il peso resta contesto", run(`
-  const p = buildPrompt();
-  const riga = p.split("\\n").find(l => l.includes("primo settore:"));
-  if (riga == null) return true;
-  // la riga sul PESO non deve più emettere un proprio ALERT concorrente
-  return !/⚠ ALERT/.test(riga) && /quota di CAPITALE, non di rischio/.test(riga);`));
-check("v164 de-ratchet: un candidato già detenuto dichiara che accumulare azzera il trailing sulle quote esistenti", run(`
-  const p = buildPrompt();
-  const line = p.split("\\n").find(l => l.includes("Livelli calcolati dal motore"));
-  if (line == null) return true;
-  const dv = decisionVerdict();
-  // per ogni candidato detenuto il cui ratchet sta SOPRA lo stop d'ingresso, il tag è obbligatorio
-  const attesi = (dv.withPlan || []).filter(x => {
-    if (!(x.r.qty > 0)) return false;
-    const hs = stopOf(x.r);
-    return hs && hs.stop > x.stop && x.stop > 0;
-  });
-  if (!attesi.length) return true;
-  return attesi.every(x => new RegExp("DE-RATCHET[^\\\\]]*" + x.r.ticker).test(line)
-                        || line.includes("DE-RATCHET"))`));
+check("v551 fattore: misura nuda col denominatore, nessuna guardia settoriale con stato", suVeri(`
+  const d = misureLibro();
+  const f = d && d.misure.find(r => r.nome.indexOf("FATTORE") >= 0);
+  return !!f && f.unita === "pct_azionario" && f.misura.indexOf("% dell'azionario") >= 0
+    && !("stato" in f) && !("sogliaPct" in f);`));
+check("v551 stop: nessuno stop ratchet ne' DE-RATCHET nel pacchetto macro", suVeri(`
+  const p = buildCIOText();
+  return p.length > 5000 && p.indexOf("DE-RATCHET") < 0 && p.indexOf("stop ratchet") < 0
+    && p.indexOf("mai obbligatori per formato") >= 0;`));
 
 
 
@@ -781,10 +767,16 @@ check("v164 de-ratchet: un candidato già detenuto dichiara che accumulare azzer
      una riformulazione senza che manchi niente (CLAUDE.md ne conta otto).
      L'invariante vero e' triplo e nessuna delle tre parti e' una parola: la testata esiste ed
      e' sostanziosa, dichiara di ricevere il QUADRO MACRO, e NON chiede di dimensionare. */
-  check("v256 FALLBACK TESTATA: esiste, non è vuoto ed è scritto per un pacchetto MACRO",
-    testo.length > 400 && /quadro macro/i.test(testo)
-    && /non dimension|niente quantita|non proporre operazioni/i.test(testo)
-    && !/portafoglio del fondo|ordini a limite|stop dichiarato/i.test(testo));
+  /* v551 — testata breve: motore di sintesi, misure nude, ricerca verificabile,
+     collaudo, quantita' come aritmetica dichiarata, nessun divieto di dimensionare. */
+  check("v551 FALLBACK TESTATA: sintesi senza soglie, ricerca verificabile e collaudo, allineato al file macro",
+    testo.length > 400 && /motore di sintesi/i.test(testo)
+    && /Nessuna regola, soglia, tetto o gate imposto/i.test(testo)
+    && /Verifica online/.test(testo) && /\[VERIFICATO\] con fonte, data e titolo/.test(testo)
+    && /Collaudo obbligatorio in chiusura: FRESCHEZZA, CONGRUITA', AFFIDABILITA'/.test(testo)
+    && /quantità sono aritmetica dichiarata/i.test(testo)
+    && !/NON DIMENSIONATE|QUANTITA' MAI|non dimensionare/i.test(testo)
+    && testo.trim() === readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8").trim());
   if (!(testo.length > 400)) console.log("  ⚠ fallback testata mancante o degenere");
 
   const fileMacro = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
@@ -1921,20 +1913,12 @@ check("v284 opzioni: si sceglie la scadenza con piu' contratti aperti, non la pi
 /* ⚠ IL CONTEGGIO NON CHIUDEVA: "26 indicatori · 10 sotto 50 e 13 sopra" lascia tre indicatori
    senza posto — quelli esattamente a 50. Un conteggio che non torna invita a dubitare del
    resto, ed e' un difetto gratuito perche' il terzo gruppo esiste ed e' calcolabile. */
-check("v286 quadro d'insieme: il conteggio degli indicatori chiude", suVeri(`
-  const NL = String.fromCharCode(10);
-  const riga = buildPrompt().split(NL).find(l => l.indexOf("Quadro d") >= 0);
-  if (!riga) return true;
-  /* backslash RADDOPPIATI: dentro un template la sequenza barra-d arriva al vm come la sola
-     lettera d, e la regex non matcha mai. Erano singoli, e non si era mai visto perche' questo
-     check e' DORMIENTE: la riga "Quadro d'insieme" non e' piu' nel pacchetto e la guardia qui
-     sopra esce prima di eseguire il corpo. Trovato dal meta-gate v359, che esiste per questo. */
-  const n = riga.match(/(\\d+) indicatori/);
-  const giu = riga.match(/(\\d+) sotto 50/);
-  const su = riga.match(/(\\d+) sopra/);
-  const pari = riga.match(/(\\d+) esattamente a 50/);
-  if (!n || !giu || !su) return false;
-  return +n[1] === +giu[1] + +su[1] + (pari ? +pari[1] : 0)`));
+check("v551 quadro d'insieme: nessun conteggio sopra/sotto 50, le tessere restano misure singole", suVeri(`
+  const p = buildPrompt();
+  const k = indicatoriClassifica().map(x => x.k);
+  return p.length > 5000 && p.indexOf("Quadro d'insieme") < 0
+    && !/[0-9]+ sotto 50/.test(p) && !/[0-9]+ esattamente a 50/.test(p)
+    && k.length >= 10 && new Set(k).size === k.length;`));
 
 /* ══ v287 — IL SOFTWARE SMETTE DI DARE UN VERDETTO SUL QUADRO MACRO ══════════════════════
    Osservazione di ChatGPT che condivido, e che questo progetto aveva gia' applicato una volta:
@@ -2353,9 +2337,12 @@ check("v297 riordino: la chiave dell'ordine non e' la stringa 'undefined'", (() 
 /* ⚠ v307 — la stagionalita' esce dall'elenco su richiesta del CEO, un commit dopo esserci
    rientrata. L'invariante NON era "queste quattro chiavi": era che i tre TERMOMETRI, che
    avevano una sezione propria, non sparissero fondendola. Quello resta. */
-check("v307 fusione: i tre termometri sono tessere della classifica", suVeri(`
+check("v551 fusione: curva e VIX restano tessere, il credito esce come fatto non come punteggio", suVeri(`
   const k = indicatoriClassifica().map(x => x.k);
-  return ["in:curve", "credit", "vix"].every(x => k.includes(x))`));
+  const p = buildPrompt();
+  return ["in:curve", "vix"].every(x => k.includes(x))
+    && !k.includes("credit") && !k.includes("systemic_risk")
+    && /HY OAS|spread high yield/i.test(p);`));
 
 /* ⚠ rotazione e tassi diventano due forme: devono esserci, disegnare qualcosa, e dichiarare
    come si leggono — la riga che il CEO ha chiesto per ogni scheda fin da v238. */
@@ -3082,13 +3069,13 @@ check("v322 fibonacci: i livelli si dichiarano contati DAL MASSIMO, e non come p
    in regola — la vecchia A1 chiedeva di verificare solo cio' che POGGIA su fatti esterni, e il
    modello non ne aveva usati — e sostanzialmente inutile: ha letto una fotografia con dati fino
    a 140 giorni come se fosse il presente. */
-check("v322 testata: la ricerca di dati freschi e notizie e' obbligatoria e verificabile", (() => {
+check("v551 testata: la ricerca e' verificabile e senza rete si dichiara, senza URL inventati", (() => {
   const h = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
-  return h.includes("A1bis")
-      && h.includes("ULTIME 24 ORE")
-      && h.includes("piu' vecchio di 30 giorni")
-      && h.includes("NON E' UNA RISPOSTA ACCETTABILE")
-      && h.includes("NON HO ACCESSO ALLA RETE");      // la via d'uscita onesta se non puo' navigare
+  return /Verifica online fatti esterni o posteriori allo snapshot/.test(h)
+      && /\[VERIFICATO\] con fonte, data e titolo/.test(h)
+      && /senza rete, dichiaralo e non produrre URL/.test(h)
+      && /dichiara età e prossima uscita/.test(h)
+      && /Non inventare dati mancanti: scrivi n\.d\./.test(h);
 })());
 
 /* ══ v323 — IL CONTRATTO FRA LE DUE LINGUE ═════════════════════════════════════════════════
@@ -3184,12 +3171,13 @@ check("v324 rotazione: la scheda larga conserva la chiave stabile del riordino",
    3. Un modello che non cerca produceva comunque una risposta conforme: la coda pubblica dieci
       identificativi di serie FRED da cui si costruiscono URL veri senza aprire una pagina.
    ⚠ Un obbligo che dipende da una fetch non gestita non e' un obbligo, e' una speranza. */
-check("v331 ricerca: la regola vive nel FALLBACK, non solo nel file remoto", (() => {
+check("v551 ricerca: la regola vive nel FALLBACK, non solo nel file remoto", (() => {
   const m = src.match(/const DEFAULT_PROMPT_HEADER = `([\s\S]*?)`;/);
   if (!m) return false;
   const fb = m[1];
-  return fb.includes("A1bis") && fb.includes("NON HO ACCESSO ALLA RETE")
-      && /DATA DI PUBBLICAZIONE/.test(fb);
+  return /Verifica online/.test(fb) && /\[VERIFICATO\] con fonte, data e titolo/.test(fb)
+      && /senza rete, dichiaralo e non produrre URL/.test(fb)
+      && /Collaudo obbligatorio in chiusura: FRESCHEZZA, CONGRUITA', AFFIDABILITA'/.test(fb);
 })());
 
 
@@ -3617,10 +3605,11 @@ check("v341 il pacchetto macro non porta punteggi 0-100 calcolati da noi", suVer
    dato che manca si dichiara n.d." rendeva l'INAZIONE la risposta conforme, e un LLM reale ha
    consegnato un referto tutto n.d. La regola impone di dichiarare in una riga di non avere
    rete e fermarsi — che e' una risposta accettabile — invece di riempire il vuoto. */
-check("v341 il pacchetto macro prevede la risposta onesta di chi non puo' navigare", suVeri(`
+check("v551 il pacchetto macro prevede la risposta onesta di chi non puo' navigare", suVeri(`
   const t = buildCIOText();
-  return t.indexOf("NON HO ACCESSO ALLA RETE") > 0
-      && t.indexOf("non produrre") > 0`));
+  return t.length > 5000
+      && t.indexOf("senza rete, dichiaralo e non produrre URL") > 0
+      && t.indexOf("[VERIFICATO] con fonte, data e titolo") > 0;`));
 
 /* ══ v342 — IL PACCHETTO MACRO PUBBLICATO COME FILE ══════════════════════════════════════
    Il CEO lavora con un assistente che non puo' aprire la dashboard: il quadro macro viene
@@ -3913,11 +3902,11 @@ check("v257 analisi titolo: porta dentro di se' il quadro macro", suVeri(`
   const t = buildPromptTicker("NVDA");
   return /ANALISI DI NVDA/.test(t) && /QUADRO MACRO/.test(t)`));
 
-check("v308 analisi titolo: il divieto di dimensionare resta, con la ragione giusta", suVeri(`
+check("v551 analisi titolo: quantita come aritmetica dichiarata, nessun divieto", suVeri(`
   const t = buildPromptTicker("NVDA");
-  return t.indexOf("In nessun caso dimensionare") >= 0
-      && t.indexOf("niente stop in euro") >= 0
-      && t.indexOf("non conosce liquidita'") >= 0
+  return t.indexOf("In nessun caso dimensionare") < 0
+      && t.indexOf("aritmetica dichiarata") >= 0
+      && t.indexOf("Decisione al CEO") >= 0
       && t.indexOf("Non conosco la tua posizione") < 0`));
 
 check("v308 analisi titolo: dichiara la posizione se c'e', tace se non c'e'", suVeri(`
@@ -5390,7 +5379,7 @@ check("v360 rischio: il pacchetto pubblica il confronto e dichiara che non e' un
       && /non sono un obiettivo/.test(p)
       && /nessun numero viene da fuori/.test(p);`));
 
-check("v360 rischio: il blocco del prompt chiede le quattro domande e vieta il dimensionamento", suVeri(`
+check("v551 rischio: quattro domande e conseguenze senza divieto dimensionamento", suVeri(`
   const p = buildPromptTicker("NVDA");
   const b = p.slice(p.indexOf("8) IL RISCHIO"), p.indexOf("LA TESI CONTRARIA"));
   /* le quattro scelte del CEO, piu' il confine: misurare e collegare, mai dimensionare */
@@ -5398,7 +5387,7 @@ check("v360 rischio: il blocco del prompt chiede le quattro domande e vieta il d
       && /QUALE FATTO ROMPEREBBE PIU' POSIZIONI INSIEME/.test(b)
       && /LA DISCESA IN CORSO E' ORDINARIA O E' UNA ROTTURA/.test(b)
       && /CHE COSA MANCA PER GIUDICARE IL RISCHIO/.test(b)
-      && /MISURA E COLLEGA, NON DIMENSIONARE/.test(b);`));
+      && /MISURA, COLLEGA E MOSTRA LE CONSEGUENZE/.test(b) && !/NON DIMENSIONARE/.test(b);`));
 
 check("v360 rischio: la tesi contraria resta l'ULTIMO blocco anche dopo l'inserimento", suVeri(`
   const p = buildPromptTicker("NVDA");
@@ -5500,7 +5489,7 @@ check("v361 pipeline: i campi vengono da yfinance e il fallimento e' dichiarato"
    alla cieca: sono check con corpi annidati, e un tentativo automatico ha gia' rotto la
    sintassi (modifica_sicura l'ha rifiutato). Restano, e il loro numero e' DICHIARATO e
    MONOTONO IN DISCESA come per le finestre: cosi' il debito e' visibile e non puo' crescere. */
-const TETTO_DORMIENTI = 3;
+const TETTO_DORMIENTI = 0;   /* v551: i tre fossili v167/v174/v164 ora misurano davvero */
 
 check("meta: i check dormienti non aumentano (tetto TETTO_DORMIENTI, solo in discesa)", (() => {
   /* si strumentano le uscite anticipate e si esegue la suite in un processo separato: ogni
@@ -5529,40 +5518,41 @@ check("meta: i check dormienti non aumentano (tetto TETTO_DORMIENTI, solo in dis
 /* ═══ v393 — I GRAFICI DELLA DISCIPLINA DI RISCHIO ═══════════════════════════════════════
    ⚠ I check leggono l'HTML DAVVERO PRODOTTO, non il sorgente: in v226 un check che chiamava la
    funzione pura direttamente era verde mentre la pagina disegnava uno spicchio fantasma. */
-check("v393 la disciplina di rischio disegna i tre grafici chiesti dal CEO", suVeri(`
-  const g = graficiDisciplina(disciplinaRischio());
+check("v551 le misure del libro disegnano i tre grafici, senza soglie ne' stati", suVeri(`
+  const g = graficiMisure(misureLibro());
   const titoli = (g.match(/disc-graf-tit/g) || []).length;
   const barre  = (g.match(/obar-row/g) || []).length;
   const archi  = (g.match(/ciam-arco/g) || []).length;
-  return titoli === 3 && barre >= 5 && archi >= 2;`));
+  return titoli === 3 && barre >= 5 && archi >= 2
+    && g.indexOf("Nessuna soglia, nessuno stato") >= 0
+    && !/OLTRE|AL LIMITE/.test(g);`));
 
 /* ⚠⚠ LA PROPRIETA' CHE IL DIFETTO VIOLEREBBE PER COSTRUZIONE: nell'istogramma degli
    scostamenti possono entrare SOLO regole misurate in percentuale dell'azionario. Mettere sullo
    stesso asse le scommesse effettive (un conteggio), il drawdown (altro denominatore) o la
    liquidita' (sedute) e' la classe "denominatori non dichiarati". Il check non conta le barre:
    verifica che ogni riga disegnata abbia una soglia percentuale dichiarata dalla regola. */
-check("v393 nell'istogramma entrano solo le regole con lo STESSO denominatore", suVeri(`
-  const d = disciplinaRischio();
-  const per = (u) => d.regole.filter(r => r.unita === u).map(r => r.nome);
-  const disegnate = new Set(d.graf.scostamenti.map(s => s.nome));
-  /* tutte e sole le regole in percentuale dell'azionario stanno sull'asse */
-  const soloQuelle = d.graf.scostamenti.every(s => per("pct_azionario").includes(s.nome));
+check("v551 nell'istogramma entrano solo le misure con lo STESSO denominatore", suVeri(`
+  const d = misureLibro();
+  const per = (u) => d.misure.filter(r => r.unita === u).map(r => r.nome);
+  const disegnate = new Set(d.graf.quoteAzionario.map(s => s.nome));
+  /* tutte e sole le misure in percentuale dell'azionario stanno sull'asse */
+  const soloQuelle = d.graf.quoteAzionario.every(s => per("pct_azionario").includes(s.nome));
   /* e nessuna delle altre unita' ci finisce: sono i denominatori che non si mescolano */
   const altre = ["conteggio", "pct_valore_nel_tempo", "sedute"].flatMap(per);
   const nessunaAltra = altre.length >= 3 && altre.every(n => !disegnate.has(n));
-  return soloQuelle && nessunaAltra && d.graf.scostamenti.length >= 2;`));
+  return soloQuelle && nessunaAltra && d.graf.quoteAzionario.length >= 2;`));
 
 /* i grafici e le righe devono essere LO STESSO numero: due derivazioni divergono (v161/v207) */
-check("v393 il grafico e la riga sotto di lui portano la stessa misura", suVeri(`
-  const d = disciplinaRischio();
-  return d.graf.scostamenti.every(s => {
-    const r = d.regole.find(x => x.nome === s.nome);
-    return r && Math.abs(r.valore - s.misura) < 1e-9
-             && Math.abs((r.valore - r.sogliaPct) - s.oltre) < 1e-9;
+check("v551 il grafico e la riga sotto di lui portano la stessa misura, senza scostamento da soglia", suVeri(`
+  const d = misureLibro();
+  return d.graf.quoteAzionario.every(s => {
+    const r = d.misure.find(x => x.nome === s.nome);
+    return r && Math.abs(r.valore - s.misura) < 1e-9 && !("oltre" in s) && !("sogliaPct" in r);
   });`));
 
-check("v393 la torta del fattore nomina i titoli e somma a cento", suVeri(`
-  const f = disciplinaRischio().graf.fattore;
+check("v551 la torta del fattore nomina i titoli e somma a cento", suVeri(`
+  const f = misureLibro().graf.fattore;
   if (!f) return false;
   return f.nomi.length >= 2 && f.nomi.every(n => typeof n === "string")
       && Math.abs(f.dentro + f.fuori - 100) < 1e-6;`));
@@ -5575,7 +5565,7 @@ check("v393 la torta del fattore nomina i titoli e somma a cento", suVeri(`
    per una ragione che non c'entrava col difetto. Qui il buco si CREA: due trimestrali a tre
    mesi di distanza, e in mezzo devono comparire i mesi a zero. E' la lezione v234 — un ramo che
    nessun test percorre non e' una protezione. */
-check("v393 il calendario tiene i mesi vuoti nell'asse invece di comprimerli", suVeri(`
+check("v551 il calendario tiene i mesi vuoti nell'asse invece di comprimerli", suVeri(`
   const oggi = new Date();
   const fra = (m) => new Date(oggi.getFullYear(), oggi.getMonth() + m, 15).toISOString().slice(0, 10);
   DATA.macro = DATA.macro || {};
@@ -5584,19 +5574,20 @@ check("v393 il calendario tiene i mesi vuoti nell'asse invece di comprimerli", s
     .filter(r => r && Number(r.qta ?? r.qty) > 0 && Number(r.pmc) > 0
                  && !/^BTP|^BOT|^CCT|^IT000/i.test(String(r.ticker)));
   az.forEach((r, i) => { r.earnings_date = fra(i === 0 ? 1 : 4); });   // mese +1 e mese +4
-  const e = disciplinaRischio().graf.eventi;
+  const e = misureLibro().graf.eventi;
   if (!e) return false;
   const t = e.map(x => Number(x.mese.slice(0, 4)) * 12 + Number(x.mese.slice(5, 7)));
   const contigui = t.every((v, i) => i === 0 || v === t[i - 1] + 1);
   const conBuco = e.filter(x => x.pct === 0).length >= 2;   // i due mesi in mezzo, a zero
   return e.length === 4 && contigui && conBuco;`));
 
-check("v393 i grafici sono agganciati al renderer, non solo definiti", (() => {
-  /* ⚠ la scansione TOGLIE I COMMENTI: iniettando "// graficiDisciplina(d)" un check ancorato
+check("v551 i grafici misure sono agganciati al renderer, non solo definiti", (() => {
+  /* ⚠ la scansione TOGLIE I COMMENTI: iniettando "// graficiMisure(d)" un check ancorato
      al sorgente grezzo resterebbe verde mentre i grafici spariscono dalla pagina (v389). */
   const codice = src.split(String.fromCharCode(10))
     .map(r => r.replace(/^\s*\/\/.*$/, "")).join(String.fromCharCode(10));
-  return /\+\s*graficiDisciplina\(d\)/.test(codice);
+  return /\+graficiMisure\(d\)/.test(codice)
+    && /^\s*renderMisureLibro\(\);/m.test(codice);
 })());
 
 /* ═══ v393 — LE NOTIZIE NON ANCORA PREZZATE NON SI CONTANO PER POI NASCONDERLE ════════════
@@ -6115,33 +6106,34 @@ check("meta: il rilevatore dei backslash copre ogni helper che passa un template
    contraddizione inesistente, trasformando la regola C3 in una fabbrica di falsi allarmi.
    ⚠ LISTA ESPLICITA, nessuna euristica sul linguaggio: e' la lezione di C9 (7 falsi positivi
    su 9 frasi) e di C17. Se nasce un tema nuovo va aggiunto qui a mano, ed e' voluto. */
-check("v368 · ogni regola della testata macro ha il suo corrispettivo nel pacchetto titolo", (() => {
+check("v551 · ogni regola della testata macro ha il suo corrispettivo nel pacchetto titolo", (() => {
   const hdr = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
-  const tk = suVeri(`return buildPromptTicker((DATA.watchlist.find(r => r && r.ticker && !String(r.ticker).startsWith("^")) || {}).ticker || "");`);
+  const tk = suVeri(`STATO_PTF = { cash: { v: 10000, at: "2026-08-08" }, btp: { v: { qty: 40000, pmc: 100 } } };
+    return buildPromptTicker((DATA.watchlist.find(r => r && r.ticker && !String(r.ticker).startsWith("^")) || {}).ticker || "");`);
   if (typeof tk !== "string" || tk.length < 500) return no("non riesco a generare un pacchetto titolo: il confronto non e' possibile");
-  /* tema · come si riconosce nella testata macro · come si riconosce nel pacchetto titolo */
+  /* tema · come si riconosce nella testata macro · come si riconosce nel pacchetto titolo.
+     v551: testate brevi, misure nude; i temi che restano sono dati, ricerca, collaudo. */
   const TEMI = [
-    ["ricerca online obbligatoria", /RICERCA NON E' FACOLTATIVA/, /PASSO 0 — OBBLIGATORIO/],
-    /* niente da confrontare qui: la politica sul "non puoi navigare" e' DELIBERATAMENTE
-       diversa fra i due pacchetti, e sta nella tabella DIVERGENZE_VOLUTE qui sotto */
-    ["mai inventare, n\.d\. se manca", /Mai inventare valori/, /"n\.d\." vale per il singolo dato/],
-    ["numeri gia' calcolati: non rifarli", /I NUMERI GIA' CALCOLATI/, /I NUMERI GIA' CALCOLATI QUI SI USANO COME SONO/],
-    ["l'eta' del dato fa parte del dato", /LA DATA DEL DATO E' PARTE DEL DATO/, /giorni fa|eta'|snapshot/],
-    ["contare i segnali una volta sola", /CONTA I SEGNALI UNA VOLTA SOLA/, /una volta sola|non due|stesso segnale/],
-    ["dire cosa smentirebbe l'analisi", /DOVE TI ASPETTERESTI DI SBAGLIARE/, /romperebbe la tesi|smentirebbe|ribalterebbe/],
-    ["segnalare le contraddizioni", /si contraddicono/, /contraddi/],
+    ["ricerca verificabile", /Verifica online/, /CERCA ONLINE/],
+    ["mai inventare, n\.d\. se manca", /Non inventare dati mancanti: scrivi n\.d\./, /"n\.d\." vale per il singolo dato/],
+    ["denominatore dichiarato, numeri non rifatti", /stesso denominatore/, /I NUMERI GIA' CALCOLATI QUI SI USANO COME SONO/],
+    ["l'eta' del dato fa parte del dato", /dichiara età/, /snapshot|giorni fa/],
+    ["contare ogni grandezza una volta sola", /conta una volta sola/, /una volta sola/],
+    ["dire cosa invaliderebbe la lettura", /cosa le invaliderebbe/, /romperebbe la tesi|smentirebbe|ribalterebbe/],
+    ["segnalare le divergenze", /Segnala divergenze/, /contraddi/],
+    ["collaudo freschezza/congruita'/affidabilita'", /Collaudo obbligatorio in chiusura: FRESCHEZZA, CONGRUITA', AFFIDABILITA'/, /COLLAUDO DEI DATI/],
+    ["misure nude, quantita' aritmetica dichiarata", /quantità sono aritmetica dichiarata/, /quantita' sono aritmetica dichiarata/],
+    ["nessuna soglia imposta dal sistema", /Nessuna regola, soglia, tetto o gate imposto/, /MISURE DEL LIBRO, SENZA SOGLIE IMPOSTE/],
   ];
-  /* ⚠⚠ LE DIVERGENZE VOLUTE, con la loro ragione. Un tema elencato qui NON deve coincidere fra
-     i due pacchetti — deve divergere ESATTAMENTE COSI'. Se una delle due parti cambia lato, il
-     check fallisce: e' il contrario di un'eccezione, e' un vincolo piu' stretto.
-     Senza questa tabella il gate confrontava la PRESENZA del tema e passava su due politiche
-     opposte, certificandole allineate. */
+  /* ⚠ LE DIVERGENZE VOLUTE, con la loro ragione: senza rete il macro prosegue
+     dichiarandolo (i dati storici restano utili), il titolo si ferma (meta'
+     del valore e' ricerca viva). Se una parte cambia lato, il check fallisce. */
   const DIVERGENZE_VOLUTE = [
     { tema: "senza rete: proseguire o fermarsi",
       perche: "nel macro i dati SONO l'analisi (storia misurata) e senza rete restano utili; "
         + "nel titolo meta' del valore e' ricerca viva, quindi senza rete non e' producibile",
-      macro: /quanto segue e' la lettura di uno snapshot/, macroNo: /e FERMATI/,
-      ticker: /e FERMATI/, tickerNo: /quanto segue e' la lettura di uno snapshot/ },
+      macro: /senza rete, dichiaralo e non produrre URL/, macroNo: /FERMATI/,
+      ticker: /e FERMATI/, tickerNo: /senza rete, dichiaralo e non produrre URL/ },
   ];
   const buchi = [];
   for (const d of DIVERGENZE_VOLUTE) {
@@ -6319,47 +6311,43 @@ check("meta: nessun check registrato dopo il ciclo che conta i fallimenti", (() 
    macro.indicators, non ha posizioni e non ha news, quindi NON CONTIENE il fenomeno da
    misurare — e' l'errore fatto quattro volte in questo progetto, verde per assenza di dati. */
 
-check("v389 disciplina: ogni regola separa la MISURA dalla SOGLIA e dichiara la provenienza", suVeri(`
-  const d = disciplinaRischio();
-  if (!d || d.regole.length < 5) return false;
-  /* l'invariante non e' il numero di regole: e' che nessuna riga possa essere letta come un
-     dato del sistema quando invece e' una convenzione del mestiere */
-  return d.regole.every(r => r.nome && r.misura && r.soglia && r.provenienza && r.stato
-    && /CONVENZIONE/i.test(r.provenienza));`));
+check("v551 misure: ogni misura e' nuda, con denominatore, senza soglia/stato/provenienza imposta", suVeri(`
+  const d = misureLibro();
+  if (!d || d.misure.length < 5) return false;
+  return d.misure.every(r => r.nome && r.misura && r.spiega
+    && !("soglia" in r) && !("sogliaPct" in r) && !("stato" in r) && !("provenienza" in r)
+    && (r.unita === null || typeof r.unita === "string"));`));
 
-check("v389 disciplina: nessuna regola dimensiona, e il divieto sta nella TESTATA non nella coda", suVeri(`
-  const t = disciplinaTesto();
-  if (!t) return false;
-  /* ⚠ v389 — RIAGGANCIATO DOPO CHE C9 HA AVUTO RAGIONE. La prima stesura pretendeva il divieto
-     DENTRO disciplinaTesto(), cioe' nel payload: ma il divieto e' un ORDINE, e gli ordini vivono
-     nella testata (v156/v179/v180). Un check che pretende un'istruzione nella coda mette in
-     conflitto due gate e vince quello scritto per ultimo.
-     L'invariante giusto e' doppio: la coda non propone quantita', e il PACCHETTO INTERO — che
-     comprende la testata — porta il divieto. */
-  const propone = /(vendi|compra|riduci|porta)\\s+(il\\s+)?\\d+([.,]\\d+)?\\s*(%|azioni|quote|€)/i.test(t);
-  const codaPulita = !propone && !/non dimensionare/i.test(t);
-  const macro = buildCIOText(), titolo = buildPromptTicker("NVDA");
-  const vietaMacro = /NON DIMENSIONATE|non dimensionare/i.test(macro);
-  const vietaTitolo = /In nessun caso dimensionare|non dimensionare/i.test(titolo);
-  /* e il fatto che rende sensato il divieto resta nella coda: i tre dati mancanti */
-  const treDati = /liquidita' disponibile[\\s\\S]{0,120}?situazione fiscale/i.test(t);
-  return codaPulita && vietaMacro && vietaTitolo && treDati;`));
+check("v551 misure: nessun divieto di dimensionare, quantita' come aritmetica dichiarata nelle testate", (() => {
+  const t = suVeri(`STATO_PTF = { cash: { v: 10000, at: "2026-08-08" }, btp: { v: { qty: 40000, pmc: 100 } } };
+    return misureTesto();`);
+  if (typeof t !== "string" || t.length < 500) return no("misureTesto non generato: il check non misura");
+  const propone = /(vendi|compra|riduci|porta)\s+(il\s+)?\d+([.,]\d+)?\s*(%|azioni|quote|€)/i.test(t);
+  const hdrMacro = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
+  const hdrTitolo = readFileSync(join(ROOT, "config", "prompt_header.txt"), "utf8");
+  const aritmetica = (h) => /[Qq]uantità (come|sono) aritmetica dichiarata/.test(h)
+    && !/NON DIMENSIONATE|QUANTITA' MAI|non dimensionare/i.test(h);
+  return !propone && !/NON DIMENSIONATE|non dimensionare/i.test(t)
+    && t.indexOf("aritmetica dichiarata su liquidita' e fisco noti") >= 0
+    && aritmetica(hdrMacro) && aritmetica(hdrTitolo);
+})());
 
-check("v389 disciplina: una soglia superata NON viene presentata come un errore del libro", suVeri(`
-  const t = disciplinaTesto();
-  /* e' la riga che impedisce l'analisi facile: un fondo growth concentrato sta fuori dalle
-     soglie per costruzione, e il pacchetto deve dirlo dove lo stato viene pubblicato */
-  return !!t && /NON SIGNIFICA CHE IL LIBRO SIA SBAGLIATO/.test(t)
-      && /PER\\s+COSTRUZIONE/i.test(t);`));
+check("v551 misure: nessuna misura e' presentata come errore o stato di conformita'", suVeri(`
+  const t = misureTesto();
+  return !!t && t.indexOf("Nessun tetto, gate, stato o azione imposta dal sistema") >= 0
+      && t.indexOf("la decisione resta al CEO") >= 0
+      && !/OLTRE|AL LIMITE|DENTRO|SBAGLIATO/.test(t);`));
 
-check("v389 disciplina: pagina e pacchetto leggono LA STESSA misura, non due calcoli", (() => {
+check("v551 misure: pagina e pacchetto leggono LA STESSA misura, non due calcoli", (() => {
   const src = readFileSync(join(ROOT, "assets", "app.js"), "utf8");
   /* due implementazioni della stessa domanda divergono (v161/v207/v316): entrambe le superfici
-     devono chiamare disciplinaRischio(), e la misura deve esistere in un posto solo */
-  const definizioni = (src.match(/^function disciplinaRischio\(/gm) || []).length;
-  const rende = /function renderDisciplinaRischio\([\s\S]{0,600}?disciplinaRischio\(\)/.test(src);
-  const testo = /function disciplinaTesto\([\s\S]{0,600}?disciplinaRischio\(\)/.test(src);
-  return definizioni === 1 && rende && testo;
+     devono chiamare misureLibro(), e la misura deve esistere in un posto solo */
+  const definizioni = (src.match(/^function misureLibro\(/gm) || []).length;
+  const rende = bloccoDa(src, "function renderMisureLibro(").includes("misureLibro()");
+  const testo = bloccoDa(src, "function misureTesto(").includes("misureLibro()");
+  const vecchia = (src.match(/^function disciplinaRischio\(/gm) || []).length
+    + (src.match(/^function disciplinaTesto\(/gm) || []).length;
+  return definizioni === 1 && rende && testo && vecchia === 0;
 })());
 
 check("v389 disciplina: il gruppo di fattore si calcola in un posto solo", (() => {
@@ -6377,25 +6365,22 @@ check("v389 disciplina: il gruppo di fattore si calcola in un posto solo", (() =
     || no("contestoPortafoglio non chiama piu' gruppoFattore");
 })());
 
-check("v389 disciplina: la sezione esiste in pagina e qualcuno la riempie", (() => {
+check("v551 misure: la sezione esiste in pagina e qualcuno la riempie", (() => {
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
   const src = readFileSync(join(ROOT, "assets", "app.js"), "utf8");
   /* v315: un contenitore nel markup senza chi lo riempie e' un blocco che non c'e' */
-  return /id="disc-corpo"/.test(html) && /data-sez="disciplina"/.test(html)
-      && /\$\("#disc-corpo"\)/.test(src)
-      /* ⚠ v389 — la prima stesura trovava anche una chiamata COMMENTATA: iniettando
-         "// renderDisciplinaRischio();" il gate restava verde mentre la sezione non veniva
-         piu' disegnata. E' la trappola del gate che trova se stesso, gia' pagata in v213 e
-         v240: la scansione deve togliere i commenti prima di leggere. */
-      && /^\s*renderDisciplinaRischio\(\);/m.test(src.slice(src.indexOf("renderCredito();")));
+  return /id="misure-corpo"/.test(html) && /data-sez="misure"/.test(html)
+      && /\$\("#misure-corpo"\)/.test(src)
+      /* la scansione toglie i commenti: una chiamata commentata non disegna niente */
+      && /^\s*renderMisureLibro\(\);/m.test(src.slice(src.indexOf("renderCredito();")));
 })());
 
-check("v389 pacchetto macro: porta il libro, e non dichiara piu' di non averlo", suVeri(`
+check("v551 pacchetto macro: porta libro e misure nude, e non dichiara piu' di non averli", suVeri(`
   const p = buildCIOText();
-  /* la testata diceva "Non hai davanti nessun portafoglio" mentre le posizioni esistono dal
-     v307: un pacchetto che nega di avere una cosa che ha e' peggio di uno che tace */
-  return /IL LIBRO IN CUI QUESTA POSIZIONE VIVE|LA DISCIPLINA DI RISCHIO/.test(p)
-      && !/Non hai davanti nessun portafoglio/i.test(p);`));
+  return p.indexOf("MISURE DEL LIBRO, SENZA SOGLIE IMPOSTE") >= 0
+      && p.indexOf("CONCENTRAZIONE:") >= 0
+      && !/Non hai davanti nessun portafoglio/i.test(p)
+      && p.indexOf("LA DISCIPLINA DI RISCHIO") < 0;`));
 
 check("v389 news: la finestra e' di 8 ore, come chiesto", (() => {
   const src = readFileSync(join(ROOT, "assets", "app.js"), "utf8");
@@ -6481,20 +6466,16 @@ check("v389 peso/rischio: le posizioni fuori dal calcolo vengono NOMINATE, non t
   if (!senzaMcr.length) return false;  /* lo stato costruito non e' arrivato al render */
   return senzaMcr.every(t => html.includes(t)) && /non e' nel calcolo|non sono nel calcolo/.test(html);`));
 
-check("v389 collaudo: ENTRAMBI i pacchetti chiedono freschezza, congruita' e affidabilita'", suVeri(`
-  /* richiesta esplicita del CEO: le tre verifiche devono essere chieste a chi legge, non
-     assunte. E devono valere per tutti e due i percorsi, non solo per quello del titolo. */
+check("v551 collaudo: ENTRAMBI i pacchetti chiedono freschezza, congruita' e affidabilita'", suVeri(`
   const macro = buildCIOText(), titolo = buildPromptTicker("NVDA");
-  const chiede = (p) => /FRESCHEZZA/.test(p) && /CONGRUITA'/.test(p) && /AFFIDABILITA'/.test(p)
-                     && /COLLAUDO DEI DATI/i.test(p);
-  return chiede(macro) && chiede(titolo);`));
+  const tre = (p) => /FRESCHEZZA/.test(p) && /CONGRUITA'/.test(p) && /AFFIDABILITA'/.test(p);
+  return tre(macro) && /Collaudo obbligatorio in chiusura/.test(macro)
+      && tre(titolo) && /COLLAUDO DEI DATI/i.test(titolo);`));
 
-check("v389 collaudo: l'esito va SCRITTO, non solo eseguito", suVeri(`
-  /* un collaudo che non lascia traccia non e' distinguibile da un collaudo non fatto: la
-     regola vale solo se il pacchetto chiede di riportarne l'esito */
+check("v551 collaudo: l'esito va SCRITTO in chiusura, anche quando va tutto bene", suVeri(`
   const macro = buildCIOText(), titolo = buildPromptTicker("NVDA");
-  const traccia = (p) => /non e' distinguibile da un collaudo non fatto/.test(p);
-  return traccia(macro) && traccia(titolo);`));
+  return macro.indexOf("Collaudo obbligatorio in chiusura: FRESCHEZZA, CONGRUITA', AFFIDABILITA', anche quando va tutto bene") >= 0
+      && /non e' distinguibile da un collaudo non fatto/.test(titolo);`));
 
 check("v389 libro: ogni posizione porta tecnica E fondamentali, non solo peso e guadagno", suVeri(`
   const p = buildPromptTicker("MU");
@@ -6517,16 +6498,12 @@ check("v389 libro: la forza relativa porta i PUNTI PERCENTUALI, non due unita'",
   /* signTxt aggiunge gia' "%": "+5,2% pp" sarebbe due unita' sulla stessa cifra */
   return / pp vs /.test(p) && !/% pp vs /.test(p);`));
 
-check("v389 disciplina: dichiara di riusare le misure del libro, per non farle contare due volte", suVeri(`
+check("v551 misure: dichiara di riusare le grandezze del libro, per non farle contare due volte", suVeri(`
   const p = buildPromptTicker("MU");
-  /* le stesse misure compaiono nel blocco del libro e nella disciplina: senza la dichiarazione
-     un lettore le conta come prove indipendenti. E' la regola B3 del pacchetto (contare i
-     segnali una volta sola) applicata al libro invece che alla macro. */
-  const iLibro = p.indexOf("IL LIBRO IN CUI QUESTA POSIZIONE VIVE");
-  const iDisc = p.indexOf("LA DISCIPLINA DI RISCHIO DI UN FONDO GROWTH");
-  return iLibro > 0 && iDisc > iLibro
-      && /SONO LE STESSE DEL BLOCCO DEL LIBRO/.test(p)
-      && /Contale UNA VOLTA SOLA/.test(p);`));
+  const iLibro = p.indexOf("CONCENTRAZIONE:");
+  const iMisure = p.indexOf("MISURE DEL LIBRO, SENZA SOGLIE IMPOSTE");
+  return iLibro > 0 && iMisure > iLibro
+      && p.indexOf("Le stesse grandezze possono comparire nel blocco del libro: contale una volta sola") >= 0;`));
 
 /* ══ v390 — LE FONTI NUOVE, E IL RAMO CHE NESSUN GATE AVEVA MAI PERCORSO ═══════════════ */
 
@@ -6964,7 +6941,6 @@ check("v397 la tabella dei trimestri vecchia si diagnostica dal DEPOSITO, non da
    sarebbe verde per assenza — la trappola gia' pagata cinque volte in questo progetto. */
 const _INIETTA_NEWS = `
   const _ora = (h) => new Date(Date.now() - h * 3600000).toISOString().slice(0, 19) + "Z";
-  const _grp = disciplinaRischio();
   DATA.news_titoli = { fonte: "Yahoo Finance RSS per ticker", finestra_giorni: 14,
     senza_notizie: ["BE"], non_letti: ["SKHY"], letto_il: _ora(0),
     per_titolo: {
@@ -7190,14 +7166,9 @@ check("v401 il pacchetto chiede un blocco che INCROCIA le fonti, non un nono ele
 
 /* ⚠⚠ il blocco nuovo e' quello in cui e' PIU' facile scivolare nel dimensionamento, perche'
    chiede di indirizzare sul libro. Il divieto deve valere anche li', esplicitamente. */
-check("v401 il blocco dell'incrocio ripete il divieto di dimensionare", suVeri(`
-  const p = buildPromptTicker("CRWV");
-  const i = p.indexOf("E QUINDI, PER IL LIBRO");
-  const j = p.indexOf("LA TESI CONTRARIA");
-  if (i < 0 || j < 0 || j < i) return false;
-  const blocco = p.slice(i, j);
-  return blocco.indexOf("quantita' MAI") >= 0
-      && blocco.indexOf("nessuna percentuale") >= 0;`));
+check("v551 incrocio: conseguenze con aritmetica dichiarata, nessun divieto", suVeri(`
+  const p = buildPromptTicker("NVDA");
+  return /aritmetica dichiarata/.test(p) && !/quantita' MAI/.test(p);`));
 
 /* ⚠ la tesi contraria resta l'ULTIMA consegna: rinumerandola da 9 a 10 il gate storico va
    riverificato, non dato per buono. */
@@ -7890,23 +7861,20 @@ check("v409 la formulazione dell'autonomia viene da UN posto solo", (() => {
    ⚠ LA SEPARAZIONE E' QUELLA DI SEMPRE: l'ORDINE di concludere e di cercare vive nella TESTATA
    (B7 e B8), il FATTO che l'universo dei candidati non esista vive nella CODA. Metterlo al
    contrario e' la violazione C9 che questo progetto ha gia' pagato sette volte. */
-check("v410 l'obbligo di concludere vive in ENTRAMBE le testate, non solo nel file remoto", (() => {
-  /* ⚠ v331: un obbligo che dipende da una fetch non e' un obbligo, e' una speranza. Il file
+check("v551 scenari e quantita' aritmetica vivono in ENTRAMBE le testate, senza divieto di dimensionare", (() => {
+  /* v331: un obbligo che dipende da una fetch non e' un obbligo, e' una speranza. Il file
      remoto puo' non arrivare, e allora vale DEFAULT_PROMPT_HEADER. */
   const file = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
   const m = src.match(/const DEFAULT_PROMPT_HEADER = `([\s\S]*?)`;/);
   if (!m) return no("DEFAULT_PROMPT_HEADER non trovato");
   const mancano = [];
   for (const [dove, testo] of [["file", file], ["fallback", m[1]]]) {
-    if (testo.indexOf("[B7]") < 0) mancano.push(dove + ": manca la chiusura operativa");
-    if (testo.indexOf("[B8]") < 0) mancano.push(dove + ": manca la delega della ricerca");
-    /* il divieto di dimensionare deve viaggiare COL blocco che invita a concludere: e' li' che
-       e' piu' facile scivolare (v389) */
-    if (testo.indexOf("DIREZIONE E PRIORITA' SI', QUANTITA' MAI") < 0) {
-      mancano.push(dove + ": il divieto di dimensionare non e' dentro la chiusura operativa");
-    }
-    /* e l'invito a cercare deve dire DA DOVE partire, o e' un ordine senza appigli */
-    if (testo.indexOf("ROTAZIONE SETTORIALE") < 0) mancano.push(dove + ": la ricerca non dice da dove partire");
+    if (!/scenari con conseguenze su patrimonio, rischio e fisco/i.test(testo)) mancano.push(dove + ": mancano scenari e conseguenze");
+    if (!/quantità sono aritmetica dichiarata/i.test(testo)) mancano.push(dove + ": le quantita' non sono aritmetica dichiarata");
+    if (!/input manca, mostra la formula o l'intervallo/i.test(testo)) mancano.push(dove + ": input mancante senza formula/intervallo");
+    if (!/Candidati fuori portafoglio separati dalle posizioni/i.test(testo)) mancano.push(dove + ": candidati non separati dalle posizioni");
+    if (/NON DIMENSIONATE|QUANTITA' MAI|non dimensionare/i.test(testo)) mancano.push(dove + ": e' tornato il divieto di dimensionare");
+    if (!/decisione finale è del CEO/i.test(testo)) mancano.push(dove + ": la decisione non resta al CEO");
   }
   return mancano.length ? no(mancano.join(" · ")) : true;
 })());
@@ -7962,38 +7930,29 @@ check("v410 l'ordine di cercare NON scende nella coda: resta un'istruzione", suV
    ⚠ E la seconda frase contraddiceva A1bis: "l'unico blocco in cui la fonte sei tu" e' falso su
    una testata che ordina gia' di cercare le notizie. Un pacchetto che si contraddice fra due
    sezioni e' la classe che il collaudo B5 ordina al lettore di segnalare. */
-check("v411 la testata non scrive a mano un conteggio che la coda calcola", (() => {
+check("v551 la testata non scrive a mano un conteggio che la coda calcola", (() => {
   const file = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
   const m = src.match(/const DEFAULT_PROMPT_HEADER = `([\s\S]*?)`;/);
   if (!m) return no("DEFAULT_PROMPT_HEADER non trovato");
   const guai = [];
   for (const [dove, testo] of [["file", file], ["fallback", m[1]]]) {
-    const i = testo.indexOf("[B8]");
-    if (i < 0) { guai.push(dove + ": manca [B8]"); continue; }
-    const sez = testo.slice(i, (testo.indexOf("\n[", i + 4) + 1) || testo.length);
-    /* un numero scritto in lettere o in cifre accanto ai nomi seguiti e' il conteggio fissato */
-    if (/(due|tre|quattro|cinque|\b\d+\b) nomi/i.test(sez) || /\b\d+ titoli seguiti/.test(sez)) {
-      guai.push(dove + ": [B8] fissa un conteggio che la coda calcola a ogni run");
+    if (/(due|tre|quattro|cinque|\b\d+\b) nomi/i.test(testo) || /\b\d+ titoli seguiti/.test(testo)) {
+      guai.push(dove + ": fissa un conteggio che la coda calcola a ogni run");
     }
-    /* e deve rimandare al conteggio vero invece di sostituirlo */
-    if (sez.indexOf("la coda") < 0 && sez.indexOf("in coda") < 0) {
-      guai.push(dove + ": [B8] non rimanda al conteggio pubblicato nella coda");
+    if (!/Candidati fuori portafoglio separati dalle posizioni/i.test(testo)) {
+      guai.push(dove + ": i candidati non sono separati dalle posizioni");
     }
   }
   return guai.length ? no(guai.join(" · ")) : true;
 })());
 
-check("v411 [B8] non contraddice A1bis su chi cerca", (() => {
+check("v551 la ricerca sui candidati non contraddice la verifica online generale", (() => {
   const file = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
-  /* ⚠ A1bis ordina la ricerca delle notizie: dire che gli ingressi sono "l'UNICO blocco in cui
-     la fonte sei tu" e' falso, e una testata che si contraddice logora il collaudo che impone
-     al lettore di segnalare le contraddizioni. */
-  if (file.indexOf("A1bis") < 0) return no("A1bis non c'e' piu': il check misura un mondo che non esiste");
-  const i = file.indexOf("[B8]");
-  if (i < 0) return no("manca [B8]");
-  const sez = file.slice(i, (file.indexOf("\n[", i + 4) + 1) || file.length);
-  return sez.indexOf("unico blocco") < 0
-    || no("[B8] si dichiara l'unico blocco a fonte esterna, ma A1bis ordina gia' di cercare");
+  if (!/Verifica online/.test(file)) return no("la verifica online non c'e' piu': il check misura un mondo che non esiste");
+  if (file.indexOf("unico blocco") >= 0)
+    return no("la testata dichiara un unico blocco a fonte esterna, ma la verifica online e' generale");
+  return /nome correlato al fattore esistente aggiunge alla stessa esposizione/.test(file)
+    || no("manca l'avviso che un candidato correlato aggiunge alla stessa esposizione");
 })());
 
 /* ═══ v412 — LA STESSA GRANDEZZA TRE VOLTE, DUE ARROTONDAMENTI ═════════════════════════
@@ -8476,38 +8435,38 @@ check("v414 il contributo al rischio pubblica tutte le posizioni che hanno la mi
    ⚠ Il check verifica la PROPRIETA' che il difetto viola per costruzione: dove la disciplina
    ha una soglia numerica dichiarata e una misura numerica, lo stato deve concordare col
    confronto fra le due. Un check sui valori attesi si sbaglierebbe insieme al codice (v326). */
-check("v414 lo stato di ogni disciplina concorda con la soglia che la riga dichiara", suVeriEsito(`
-  const D = disciplinaRischio();
-  const R = (D && D.regole) || D;
-  if (!Array.isArray(R) || R.length < 5) return "disciplinaRischio non ha restituito le regole: il check non misura niente";
+check("v551 nessuna misura porta soglia o stato, e valore/unita' sono coerenti", suVeriEsito(`
+  const d = misureLibro();
+  const R = (d && d.misure) || [];
+  if (R.length < 5) return "misureLibro non ha restituito le misure: il check non misura niente";
   const guai = [];
-  let misurate = 0;
   for (const r of R) {
-    if (!Number.isFinite(r.valore) || !Number.isFinite(r.sogliaPct)) continue;
-    misurate++;
-    const oltre = r.valore > r.sogliaPct;
-    /* DENTRO su una misura che supera la propria soglia dichiarata e' la contraddizione */
-    if (oltre && r.stato === "DENTRO") guai.push(r.nome + ": " + r.valore + " oltre " + r.sogliaPct + " ma stato DENTRO");
-    if (!oltre && r.stato === "OLTRE") guai.push(r.nome + ": " + r.valore + " sotto " + r.sogliaPct + " ma stato OLTRE");
+    if ("soglia" in r || "sogliaPct" in r || "stato" in r)
+      guai.push(r.nome + ": porta ancora soglia/stato");
+    if (r.unita === "pct_azionario" && !(Number.isFinite(r.valore) && r.valore >= 0 && r.valore <= 100))
+      guai.push(r.nome + ": percentuale dell'azionario fuori scala: " + r.valore);
+    if (r.unita === "conteggio" && !(Number.isFinite(r.valore) && r.valore > 0))
+      guai.push(r.nome + ": conteggio non positivo: " + r.valore);
+    if (r.unita === "sedute" && !(Number.isFinite(r.valore) && r.valore >= 0))
+      guai.push(r.nome + ": sedute negative: " + r.valore);
+    if (r.valore === null && r.nome.indexOf("Leva") < 0)
+      guai.push(r.nome + ": valore nullo senza dichiarare il buco");
   }
-  if (misurate < 3) return "solo " + misurate + " discipline con soglia numerica: il check non misura niente";
   return guai.length ? guai.join(" · ") : true;`));
 
 /* ⚠ E la riga dell'autofinanziamento deve dichiarare il criterio che produce davvero lo stato:
    una soglia stampata che non genera l'etichetta accanto e' un'affermazione non sostenuta
    (v240 — ogni soglia disegnata e' un'affermazione, o viene dal dato o si dichiara convenzione). */
-check("v414 l'autofinanziamento dichiara la soglia di peso da cui lo stato viene davvero", suVeriEsito(`
-  const D = disciplinaRischio();
-  const R = (D && D.regole) || D;
-  const r = (Array.isArray(R) ? R : []).find(x => x && String(x.nome).indexOf("Autofinanziamento") >= 0);
-  if (!r) return "la regola dell'autofinanziamento non compare: il check non misura niente";
-  const s = String(r.soglia);
-  const dichiaraBande = s.indexOf("10%") >= 0 && s.indexOf("20%") >= 0;
-  if (!dichiaraBande) return "lo stato viene da due bande sul peso e la soglia stampata non le nomina: " + s;
-  /* e se esistono posizioni che soddisfano la congiunzione, la misura lo deve dire */
+check("v551 l'autofinanziamento dichiara peso e congiunzione, senza bande di stato", suVeriEsito(`
+  const d = misureLibro();
+  const r = ((d && d.misure) || []).find(x => x && String(x.nome).indexOf("Autofinanziamento") >= 0);
+  if (!r) return "la misura dell'autofinanziamento non compare: il check non misura niente";
+  if ("soglia" in r || "sogliaPct" in r || "stato" in r)
+    return "l'autofinanziamento porta ancora soglia/stato";
   const m = String(r.misura);
-  const nomina = m.indexOf("ENTRAMBE le condizioni") >= 0;
-  return nomina ? true : "la misura non dice se qualche posizione soddisfa entrambe le condizioni";`));
+  if (m.indexOf("% dell'azionario") < 0) return "la misura non dichiara il denominatore: " + m.slice(0, 120);
+  return m.indexOf("ENTRAMBE le condizioni") >= 0
+    ? true : "la misura non dice se qualche posizione soddisfa entrambe le condizioni";`));
 
 /* ⚠⚠ v414 — NESSUN NUMERO SCRITTO A MANO NELLE CLAUSOLE CHE SPIEGANO UN DATO VIVO.
    La clausola sull'inversione di segno delle revisioni citava "-4,37 diviso -3,42": i valori
@@ -8943,27 +8902,31 @@ check("v420 l'intestazione e la dichiarazione del taglio concordano sempre", suV
    ⚠ Il check percorre ENTRAMBI i rami costruendo lo stato, invece di prendere quello che
    capita: con STATO_PTF nullo la riga "Nessuno dei tre" e' vera e deve restare. Un gate che
    esercitasse un ramo solo non avrebbe visto il difetto, che vive solo nell'altro. */
-check("v421 la riga dei tre dati non nega la cassa che il pacchetto usa nei pesi", suVeriEsito(`
+check("v551 la riga dei dati parziali non nega la cassa che il pacchetto usa nei pesi", suVeriEsito(`
   const tk = (DATA.watchlist.find(r => r && Number(r.qta) > 0 && !String(r.ticker).startsWith("^")) || {}).ticker;
-  const riga = (p) => { const i = p.indexOf("I tre dati che questa sezione NON contiene");
+  const riga = (p) => { const i = p.indexOf("Dati non contenuti o parziali:");
     return i < 0 ? "" : p.slice(i, p.indexOf(String.fromCharCode(10), i)); };
   const guai = [];
 
   STATO_PTF = { cash: { v: 10000, at: "2026-08-08" }, btp: { v: { qty: 40000, pmc: 100 } } };
   const conCassa = buildPromptTicker(tk);
   const rc = riga(conCassa);
-  if (!rc) guai.push("con la cassa nota la riga dei tre dati non compare affatto");
-  if (rc.indexOf("Nessuno dei tre e' nel sistema") >= 0)
-    guai.push("il sistema HA la cassa (e la usa nei pesi) e la riga dichiara che nessuno dei tre c'e'");
+  if (!rc) guai.push("con la cassa nota la riga dei dati parziali non compare affatto");
+  if (rc.indexOf("Liquidita' dichiarata non presente") >= 0)
+    guai.push("il sistema HA la cassa (e la usa nei pesi) e la riga la dichiara assente");
   if (rc.indexOf("2026-08-08") < 0)
     guai.push("la riga non dice a quale data e' annotata la cassa che il pacchetto sta usando");
+  if (rc.indexOf("aritmetica dichiarata su liquidita' e fisco noti") < 0)
+    guai.push("le quantita' non sono dichiarate aritmetica su liquidita' e fisco noti");
   if (conCassa.indexOf("MA NON E' IL PATRIMONIO") < 0)
     guai.push("il blocco dei pesi non usa la cassa: il check non sta misurando la contraddizione");
 
   STATO_PTF = null;
   const senza = riga(buildPromptTicker(tk));
-  if (senza.indexOf("Nessuno dei tre e' nel sistema") < 0)
-    guai.push("senza stato patrimoniale la riga non dichiara piu' che i tre dati mancano");
+  if (senza.indexOf("Liquidita' dichiarata non presente in questo run") < 0)
+    guai.push("senza stato patrimoniale la riga non dichiara che la liquidita' manca");
+  if (senza.indexOf("altri conti, situazione fiscale completa") < 0)
+    guai.push("la riga non dichiara gli altri dati parziali");
 
   return guai.length ? guai.join(" · ") : true;`));
 
@@ -9400,7 +9363,7 @@ check("v426 su un titolo che il sistema non segue il pacchetto lo dichiara e non
    dirlo mentre le istruzioni mandano a cercare quello che non c'e'.
    ⚠ Trovato dal censimento sull'asse del PORTAFOGLIO: v425 e v426 lo coprivano su dati e
    orologio, non sulla FORMA del libro. Con tredici posizioni quel ramo non si accende mai. */
-check("v427 con meno di due posizioni il libro e la disciplina dichiarano l'assenza", suVeriEsito(`
+check("v551 con meno di due posizioni il libro e le misure dichiarano l'assenza", suVeriEsito(`
   const salva = JSON.stringify(DATA);
   const righe = () => [...(DATA.portfolio || []), ...(DATA.watchlist || [])].filter(r => r && r.qta > 0);
   const guai = [];
@@ -9412,8 +9375,8 @@ check("v427 con meno di due posizioni il libro e la disciplina dichiarano l'asse
       const p = buildCIOText();
       if (p.indexOf("=== IL LIBRO NON C'E'") < 0)
         guai.push(nome + ": il blocco del libro sparisce senza dichiararlo");
-      if (p.indexOf("LA DISCIPLINA DI RISCHIO NON E' CALCOLABILE") < 0)
-        guai.push(nome + ": la disciplina sparisce senza dichiararlo");
+      if (p.indexOf("MISURE DEL LIBRO NON CALCOLABILI") < 0)
+        guai.push(nome + ": le misure spariscono senza dichiararlo");
       if (p.indexOf("CONCENTRAZIONE:") >= 0)
         guai.push(nome + ": pubblica una concentrazione su un libro che non ha posizioni da confrontare");
     }
@@ -9423,6 +9386,8 @@ check("v427 con meno di due posizioni il libro e la disciplina dichiarano l'asse
       guai.push("libro pieno: dichiara l'assenza di un libro che c'e'");
     if (pieno.indexOf("CONCENTRAZIONE:") < 0)
       guai.push("libro pieno: la concentrazione e' sparita");
+    if (pieno.indexOf("MISURE DEL LIBRO, SENZA SOGLIE IMPOSTE") < 0)
+      guai.push("libro pieno: le misure nude sono sparite");
   } finally { DATA = JSON.parse(salva); recomputeTotals(); }
   return guai.length ? guai.join(" · ") : true;`));
 
@@ -9714,12 +9679,17 @@ check("v430 la formula delle scommesse effettive riproduce il numero pubblicato"
   if (Math.abs(uguali - eff) < 0.05)
     guai.push("su questo libro le due forme coincidono: il check non discrimina (peso quasi uniforme)");
   /* la forma dichiarata deve nominare l'Herfindahl, cioe' la grandezza che spiega lo scarto */
-  const dove = p.split(NL).filter(r => r.indexOf("SCOMMESSE EFFETTIVE") >= 0 || r.indexOf("paniere di poche idee") >= 0);
-  if (dove.length < 2) guai.push("la formula non compare in entrambi i punti di stampa");
+  /* v551: la formula vive nel blocco dei profili; la misura nuda la richiama
+     senza ripubblicare la forma a pesi uguali, che non riproduce il numero. */
+  const dove = p.split(NL).filter(r => r.indexOf("SCOMMESSE EFFETTIVE") >= 0);
+  if (dove.length < 1) guai.push("la formula non compare nel blocco dei profili");
   for (const r of dove) {
-    if (r.indexOf("Herfindahl") < 0)
+    if (r.indexOf("Herfindahl") < 0 || r.indexOf("1/((1-rho)") < 0)
       guai.push("un punto di stampa dichiara ancora la forma a pesi uguali, che non riproduce il numero");
   }
+  const t = misureTesto();
+  if (t.indexOf("1/(1/k") >= 0)
+    guai.push("la misura nuda ripubblica la formula a pesi uguali senza l'Herfindahl");
   return guai.length ? guai.join(" · ") : true;`));
 
 /* ═══ v549 — I TOTALI SUL PERIMETRO VERO ═══════════════════════════════════════════════
@@ -10075,9 +10045,9 @@ check("v442 · le percentuali del libro passano tutte dal formattatore unico, no
    devono COINCIDERE, non somigliarsi.
    ⚠ Il check ha un PAVIMENTO: se non trova entrambe le coppie si dichiara MUTO invece di passare
    per assenza del fenomeno — la trappola gia' pagata quattro volte in questo progetto. */
-check("v443 · drawdown e scommesse effettive: una misura sola, una resa sola", suVeriEsito(`
+check("v551 · drawdown e scommesse effettive: una misura sola, una resa sola", suVeriEsito(`
   const NL = String.fromCharCode(10);
-  const libro = contestoPortafoglio(null) || "", disc = disciplinaTesto() || "";
+  const libro = contestoPortafoglio(null) || "", disc = misureTesto() || "";
   const righeL = libro.split(NL), righeD = disc.split(NL);
   const dopo = (s, ago) => { const i = s.indexOf(ago); return i < 0 ? null : s.slice(i + ago.length); };
   const num = (s) => { if (s == null) return null; const m = s.match(/^-?[0-9]+(,[0-9]+)?/); return m ? m[0] : null; };
@@ -10093,8 +10063,8 @@ check("v443 · drawdown e scommesse effettive: una misura sola, una resa sola", 
   if (manca.length) return "MUTO: non trovo entrambe le sedi per " + manca.join(", ");
   const abs = (s) => s.charAt(0) === "-" ? s.slice(1) : s;
   const guai = [];
-  if (abs(ddP) !== abs(ddD)) guai.push("drawdown: i profili scrivono " + ddP + ", la disciplina " + ddD);
-  if (effP !== effD) guai.push("scommesse effettive: i profili scrivono " + effP + ", la disciplina " + effD);
+  if (abs(ddP) !== abs(ddD)) guai.push("drawdown: i profili scrivono " + ddP + ", le misure " + ddD);
+  if (effP !== effD) guai.push("scommesse effettive: i profili scrivono " + effP + ", le misure " + effD);
   return guai.length ? guai.join(" · ") : true;`));
 
 /* ═══ v443 — UN FORMATTATORE SOLO, E NON PUO' ESSERCENE UN SECONDO ═══════════════════════════
