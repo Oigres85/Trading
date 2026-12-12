@@ -302,6 +302,8 @@ nella pipeline, e `numeri_libro.py` pubblicava i beta del libro senza: una secon
 
 `scripts/fonti_primarie.py` e `scripts/test_fonti_primarie.py` restano **fuori** (v553): libreria backup macro keyless importata dalla pipeline e suo test parser senza rete; li esegue la CI, non /aggiorna.
 
+`scripts/senior_analyst.py` e `scripts/test_senior_analyst.py` restano **fuori** (v554): libreria di calcolo senior analyst (tesi, contributo rischio, scenari, attribuzione) letta da UI/pacchetto e suo test offline; li esegue la CI, non /aggiorna.
+
 ⚠ Un gate verifica che questo elenco sia COMPLETO: ogni script del repo deve essere o eseguito
 qui, o dichiarato fuori qui, con la sua ragione. Se domani nasce uno strumento nuovo e nessuno
 aggiorna questo file, il gate lo dice — invece di lasciare che il comando resti indietro in

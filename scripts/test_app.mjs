@@ -11094,6 +11094,20 @@ check("v546 il righello del dollaro oltre la soglia non porta un imperativo nell
   } finally { m.dollar_ruler = salva; }`));
 
 
+check("v554 senior analyst: pacchetto porta tesi/rischio/revisioni/debito/posizionamento/capitale/Gemini senza regole imposte", suVeri(`
+  const t = seniorTesto();
+  return t.indexOf("SENIOR ANALYST v554") >= 0 && t.indexOf("variant perception") >= 0
+    && t.indexOf("contributo rischio") >= 0 && t.indexOf("revisioni EPS") >= 0
+    && t.indexOf("niente rotazioni in perdita") >= 0 && t.indexOf("API Gemini non attiva") >= 0
+    && t.indexOf("ANT: solo fatti e misure") >= 0;`));
+check("v554 senior analyst: implied move da straddle ATM e assenza dichiarata senza opzioni", suVeri(`
+  const salva = DATA.options;
+  try {
+    DATA.options = {ZZZ:{spot:100,expiries:[{date:"2026-12-18",calls:[{strike:100,bid:4,ask:6}],puts:[{strike:100,bid:3,ask:5}]}]}};
+    const im = seniorImpliedMove("ZZZ","2026-12-17");
+    return im && Math.abs(im.pct-9) < 1e-9 && seniorImpliedMove("NOPE",null) === null;
+  } finally { DATA.options = salva; }`));
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;
