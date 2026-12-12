@@ -747,14 +747,14 @@ THREAD_RIGHE = 10   # misurato il 30/10/2026 su 67 righe: 33 s con 10 thread e n
 # li produce, e restano quelli del run (la forza relativa no: si ricalcola, sotto)
 DOPO_LA_RIGA = ("rs_1m", "rs_bench", "rs_ndx_1m", "qta", "pmc", "controvalore", "gain_pct_pos", "qty", "value", "gain",
                 "gain_pct", "bval", "bgain", "risk_contrib_pct", "avg_corr", "max_corr", "max_corr_with", "beta_ndx",
-                "stop_atr", "stop_violated", "cds", "short_interest")
+                "cds", "short_interest")
 PRIVATI = ("_ret_series", "_ret_dates")     # la pipeline li toglie prima di scrivere (strip_private)
 # Campi dell'ISTANTE: la lettura di adesso vince anche quando e' vuota, perche' vuoto e' uno stato — fuori dalla sessione
 #   estesa non c'e' un prezzo esteso, un filtro di sanita' scarta una variazione. Tenere quello del run vorrebbe dire
 #   affiancare a un prezzo di adesso un prezzo esteso di ore prima (la classe v186)
 DELL_ISTANTE = ("price", "price_asof", "price_asof_arretrata_da", "price_live", "price_src", "change_pct", "prepost",
                 "prezzo_limite_aggiustato", "volume", "vol_ratio", "day_high", "day_low", "support", "resistance", "rsi",
-                "signal", "signal_class", "sparks", "risk_reward", "risk_reward_base", "sma200_dist_pct",
+                "sparks", "risk_reward", "risk_reward_base", "sma200_dist_pct",
                 "sma50_dist_pct", "w52_high", "w52_low", "w52_dist_pct", "ath", "ath_dist_pct", "atr_14", "atr_pct",
                 "tech_by_range", "smc", "fuori_mercato", "short_flusso", "sharpe_1y", "sortino_1y", "sharpe_6m",
                 "sortino_6m")

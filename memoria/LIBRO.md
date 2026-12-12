@@ -59,6 +59,10 @@ storico del 31/10/2026): vendita con valuta **20/10/2026**, prezzo netto 32,75 $
 
 **Liquidità: 5.000 €** IN TUTTO, bloccata compresa, **tutta in euro** — dichiarata dal CEO l'11/12/2026
 (testuale: *"Liquidità 5k"*). In §1septies non c'è nessun ordine aperto: per quanto il sistema sa, è tutta libera.
+**Zainetto minusvalenze: assente/zero — dichiarato dal CEO l'11/12/2026** (testuale: *"non ci sono minus"*). Nessuna minusvalenza pregressa compensa plusvalenze: imposta stimata 26% dell'intera plusvalenza in euro (12,5% BTP), salvo minus realizzate contestualmente o in seguito secondo il regime. Una vendita in perdita da ora crea zainetto. Dichiarazione CEO, non verificata da estratto fiscale; regime (amministrato/dichiarativo) non registrato, conto definitivo broker in euro col cambio di carico.
+
+**Piano liquidita' aritmetico (nessuna regola imposta)**: base snapshot 11/12/2026 patrimonio ~266.300 €, azionario ~220.500 € (82,80%), BTP ~40.800 € (15,32%), cash 5.000 € (1,88%). Impiego in azionario 1.000/2.500/5.000 € lascia cash 4.000/2.500/0 € e porta azionario a 83,18%/83,74%/84,68% del patrimonio; sensibilita' unita' a ±10%: ±100/±250/±500 €. Scala: MU ±10% ≈ ±4.900 €. Vendita in perdita crea zainetto; vendita in plus paga 26% senza copertura pregressa.
+
 Resta da verificare solo il registro §1decies per gli incrementi su ANT, CRWV, MRVL e MSTR rettificati
 dall'estratto del broker l'11/12/2026, che non hanno data, prezzo, commissione né cambio annotati (§1undecies):
 il saldo è noto, le operazioni no, e non si ricalcolano a intuito.
@@ -143,8 +147,9 @@ Destinazione dichiarata: acquisti su storni e IPO di Anthropic.
 > ricavato di GOOGL e WDC non pesa più su quel numero. Resta valido per la fotografia del 07/09.
 
 ⚠ Il sistema NON conosce: altri conti, altri strumenti, posizioni corte, margine, coperture,
-situazione fiscale. **Il divieto di dimensionare resta in piedi**: direzione, priorità e livelli
-di prezzo sì; quantità no.
+regime fiscale. Conosce, per dichiarazione CEO 11/12/2026: liquidita' 5.000 € e zainetto
+minusvalenze assente/zero (§1). *(Divieto di dimensionare: revocato l'11/12/2026 v551,
+archiviato come storia; quantita' solo come aritmetica dichiarata, decisione CEO.)*
 
 ⚠ **NESSUN TETTO ALLE MEMORIE — decisione del CEO del 14/10/2026**, testuale: *"Nessuna regola di
 tetto per memorie, se possono dare frutti possono superare il 26,4%"*. La proposta di un tetto
@@ -777,9 +782,9 @@ sulla plusvalenza, che tenendo resta investita e continua a comporre. Per ogni p
 guadagno il blocco stampa il **pareggio fiscale**: di quanto deve scendere il titolo perché
 vendere oggi e ricomprare dopo ridia le stesse azioni — 26% × (prezzo − carico) / prezzo. È il
 calo che un'evidenza di vendita deve giustificare. ⚠ In dollari al prezzo di oggi: il conto vero
-lo fa il broker in euro col cambio di carico, e regime fiscale e minusvalenze pregresse non sono
-nel sistema. Per una posizione in perdita la minusvalenza vale solo se ci sono plusvalenze da
-compensare.
+lo fa il broker in euro col cambio di carico. Zainetto minus pregresse assente/zero dichiarato
+dal CEO l'11/12/2026: nessuna copertura pregressa; regime fiscale non registrato. Una
+minusvalenza realizzata vale solo contro plusvalenze compensabili: crea zainetto, non e' incasso.
 
 ⚠ **14/11/2026** — il salvavita è eliminato (§1ter): il paragrafo qui sotto resta come storia, oggi non c'è nessun
 gradino automatico.
@@ -1021,6 +1026,8 @@ Regole del registro:
 - **Sella riconverte in euro il ricavato delle vendite** (CEO, 30/10/2026: *"Tutta in euro"*): la liquidità non ha
   un'esposizione al cambio, e il libro la scrive in euro. Il cambio conta all'acquisto e alla vendita di ogni titolo.
 
+**Incrementi da registro (dati mancanti, nessun dato inventato)**: ANT +30 (120→150), CRWV +70 (255→325), MRVL +20 (42→62), MSTR +90 (173→263), dedotti da estratto 11/12/2026. Per ciascuno servono da nota broker: data, suddivisione tranche/quantita' confermata, prezzo eseguito $, commissione, cambio applicato o importo € addebitato. Finche' mancano, carico fiscale EUR di questi incrementi non calcolabile esattamente.
+
 ## 1undecies. DA CONFERMARE COL CEO — le domande aperte, con la data in cui sono nate (v518)
 
 Istruzione del CEO del 30/10/2026: *"Alla fine fai sempre un controllo generico dello stato del sistema … Se ritieni
@@ -1028,6 +1035,8 @@ fammi sempre domande."* Una domanda scritta in una nota del libro invecchia da s
 per riga, con quando è nata, perché conta e come si chiude. `scripts/stato_sistema.py` le riporta a ogni analisi con la
 loro età, e segnala ogni «da confermare» delle tabelle di §1 e §1decies che qui non c'è. **Una domanda chiusa si toglie
 da qui il giorno della risposta**, e la risposta entra dove serve (§1, §1decies, `config/`).
+
+**Chiusa l'11/12/2026** (CEO: *"non ci sono minus"*): zainetto minusvalenze pregresse assente/zero dichiarato (§1). Regime fiscale resta non registrato; resta aperta la riga registro incrementi ANT/CRWV/MRVL/MSTR.
 
 **Chiuse il 31/10/2026** (CEO: *"1 ok foto / 2 ho solo foto grafico conto … va bene anche questo? / 3 si ma
 scegli tu soluzione migliore"*):

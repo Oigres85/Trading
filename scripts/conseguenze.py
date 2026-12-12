@@ -42,7 +42,7 @@ SOGLIE = {
 }
 # ⚠ FATTO, non convenzione: aliquota italiana sulle plusvalenze da partecipazioni non
 #   qualificate. Il sistema NON conosce il regime (amministrato o dichiarativo) ne' le
-#   minusvalenze pregresse in scadenza: il conto qui sotto e' lordo di entrambi.
+#   zainetto minus pregresse ZERO dichiarato dal CEO l'11/12/2026 ("non ci sono minus", LIBRO.md §1); resta ignoto il solo regime.
 ALIQUOTA = 0.26
 
 
@@ -180,7 +180,7 @@ def principale():
             if plus > 0:
                 print(f"   conto fiscale: plusvalenza {plus:,.0f} $ → imposta {tasse:,.0f} $ "
                       f"al {ALIQUOTA*100:.0f}%" + (f" ≈ {tasse/fx:,.0f} €" if fx else "")
-                      + "  ⚠ lordo di eventuali minusvalenze pregresse, che il sistema non conosce")
+                      + "  ⚠ nessuna minus pregressa a copertura (zainetto zero dichiarato 11/12/2026); conto broker in euro definitivo")
             else:
                 print(f"   conto fiscale: minusvalenza {minus:,.0f} $, compensabile entro il "
                       f"quarto anno successivo ⚠ il sistema non sa se ne hai gia' in scadenza")

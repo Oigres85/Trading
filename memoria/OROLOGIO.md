@@ -177,3 +177,11 @@ costantemente bug*.
 > stessa cosa e non lo sono. Rotto era l'orologio, e l'orologio esce **gratis, oggi, senza
 > toccare il codice**. Il resto non è rotto: costa, e non risolverebbe niente che non sia già
 > risolto qui sopra.
+
+
+## 6. Rigenerazione sicura e freschezza (v552, 11/12/2026)
+- Rigenerare solo via pulsante/workflow_dispatch su main in CI (secret FRED/Tiingo solo lì); mai run locale nel worktree di lavoro: senza secret calendario FRED manca, backup prezzi degrada, EURUSD puo' cadere su fallback, e un timestamp fresco su dati degradati e' il degrado peggiore.
+- Prova locale solo in copia usa-e-getta, poi audit_data.py e diff data_quality.alerts contro ultimo snapshot CI; non committare.
+- Dopo run CI verificare: updated_at avanzato, data_quality check prezzi_seduta/trimestrali_posizioni, campi legacy signal/health/fin_health assenti (audit HARD), finestra rischio dichiarata, macro_pack BUILD/data nuovi.
+- Scheduler esterno spento dal 15/09/2026; cron GitHub ritardati 99-263 min: nessun orario prossimo run dichiarabile. Riaccendere cron-job.org con notifica fallimento resta la mossa per orari veri (decisione CEO, fuori codice).
+- Backup prezzi: Tiingo free in CI e' il backup vero; Stooq da considerare non affidabile senza chiave; date trimestrali yfinance = stime non confermate emittente (earnings_src dichiarato), incrocio Investing/SEC.

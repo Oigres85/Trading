@@ -2148,7 +2148,7 @@ def righe_tenuta(t):
             L.append(f"  media sui pavimenti: nessun pavimento sotto il carico per {', '.join(sopra)} — lì comprare sui "
                      "pavimenti è un incremento (il carico sale), non una media (v489, LIBRO.md §1bis)")
     L.append("  ⚠ imposta e pareggio in dollari al prezzo di oggi: il conto vero lo fa il broker in euro col cambio di "
-             "carico, e regime fiscale e minusvalenze pregresse non sono nel sistema")
+             "carico. Zainetto minus pregresse zero dichiarato l'11/12/2026; regime fiscale non registrato")
     prov = [r["tk"] for r in t["righe"] if r.get("provvisorio")]
     if prov:
         L.append(f"  ⚠ esito PROVVISORIO per {', '.join(prov)}: una prova non si misura, e col dato che manca l'esito "

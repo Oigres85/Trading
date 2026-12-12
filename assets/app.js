@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "551";
+const BUILD_VERSION = "552";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -9179,6 +9179,14 @@ function buildPrompt(opz) {
           : barra
               ? `La barra giornaliera sotto la maggioranza di quei numeri e' del ${barra}.` + disallineoSedute()
               : `⚠ La data della barra giornaliera sotto quei numeri NON e' disponibile: non dare per scontato che sia di oggi.`));
+    { // provenienza prezzi/trimestrali: conteggio per fonte, mai un'etichetta unica falsa
+      const _righe = [...(DATA.watchlist || []), ...(DATA.portfolio || [])];
+      const _conta = (k) => { const c = {}; _righe.forEach(r => { const v = r && r[k]; if (v) c[v] = (c[v] || 0) + 1; });
+        return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([v, n]) => `${v} ${n}`).join(" · ") || "n.d."; };
+      lines.push(`· PROVENIENZA PREZZI: ${_conta("price_src")} (righe) · TRIMESTRALI: `
+        + `${_conta("earnings_src") === "n.d." ? "fonte non dichiarata in questo snapshot (pre-patch): data attesa da yfinance, non confermata" : _conta("earnings_src")}`
+        + ` · incrocio: Investing (calendario) e SEC 8-K passato in macro.sec_calendario.`);
+    }
     if (conCalendario.length) {
       lines.push(`· STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): `
         + `${conCalendario.join(" · ")}. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e `
@@ -15556,7 +15564,8 @@ function computeSell() {
       <div><span class="muted">Plusvalenze</span> <b class="pos">${signTxt(Math.round(gains), " €")}</b></div>
       <div><span class="muted">Minusvalenze</span> <b class="neg">${signTxt(Math.round(losses), " €")}</b></div>
       <div><span class="muted">Risultato lordo (plus − minus)</span> <b class="${signCls(net)}">${signTxt(Math.round(net), " €")}</b></div>
-      <div><span class="muted">Tasse stimate (26% az. / 12,5% BTP, al netto delle minus)</span> <b class="neg">${tax > 0 ? "−" + fmtEUR.format(Math.round(tax)) : "0 €"}</b></div>
+      <div><span class="muted">Tasse stimate (26% az. / 12,5% BTP; zainetto pregresso zero dichiarato 11/12/2026, compensate solo minus di questa simulazione)</span> <b class="neg">${tax > 0 ? "−" + fmtEUR.format(Math.round(tax)) : "0 €"}</b></div>
+      ${typeof stockNet !== "undefined" && stockNet < 0 ? `<div><span class="muted">Minus residua simulata (zainetto che nascerebbe, non un incasso)</span> <b>${fmtEUR.format(Math.round(-stockNet))}</b></div>` : ""}
       <div class="sell-net-box">
         <div class="sell-net-main"><span>Liquidità netta sul conto</span> <b class="${cashReceived >= 0 ? "pos" : "neg"}">${hasData ? fmtEUR.format(Math.round(cashReceived)) : "—"}</b></div>
         <div class="sell-net-note">Controvalore vendita (${hasData ? fmtEUR.format(Math.round(grossProceeds)) : "—"}) − tasse (${fmtEUR.format(Math.round(tax))}) = cash effettivo ricevuto sul conto. Diverso dal "guadagno netto" che è solo la differenza rispetto al costo di acquisto.</div>

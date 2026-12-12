@@ -90,6 +90,31 @@ for tk, oc in (d.get("options") or {}).items():
         if w and px and not (px * 0.4 <= w <= px * 2.5):
             soft.append(f"{tk}: {wname}={w} implausibile vs spot {px} (chain degenere?)")
 
+# HARD 6 (v551+): campi giudizio legacy NON devono rientrare nel payload pubblicato.
+# Il generatore non li emette piu'; se compaiono, e' uno snapshot pre-v551 ripubblicato
+# o una regressione: il commit dei dati si ferma invece di farli leggere a UI/pacchetto.
+_legacy = [(r.get("ticker"), k) for r in rows + wl + (d.get("portfolio") or [])
+           for k in ("signal", "signal_class", "health", "fin_health", "stop_atr", "stop_violated") if k in r]
+if _legacy:
+    hard.append(f"campi legacy v551 nel payload: {len(_legacy)} occorrenze "
+                f"({sorted({k for _, k in _legacy})}), es. {_legacy[:4]}")
+
+# SOFT freschezza: seduta di maggioranza vs updated_at; finestra rischio; trimestrali passate
+from collections import Counter as _Counter
+from datetime import datetime as _dt
+_sed = _Counter(str(r["price_asof"])[:10] for r in wl if r.get("price_asof"))
+if _sed and d.get("updated_at"):
+    _mag, _n = _sed.most_common(1)[0]
+    _eta = (_dt.fromisoformat(d["updated_at"].replace("Z", "+00:00")).date()
+            - _dt.fromisoformat(_mag).date()).days
+    if _eta > 4:
+        soft.append(f"prezzi: seduta di maggioranza {_mag} ({_n} righe), {_eta} giorni prima del run")
+if posizioni and (d.get("totals") or {}).get("finestra_sedute") is None:
+    soft.append("totals.finestra_sedute assente: finestra delle misure di rischio non dichiarata")
+for r in posizioni:
+    if r.get("earnings_date") and d.get("updated_at") and str(r["earnings_date"])[:10] < d["updated_at"][:10]:
+        soft.append(f"{r['ticker']}: earnings_date {r['earnings_date']} gia' passata allo snapshot")
+
 # SOFT: alert dichiarati dalla validazione macro (degradi noti, non blocking)
 for a in (d.get("data_quality") or {}).get("alerts", []):
     soft.append(f"data_quality: {a}")
