@@ -1,0 +1,713 @@
+{
+  "versione": 554,
+  "aggiornato": "2026-12-12",
+  "principio": {
+    "misure_nude": "La dashboard e questa scheda riportano misure con fonte e data. Nessuna soglia, stato, segnale o azione prescritta.",
+    "no_regole_imposte": "Nessuna regola imposta dal sistema: tetti, gate, veto e stop prescrittivi non esistono in questa scheda. Le decisioni restano del CEO, preparate con tesi falsificabili, scenari e conseguenze quantificate.",
+    "no_rotazioni_in_perdita": "Indicazione del CEO del 12/12/2026: per ora niente vendite di posizioni in perdita per finanziare ingressi o sostituzioni. Indicazione revocabile solo dal CEO; finche vale, le fonti di capitale ammesse sono quelle elencate in memoria/SENIOR_ANALYST.md.",
+    "probabilita_mai_inventate": "Probabilita e rendimenti di scenario sono null finche un'analisi esplicita, datata e firmata dal processo non li assegna con motivazione. Mai riempire i null per completezza formale.",
+    "ant_solo_fatti": "ANT: solo fatti e misure da osservare, nessun giudizio e nessuna tesi direzionale."
+  },
+  "titoli": [
+    {
+      "ticker": "MU",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione obbligatoria a ogni trimestrale e a ogni guidance, a partire dai conti attesi il 17/12/2026 (data stimata, non confermata IR).",
+      "tesi": "Il ciclo memoria resta in tensione finche domanda HBM e prezzi DRAM/NAND sostengono ricavi e margini sopra la traiettoria implicita nel consenso: se guidance e prezzi realizzati confermano scarsita di offerta, gli utili possono restare sopra le attese; la tesi cade se prezzi o guidance girano prima che il mercato li abbia scontati.",
+      "kpi": [
+        "Ricavi e margine lordo trimestrali vs guidance e consenso",
+        "Quota e ricavi HBM, contratti/allocazioni HBM dichiarati",
+        "Prezzi contrattuali e spot DRAM e NAND (direzione e variazione trimestrale)",
+        "Guidance ricavi/EPS del trimestre successivo vs consenso",
+        "Capex e capacita aggiuntiva annunciata",
+        "Scorte (giorni) e FCF"
+      ],
+      "conferma": [
+        "Guidance sopra consenso con margine lordo in espansione",
+        "Prezzi DRAM/NAND in rialzo o stabili con HBM allocata/sold-out dichiarata",
+        "Revisioni EPS 7/90 giorni nette positive dopo i conti"
+      ],
+      "smentita": [
+        "Guidance sotto consenso o taglio delle attese HBM",
+        "Prezzi DRAM/NAND in calo per due rilevazioni consecutive con scorte in aumento",
+        "Capex in accelerazione senza contratti che lo coprano"
+      ],
+      "catalizzatori": [
+        "Conti e guidance 17/12/2026 (stimata)",
+        "Aggiornamenti prezzi DRAM/NAND e contratti HBM",
+        "Conti dei clienti hyperscaler e dei concorrenti memoria (SKHY)"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Prezzi memoria e guidance girano al ribasso: utili sotto consenso e multiplo che si comprime sul picco di ciclo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Ciclo sostenuto ma gia nel prezzo: utili in linea col consenso, rendimento legato all'esecuzione.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Scarsita HBM/prezzi piu lunga del consenso: revisioni EPS al rialzo ripetute.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "AMD",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale.",
+      "tesi": "AMD guadagna quota nel data center AI se GPU e CPU server convertono backlog e design win in ricavi con margini non diluitivi: la tesi richiede accelerazione misurabile del segmento data center, non solo annunci; cade se la crescita resta sotto quella dei concorrenti diretti o i margini si comprimono per competere.",
+      "kpi": [
+        "Ricavi data center e crescita a/a e q/q",
+        "Ricavi GPU AI e backlog/ordini dichiarati",
+        "Margine lordo e operativo",
+        "Guidance ricavi/margine vs consenso",
+        "Clienti hyperscaler nominati e ramp di prodotto",
+        "Quota CPU server se dichiarata"
+      ],
+      "conferma": [
+        "Data center in accelerazione con guidance sopra consenso",
+        "Backlog/design win convertiti in ricavi dichiarati",
+        "Margine stabile o in espansione mentre cresce il mix AI"
+      ],
+      "smentita": [
+        "Data center sotto consenso o guidance tagliata",
+        "Annunci senza conversione in ricavi per due trimestri",
+        "Margine in compressione con spese in crescita piu dei ricavi"
+      ],
+      "catalizzatori": [
+        "Trimestrali e guidance",
+        "Annunci clienti/prodotti GPU e CPU server",
+        "Capex hyperscaler e conti NVDA come termometro del comparto"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Quota AI non guadagnata: crescita sotto comparto e multiplo che si normalizza.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Crescita data center in linea col consenso, esecuzione senza sorprese.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Conversione backlog sopra attese: revisioni al rialzo e guadagno di quota misurabile.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale e a ogni segnale su capex clienti.",
+      "tesi": "La domanda di GPU AI resta superiore all'offerta finche capex hyperscaler, backlog e tempi di consegna lo dimostrano nei numeri: utili sopra consenso richiedono che ricavi data center e margine lordo reggano insieme; la tesi cade se backlog, pricing o margini cedono mentre la valutazione sconta continuita.",
+      "kpi": [
+        "Ricavi data center e totale vs guidance/consenso",
+        "Backlog, visibilita ordini e tempi di consegna dichiarati",
+        "Margine lordo (mix e pricing)",
+        "Guidance trimestre successivo vs consenso",
+        "Capex dichiarato dai principali clienti hyperscaler",
+        "Concentrazione clienti e ricavi sovrani/enterprise se dichiarati"
+      ],
+      "conferma": [
+        "Guidance sopra consenso con margine lordo stabile o in espansione",
+        "Backlog/visibilita estesi dichiarati e capex clienti confermato o alzato",
+        "Revisioni EPS 7/90 giorni nette positive"
+      ],
+      "smentita": [
+        "Guidance in linea o sotto consenso con margine in calo",
+        "Segnali di digestione clienti: capex tagliato, ordini rinviati, inventario in aumento",
+        "Concorrenza custom silicon che sottrae volumi dichiarati"
+      ],
+      "catalizzatori": [
+        "Trimestrali e guidance",
+        "Capex e conti hyperscaler",
+        "Annunci di piattaforma/prodotto e vincoli export"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Digestione capex AI: crescita e margine sotto consenso, compressione del multiplo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Crescita forte ma scontata: utili in linea, rendimento da esecuzione.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Domanda/backlog sopra consenso piu a lungo: revisioni ripetute al rialzo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "PLTR",
+      "orizzonte": "Prossimi 4 trimestri; revisione a ogni trimestrale.",
+      "tesi": "La crescita commerciale (non solo governativa) e l'adozione AIP sostengono ricavi e margini sopra consenso senza diluizione eccessiva: la tesi richiede accelerazione o tenuta della crescita commerciale USA e conversione dei bootcamp/piloti in contratti; cade se la crescita dipende da pochi contratti o la diluizione azionaria mangia l'EPS.",
+      "kpi": [
+        "Ricavi totali e crescita a/a, split commerciale vs governativo",
+        "Ricavi commerciali USA e numero clienti commerciali",
+        "Contratti AIP, conversione piloti/bootcamp se dichiarati",
+        "Margine operativo rettificato e FCF",
+        "Stock-based compensation e azioni diluite",
+        "Guidance ricavi vs consenso"
+      ],
+      "conferma": [
+        "Crescita commerciale in accelerazione con guidance sopra consenso",
+        "Clienti commerciali e contratti AIP in aumento misurabile",
+        "FCF e margine in tenuta con diluizione contenuta"
+      ],
+      "smentita": [
+        "Crescita commerciale in decelerazione o guidance sotto consenso",
+        "Ricavi dipendenti da pochi grandi contratti senza nuovi clienti",
+        "SBC/diluizione in crescita piu veloce dei ricavi"
+      ],
+      "catalizzatori": [
+        "Trimestrali e guidance",
+        "Contratti governativi e commerciali rilevanti annunciati",
+        "Aggiornamenti prodotto AIP con clienti nominati"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Crescita commerciale delude rispetto a valutazione esigente: compressione multiplo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Crescita in linea col consenso: rendimento legato a esecuzione e multiplo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Adozione AIP sopra attese: revisioni ricavi/EPS al rialzo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "MRVL",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale.",
+      "tesi": "Custom silicon e optical per data center AI crescono abbastanza da compensare i segmenti ciclici deboli e portare ricavi/margini sopra consenso: la tesi richiede ramp dichiarati di programmi custom e interconnessione ottica; cade se i programmi slittano o restano concentrati su pochi clienti senza volumi.",
+      "kpi": [
+        "Ricavi data center e crescita q/q/a/a",
+        "Ricavi custom silicon e optical se dichiarati o stimabili da disclosure",
+        "Programmi/clienti custom: ramp, slittamenti, nuovi design win",
+        "Margine lordo e operativo",
+        "Guidance vs consenso",
+        "Concentrazione clienti dichiarata"
+      ],
+      "conferma": [
+        "Data center in accelerazione con guidance sopra consenso",
+        "Ramp custom/optical confermati con volumi o ricavi dichiarati",
+        "Margine stabile o in espansione col mix data center"
+      ],
+      "smentita": [
+        "Slittamento o cancellazione di programmi custom dichiarati",
+        "Data center sotto consenso per due trimestri",
+        "Margine in compressione nonostante il mix AI"
+      ],
+      "catalizzatori": [
+        "Trimestrali e guidance",
+        "Annunci design win custom silicon/optical",
+        "Capex hyperscaler e conti dei clienti principali"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Programmi custom deludono/slittano: crescita sotto consenso.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Ramp in linea col consenso, segmenti ciclici neutri.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Custom silicon/optical sopra attese: revisioni al rialzo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "RGTI",
+      "orizzonte": "Prossimi 4 trimestri; revisione a ogni trimestrale e a ogni contratto rilevante.",
+      "tesi": "Posizione speculativa: il valore regge solo se ricavi, contratti e cassa mostrano un percorso misurabile verso scala commerciale prima che la diluizione lo finanzi al posto dei clienti; la tesi cade se ricavi e contratti restano immateriali rispetto a cassa bruciata e nuove emissioni.",
+      "kpi": [
+        "Ricavi trimestrali e crescita",
+        "Contratti/ordini annunciati: valore, cliente, durata",
+        "Cassa, burn trimestrale e runway dichiarata/calcolabile",
+        "Azioni in circolazione e diluizione (emissioni, ATM)",
+        "Spese R&D e perdita operativa",
+        "Traguardi tecnici dichiarati con verifica esterna se disponibile"
+      ],
+      "conferma": [
+        "Contratti con valore e cliente dichiarati, ricavi in crescita misurabile",
+        "Runway di cassa estesa senza diluizione rilevante",
+        "Perdita operativa in riduzione rispetto ai ricavi"
+      ],
+      "smentita": [
+        "Ricavi fermi o in calo con burn invariato",
+        "Nuove emissioni diluitive senza contratti corrispondenti",
+        "Contratti annunciati senza valore/durata verificabili ripetuti"
+      ],
+      "catalizzatori": [
+        "Trimestrali",
+        "Contratti governativi/commerciali annunciati",
+        "Emissioni azionarie o finanziamenti (8-K EDGAR)"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Diluizione senza scala commerciale: valore per azione eroso.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Progressi lenti in linea con attese speculative del consenso.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Contratti/ricavi sopra attese con cassa sufficiente: rivalutazione.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "BE",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale.",
+      "tesi": "Backlog e domanda di energia on-site per data center si convertono in ricavi con margini in miglioramento e cassa non assorbita dal capitale circolante: la tesi richiede conversione del backlog dichiarata e margine lordo in espansione; cade se ordini, margini o FCF deludono mentre il debito resta il vincolo.",
+      "kpi": [
+        "Backlog e nuovi ordini (book-to-bill se dichiarabile)",
+        "Ricavi e crescita, mix prodotto/servizi",
+        "Margine lordo e operativo",
+        "FCF e capitale circolante",
+        "Debito, oneri e scadenze (EDGAR)",
+        "Guidance ricavi/margine vs consenso"
+      ],
+      "conferma": [
+        "Backlog in crescita e convertito in ricavi sopra consenso",
+        "Margine lordo in espansione con FCF positivo",
+        "Guidance alzata o confermata con debito sotto controllo"
+      ],
+      "smentita": [
+        "Backlog in calo o conversioni rinviate dichiarate",
+        "Margine in compressione e FCF negativo persistente",
+        "Nuovo debito/oneri in crescita senza ricavi corrispondenti"
+      ],
+      "catalizzatori": [
+        "Trimestrali e guidance",
+        "Contratti data center/energia annunciati",
+        "Emissioni di debito o rifinanziamenti (EDGAR)"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Backlog non converte, margini/FCF deboli, peso del debito.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Conversione in linea col consenso, margini stabili.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Domanda data center sopra attese: backlog, margini e FCF in miglioramento insieme.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "SKHY",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale e a ogni aggiornamento prezzi memoria.",
+      "tesi": "Come per MU, il ciclo HBM/DRAM/NAND sostiene utili sopra consenso finche prezzi, allocazioni HBM e guidance lo confermano nei numeri; la tesi cade se prezzi o quota HBM cedono ai concorrenti o il capex di settore crea eccesso di offerta.",
+      "kpi": [
+        "Ricavi e margine operativo trimestrali vs consenso",
+        "Ricavi/quota HBM e contratti dichiarati",
+        "Prezzi DRAM/NAND (direzione e variazione trimestrale)",
+        "Guidance o outlook di settore dichiarato",
+        "Capex e capacita annunciata",
+        "Scorte e FCF"
+      ],
+      "conferma": [
+        "Utili/guidance sopra consenso con HBM in crescita dichiarata",
+        "Prezzi DRAM/NAND in rialzo o stabili",
+        "Revisioni EPS 7/90 giorni nette positive"
+      ],
+      "smentita": [
+        "Utili sotto consenso o outlook tagliato",
+        "Prezzi memoria in calo con scorte in aumento",
+        "Perdita di quota/allocazioni HBM dichiarata o evidente dai clienti"
+      ],
+      "catalizzatori": [
+        "Trimestrali e outlook",
+        "Aggiornamenti prezzi DRAM/NAND e contratti HBM",
+        "Conti MU e dei clienti hyperscaler"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Ciclo memoria gira: prezzi e utili sotto consenso.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Ciclo sostenuto ma scontato: utili in linea.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Scarsita HBM/prezzi piu lunga del consenso: revisioni al rialzo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "MSTR",
+      "orizzonte": "Revisione a ogni trimestrale, a ogni emissione e a variazioni rilevanti di BTC/premio NAV; orizzonte di tesi 4 trimestri.",
+      "tesi": "Il premio sul NAV regge solo se BTC per azione cresce (emissioni accretive sopra NAV) senza che debito convertibile e oneri creino un vincolo di rifinanziamento: la tesi cade se il premio si comprime verso o sotto NAV, le emissioni diventano diluitive sul BTC per azione o le scadenze di debito si avvicinano senza copertura.",
+      "kpi": [
+        "BTC detenuti e BTC per azione diluita (variazione trimestrale)",
+        "Premio/sconto su NAV (capitalizzazione vs valore BTC detenuti)",
+        "Debito convertibile: ammontare, cedole, scadenze, prezzi di conversione (EDGAR)",
+        "Emissioni azionarie/preferenziali: prezzo vs NAV, accretivita dichiarata",
+        "Oneri finanziari e liquidita",
+        "Prezzo BTC (misura, non previsione)"
+      ],
+      "conferma": [
+        "BTC per azione in crescita con emissioni sopra NAV",
+        "Premio NAV stabile o in espansione con debito a scadenze lontane",
+        "Nessun rifinanziamento forzato dichiarato"
+      ],
+      "smentita": [
+        "Premio NAV in compressione persistente verso/sotto 1x",
+        "Emissioni diluitive sul BTC per azione",
+        "Scadenze convertibili ravvicinate senza liquidita/conversione coperta"
+      ],
+      "catalizzatori": [
+        "Trimestrali e disclosure BTC",
+        "Emissioni azionarie/preferenziali/convertibili (8-K EDGAR)",
+        "Variazioni rilevanti del prezzo BTC e del premio NAV"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare. Per MSTR il consenso osservabile include anche premio NAV implicito nel prezzo.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "BTC in calo e premio NAV in compressione insieme, con debito da rifinanziare.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "BTC/premio stabili: rendimento legato a BTC per azione.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "BTC in rialzo, premio in espansione ed emissioni accretive: leva sul NAV.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "CRWV",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale, contratto o finanziamento rilevante.",
+      "tesi": "Contratti e backlog si convertono in ricavi a un costo del debito sostenibile: la tesi richiede che crescita ricavi, backlog e margini coprano oneri e capex senza rifinanziamenti a condizioni peggiori; cade se contratti si concentrano/ritardano, il costo del debito sale o la cassa richiede capitale diluitivo.",
+      "kpi": [
+        "Ricavi e crescita, ricavi da contratti principali",
+        "Backlog/RPO e durata media contratti dichiarati",
+        "Nuovi contratti: cliente, valore, durata, concentrazione",
+        "Debito totale, costo medio, scadenze, covenant se dichiarati (EDGAR)",
+        "Capex, FCF e liquidita",
+        "Margine operativo rettificato e oneri finanziari"
+      ],
+      "conferma": [
+        "Backlog in crescita e conversione in ricavi sopra consenso",
+        "Finanziamenti a costo stabile o in calo, scadenze allungate",
+        "Oneri coperti da margine operativo in miglioramento"
+      ],
+      "smentita": [
+        "Contratti rinviati/cancellati o concentrazione in aumento senza nuovi clienti",
+        "Nuovo debito a costo crescente o scadenze ravvicinate",
+        "FCF negativo in peggioramento con capex non coperto da contratti"
+      ],
+      "catalizzatori": [
+        "Trimestrali e guidance",
+        "Nuovi contratti hyperscaler/AI annunciati",
+        "Emissioni di debito, rifinanziamenti, lock-up ed emissioni azionarie (EDGAR)"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Costo del debito/concentrazione clienti mordono: rifinanziamento caro o diluizione.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Conversione backlog in linea, debito gestito.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Contratti sopra attese a costo del capitale in calo: leva operativa e finanziaria positiva.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "WDC",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale.",
+      "tesi": "Domanda HDD cloud/data center e disciplina di offerta sostengono prezzi, ricavi e margini sopra consenso: la tesi richiede exabyte cloud e pricing in tenuta con margine lordo stabile o in espansione; cade se prezzi HDD o volumi cloud girano o i clienti digeriscono scorte.",
+      "kpi": [
+        "Ricavi e crescita, split cloud/data center se dichiarato",
+        "Exabyte venduti e prezzo medio per exabyte se dichiarati",
+        "Prezzi HDD (direzione) e mix nearline",
+        "Margine lordo e operativo",
+        "Guidance vs consenso",
+        "Scorte, FCF e debito (EDGAR)"
+      ],
+      "conferma": [
+        "Ricavi cloud/HDD sopra consenso con margine in espansione",
+        "Pricing in tenuta o rialzo con volumi in crescita",
+        "Guidance sopra consenso e FCF positivo"
+      ],
+      "smentita": [
+        "Prezzi/volumi HDD in calo o guidance sotto consenso",
+        "Scorte in aumento e margine in compressione",
+        "Digestione dichiarata dai clienti cloud"
+      ],
+      "catalizzatori": [
+        "Trimestrali e guidance",
+        "Capex cloud/hyperscaler",
+        "Aggiornamenti prezzi HDD e conti concorrenti storage"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Ciclo HDD gira: prezzi/volumi e margini sotto consenso.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Domanda cloud in linea, pricing stabile.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Scarsita HDD cloud piu lunga del consenso: revisioni al rialzo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "ORCL",
+      "orizzonte": "Prossimi 2-4 trimestri; revisione obbligatoria ai conti attesi il 14/12/2026 (data stimata, non confermata IR) e a ogni guidance/capex.",
+      "tesi": "RPO e crescita cloud si convertono in ricavi senza che capex e debito distruggano FCF e copertura degli oneri: la tesi richiede RPO in crescita convertito, capex finanziato da cassa operativa e debito sotto controllo; cade se RPO cresce ma FCF resta negativo, il debito sale piu dei ricavi o la guidance taglia la conversione.",
+      "kpi": [
+        "RPO totale e crescita, quota convertibile entro 12 mesi se dichiarata",
+        "Ricavi cloud (OCI) e totali vs consenso",
+        "Capex trimestrale e guidance capex annuale",
+        "FCF e cassa operativa",
+        "Debito totale, oneri, scadenze, rating/CDS se disponibili (EDGAR/data.json)",
+        "Guidance ricavi/EPS vs consenso"
+      ],
+      "conferma": [
+        "RPO in crescita con conversione in ricavi cloud sopra consenso",
+        "Capex coperto da cassa operativa, FCF in miglioramento",
+        "Debito/oneri stabili rispetto ai ricavi, guidance confermata o alzata"
+      ],
+      "smentita": [
+        "RPO in crescita ma ricavi/guidance sotto consenso (conversione lenta)",
+        "Capex in accelerazione con FCF negativo e debito in aumento",
+        "Taglio guidance o oneri in crescita piu dei ricavi"
+      ],
+      "catalizzatori": [
+        "Conti e guidance 14/12/2026 (stimata)",
+        "Annunci contratti cloud/AI e capex",
+        "Emissioni di debito e variazioni rating/CDS"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Capex/debito senza conversione RPO: FCF negativo e multiplo compresso.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Conversione in linea col consenso, capex elevato ma finanziato.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "RPO converte sopra attese con FCF in ripresa: revisioni al rialzo.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "BTP-V28",
+      "orizzonte": "A scadenza ottobre 2028, salvo decisione esplicita del CEO di usarlo come fonte di capitale; revisione a ogni asta BCE/BTP rilevante e trimestrale di capitale.",
+      "tesi": "Strumento di parcheggio in euro a scadenza 2028: il rendimento a scadenza contrattuale e le cedole sono la misura, non una previsione di prezzo; la tesi (tenere a scadenza incassando cedole e capitale) cade solo se serve capitale prima della scadenza o il rendimento di mercato rende la vendita e il reinvestimento misurabilmente superiori al netto di costi e fisco.",
+      "kpi": [
+        "Prezzo e rendimento a scadenza (misura allo snapshot)",
+        "Cedole 4,10/4,50% e rateo",
+        "Scadenza ottobre 2028 e duration residua",
+        "Spread BTP-Bund e rendimento BTP comparabile",
+        "Valore in euro e peso sul patrimonio",
+        "Fisco su cedole/plusvalenza in caso di vendita"
+      ],
+      "conferma": [
+        "Cedole incassate come da calendario, prezzo/rendimento in linea col mercato BTP",
+        "Nessun fabbisogno di capitale che imponga la vendita anticipata"
+      ],
+      "smentita": [
+        "Fabbisogno di capitale dichiarato dal CEO prima della scadenza",
+        "Rendimento di reinvestimento alternativo superiore in misura documentata al netto di costi/fisco"
+      ],
+      "catalizzatori": [
+        "Date cedola e scadenza ottobre 2028",
+        "Decisioni BCE e aste BTP (misure di rendimento/spread)",
+        "Revisione trimestrale del capitale"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Consenso osservabile: rendimento a scadenza e spread BTP-Bund di mercato allo snapshot; nessun target analisti applicabile.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Vendita anticipata con prezzo sotto carico o reinvestimento peggiore al netto di costi/fisco.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Tenuta a scadenza: cedole e capitale come da contratto.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Vendita anticipata a prezzo favorevole con reinvestimento documentato superiore.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    },
+    {
+      "ticker": "ANT",
+      "orizzonte": "Osservazione continua; aggiornamento scheda a ogni trimestrale, filing o misura nuova. Nessun orizzonte direzionale.",
+      "fatti_da_osservare": [
+        "Prezzo, variazione, volumi e peso/valore della posizione allo snapshot",
+        "Ricavi, margini, cassa e debito da filing EDGAR quando disponibili",
+        "Guidance dichiarata dalla societa, se e quando comunicata",
+        "Data trimestrale: assente/non confermata finche non dichiarata da fonte primaria",
+        "Target, rating e revisioni EPS analisti in data.json (misura del consenso, non giudizio)",
+        "Short interest, opzioni chain e CDS se presenti in data.json; assenze dichiarate n.d.",
+        "Notizie per titolo e filing 8-K/10-Q/10-K EDGAR"
+      ],
+      "kpi": [
+        "Prezzo e valore posizione (euro)",
+        "Ricavi/margini/cassa/debito da filing",
+        "Azioni in circolazione e diluizione da filing",
+        "Volume e volatilita realizzata",
+        "Revisioni EPS 7/90 giorni (misura consenso)"
+      ],
+      "conferma": [
+        "Fatto nuovo osservato e registrato con fonte e data (aggiorna la scheda, non conferma alcuna tesi)"
+      ],
+      "smentita": [
+        "Fatto nuovo osservato in direzione opposta a una misura precedente, registrato con fonte e data (nessuna tesi da smentire in questa scheda)"
+      ],
+      "catalizzatori": [
+        "Trimestrali e filing EDGAR quando datati da fonte primaria",
+        "Comunicazioni societarie e notizie per titolo"
+      ],
+      "variant_perception": {
+        "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
+        "differiamo": null,
+        "perche": null
+      },
+      "scenari": {
+        "bear": {
+          "descrizione": "Descrizione da compilare in analisi solo con fatti osservati e fonte; nessuna tesi direzionale in questa scheda.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "base": {
+          "descrizione": "Descrizione da compilare in analisi solo con fatti osservati e fonte; nessuna tesi direzionale in questa scheda.",
+          "probabilita": null,
+          "rendimento_pct": null
+        },
+        "bull": {
+          "descrizione": "Descrizione da compilare in analisi solo con fatti osservati e fonte; nessuna tesi direzionale in questa scheda.",
+          "probabilita": null,
+          "rendimento_pct": null
+        }
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "553";
+const BUILD_VERSION = "554";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -3780,7 +3780,8 @@ function renderMacroGrafici() {
   renderIndicatori();   // v215 — le 27 scatole diventano una classifica sola
   renderRischio();      // v360 — il rischio del libro e il suo confronto
   renderCredito();      // v367 — il debito del libro, al posto del CDS
-  renderMisureLibro();   // v389 — le regole di un fondo growth, applicate a questo libro
+  renderMisureLibro();   // v389
+  renderSeniorAnalyst(); // v554 — tesi, rischio, revisioni, debito, posizionamento, capitale — le regole di un fondo growth, applicate a questo libro
   // v235 — ORA le schede esistono: si misura e si impacca
   impaccaGriglia(document.querySelector(".shell-main"));
 }
@@ -5919,6 +5920,98 @@ function renderMisureLibro() {
     +graficiMisure(d)
     +d.misure.map(r=>`<div class="disc-regola"><div class="disc-testa"><span class="disc-nome">${esc(r.nome)}</span></div><div class="disc-riga"><span class="disc-et">nel tuo libro</span><span class="disc-mis">${esc(r.misura)}</span></div><div class="disc-spiega">${esc(r.spiega)}</div></div>`).join("");
   if(nota){const liq=liquiditaDichiarata(); nota.innerHTML=`Misure sul comparto <b>azionario</b> (${d.nomi} posizioni${d.sedute?`, finestra di ${d.sedute} sedute`:""}). Liquidita' dichiarata: €${fmtNum.format(Math.round(liq.eur||0))}${liq.al?` al ${esc(String(liq.al).slice(0,10))}`:""}. Quantita' eventuali sono aritmetica dichiarata su liquidita' e fisco noti, non prescrizioni.`;}
+}
+
+
+/* ═══ v554 — SENIOR ANALYST: tesi falsificabili, variant perception, contributo al
+   rischio, catalizzatori/pre-mortem, capitale scarso, attribuzione, revisioni/guidance,
+   KPI, debito vero, opzioni/posizionamento, scenari probabilistici, Gemini avversario,
+   alert materiali, revisione capitale trimestrale. Misure nude: nessuna soglia, stato,
+   score o azione imposta. Probabilita' scenari null finche' CEO/analista non le dichiara:
+   un valore atteso senza probabilita' dichiarate sarebbe un numero inventato.
+   Indicazione CEO 12/12/2026: per ora niente rotazioni in perdita; fonti capitale solo
+   liquidita', nuovo capitale, BTP, alleggerimenti in guadagno decisi dal CEO.
+   Gemini: workflow pronto, API non attiva senza chiave Google AI Studio fornita dal CEO
+   a Muse tramite scheda sicura; nessuna chiave nella dashboard pubblica. */
+let SENIOR_CFG=null;
+async function loadSeniorCfg(){
+  try{
+    const r=await fetch(`config/senior_analyst.json?t=${Date.now()}`,{cache:"no-store"});
+    if(r.ok){SENIOR_CFG=await r.json(); if(DATA) renderSeniorAnalyst(); return;}
+  }catch(e){}
+  try{
+    const r=await fetch(`https://raw.githubusercontent.com/${REPO}/main/config/senior_analyst.json?t=${Date.now()}`,{cache:"no-store"});
+    if(r.ok){SENIOR_CFG=await r.json(); if(DATA) renderSeniorAnalyst();}
+  }catch(e){}
+}
+function seniorRighe(){
+  const righe=[...((DATA&&DATA.portfolio)||[]),...((DATA&&DATA.watchlist)||[])]
+    .filter(r=>r&&numero(r.qta??r.qty)>0&&numero(r.price)>0);
+  const visti=new Set(), uniche=[];
+  for(const r of righe){ if(visti.has(r.ticker)) continue; visti.add(r.ticker); uniche.push(r); }
+  const fx=numero(DATA&&DATA.eurusd)||1;
+  const valEur=r=>/^BTP|^BOT|^CCT|^IT000/i.test(String(r.ticker))
+    ? numero(r.qta??r.qty)*numero(r.price)/100
+    : numero(r.qta??r.qty)*numero(r.price)/fx;
+  const az=uniche.filter(r=>!/^BTP|^BOT|^CCT|^IT000/i.test(String(r.ticker)));
+  const totAz=az.reduce((a,r)=>a+valEur(r),0);
+  const fuori=(typeof fuoriAzionarioEur==="function")?fuoriAzionarioEur():null;
+  const totPatr=totAz+((fuori&&numero(fuori.totale))||0);
+  return uniche.map(r=>{
+    const v=valEur(r), an=r.analisti||{}, cr=r.credito||{}, cds=r.cds||{}, si=r.short_interest||{};
+    return {tk:r.ticker,v,pesoPatr:totPatr?v/totPatr*100:null,pesoAz:totAz&&az.includes(r)?v/totAz*100:null,
+      rischio:numero(r.risk_contrib_pct),beta:numero(r.beta_ndx),corr:numero(r.avg_corr),
+      imp10:v*0.10,imp20:v*0.20,rev90:numero(an.revisione_90g_pct),rev7:numero(an.revisione_7g_pct),
+      su:an.su_30g,giu:an.giu_30g,target:numero(an.target_mediana),prezzo:numero(r.price),
+      cdsPb:cds.stato==="quotato"?numero(cds.pb):null,copertura:numero(cr.copertura),
+      debitoLungo:numero(cr.debito_lungo),contoAl:cr.conto_al||null,
+      shortPct:numero(si.pct_flottante),shortGiorni:numero(si.giorni),shortData:si.data||null,
+      earnings:r.earnings_date||null,implied:seniorImpliedMove(r.ticker,r.earnings_date)};
+  }).sort((a,b)=>b.v-a.v);
+}
+function seniorImpliedMove(tk,earnings){
+  const o=DATA&&DATA.options&&DATA.options[tk]; if(!o||!Array.isArray(o.expiries)||!o.expiries.length) return null;
+  const spot=numero(o.spot); if(!Number.isFinite(spot)||spot<=0) return null;
+  const exp=(earnings?o.expiries.find(e=>e.date>=earnings):null)||o.expiries[0];
+  if(!exp) return null;
+  const mid=x=>(x&&Number.isFinite(numero(x.bid))&&Number.isFinite(numero(x.ask)))?(numero(x.bid)+numero(x.ask))/2:null;
+  const atm=(arr)=>[...(arr||[])].filter(x=>mid(x)!=null).sort((a,b)=>Math.abs(a.strike-spot)-Math.abs(b.strike-spot))[0];
+  const c=atm(exp.calls),p=atm(exp.puts); if(!c||!p) return null;
+  const straddle=mid(c)+mid(p); if(!(straddle>0)) return null;
+  return {pct:straddle/spot*100,scadenza:exp.date,strike:c.strike};
+}
+function seniorFmt(v,suff=""){return Number.isFinite(v)?`${fmtNum.format(Math.round(v*10)/10)}${suff}`:"n.d.";}
+function renderSeniorAnalyst(){
+  const box=$("#senior-corpo"); if(!box||!DATA) return;
+  const righe=seniorRighe(); if(!righe.length){box.innerHTML=`<div class="muted">Senior analyst non calcolabile: posizioni non valorizzate in questo snapshot.</div>`;return;}
+  const tesi={}; if(SENIOR_CFG&&Array.isArray(SENIOR_CFG.titoli)) for(const x of SENIOR_CFG.titoli) tesi[x.ticker]=x;
+  const righeHtml=righe.map(r=>{
+    const t=tesi[r.tk]||{};
+    const kpi=Array.isArray(t.kpi)?t.kpi.join("; "):"";
+    return `<div class="disc-regola"><div class="disc-testa"><span class="disc-nome">${esc(r.tk)}</span></div>`
+      +`<div class="disc-riga"><span class="disc-et">dimensione</span><span class="disc-mis">€${fmtNum.format(Math.round(r.v))} · ${seniorFmt(r.pesoPatr,"% patrimonio")} · ${seniorFmt(r.pesoAz,"% azionario")} · contributo rischio ${seniorFmt(r.rischio,"%")} · beta NDX ${seniorFmt(r.beta)} · corr. media ${seniorFmt(r.corr)} · ±10% ≈ ±€${fmtNum.format(Math.round(r.imp10))} · ±20% ≈ ±€${fmtNum.format(Math.round(r.imp20))}</span></div>`
+      +`<div class="disc-spiega">Revisioni EPS consenso (opinion terzi): 90g ${seniorFmt(r.rev90,"%")}, 7g ${seniorFmt(r.rev7,"%")}, su/giù 30g ${r.su??"n.d."}/${r.giu??"n.d."}; target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)}. `
+      +`Debito/credito: CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?` (conto al ${esc(r.contoAl)})`:""}; scadenze/covenant/FCF dopo capex da filing EDGAR, n.d. in questo blocco se non presenti. `
+      +`Posizionamento: short ${seniorFmt(r.shortPct,"% flottante")}, ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?` al ${esc(r.shortData)}`:""}; implied move opzioni ${r.implied?`${seniorFmt(r.implied.pct,"%")} (scadenza ${esc(r.implied.scadenza)}, strike ${seniorFmt(r.implied.strike)})`:"n.d."}; insider/flussi ETF n.d. senza fonte affidabile in snapshot. `
+      +`${kpi?`KPI tesi: ${esc(kpi)}. `:""}${t.tesi?`Tesi falsificabile: ${esc(t.tesi)}`:(r.tk==="ANT"?"ANT: solo fatti e misure, nessun giudizio.":"")}</div></div>`;
+  }).join("");
+  box.innerHTML=`<div class="disc-sommario"><b>Senior analyst, misure nude.</b> Tesi falsificabili e KPI in <code>config/senior_analyst.json</code>, processo in <code>memoria/SENIOR_ANALYST.md</code>. Variant perception e probabilità scenari restano da dichiarare in analisi: nessun valore atteso inventato. Capitale: liquidità, nuovo capitale, BTP o guadagni decisi dal CEO; per ora niente rotazioni in perdita. Gemini avversario pronto come workflow, API non attiva senza chiave sicura a Muse. Alert solo materiali: guidance, revisioni, debito/CDS, KPI tesi, macro. Attribuzione mensile vs QQQ/SMH/non fare nulla e revisione capitale trimestrale nei registri memoria.</div>`+righeHtml;
+  const nota=$("#senior-note");
+  if(nota) nota.innerHTML=`Snapshot ${esc(String(DATA.updated_at||""))}. Denominatori: patrimonio = azionario + BTP + liquidità dichiarata; contributo rischio e beta dalla pipeline; revisioni/target opinion di terzi; CDS parziale dichiarato; opzioni chain snapshot, implied move = straddle ATM/spot.`;
+}
+function seniorTesto(){
+  if(!DATA) return "";
+  const righe=seniorRighe(); if(!righe.length) return "";
+  const L=["=== SENIOR ANALYST v554: TESI, RISCHIO, REVISIONI, DEBITO, POSIZIONAMENTO, CAPITALE ===",
+    "Misure nude, nessuna regola imposta. Tesi falsificabili e KPI per posizione in config/senior_analyst.json; variant perception come confronto consenso/prezzo con differenza dichiarata o assenza di differenza dichiarata; scenari bear/base/bull con probabilita' esplicite dichiarate da analista/CEO (mai presentate come misure) e valore atteso solo se probabilita' sommano a 1; catalizzatore, pre-mortem, conseguenza in euro/punti patrimonio.",
+    "Capitale scarso: fonti liquidita' dichiarata, nuovo capitale, BTP, alleggerimenti in guadagno decisi dal CEO. Indicazione CEO 12/12/2026: per ora niente rotazioni in perdita come piano operativo. Costo fiscale/opportunita' dichiarato, minus assente, incrementi ANT/CRWV/MRVL/MSTR senza dati fiscali completi.",
+    "Attribuzione mensile vs QQQ, SMH e non fare nulla; revisioni stime/guidance bridge con buchi dichiarati; debito vero da EDGAR (scadenze, tassi, covenant, liquidita', FCF dopo capex) oltre CDS parziale; opzioni implied move/skew, short interest, insider/flussi ETF solo con fonte, altrimenti n.d.",
+    "Secondo analista Gemini avversario: stesso pacchetto e prompt, obbligo citare dati e invalidazioni, confronto divergenze Muse vs Gemini nel registro; API Gemini non attiva finche' CEO non fornisce chiave Google AI Studio a Muse tramite scheda sicura. Alert solo materiali: cambio guidance, revisioni, debito/CDS, KPI tesi, macro. Revisione capitale trimestrale: nuovo capitale, esposizione fattore desiderata dal CEO, tesi che guadagnano/perdono diritto a capitale.",
+    "ANT: solo fatti e misure, nessun giudizio."];
+  for(const r of righe){
+    L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; trimestrale attesa ${r.earnings||"n.d."}.`);
+  }
+  return L.join("\n");
 }
 
 function renderRischio() {
@@ -8867,7 +8960,16 @@ ANALISI
 - Livelli di prezzo e stop sono strumenti descrittivi/opzionali da motivare con volatilità e tesi, mai obbligatori per formato.
 - Candidati fuori portafoglio separati dalle posizioni; un nome correlato al fattore esistente aggiunge alla stessa esposizione e va dichiarato.
 - Su Anthropic solo fatti e misure, nessun giudizio.
-- Scrivi in italiano, chiaro e numerico. La decisione finale è del CEO.`;
+- Scrivi in italiano, chiaro e numerico. La decisione finale è del CEO.
+
+
+SENIOR ANALYST v554
+- Per ogni posizione: tesi falsificabile, KPI che la confermano/smentiscono, orizzonte e catalizzatore (config/senior_analyst.json, memoria/SENIOR_ANALYST.md).
+- Variant perception esplicita: consenso/prezzo contro la nostra lettura; se non differiamo dal mercato, dichiaralo. Target e revisioni sono opinioni di terzi.
+- Dimensiona per contributo al rischio e impatto in euro/punti patrimonio (±10/±20%), non solo peso. Scenari bear/base/bull con probabilità esplicite dichiarate e valore atteso solo se sommano a 1; pre-mortem prima degli eventi, confronto ex post vs QQQ/SMH/non fare nulla.
+- Capitale scarso: liquidità, nuovo capitale, BTP, alleggerimenti in guadagno decisi dal CEO, con costo fiscale/opportunità. Indicazione CEO 12/12/2026: per ora niente rotazioni in perdita come piano operativo.
+- Revisioni stime/guidance bridge, KPI operativi per nome, debito vero da EDGAR oltre CDS parziale, opzioni implied move/skew, short interest, insider/flussi ETF solo con fonte o n.d.
+- Gemini secondo analista avversario sullo stesso pacchetto/prompt quando attivo; API non attiva senza chiave sicura a Muse, nessuna chiave nella dashboard. Alert solo materiali. Revisione capitale trimestrale senza regole imposte.`;
 function promptHeaderText() {
   const ov = localStorage.getItem("prompt_header");
   return (ov && ov.trim()) ? ov : DEFAULT_PROMPT_HEADER;
@@ -13482,7 +13584,7 @@ function buildCIOText() {
      e' l'unico collegamento per cui il CEO legge la macro.
      Il CEO ha chiesto che l'analisi abbia SEMPRE contenuti relativi al portafoglio: qui il
      contesto del libro e la disciplina di rischio entrano anche nel percorso macro. */
-  const libro = [contestoPortafoglio(null), misureTesto()].filter(Boolean).join("\n\n");
+  const libro = [contestoPortafoglio(null), misureTesto(), seniorTesto()].filter(Boolean).join("\n\n");
   const body = libro ? full + "\n\n" + libro : full;
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
@@ -15295,7 +15397,7 @@ function buildPromptTicker(tkGrezzo) {
       + `⚠ Se ti aspettavi i numeri del sistema, la ragione e' questa e non un guasto: perche' li `
       + `abbia, ${tk} deve entrare fra i titoli seguiti.`
     : "";
-  return [istruzioni, buco, schedaTitolo, contestoPortafoglio(tk), misureTesto(),
+  return [istruzioni, buco, schedaTitolo, contestoPortafoglio(tk), misureTesto(), seniorTesto(),
           diarioOperazioni(tk), soloDati, storico].filter(Boolean).join("\n\n");
 }
 
@@ -15840,6 +15942,7 @@ loadData();
    pacchetto per sapere su quali titoli il CEO ha gia' agito. */
 loadDiarioCloud();
 loadStatoPtfCloud();   // v371 — il denominatore vero: liquidita' e titoli di Stato
+loadSeniorCfg(); // v554 tesi/KPI senior analyst
 loadPromptHeaderCloud();   // testata del pacchetto macro (config/prompt_header_macro.txt)
 /* v257 — la watchlist e il grafico all'avvio: prima la copia locale (subito, senza rete), poi
    quella del repo quando arriva. Stessa logica dell'ordine delle sezioni: l'attesa della rete

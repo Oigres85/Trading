@@ -10181,3 +10181,7 @@ Richiesta CEO: procedere su priorita' 1-4, zainetto minus assente dichiarato, pr
 
 ## v553 — freschezza automatica e fonti primarie (12/12/2026)
 Tiingo primaria prezzi USA con cache/limiti, Yahoo cross-check, Stooq rimosso; config trimestrali confermate/stimate/assenti; backup macro keyless Treasury/BCE/BoJ/BLS in scripts/fonti_primarie.py; check blocchi options/predictions/futures e snapshot_eta; registro fonti; watchdog workflow preparato per applicazione CEO. Nessuna regola imposta, posizioni/liquidita' intatte.
+
+## v554 — senior analyst (12/12/2026)
+Richiesta CEO: applicare tutte le proposte senior analyst. Tesi falsificabili/KPI/variant perception/scenari in config/senior_analyst.json (probabilità null finché non dichiarate, ANT solo fatti); processo memoria/SENIOR_ANALYST.md; registri scenari/Gemini/attribuzione mensile; scripts/senior_analyst.py calcola dimensione/contributo rischio/impatto, revisioni/guidance bridge, debito/CDS, short/opzioni implied move, capitale scarso, attribuzione, alert materiali. UI sezione Senior analyst e blocco pacchetto dagli stessi dati snapshot; prompt macro/istruzioni aggiornati, testata CEO config/prompt_header.txt intatta. Gemini workflow avversario pronto, API non attiva senza chiave sicura a Muse, nessuna chiave dashboard. Per ora niente rotazioni in perdita su indicazione CEO. Posizioni/liquidità/fisco/diario intatti.
+- File serviti al browser: versione 554.
