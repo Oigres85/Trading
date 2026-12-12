@@ -1163,11 +1163,13 @@ check("v398 con la raccolta riuscita il gate non suona",
 # arrivi davvero. Togliendo la riga che l'aggancia restavano tutti verdi — cioe' la fonte
 # poteva smettere di essere sorvegliata senza che nulla mordesse, che e' letteralmente il
 # guasto per cui le news macro sono morte un anno (v389). Trovato iniettando, non rileggendo.
-# ⚠ `validate_macro(macro)` compare DUE volte nel file e find() prendeva la prima, che sta
+# ⚠ `validate_macro(macro` compare DUE volte nel file e find() prendeva la prima, che sta
 # molto piu' su: il check era rosso sul codice giusto. Conta quella dell'ASSEMBLAGGIO, cioe'
 # l'ultima. Un indice preso dal posto sbagliato e' un check che misura un'altra cosa.
+# v552: la chiamata d'assemblaggio porta anche righe=watchlist+equities (freschezza prezzi/
+# trimestrali): il prefisso senza parentesi chiusa resta il collegamento da sorvegliare.
 _i_agg = _SRC_UD_CODICE.find('macro["_news_titoli"]')
-_i_val = _SRC_UD_CODICE.rfind("validate_macro(macro)")
+_i_val = _SRC_UD_CODICE.rfind("validate_macro(macro, righe=")
 check("v398 la raccolta e' AGGANCIATA al gate, e prima che il gate giri",
       _i_agg > 0 and _i_val > 0 and _i_agg < _i_val
       and "news_titoli(_tk_pos)" in _SRC_UD_CODICE)
