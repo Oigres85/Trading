@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T16:00:54Z",
+ "updated_at": "2026-12-12T19:24:06Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -1943,7 +1943,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.3
+      "meglio": 31.2
      },
      {
       "mese": 4,
@@ -18334,35 +18334,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 48096.9,
+   "price": 47736.6,
    "price_asof": "2026-12-12",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 2.49,
+   "change_pct": 1.72,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -61.9,
-   "sma200_dist_pct": -31.1,
-   "sma50_dist_pct": -26.0,
+   "ath_dist_pct": -62.2,
+   "sma200_dist_pct": -31.6,
+   "sma50_dist_pct": -26.6,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -50.9,
-   "day_high": 48198.12,
+   "w52_dist_pct": -51.2,
+   "day_high": 48234.84,
    "day_low": 46934.47,
    "support": 40863.93,
    "resistance": 64478.36,
-   "rsi": 33.6,
-   "volume": 18842740736,
+   "rsi": 32.6,
+   "volume": 17351817216,
    "vol_ratio": 0.61,
-   "atr_14": 3405.51,
-   "atr_pct": 7.08,
+   "atr_14": 3408.13,
+   "atr_pct": 7.14,
    "sparks": {
     "w1": [
      47297.52,
      50420.13,
      46876.63,
      46930.45,
-     48096.9
+     47736.6
     ],
     "m6": [
      64844.89,
@@ -18490,7 +18490,7 @@
      50420.13,
      46876.63,
      46930.45,
-     48096.9
+     47736.6
     ],
     "all": [
      386.94,
@@ -18640,7 +18640,7 @@
      83553.85,
      77434.75,
      59535.66,
-     48096.9
+     47736.6
     ],
     "m1": [
      60094.09,
@@ -18664,7 +18664,7 @@
      50420.13,
      46876.63,
      46930.45,
-     48096.9
+     47736.6
     ],
     "m3": [
      81676.34,
@@ -18732,7 +18732,7 @@
      50420.13,
      46876.63,
      46930.45,
-     48096.9
+     47736.6
     ],
     "y1": [
      90270.41,
@@ -18808,7 +18808,7 @@
      59866.37,
      58867.99,
      47403.43,
-     48096.9
+     47736.6
     ],
     "d1": [
      46973.66,
@@ -18906,7 +18906,27 @@
      48173.1,
      48121.42,
      48086.21,
-     48109.35
+     48109.35,
+     48135.25,
+     48210.52,
+     48203.46,
+     48165.79,
+     48092.16,
+     47949.98,
+     47852.32,
+     47790.36,
+     47841.59,
+     47921.51,
+     47849.34,
+     47910.4,
+     47858.61,
+     47800.02,
+     47697.86,
+     47713.74,
+     47696.71,
+     47673.02,
+     47650.0,
+     47730.66
     ]
    },
    "earnings_date": null,
@@ -18915,13 +18935,13 @@
    "analisti": null,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.15,
-   "sortino_1y": -1.48,
-   "sharpe_6m": -1.36,
-   "sortino_6m": -1.7,
+   "sharpe_1y": -1.16,
+   "sortino_1y": -1.49,
+   "sharpe_6m": -1.39,
+   "sortino_6m": -1.74,
    "prepost": null,
-   "prezzo_limite_aggiustato": 48096.9,
-   "risk_reward": "1:2.4",
+   "prezzo_limite_aggiustato": 47736.6,
+   "risk_reward": "1:2.5",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -18936,22 +18956,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": 1.69
+     "change_pct": 0.93
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -19.96
+     "change_pct": -20.56
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.11
+     "change_pct": -41.55
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -30.28
+     "change_pct": -30.8
     }
    },
    "financials": [],
@@ -18977,74 +18997,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 48096.9,
+     "prezzo": 47736.6,
      "medie": {
       "sma10": {
-       "liv": 47457.15,
-       "dist_pct": 1.35
+       "liv": 47421.12,
+       "dist_pct": 0.67
       },
       "ema10": {
-       "liv": 49240.79,
-       "dist_pct": -2.32
+       "liv": 49175.28,
+       "dist_pct": -2.93
       },
       "sma20": {
-       "liv": 53678.78,
-       "dist_pct": -10.4
+       "liv": 53660.77,
+       "dist_pct": -11.04
       },
       "ema20": {
-       "liv": 53081.37,
-       "dist_pct": -9.39
+       "liv": 53047.06,
+       "dist_pct": -10.01
       },
       "sma30": {
-       "liv": 56865.06,
-       "dist_pct": -15.42
+       "liv": 56853.05,
+       "dist_pct": -16.04
       },
       "ema30": {
-       "liv": 56624.3,
-       "dist_pct": -15.06
+       "liv": 56601.05,
+       "dist_pct": -15.66
       },
       "sma50": {
-       "liv": 65004.04,
-       "dist_pct": -26.01
+       "liv": 64996.84,
+       "dist_pct": -26.56
       },
       "ema50": {
-       "liv": 61847.64,
-       "dist_pct": -22.23
+       "liv": 61833.51,
+       "dist_pct": -22.8
       },
       "sma100": {
-       "liv": 73391.19,
-       "dist_pct": -34.47
+       "liv": 73387.59,
+       "dist_pct": -34.95
       },
       "ema100": {
-       "liv": 67566.51,
-       "dist_pct": -28.82
+       "liv": 67559.38,
+       "dist_pct": -29.34
       },
       "sma200": {
-       "liv": 69838.4,
-       "dist_pct": -31.13
+       "liv": 69836.6,
+       "dist_pct": -31.65
       },
       "ema200": {
-       "liv": 70806.55,
-       "dist_pct": -32.07
+       "liv": 70802.96,
+       "dist_pct": -32.58
       }
      },
      "medie_battute": 1,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 33.6,
+      "rsi14": 32.6,
       "macd": {
-       "linea": -5291.89,
-       "segnale": -5382.61,
-       "istogramma": 90.72
+       "linea": -5320.63,
+       "segnale": -5388.36,
+       "istogramma": 67.73
       },
-      "stoch_k": 35.2,
-      "stoch_d": 31.0,
-      "williams_r": -64.8,
-      "cci20": -56.9,
+      "stoch_k": 33.4,
+      "stoch_d": 30.4,
+      "williams_r": -66.6,
+      "cci20": -57.8,
       "adx14": 50.1,
-      "di_su": 15.2,
-      "di_giu": 33.7,
-      "momentum10": -10771.09
+      "di_su": 15.3,
+      "di_giu": 33.6,
+      "momentum10": -11131.39
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19535,21 +19555,21 @@
      {
       "d": "2026-12-12",
       "o": 46934.47,
-      "h": 48198.12,
+      "h": 48234.84,
       "l": 46934.47,
-      "c": 48096.9
+      "c": 47736.6
      }
     ],
     "performance": {
-     "s1": 1.46,
-     "m1": -18.2,
-     "m3": -42.24,
-     "m6": -25.9,
-     "a1": -28.52,
-     "ytd": -45.8,
-     "a3": 13.8,
-     "a5": 3.87,
-     "a10": 4890.64
+     "s1": 0.7,
+     "m1": -18.81,
+     "m3": -42.68,
+     "m6": -26.45,
+     "a1": -29.06,
+     "ytd": -46.2,
+     "a3": 12.95,
+     "a5": 3.09,
+     "a10": 4853.25
     },
     "stagionalita": [
      {
@@ -19662,9 +19682,9 @@
      }
     ]
    },
-   "rs_1m": -12.7,
+   "rs_1m": -13.3,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -12.7,
+   "rs_ndx_1m": -13.3,
    "beta_ndx": 0.62,
    "avg_corr": 0.35,
    "max_corr": 0.76,
@@ -37454,7 +37474,7 @@
      98.35,
      84.39,
      94.22,
-     99.64,
+     99.65,
      83.74,
      89.74,
      116.26,
@@ -40919,7 +40939,7 @@
      643.28,
      674.82,
      585.95,
-     651.33,
+     651.32,
      638.18,
      597.86,
      538.54,
@@ -44227,7 +44247,7 @@
      },
      {
       "d": "2026-09-04",
-      "o": 419.45,
+      "o": 419.44,
       "h": 427.34,
       "l": 417.0,
       "c": 426.43
@@ -90858,7 +90878,7 @@
      40.75,
      41.92,
      40.05,
-     36.22,
+     36.23,
      38.7,
      36.23,
      34.54,
@@ -91184,7 +91204,7 @@
      179.42,
      185.01,
      191.9,
-     196.26,
+     196.25,
      202.44,
      193.85,
      183.7,
@@ -94416,7 +94436,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.75,
+      "mediana": 1.76,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -101460,7 +101480,7 @@
      284.33,
      290.47,
      309.08,
-     312.5,
+     312.51,
      301.63,
      299.71,
      266.92,
@@ -110369,7 +110389,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -119559,7 +119579,7 @@
      38.0,
      36.89,
      43.67,
-     43.9,
+     43.91,
      43.91,
      44.54,
      46.31,
@@ -119587,7 +119607,7 @@
      92.55,
      88.23,
      93.48,
-     103.24,
+     103.23,
      98.0,
      96.6,
      92.52,
@@ -119652,7 +119672,7 @@
      141.58,
      132.37,
      118.02,
-     118.42,
+     118.41,
      118.72,
      124.03,
      125.39,
@@ -119739,7 +119759,7 @@
      391.48,
      390.13,
      352.49,
-     374.72,
+     374.71,
      388.22,
      416.14,
      425.58,
@@ -121757,7 +121777,7 @@
      27.21,
      26.54,
      27.08,
-     26.91,
+     26.9,
      26.52,
      26.65,
      27.5,
@@ -121880,7 +121900,7 @@
      246.53,
      220.53,
      243.16,
-     237.52,
+     237.51,
      264.5,
      234.98,
      240.34,
@@ -144620,18 +144640,18 @@
   "news": {
    "voci": [
     {
-     "titolo": "Plunging US Bank Stocks a Dangerous Sign for Market and Economy",
-     "riassunto": "US banks sit at a unique place in the financial system, reaching consumers, businesses and the Washington policy apparatus. So when the stocks tank, it’s often a worrying sign for markets and the broader economy.",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-12T14:30:00Z",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-12/plunging-bank-stocks-are-a-dangerous-sign-for-market-and-economy"
+     "titolo": "Over 65? You have 2 years left to convert to a Roth with this tax break.",
+     "riassunto": "The case against converting disregards an expiring tax break and what tax rates may be in the future",
+     "fonte": "MarketWatch",
+     "quando": "2026-12-12T19:16:00Z",
+     "url": "https://www.marketwatch.com/story/over-65-you-have-2-years-left-to-convert-to-a-roth-with-this-tax-break-a7a2bf3a?mod=mw_rss_topstories"
     },
     {
-     "titolo": "‘I’m tired of being gouged’: Buying an SUV could break my ‘rate lock’ and double my $1,700 car insurance. What can I do?",
-     "riassunto": "“We have been under a rate lock with a major car-insurance company for a couple of years.”",
+     "titolo": "Is tax-loss harvesting worth it as markets dip? Here’s when this tax play makes sense.",
+     "riassunto": "As the year ends, stock investors are taking a tougher look at the artificial-intelligence buildout, bracing for higher interest rates — and hoping income-tax rules can soften 2026’s rocky finish.",
      "fonte": "MarketWatch",
-     "quando": "2026-12-12T14:30:00Z",
-     "url": "https://www.marketwatch.com/story/im-tired-of-being-gouged-buying-an-suv-could-break-my-rate-lock-and-double-my-1-700-car-insurance-what-can-i-do-1638e5f8?mod=mw_rss_topstories"
+     "quando": "2026-12-12T17:00:00Z",
+     "url": "https://www.marketwatch.com/story/is-tax-loss-harvesting-worth-it-as-markets-dip-heres-when-this-tax-play-makes-sense-17fa8fcf?mod=mw_rss_topstories"
     },
     {
      "titolo": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
@@ -144748,10 +144768,11 @@
    ],
    "fonti": [
     "CNBC Economia",
-    "Bloomberg",
     "MarketWatch"
    ],
-   "fonti_mute": [],
+   "fonti_mute": [
+    "Bloomberg"
+   ],
    "fonti_non_lette": [],
    "filtro": "CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione"
   },
@@ -152750,7 +152771,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 75
+     "score": 67
     },
     {
      "label": "Treasury 10A",
@@ -158496,7 +158517,7 @@
       "titolo": "Stocks Rebound as Oil Prices Plunge",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-12T15:40:09Z",
+      "quando": "2026-12-12T18:58:53Z",
       "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
      },
      {
@@ -158537,6 +158558,20 @@
     ],
     "NVDA": [
      {
+      "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027",
+      "riassunto": "Key PointsManagement recently raised its guidance for next year's sales growth from 70% to 75%.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T16:52:02Z",
+      "url": "https://www.nasdaq.com/articles/prediction-nvidia-stock-will-be-worth-much-end-2027"
+     },
+     {
+      "titolo": "Is Nvidia Stock a Buy After Jensen Huang's Testimony to Congress?",
+      "riassunto": "Key PointsIntensifying regulatory attention on Nvidia is uncovering things that could materially hurt its business performance.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T15:41:01Z",
+      "url": "https://www.nasdaq.com/articles/nvidia-stock-buy-after-jensen-huangs-testimony-congress"
+     },
+     {
       "titolo": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
       "riassunto": "Key PointsThe iShares Semiconductor ETF holds 30 of America's top suppliers of chips and components, but it currently focuses on those driving the artificial intelligence boom.",
       "fonte": "Nasdaq",
@@ -158563,20 +158598,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-12T12:00:00Z",
       "url": "https://www.nasdaq.com/articles/marketbeat-week-review-12-7-12-11"
-     },
-     {
-      "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2031",
-      "riassunto": "Key PointsEarnings growth of 30% a year at today's valuation multiple implies a much higher share price by 2031.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T11:56:02Z",
-      "url": "https://www.nasdaq.com/articles/prediction-nvidia-stock-will-be-worth-much-end-2031"
-     },
-     {
-      "titolo": "Down 47% From Its High, Is Nvidia a Must-Buy Heading Into 2027?",
-      "riassunto": "Key PointsIntersecting scandals around Nvidia CEO Jensen Huang's personal and business behavior have taken a toll on the stock.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T10:54:01Z",
-      "url": "https://www.nasdaq.com/articles/down-47-its-high-nvidia-must-buy-heading-2027"
      }
     ],
     "ORCL": [
@@ -158779,23 +158800,23 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-12T16:00:53Z"
+   "letto_il": "2026-12-12T19:24:05Z"
   },
   "blocchi_freschezza": {
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-12T16:00:54Z"
+    "letto_il": "2026-12-12T19:24:06Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-12T16:00:54Z"
+    "letto_il": "2026-12-12T19:24:06Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-12T16:00:54Z"
+    "letto_il": "2026-12-12T19:24:06Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -159072,7 +159093,7 @@
      "titolo": "Stocks Rebound as Oil Prices Plunge",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-12T15:40:09Z",
+     "quando": "2026-12-12T18:58:53Z",
      "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
     },
     {
@@ -159113,6 +159134,20 @@
    ],
    "NVDA": [
     {
+     "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027",
+     "riassunto": "Key PointsManagement recently raised its guidance for next year's sales growth from 70% to 75%.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T16:52:02Z",
+     "url": "https://www.nasdaq.com/articles/prediction-nvidia-stock-will-be-worth-much-end-2027"
+    },
+    {
+     "titolo": "Is Nvidia Stock a Buy After Jensen Huang's Testimony to Congress?",
+     "riassunto": "Key PointsIntensifying regulatory attention on Nvidia is uncovering things that could materially hurt its business performance.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T15:41:01Z",
+     "url": "https://www.nasdaq.com/articles/nvidia-stock-buy-after-jensen-huangs-testimony-congress"
+    },
+    {
      "titolo": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
      "riassunto": "Key PointsThe iShares Semiconductor ETF holds 30 of America's top suppliers of chips and components, but it currently focuses on those driving the artificial intelligence boom.",
      "fonte": "Nasdaq",
@@ -159139,20 +159174,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-12T12:00:00Z",
      "url": "https://www.nasdaq.com/articles/marketbeat-week-review-12-7-12-11"
-    },
-    {
-     "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2031",
-     "riassunto": "Key PointsEarnings growth of 30% a year at today's valuation multiple implies a much higher share price by 2031.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T11:56:02Z",
-     "url": "https://www.nasdaq.com/articles/prediction-nvidia-stock-will-be-worth-much-end-2031"
-    },
-    {
-     "titolo": "Down 47% From Its High, Is Nvidia a Must-Buy Heading Into 2027?",
-     "riassunto": "Key PointsIntersecting scandals around Nvidia CEO Jensen Huang's personal and business behavior have taken a toll on the stock.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T10:54:01Z",
-     "url": "https://www.nasdaq.com/articles/down-47-its-high-nvidia-must-buy-heading-2027"
     }
    ],
    "ORCL": [
@@ -159355,7 +159376,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-12T16:00:53Z"
+  "letto_il": "2026-12-12T19:24:05Z"
  },
  "predictions": [
   {
@@ -159369,24 +159390,24 @@
    "link": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
   },
   {
+   "question": "Will Satoshi move any Bitcoin in 2026?",
+   "yes": 2,
+   "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
+  },
+  {
    "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
    "yes": 14,
    "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-by-june-30-2027"
   },
   {
-   "question": "Will the price of Bitcoin be above $48,000 on December 12?",
-   "yes": 74,
-   "link": "https://polymarket.com/event/bitcoin-above-48k-on-december-12-2026"
+   "question": "Will Bitcoin dip to $44,000 December 7-13?",
+   "yes": 3,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-7-13-2026"
   },
   {
    "question": "Will the price of Ethereum be above $1,500 on December 13?",
-   "yes": 22,
+   "yes": 11,
    "link": "https://polymarket.com/event/ethereum-above-1500-on-december-13-2026"
-  },
-  {
-   "question": "Will Bitcoin reach $52,000 December 7-13?",
-   "yes": 2,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-52k-december-7-13-2026"
   }
  ],
  "options": {
@@ -239835,7 +239856,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 2 ore"
+    "note": "18 voci, la piu' recente di 0 ore"
    },
    {
     "key": "sec_calendario",
@@ -239939,7 +239960,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-12T16:00:54Z"
+    "note": "64 elementi letti il 2026-12-12T19:24:06Z"
    },
    {
     "key": "blocco_predictions",
@@ -239947,7 +239968,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-12T16:00:54Z"
+    "note": "6 elementi letti il 2026-12-12T19:24:06Z"
    },
    {
     "key": "blocco_futures",
@@ -239955,7 +239976,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-12T16:00:54Z"
+    "note": "2 elementi letti il 2026-12-12T19:24:06Z"
    },
    {
     "key": "snapshot_eta",
@@ -239967,6 +239988,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-12T16:00:54Z"
+  "generated_at": "2026-12-12T19:24:06Z"
  }
 }
