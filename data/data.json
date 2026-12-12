@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T22:17:46Z",
+ "updated_at": "2026-12-12T23:47:42Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -981,12 +981,12 @@
     ]
    },
    "earnings_date": "2026-12-17",
-   "earnings_src": "stimata non confermata IR: Investing.com calendario trimestrali, rilevato 2026-12-11",
+   "earnings_src": "confermata IR: Micron IR, comunicato 2026-11-19: risultati Q1 FY2027 il 17/12/2026 dopo la chiusura, call 14:30 MT https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026",
    "rating": {
     "key": "strong_buy",
     "n": 45,
-    "target": 1431.69,
-    "upside_pct": 89.2
+    "target": 1420.58,
+    "upside_pct": 87.7
    },
    "analisti": {
     "eps_ora": 203.5924,
@@ -995,7 +995,7 @@
     "eps_anno_corrente": 175.0381,
     "revisione_90g_pct": 19.04,
     "revisione_7g_pct": -0.14,
-    "su_30g": 2,
+    "su_30g": 1,
     "giu_30g": 3,
     "eps_min": 128.49,
     "eps_max": 335.5,
@@ -1038,12 +1038,12 @@
     "debt_to_equity": 3.743,
     "dividend_yield": 0.0008,
     "price_to_book": 6.1851,
-    "target_mean": 1431.6888,
+    "target_mean": 1420.5778,
     "fcf": 29140250624.0,
     "gross_margin": 0.8072,
     "enterprise_value": 817949507584.0,
     "ev_ebitda": 7.515,
-    "peg": 0.13,
+    "peg": 0.14,
     "roa": 0.4456,
     "short_float": 0.0216,
     "buyback_yield": 0.0008,
@@ -3172,7 +3172,7 @@
     "gross_margin": 0.56,
     "enterprise_value": 682730848256.0,
     "ev_ebitda": 61.27,
-    "peg": 11.83,
+    "peg": 11.87,
     "roa": 0.059,
     "short_float": 0.0273,
     "buyback_yield": 0.0028,
@@ -5207,7 +5207,7 @@
     "gross_margin": 0.7492,
     "enterprise_value": 3001701892096.0,
     "ev_ebitda": 12.338,
-    "peg": 0.15,
+    "peg": 0.14,
     "roa": 0.5604,
     "short_float": 0.0144,
     "buyback_yield": 0.0131,
@@ -6079,7 +6079,7 @@
      "a1": -31.35,
      "a3": 158.68,
      "a5": 336.17,
-     "a10": 4770.59
+     "a10": 4770.58
     },
     "stagionalita": [
      {
@@ -18334,35 +18334,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 47976.33,
+   "price": 47557.87,
    "price_asof": "2026-12-12",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 2.23,
+   "change_pct": 1.34,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -62.0,
-   "sma200_dist_pct": -31.3,
-   "sma50_dist_pct": -26.2,
+   "ath_dist_pct": -62.3,
+   "sma200_dist_pct": -31.9,
+   "sma50_dist_pct": -26.8,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -51.0,
+   "w52_dist_pct": -51.4,
    "day_high": 48234.84,
    "day_low": 46934.47,
    "support": 40863.93,
    "resistance": 64478.36,
-   "rsi": 33.3,
-   "volume": 16421753856,
+   "rsi": 32.1,
+   "volume": 16295831552,
    "vol_ratio": 0.39,
    "atr_14": 3408.13,
-   "atr_pct": 7.1,
+   "atr_pct": 7.17,
    "sparks": {
     "w1": [
      47297.52,
      50420.13,
      46876.63,
      46930.45,
-     47976.33
+     47557.87
     ],
     "m6": [
      64844.89,
@@ -18490,7 +18490,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47976.33
+     47557.87
     ],
     "all": [
      386.94,
@@ -18640,7 +18640,7 @@
      83553.85,
      77434.75,
      59535.66,
-     47976.33
+     47557.87
     ],
     "m1": [
      60094.09,
@@ -18664,7 +18664,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47976.33
+     47557.87
     ],
     "m3": [
      81676.34,
@@ -18732,7 +18732,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47976.33
+     47557.87
     ],
     "y1": [
      90270.41,
@@ -18808,7 +18808,7 @@
      59866.37,
      58867.99,
      47403.43,
-     47976.33
+     47557.87
     ],
     "d1": [
      46973.66,
@@ -18944,7 +18944,16 @@
      48066.75,
      48036.77,
      48009.69,
-     47976.33
+     47982.32,
+     48055.25,
+     48080.45,
+     48056.62,
+     48037.0,
+     47835.4,
+     47478.12,
+     47509.85,
+     47546.62,
+     47557.87
     ]
    },
    "earnings_date": null,
@@ -18953,13 +18962,13 @@
    "analisti": null,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.15,
-   "sortino_1y": -1.48,
-   "sharpe_6m": -1.37,
-   "sortino_6m": -1.71,
+   "sharpe_1y": -1.17,
+   "sortino_1y": -1.5,
+   "sharpe_6m": -1.41,
+   "sortino_6m": -1.76,
    "prepost": null,
-   "prezzo_limite_aggiustato": 47976.33,
-   "risk_reward": "1:2.4",
+   "prezzo_limite_aggiustato": 47557.87,
+   "risk_reward": "1:2.5",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -18974,22 +18983,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": 1.44
+     "change_pct": 0.55
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -20.16
+     "change_pct": -20.86
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.26
+     "change_pct": -41.77
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -30.45
+     "change_pct": -31.06
     }
    },
    "financials": [],
@@ -19015,74 +19024,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 47976.33,
+     "prezzo": 47557.87,
      "medie": {
       "sma10": {
-       "liv": 47445.09,
-       "dist_pct": 1.12
+       "liv": 47403.25,
+       "dist_pct": 0.33
       },
       "ema10": {
-       "liv": 49218.87,
-       "dist_pct": -2.52
+       "liv": 49142.79,
+       "dist_pct": -3.23
       },
       "sma20": {
-       "liv": 53672.76,
-       "dist_pct": -10.61
+       "liv": 53651.83,
+       "dist_pct": -11.36
       },
       "ema20": {
-       "liv": 53069.89,
-       "dist_pct": -9.6
+       "liv": 53030.03,
+       "dist_pct": -10.32
       },
       "sma30": {
-       "liv": 56861.05,
-       "dist_pct": -15.63
+       "liv": 56847.1,
+       "dist_pct": -16.34
       },
       "ema30": {
-       "liv": 56616.52,
-       "dist_pct": -15.26
+       "liv": 56589.52,
+       "dist_pct": -15.96
       },
       "sma50": {
-       "liv": 65001.63,
-       "dist_pct": -26.19
+       "liv": 64993.26,
+       "dist_pct": -26.83
       },
       "ema50": {
-       "liv": 61842.91,
-       "dist_pct": -22.42
+       "liv": 61826.5,
+       "dist_pct": -23.08
       },
       "sma100": {
-       "liv": 73389.99,
-       "dist_pct": -34.63
+       "liv": 73385.8,
+       "dist_pct": -35.19
       },
       "ema100": {
-       "liv": 67564.13,
-       "dist_pct": -28.99
+       "liv": 67555.84,
+       "dist_pct": -29.6
       },
       "sma200": {
-       "liv": 69837.8,
-       "dist_pct": -31.3
+       "liv": 69835.71,
+       "dist_pct": -31.9
       },
       "ema200": {
-       "liv": 70805.35,
-       "dist_pct": -32.24
+       "liv": 70801.18,
+       "dist_pct": -32.83
       }
      },
      "medie_battute": 1,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 33.3,
+      "rsi14": 32.1,
       "macd": {
-       "linea": -5301.51,
-       "segnale": -5384.53,
-       "istogramma": 83.03
+       "linea": -5334.89,
+       "segnale": -5391.21,
+       "istogramma": 56.32
       },
-      "stoch_k": 34.6,
-      "stoch_d": 30.8,
-      "williams_r": -65.4,
-      "cci20": -57.1,
+      "stoch_k": 32.6,
+      "stoch_d": 30.1,
+      "williams_r": -67.4,
+      "cci20": -58.3,
       "adx14": 50.1,
       "di_su": 15.3,
       "di_giu": 33.6,
-      "momentum10": -10891.66
+      "momentum10": -11310.12
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19575,19 +19584,19 @@
       "o": 46934.47,
       "h": 48234.84,
       "l": 46934.47,
-      "c": 47976.33
+      "c": 47557.87
      }
     ],
     "performance": {
-     "s1": 1.21,
-     "m1": -18.41,
-     "m3": -42.39,
-     "m6": -26.08,
-     "a1": -28.7,
-     "ytd": -45.93,
-     "a3": 13.51,
-     "a5": 3.61,
-     "a10": 4878.12
+     "s1": 0.33,
+     "m1": -19.12,
+     "m3": -42.89,
+     "m6": -26.73,
+     "a1": -29.32,
+     "ytd": -46.4,
+     "a3": 12.52,
+     "a5": 2.7,
+     "a10": 4834.7
     },
     "stagionalita": [
      {
@@ -19700,9 +19709,9 @@
      }
     ]
    },
-   "rs_1m": -12.9,
+   "rs_1m": -13.6,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -12.9,
+   "rs_ndx_1m": -13.6,
    "beta_ndx": 0.62,
    "avg_corr": 0.35,
    "max_corr": 0.76,
@@ -37492,7 +37501,7 @@
      98.35,
      84.39,
      94.22,
-     99.65,
+     99.64,
      83.74,
      89.74,
      116.26,
@@ -43885,7 +43894,7 @@
     "gross_margin": 0.6585,
     "enterprise_value": null,
     "ev_ebitda": null,
-    "peg": 0.63,
+    "peg": 0.61,
     "roa": 0.2058,
     "short_float": 0.0067,
     "buyback_yield": -0.0,
@@ -44265,7 +44274,7 @@
      },
      {
       "d": "2026-09-04",
-      "o": 419.44,
+      "o": 419.45,
       "h": 427.34,
       "l": 417.0,
       "c": 426.43
@@ -48438,7 +48447,7 @@
       "positivi_pct": 60,
       "campione": 42,
       "peggio": -45.3,
-      "meglio": 24.6
+      "meglio": 24.5
      },
      {
       "mese": 11,
@@ -50802,9 +50811,9 @@
    "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
-    "n": 42,
-    "target": 409.74,
-    "upside_pct": 17.3
+    "n": 43,
+    "target": 408.23,
+    "upside_pct": 16.9
    },
    "analisti": {
     "eps_ora": 2.165,
@@ -50820,7 +50829,7 @@
     "eps_n": 33,
     "target_min": 128.11,
     "target_max": 600.0,
-    "target_mediana": 437.5
+    "target_mediana": 435.0
    },
    "eps": 0.9,
    "beta": 1.71,
@@ -50856,12 +50865,12 @@
     "debt_to_equity": 18.295,
     "dividend_yield": 0.0,
     "price_to_book": 15.4582,
-    "target_mean": 409.7393,
+    "target_mean": 408.2337,
     "fcf": 5210999808.0,
     "gross_margin": 0.1929,
     "enterprise_value": 1351782498304.0,
     "ev_ebitda": 132.165,
-    "peg": 35.95,
+    "peg": 34.42,
     "roa": 0.0151,
     "short_float": 0.0195,
     "buyback_yield": 0.0,
@@ -56666,7 +56675,7 @@
     "gross_margin": 0.6766,
     "enterprise_value": 3336279162880.0,
     "ev_ebitda": 16.22,
-    "peg": 1.51,
+    "peg": 1.39,
     "roa": 0.1441,
     "short_float": 0.0108,
     "buyback_yield": 0.0062,
@@ -62387,14 +62396,14 @@
      247.18,
      258.21,
      275.82,
-     303.04,
+     303.03,
      295.92,
      264.25,
      230.35,
      252.61,
      254.68,
      248.87,
-     269.77,
+     269.78,
      287.18,
      325.25,
      329.9,
@@ -67155,7 +67164,7 @@
      "a1": 1.92,
      "a3": 223.15,
      "a5": 472.26,
-     "a10": 2470.98
+     "a10": 2470.99
     },
     "stagionalita": [
      {
@@ -68069,7 +68078,7 @@
      702.69,
      704.46,
      696.35,
-     643.46,
+     643.47,
      573.45,
      583.34,
      667.8,
@@ -69316,7 +69325,7 @@
      {
       "mese": 12,
       "media": 2.95,
-      "mediana": 4.32,
+      "mediana": 4.33,
       "positivi_pct": 71,
       "campione": 31,
       "peggio": -25.0,
@@ -71358,7 +71367,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.43,
+      "mediana": 1.42,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -72501,7 +72510,7 @@
     ]
    },
    "earnings_date": "2026-12-14",
-   "earnings_src": "stimata non confermata IR: Investing.com calendario trimestrali, rilevato 2026-12-11",
+   "earnings_src": "confermata IR: Oracle, comunicato 2026-12-07: risultati Q2 FY2027 il 14/12/2026 dopo la chiusura, call 16:00 CT https://www.prnewswire.com/news-releases/oracle-sets-the-date-for-its-second-quarter-fiscal-year-2027-earnings-announcement-302958203.html",
    "rating": {
     "key": "strong_buy",
     "n": 41,
@@ -76810,7 +76819,7 @@
     "gross_margin": 0.3383,
     "enterprise_value": null,
     "ev_ebitda": null,
-    "peg": 1.68,
+    "peg": 1.63,
     "roa": 0.0279,
     "short_float": null,
     "buyback_yield": -0.0001,
@@ -91366,7 +91375,7 @@
     "gross_margin": 0.442,
     "enterprise_value": 413645307904.0,
     "ev_ebitda": 7.121,
-    "peg": 0.73,
+    "peg": 0.68,
     "roa": 0.0647,
     "short_float": 0.0141,
     "buyback_yield": 0.0312,
@@ -95146,7 +95155,7 @@
      140.26,
      150.21,
      160.86,
-     166.39,
+     166.38,
      149.99,
      148.7,
      158.18,
@@ -97617,7 +97626,7 @@
     "gross_margin": 0.752,
     "enterprise_value": 387394240512.0,
     "ev_ebitda": 13.136,
-    "peg": 10.76,
+    "peg": 10.41,
     "roa": 0.1129,
     "short_float": 0.0117,
     "buyback_yield": 0.0148,
@@ -101498,7 +101507,7 @@
      284.33,
      290.47,
      309.08,
-     312.51,
+     312.5,
      301.63,
      299.71,
      266.92,
@@ -103697,7 +103706,7 @@
     "gross_margin": 0.9768,
     "enterprise_value": 795825602560.0,
     "ev_ebitda": 24.995,
-    "peg": 2.09,
+    "peg": 2.06,
     "roa": 0.1961,
     "short_float": 0.0128,
     "buyback_yield": 0.0255,
@@ -105235,7 +105244,7 @@
      344.76,
      305.88,
      342.21,
-     344.34,
+     344.33,
      369.93,
      349.13,
      353.5,
@@ -109188,9 +109197,9 @@
      250.07,
      268.43,
      324.5,
-     348.6,
+     348.61,
      345.54,
-     336.46,
+     336.45,
      329.49,
      337.78,
      353.14,
@@ -119597,7 +119606,7 @@
      38.0,
      36.89,
      43.67,
-     43.91,
+     43.9,
      43.91,
      44.54,
      46.31,
@@ -119625,7 +119634,7 @@
      92.55,
      88.23,
      93.48,
-     103.24,
+     103.23,
      98.0,
      96.6,
      92.52,
@@ -122183,8 +122192,8 @@
     "eps_anno_corrente": 35.6791,
     "revisione_90g_pct": 7.85,
     "revisione_7g_pct": -0.26,
-    "su_30g": 21,
-    "giu_30g": 0,
+    "su_30g": 5,
+    "giu_30g": 1,
     "eps_min": 41.2787,
     "eps_max": 59.81,
     "eps_n": 29,
@@ -122231,7 +122240,7 @@
     "gross_margin": 0.8363,
     "enterprise_value": 1269267693568.0,
     "ev_ebitda": 27.303,
-    "peg": 1.27,
+    "peg": 1.23,
     "roa": 0.2106,
     "short_float": 0.0089,
     "buyback_yield": 0.0034,
@@ -133549,8 +133558,8 @@
     "eps_anno_corrente": -7.2446,
     "revisione_90g_pct": -9.54,
     "revisione_7g_pct": 0.0,
-    "su_30g": 12,
-    "giu_30g": 5,
+    "su_30g": 13,
+    "giu_30g": 3,
     "eps_min": -6.66,
     "eps_max": -2.12,
     "eps_n": 20,
@@ -144672,13 +144681,6 @@
      "url": "https://www.marketwatch.com/story/over-65-you-have-2-years-left-to-convert-to-a-roth-with-this-tax-break-a7a2bf3a?mod=mw_rss_topstories"
     },
     {
-     "titolo": "Is tax-loss harvesting worth it as markets dip? Here’s when this tax play makes sense.",
-     "riassunto": "As the year ends, stock investors are taking a tougher look at the artificial-intelligence buildout, bracing for higher interest rates — and hoping income-tax rules can soften 2026’s rocky finish.",
-     "fonte": "MarketWatch",
-     "quando": "2026-12-12T17:00:00Z",
-     "url": "https://www.marketwatch.com/story/is-tax-loss-harvesting-worth-it-as-markets-dip-heres-when-this-tax-play-makes-sense-17fa8fcf?mod=mw_rss_topstories"
-    },
-    {
      "titolo": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
      "riassunto": "Forty-eight percent of registered voters believe the most crucial issue for the incoming Congress should be a ban on government officials owning stocks.",
      "fonte": "CNBC Economia",
@@ -144782,6 +144784,13 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-06T15:06:45Z",
      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html"
+    },
+    {
+     "titolo": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+     "riassunto": "The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower.",
+     "fonte": "CNBC Economia",
+     "quando": "2026-12-04T15:52:20Z",
+     "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
     }
    ],
    "fonti": [
@@ -148123,6 +148132,18 @@
      "release": "H.15 Selected Interest Rates",
      "release_id": 18,
      "serie": "DGS30"
+    },
+    "ppi": {
+     "prossime": [
+      "2026-12-15"
+     ],
+     "passate": [
+      "2026-10-15",
+      "2026-11-13"
+     ],
+     "release": "Producer Price Index",
+     "release_id": 46,
+     "serie": "PPIFIS"
     }
    },
    "fonte": "FRED release calendar (api.stlouisfed.org/fred/release/dates)",
@@ -152772,7 +152793,7 @@
    "calls": 751355
   },
   "risk_sentiment": {
-   "score": 45,
+   "score": 44,
    "label": "Neutrale",
    "components": [
     {
@@ -152789,7 +152810,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 73
+     "score": 63
     },
     {
      "label": "Treasury 10A",
@@ -154621,6 +154642,50 @@
     "Opzioni su singole azioni",
     "Futures su singole azioni"
    ]
+  },
+  "banche_centrali": {
+   "bce": {
+    "decisioni": [
+     "2026-12-17",
+     "2027-02-04",
+     "2027-03-18",
+     "2027-04-29",
+     "2027-06-10",
+     "2027-07-22",
+     "2027-09-09",
+     "2027-10-28",
+     "2027-12-16"
+    ],
+    "fonte": "calendario ufficiale BCE (Governing Council), verificato 2026-12-12"
+   },
+   "boe": {
+    "decisioni": [
+     "2026-12-17",
+     "2027-02-04",
+     "2027-03-18",
+     "2027-04-29",
+     "2027-06-17",
+     "2027-07-29",
+     "2027-09-16",
+     "2027-11-04",
+     "2027-12-16"
+    ],
+    "fonte": "calendario ufficiale Bank of England (MPC dates), verificato 2026-12-12"
+   },
+   "boj": {
+    "decisioni": [
+     "2026-12-18",
+     "2027-01-22",
+     "2027-03-18",
+     "2027-04-28",
+     "2027-06-11",
+     "2027-07-22",
+     "2027-09-22",
+     "2027-10-29",
+     "2027-12-17"
+    ],
+    "fonte": "calendario ufficiale Bank of Japan, https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+   }
   },
   "credit": {
    "spread_hy": 3.76,
@@ -158356,6 +158421,13 @@
     ],
     "BE": [
      {
+      "titolo": "Bloom Energy Stock Has Fallen About 23% in 6 Trading Days. Here's Why I'm Not Buying.",
+      "riassunto": "Key PointsBloom Energy shares fell about 23% in the six trading sessions that ended Dec. 11.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T23:07:01Z",
+      "url": "https://www.nasdaq.com/articles/bloom-energy-stock-has-fallen-about-23-6-trading-days-heres-why-im-not-buying"
+     },
+     {
       "titolo": "MarketBeat Week in Review - 12/7 - 12/11",
       "riassunto": "Stocks remained under pressure this week, with all three major averages facing significant weekly losses despite some relief following Thursday's sharp sell-off. Interest rate concerns were a primary culprit. The Federal Reserve announced a 25-basis-point rate increase on Dec. 9",
       "fonte": "Nasdaq",
@@ -158389,13 +158461,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-10T11:20:02Z",
       "url": "https://www.nasdaq.com/articles/dip-here-2-ai-power-stocks-down-more-45-id-buy-2027"
-     },
-     {
-      "titolo": "SpaceX Just Named This Industrial Stock in Plans for a $24 Billion AI Data Center",
-      "riassunto": "Key PointsSpaceX plans to use Bloom Energy's fuel cells for its $24 billion AI data center, but the commitment remains nonbinding.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T15:20:02Z",
-      "url": "https://www.nasdaq.com/articles/spacex-just-named-industrial-stock-plans-24-billion-ai-data-center"
      }
     ],
     "CRWV": [
@@ -158818,23 +158883,23 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-12T22:17:45Z"
+   "letto_il": "2026-12-12T23:47:42Z"
   },
   "blocchi_freschezza": {
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-12T22:17:46Z"
+    "letto_il": "2026-12-12T23:47:42Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-12T22:17:46Z"
+    "letto_il": "2026-12-12T23:47:42Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-12T22:17:46Z"
+    "letto_il": "2026-12-12T23:47:42Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -158932,6 +158997,13 @@
    ],
    "BE": [
     {
+     "titolo": "Bloom Energy Stock Has Fallen About 23% in 6 Trading Days. Here's Why I'm Not Buying.",
+     "riassunto": "Key PointsBloom Energy shares fell about 23% in the six trading sessions that ended Dec. 11.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T23:07:01Z",
+     "url": "https://www.nasdaq.com/articles/bloom-energy-stock-has-fallen-about-23-6-trading-days-heres-why-im-not-buying"
+    },
+    {
      "titolo": "MarketBeat Week in Review - 12/7 - 12/11",
      "riassunto": "Stocks remained under pressure this week, with all three major averages facing significant weekly losses despite some relief following Thursday's sharp sell-off. Interest rate concerns were a primary culprit. The Federal Reserve announced a 25-basis-point rate increase on Dec. 9",
      "fonte": "Nasdaq",
@@ -158965,13 +159037,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-10T11:20:02Z",
      "url": "https://www.nasdaq.com/articles/dip-here-2-ai-power-stocks-down-more-45-id-buy-2027"
-    },
-    {
-     "titolo": "SpaceX Just Named This Industrial Stock in Plans for a $24 Billion AI Data Center",
-     "riassunto": "Key PointsSpaceX plans to use Bloom Energy's fuel cells for its $24 billion AI data center, but the commitment remains nonbinding.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T15:20:02Z",
-     "url": "https://www.nasdaq.com/articles/spacex-just-named-industrial-stock-plans-24-billion-ai-data-center"
     }
    ],
    "CRWV": [
@@ -159394,7 +159459,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-12T22:17:45Z"
+  "letto_il": "2026-12-12T23:47:42Z"
  },
  "predictions": [
   {
@@ -159409,7 +159474,7 @@
   },
   {
    "question": "Will the price of Ethereum be above $1,500 on December 13?",
-   "yes": 16,
+   "yes": 9,
    "link": "https://polymarket.com/event/ethereum-above-1500-on-december-13-2026"
   },
   {
@@ -159424,7 +159489,7 @@
   },
   {
    "question": "Will Bitcoin dip to $44,000 December 7-13?",
-   "yes": 2,
+   "yes": 4,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-7-13-2026"
   }
  ],
@@ -239696,7 +239761,7 @@
    "titles": {},
    "macro_scores": {
     "fear_greed": 24,
-    "risk_sentiment": 45,
+    "risk_sentiment": 44,
     "credit": 73,
     "systemic_risk": 66,
     "corp_profit": 52,
@@ -239853,6 +239918,22 @@
     "note": ""
    },
    {
+    "key": "bce_calendario",
+    "date": "2026-12-17",
+    "age_days": -5,
+    "max_age": null,
+    "status": "ok",
+    "note": ""
+   },
+   {
+    "key": "boe_calendario",
+    "date": "2026-12-17",
+    "age_days": -5,
+    "max_age": null,
+    "status": "ok",
+    "note": ""
+   },
+   {
     "key": "forward_pe",
     "date": "2026-12-09",
     "age_days": 3,
@@ -239874,7 +239955,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 2 ore"
+    "note": "18 voci, la piu' recente di 4 ore"
    },
    {
     "key": "sec_calendario",
@@ -239946,7 +240027,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "12 indicatori con data confermata, 9 con la prossima ancora futura"
+    "note": "13 indicatori con data confermata, 10 con la prossima ancora futura"
    },
    {
     "key": "news_titoli",
@@ -239978,7 +240059,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-12T22:17:46Z"
+    "note": "64 elementi letti il 2026-12-12T23:47:42Z"
    },
    {
     "key": "blocco_predictions",
@@ -239986,7 +240067,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-12T22:17:46Z"
+    "note": "6 elementi letti il 2026-12-12T23:47:42Z"
    },
    {
     "key": "blocco_futures",
@@ -239994,7 +240075,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-12T22:17:46Z"
+    "note": "2 elementi letti il 2026-12-12T23:47:42Z"
    },
    {
     "key": "snapshot_eta",
@@ -240006,6 +240087,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-12T22:17:47Z"
+  "generated_at": "2026-12-12T23:47:42Z"
  }
 }
