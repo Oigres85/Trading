@@ -185,3 +185,8 @@ costantemente bug*.
 - Dopo run CI verificare: updated_at avanzato, data_quality check prezzi_seduta/trimestrali_posizioni, campi legacy signal/health/fin_health assenti (audit HARD), finestra rischio dichiarata, macro_pack BUILD/data nuovi.
 - Scheduler esterno spento dal 15/09/2026; cron GitHub ritardati 99-263 min: nessun orario prossimo run dichiarabile. Riaccendere cron-job.org con notifica fallimento resta la mossa per orari veri (decisione CEO, fuori codice).
 - Backup prezzi: Tiingo free in CI e' il backup vero; Stooq da considerare non affidabile senza chiave; date trimestrali yfinance = stime non confermate emittente (earnings_src dichiarato), incrocio Investing/SEC.
+
+## 7. v553 (12/12/2026)
+- Tiingo primaria prezzi USA, Yahoo cross-check; backup macro keyless Treasury/BCE/BoJ/BLS; registro fonti memoria/FONTI.md.
+- Allarmi blocchi options/predictions/futures + snapshot_eta in data_quality; watchdog dead-man preparato in docs/WORKFLOW_WATCHDOG_V553.md da applicare dal CEO (permesso Workflows assente a Muse).
+- Scheduler esterno resta gate CEO: token nuovo fine-grained solo Actions inserito da lui in cron-job.org (mai chat/repo), slot 23:15 Europe/Rome post-chiusura + notifica fallimento.

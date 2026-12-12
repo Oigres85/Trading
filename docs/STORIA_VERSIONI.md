@@ -10178,3 +10178,6 @@ Richiesta CEO: procedere su priorita' 1-4, zainetto minus assente dichiarato, pr
 - Fisco/liquidita': zainetto minus zero dichiarato 11/12/2026 in LIBRO/calcolo vendite/script, minus residua simulata mostrata, piano liquidita' 5.000 € aritmetico, incrementi ANT/CRWV/MRVL/MSTR dati mancanti elencati senza inventare.
 - Candidati memoria/candidati/META.md, AVGO.md, confronto: fondamentali primari, valutazione, tecnica, consenso, fattore/correlazione, sostituzione rischio debole, incertezze. Nessuna raccomandazione imposta.
 - File serviti al browser: versione 552.
+
+## v553 — freschezza automatica e fonti primarie (12/12/2026)
+Tiingo primaria prezzi USA con cache/limiti, Yahoo cross-check, Stooq rimosso; config trimestrali confermate/stimate/assenti; backup macro keyless Treasury/BCE/BoJ/BLS in scripts/fonti_primarie.py; check blocchi options/predictions/futures e snapshot_eta; registro fonti; watchdog workflow preparato per applicazione CEO. Nessuna regola imposta, posizioni/liquidita' intatte.

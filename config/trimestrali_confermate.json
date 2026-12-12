@@ -1,0 +1,8 @@
+{
+  "nota": "v553 — date trimestrali future: solo stato confermata (IR/comunicato societario con URL) sovrascrive la stima Yahoo; stimata e assente_dichiarata vengono dichiarate in earnings_src senza inventare date. EDGAR 8-K item 2.02 chiude l'evento ex post.",
+  "trimestrali": [
+    {"ticker": "ORCL", "data": "2026-12-14", "stato": "stimata", "fonte": "Investing.com calendario trimestrali, rilevato 2026-12-11", "url": "https://www.investing.com/earnings-calendar", "verificato_il": "2026-12-11"},
+    {"ticker": "MU", "data": "2026-12-17", "stato": "stimata", "fonte": "Investing.com calendario trimestrali, rilevato 2026-12-11", "url": "https://www.investing.com/earnings-calendar", "verificato_il": "2026-12-11"},
+    {"ticker": "ANT", "data": null, "stato": "assente_dichiarata", "fonte": "nessuna data confermata IR/EDGAR nota al 2026-12-11", "url": null, "verificato_il": "2026-12-11"}
+  ]
+}

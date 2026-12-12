@@ -300,6 +300,8 @@ Greed). La usano `update_data.py`, `fonti_dirette.py`, `brief.py`,
 `credito.py` e gli strumenti già dichiarati qui. Una sola, perché il 24/10/2026 il pavimento del rumore viveva solo
 nella pipeline, e `numeri_libro.py` pubblicava i beta del libro senza: una seconda copia sarebbe stata la classe v161.
 
+`scripts/fonti_primarie.py` e `scripts/test_fonti_primarie.py` restano **fuori** (v553): libreria backup macro keyless importata dalla pipeline e suo test parser senza rete; li esegue la CI, non /aggiorna.
+
 ⚠ Un gate verifica che questo elenco sia COMPLETO: ogni script del repo deve essere o eseguito
 qui, o dichiarato fuori qui, con la sua ragione. Se domani nasce uno strumento nuovo e nessuno
 aggiorna questo file, il gate lo dice — invece di lasciare che il comando resti indietro in

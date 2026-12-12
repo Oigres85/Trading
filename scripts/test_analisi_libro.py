@@ -421,8 +421,8 @@ check("guardia e recupero leggono la STESSA memoria, flag di arretramento compre
       UD.seduta_gia_pubblicata("MRVL") == "2026-08-28"
       and UD.seduta_arretrata("MRVL", "2026-08-27") == "2026-08-28"
       and UD.ultima_seduta(_con_riserva((RISERVA_VEN, "stooq"))[0]) == "2026-08-28")
-check("la riserva NON viene usata su indici, futures e cripto (simbologia diversa su Stooq)",
-      "riserva_possibile = currency ==" in srcU and "elif riserva_possibile:" in srcU)
+check("la riserva NON viene usata su indici, futures e cripto (simbologia diversa su Tiingo)",
+      "riserva_possibile = currency ==" in srcU and "price_src == \"yahoo\"" in srcU)
 check("la soglia di dichiarazione e' una costante, non sparsa nel codice",
       isinstance(RP.SCARTO_PREZZO, (int, float)) and srcR.count("SCARTO_PREZZO") >= 3)
 
