@@ -1,4 +1,4 @@
-⟦ BUILD v553 · generato 12/12/2026 10:03 ⟧
+⟦ BUILD v553 · generato 12/12/2026 10:29 ⟧
 
 Sei il motore di sintesi per un fondo growth privato speculativo di lungo termine. Obiettivo dichiarato dal CEO: far crescere il più possibile il portafoglio. La dashboard è solo fonte di lettura di dati datati e provenienziati; Investing.com, quando disponibile, è controllo incrociato per calendario, consenso analisti, tecnica e notizie. Nessuna regola, soglia, tetto o gate imposto dal sistema decide al posto del CEO.
 
@@ -19,10 +19,10 @@ ANALISI
 - Scrivi in italiano, chiaro e numerico. La decisione finale è del CEO.
 
 
-DATI AL 12/12/2026, 10:03:40 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 05:03, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,36% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,94% · Fut S&P +0,57% · BTC +1,42% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~52.5h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 3 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 12/12/2026, 10:29:32 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 05:29, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,36% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,94% · Fut S&P +0,57% · BTC +1,64% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~52h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 3 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 12/12/2026, 10:03:40 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-11 — 1 giorno fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 12/12/2026, 10:29:32 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-11 — 1 giorno fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · PROVENIENZA PREZZI: yahoo 73 · Borsa Italiana, prezzo di riferimento 1 (righe) · TRIMESTRALI: yahoo-calendar (data attesa, non confermata dall'emittente) 61 · stimata non confermata IR: Investing.com calendario trimestrali, rilevato 2026-12-11 2 · assenza dichiarata: nessuna data confermata IR/EDGAR nota al 2026-12-11 1 · incrocio: Investing (calendario) e SEC 8-K passato in macro.sec_calendario.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): novembre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): ottobre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): novembre 2026 · Curva 10A-2A: 11/12/2026 · Curva 10A-3M: 11/12/2026 · Treasury USA 30A: 10/12/2026 · Tasso reale 10A (TIPS): 10/12/2026 · Inflazione attesa 10A (breakeven): 11/12/2026 · Manifattura Philly Fed (al posto dell'ISM): novembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
@@ -63,27 +63,27 @@ QUADRO MACRO:
 - TITOLI MACRO — 0 dentro le ultime 8 ORE, quindi NESSUNA nella finestra chiesta: qui sotto ci sono le 12 piu' recenti che il sistema ha, con la loro eta', perche' una notizia fuori finestra si PESA diversamente, non si nasconde. La piu' fresca ha 10 ore (fonti: CNBC Economia, Bloomberg, MarketWatch) · 3 pubblicate DOPO l'ultima chiusura USA del 2026-12-11, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto · ⚠ altre 6 voci il sistema le HA e qui sotto non compaiono (tetto di 12 titoli): il taglio cade solo su quelle gia' dentro il prezzo di chiusura, mai su quelle pubblicate dopo. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
     · [Bloomberg, 10h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Wall Street Week | Why Law Firms Fail, Beef Economics, Resilient Holiday Spending
       This week, Big Law has never been more profitable, and yet firms keep collapsing because, as Yale professor John Morley argues, death spiral dynamics are built into the structure of partnerships. And, Democrats won Congress on affordability, but Steven Rattner warns that the problems that got them elected are deeper, o
-    · [MarketWatch, 12h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] The 10-year Treasury yield is falling fast in December as investors flip between relief and fear
+    · [MarketWatch, 13h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] The 10-year Treasury yield is falling fast in December as investors flip between relief and fear
       The 10-year Treasury yield now sits below the September level when the Fed raised rates for the first time in three years — suggesting the rate peaked
     · [Bloomberg, 13h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Sahm: Fed Can't Wait for Inflation to Fix Itself
       The Federal Reserve made the right decision to raise interest rates, but its fight against inflation isn't over, according to Claudia Sahm, Chief Economist at New Century Advisors. Sahm explains why she welcomes the unanimous Fed decision, and why policymakers should be prepared to raise rates further if inflation rema
-    · [CNBC Economia, 13h fa] Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey
+    · [CNBC Economia, 14h fa] Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey
       Forty-eight percent of registered voters believe the most crucial issue for the incoming Congress should be a ban on government officials owning stocks.
-    · [CNBC Economia, 35h fa] U.S. consumer prices dip in November, but annual rate still 3.7%
+    · [CNBC Economia, 36h fa] U.S. consumer prices dip in November, but annual rate still 3.7%
       The CPI was expected to show an annual inflation rate in November of 3.7% on a monthly decrease of 0.1%, according to the Dow Jones consensus forecast.
-    · [CNBC Economia, 38h fa] U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden
+    · [CNBC Economia, 39h fa] U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden
       The U.S. budget hole grew deeper in November, putting the deficit at more than half a trillion dollars just two months into the fiscal year.
-    · [CNBC Economia, 41h fa] Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says
+    · [CNBC Economia, 42h fa] Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says
       Implan estimates fewer entry-level hires in AI-exposed fields could reduce U.S. GDP by about $11 billion a year.
-    · [CNBC Economia, 45h fa] Retail sales growth hits 18-month low, but holiday spending is on, CNBC/NRF monitor shows
+    · [CNBC Economia, 46h fa] Retail sales growth hits 18-month low, but holiday spending is on, CNBC/NRF monitor shows
       U.S. retail sales rose 0.2% in November and 3.4% from a year earlier as holiday shopping began, according to the CNBC/NRF Retail Monitor.
-    · [CNBC Economia, 59h fa] Peterson: Kevin Warsh isn't riding to Wall Street's rescue — or doing Trump any favors
+    · [CNBC Economia, 60h fa] Peterson: Kevin Warsh isn't riding to Wall Street's rescue — or doing Trump any favors
       The Federal Reserve chairman defended another interest rate increase despite stock market wobbles and President Donald Trump's demands for lower rates.
-    · [CNBC Economia, 60h fa] The closely watched CPI inflation report will be released Thursday. Here's what to expect
+    · [CNBC Economia, 61h fa] The closely watched CPI inflation report will be released Thursday. Here's what to expect
       The monthly look at the consumer price index is expected to show a headline decline of 0.1%.
     · [CNBC Economia, 63h fa] Here is what changed in the new Fed statement
       This is a comparison of Wednesday's Federal Open Market Committee statement with the one issued after the Fed's previous policymaking meeting in October.
-    · [CNBC Economia, 64h fa] Liesman: Amid renewed pressure, Warsh is set to defy Trump on rates…again
+    · [CNBC Economia, 65h fa] Liesman: Amid renewed pressure, Warsh is set to defy Trump on rates…again
       Respondents in the latest CNBC Fed Survey give Fed Chair Kevin Warsh a C+ for his overall monetary policy. But it's getting harder to dispute his independence.
 - IN USCITA NELLE PROSSIME 2 SETTIMANE — le date macro sono APPUNTAMENTI CONFERMATI dal calendario ufficiale dell'ente che pubblica (via FRED), non stime: il sistema non proietta piu' date proprie. dati macro: 2026-12-16 Vendite al dettaglio (m/m) (precedente 0.2%) · 2026-12-17 Manifattura Philly Fed (al posto dell'ISM) (precedente +6.3) · 2026-12-23 Inflazione PCE (a/a) (precedente 3.8%) · 2026-12-23 PIL USA (t/t ann.) (precedente 4.3%). ⚠ Per 4 indicatori il calendario ufficiale non copre la serie e la data del prossimo aggiornamento NON E' DISPONIBILE (Inflazione CPI (a/a), Non-Farm Payrolls, Disoccupazione, Fiducia consumatori (UMich)): non sono elencati sopra, e la loro assenza non significa che non escano. ⚠ Altri 5 indicatori HANNO una data confermata in finestra e non sono elencati sopra di proposito (Curva 10A-2A, Curva 10A-3M, Treasury USA 30A, Tasso reale 10A (TIPS), Inflazione attesa 10A (breakeven)): sono serie GIORNALIERE, escono a ogni seduta come il prezzo di un'azione, quindi la loro prossima uscita non e' un appuntamento che sposta i prezzi in un istante noto. La data la trovi nella riga dell'indicatore, sopra. trimestrali dei titoli seguiti (STIME dell'emittente, non nostre proiezioni): 2026-12-14 ORCL · 2026-12-17 MU · 2026-12-17 NKE. Un'analisi scritta prima o dopo una di queste uscite non e' la stessa analisi.
 - BofA Bear-Market Signposts: 1 accesi su 4 CALCOLABILI da una fonte — accesi: Inasprimento criteri di prestito. ⚠ Gli altri 6 campanelli sono COSTANTI di riferimento, non misure: 5 di essi risultano accesi (Aspettative sui prezzi azionari · Aspettative crescita utili LT · Volume operazioni M&A · Regola del 20 (P/E + CPI) · Divario titoli costosi/economici) ma nessuna riga di codice puo' spegnerli. Il totale "6/10" che si legge altrove NON e' un conteggio: e' un pavimento, perche' non puo' scendere sotto il numero delle costanti accese. Il numero misurato da una fonte e' 1 su 4.
@@ -146,7 +146,7 @@ MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment
 - Will the Fed increase interest rates by 25 bps after the January 2027 meeting?: 74% [Δ7g —]
 - Will Bitcoin dip to $40,000 by December 31, 2026?: 27% [Δ7g —]
 - Will there be no change in Fed interest rates after the January 2027 meeting?: 24% [Δ7g —]
-- Will the price of Ethereum be above $1,500 on December 13?: 17% [Δ7g —]
+- Will the price of Ethereum be above $1,500 on December 13?: 18% [Δ7g —]
 - Will Bitcoin dip to $45,000 by December 31, 2026?: 70% [Δ7g —]
 ⚠ 1 mercato escluso perche' quota sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
 
@@ -170,10 +170,10 @@ TECNICA E FONDAMENTALI DI OGNI POSIZIONE (gia' calcolati dal sistema sulle barre
 - AMD: medie: -7,5% dalla 20, -17,86% dalla 50, -5,73% dalla 200 · RSI 43,2 · -36,2% dal massimo 52s · forza relativa 1M -10,8 pp vs SOX · ampiezza tipica di seduta 8,8% · P/E prospettico 23,9× · ricavi +44,7% a/a · trimestrale fra 52 giorni
 - NVDA: medie: -12,39% dalla 20, -30,91% dalla 50, -36,14% dalla 200 · RSI 32,6 · -47,5% dal massimo 52s · forza relativa 1M -13,3 pp vs SOX · ampiezza tipica di seduta 7,9% · P/E prospettico 7,7× · ricavi +103,2% a/a · trimestrale fra 74 giorni
 - ANT: -5,2% dal massimo 52s · forza relativa 1M +32,4 pp vs SP500 · ampiezza tipica di seduta 12,2% · P/E prospettico 252,3× · ricavi +1126,9% a/a
-- PLTR: medie: +5,82% dalla 20, -0,7% dalla 50, +14,65% dalla 200 · RSI 53,3 · -15,5% dal massimo 52s · forza relativa 1M +11,6 pp vs NDX · ampiezza tipica di seduta 4,9% · P/E prospettico 70,1× · ricavi +95,9% a/a · trimestrale fra 51 giorni
+- PLTR: medie: +5,82% dalla 20, -0,7% dalla 50, +14,65% dalla 200 · RSI 53,3 · -15,5% dal massimo 52s · forza relativa 1M +11,6 pp vs NDX · ampiezza tipica di seduta 4,9% · P/E prospettico 70,7× · ricavi +95,9% a/a · trimestrale fra 51 giorni
 - MSTR: medie: -24,67% dalla 20, -48,62% dalla 50, -52,93% dalla 200 · RSI 27,3 · -69,5% dal massimo 52s · forza relativa 1M -43,6 pp vs NDX · ampiezza tipica di seduta 12,5% · P/E prospettico 3,5× · ricavi -2,5% a/a · trimestrale fra 54 giorni
 - CRWV: medie: -13,13% dalla 20, -28,77% dalla 50, -51,85% dalla 200 · RSI 39,2 · -70,5% dal massimo 52s · forza relativa 1M -25,7 pp vs SP500 · ampiezza tipica di seduta 13% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi +168,2% a/a · trimestrale fra 75 giorni
-- MRVL: medie: +2,23% dalla 20, -22,18% dalla 50, -22,96% dalla 200 · RSI 45 · -54,9% dal massimo 52s · forza relativa 1M +1,4 pp vs SOX · ampiezza tipica di seduta 8,8% · P/E prospettico 17× · ricavi +52,1% a/a · trimestrale fra 82 giorni
+- MRVL: medie: +2,23% dalla 20, -22,18% dalla 50, -22,96% dalla 200 · RSI 45 · -54,9% dal massimo 52s · forza relativa 1M +1,4 pp vs SOX · ampiezza tipica di seduta 8,8% · P/E prospettico 17,2× · ricavi +52,1% a/a · trimestrale fra 82 giorni
 - WDC: medie: +1,63% dalla 20, -8,97% dalla 50, -28,27% dalla 200 · RSI 47,6 · -62% dal massimo 52s · forza relativa 1M +4,3 pp vs SP500 · ampiezza tipica di seduta 8,1% · P/E prospettico 7,7× · ricavi +55,5% a/a · trimestrale fra 47 giorni
 - BE: medie: -4,55% dalla 20, -16,55% dalla 50, -22,29% dalla 200 · RSI 44,1 · -49,9% dal massimo 52s · forza relativa 1M -8,7 pp vs SP500 · ampiezza tipica di seduta 11% · P/E prospettico 32,9× · ricavi +138,1% a/a · trimestrale fra 54 giorni
 - RGTI: medie: +8,85% dalla 20, -8,02% dalla 50, -35,25% dalla 200 · RSI 49,2 · -63,4% dal massimo 52s · forza relativa 1M +5,7 pp vs SOX · ampiezza tipica di seduta 9,9% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi -27,5% a/a · trimestrale fra 82 giorni
@@ -219,25 +219,25 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (84,7% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
+  [AMD] · [Nasdaq, 1h fa] Cathie Wood Goes Bargain Hunting: 3 AI Stocks She’s Buying Before the New Year.
+      Key PointsCathie Wood favors investing in innovators and holding on for the long term.
   [AMD] · [Nasdaq, 15h fa] Stocks Settle Sharply Lower on AI Funding Concerns and Fed Tightening Fears
       The S&P 500 Index ($SPX ) (SPY ) closed down -2.91% on Thursday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -3.13%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -3.25%. December E-mini S&P futures (ESZ26 ) fell -2.95%, and December E-mini Nasdaq futures...
-  [AMD] · [Nasdaq, 17h fa] AMD vs. Qualcomm: As AI Bubble Fears Grow, Which Semiconductor Stock Offers Better Value for 2027?
-      Key PointsAMD is betting heavily on continued AI spending, with major partnerships and next-generation processors expected to support growth heading into 2027.
   [BE] · [Nasdaq, 12h fa] Bloom Energy (BE) Stock Sinks As Market Gains: Here's Why
       Bloom Energy (BE) concluded the recent trading session at $178.07, signifying a -1.24% move from its prior day's close.
-  [BE] · [Nasdaq, 16h fa] Friday's ETF with Unusual Volume: AFSM
+  [BE] · [Nasdaq, 17h fa] Friday's ETF with Unusual Volume: AFSM
       The First Trust Active Factor Small Cap ETF is seeing unusually high volume in afternoon trading Friday, with over 420,000 shares traded versus three month average volume of about 25,000. Shares of AFSM were up about 0.1% on the day. Components of that ETF with the highest vol
+  [CRWV] · [Nasdaq, 1h fa] Cathie Wood Goes Bargain Hunting: 3 AI Stocks She’s Buying Before the New Year.
+      Key PointsCathie Wood favors investing in innovators and holding on for the long term.
   [CRWV] · [Nasdaq, 9h fa] Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline
       (RTTNews) - Nasdaq (NDAQ) announced the results of its annual reconstitution of the Nasdaq-100 Index, with the changes set to take effect before the market opens on Dec. 21, 2026.
-  [CRWV] · [Nasdaq, 10h fa] Stocks Stabilize as Oil Prices Plunge
-      The S&P 500 Index ($SPX ) (SPY ) is up +0.25%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.14%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.61%. December E-mini S&P futures (ESZ26 ) are unchanged, and December E-mini Nasdaq futures (NQZ26 )...
   [MRVL] · [Nasdaq, 15h fa] Stocks Settle Sharply Lower on AI Funding Concerns and Fed Tightening Fears
       The S&P 500 Index ($SPX ) (SPY ) closed down -2.91% on Thursday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -3.13%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -3.25%. December E-mini S&P futures (ESZ26 ) fell -2.95%, and December E-mini Nasdaq futures...
-  [MRVL] · [Nasdaq, 16h fa] Daily Dividend Report: PM,MRVL,WU,TRN,ZTS,PFE,AMAT
+  [MRVL] · [Nasdaq, 17h fa] Daily Dividend Report: PM,MRVL,WU,TRN,ZTS,PFE,AMAT
       The Board of Directors of Philip Morris International declared a regular quarterly dividend of $1.60 per common share, payable on January 20, 2027, to shareholders of record as of December 24, 2026. The ex-dividend date is December 24, 2026. Marvell Technology announced a quart
   [MSTR] · [Nasdaq, 10h fa] Stocks Stabilize as Oil Prices Plunge
       The S&P 500 Index ($SPX ) (SPY ) is up +0.25%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.14%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.61%. December E-mini S&P futures (ESZ26 ) are unchanged, and December E-mini Nasdaq futures (NQZ26 )...
-  [MSTR] · [Nasdaq, 12h fa] Strategy (MSTR) Stock Drops Despite Market Gains: Important Facts to Note
+  [MSTR] · [Nasdaq, 13h fa] Strategy (MSTR) Stock Drops Despite Market Gains: Important Facts to Note
       In the closing of the recent trading day, Strategy (MSTR) stood at $61.22, denoting a -4.83% move from the preceding trading day.
   [MU] · [Nasdaq, 4h fa] Micron Just Grabbed the Lead in Automotive Memory. Are the Cyclical Fears Overdone?
       Key PointsMicron's stock trades at about 3.9 times forward earnings, a multiple that has historically signaled a market expecting a peak and a bust.
@@ -257,7 +257,7 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       Key PointsD-Wave Quantum saw strong revenue growth last year and sells both annealing and superconducting quantum systems.
   [WDC] · [Nasdaq, 39h fa] Stocks Recover as Chipmakers Rally and Bond Yields Fall
       The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...
-  [WDC] · [Nasdaq, 52h fa] Zacks.com featured highlights include Western Digital, Keysight and Pebblebrook
+  [WDC] · [Nasdaq, 53h fa] Zacks.com featured highlights include Western Digital, Keysight and Pebblebrook
       Western Digital, Keysight and Pebblebrook have been highlighted in this Screen of The Week article.
 ⚠ NON LETTI in questo run (nessuno dei canali ha risposto): SKHY. Per questi titoli l'assenza di notizie qui NON e' un'informazione: e' un buco della raccolta.
 
