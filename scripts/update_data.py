@@ -3408,6 +3408,7 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         "atr_pct": round(atr_14 / price * 100, 2) if atr_14 and price else None,
         "sparks": sparks,
         "earnings_date": earnings_date,
+        "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)" if earnings_date else None,
         "rating": rating,
         "analisti": analisti,   # v361 — revisioni, dispersione degli utili e dei target
         "eps": round(float(eps), 2) if eps is not None else None,
@@ -7243,7 +7244,7 @@ def aggiorna_short(righe, precedenti=None, post=None, get=None, oggi=None):
             "calendario_url": SI_CALENDARIO, **{k: sorted(v) for k, v in stati.items()}}
 
 
-def validate_macro(macro):
+def validate_macro(macro, righe=None):
     """DATA ASSERTIONS (post-incidente margin debt congelato): valida il macro PRIMA che
     finisca nel payload AI. Due famiglie di regole:
     - AGE CHECK: età del reference date vs la cadenza attesa della serie (un CPI di 65
@@ -7602,6 +7603,38 @@ def validate_macro(macro):
             add("news_titoli", ntt.get("letto_il"), 1, "ok",
                 f"{_con} titoli con voci su {_tot}"
                 + (f", {_stroz} strozzati" if _stroz else ""))
+
+    # --- freschezza per blocco prezzi/trimestrali (righe titoli, se passate da main) ---
+    if righe:
+        from collections import Counter as _Counter
+        _sedute = _Counter(str(r.get("price_asof"))[:10] for r in righe
+                           if r.get("price_asof") and str(r.get("price_asof"))[:4].isdigit())
+        if not _sedute:
+            add("prezzi_seduta", None, 4, "missing", "nessuna riga porta price_asof")
+        else:
+            _mag, _n = _sedute.most_common(1)[0]
+            _a = age_of(_mag)
+            _fonti = _Counter(str(r.get("price_src") or "n.d.") for r in righe)
+            _arr = [r.get("ticker") for r in righe if r.get("price_asof_arretrata_da")]
+            add("prezzi_seduta", _mag, 4,
+                "ok" if (_a is not None and _a <= 4 and not _arr) else "stale",
+                f"seduta di maggioranza {_n}/{sum(_sedute.values())} righe; fonti: "
+                + ", ".join(f"{k} {v}" for k, v in _fonti.most_common())
+                + (f"; seduta arretrata: {', '.join(map(str, _arr))}" if _arr else ""))
+        _pos = [r for r in righe if r.get("qta") or r.get("qty")]
+        _dichiarati = set((macro.get("sec_calendario") or {}).get("senza_8k") or [])
+        _senza = [r.get("ticker") for r in _pos
+                  if not r.get("earnings_date") and r.get("ticker") not in _dichiarati]
+        _senza_dich = [r.get("ticker") for r in _pos
+                       if not r.get("earnings_date") and r.get("ticker") in _dichiarati]
+        _passate = [r.get("ticker") for r in _pos
+                    if r.get("earnings_date") and str(r["earnings_date"])[:10] < today.isoformat()]
+        add("trimestrali_posizioni", today.isoformat(), None,
+            "stale" if (_senza or _passate) else "ok",
+            (f"senza data attesa: {', '.join(map(str, _senza))}; " if _senza else "")
+            + (f"senza data attesa, assenza dichiarata (emittente senza 8-K): {', '.join(map(str, _senza_dich))}; " if _senza_dich else "")
+            + (f"data attesa gia' passata: {', '.join(map(str, _passate))}; " if _passate else "")
+            + "fonte: yahoo-calendar, data attesa non confermata; incrocio Investing/SEC 8-K passato")
 
     return {"checks": checks, "alerts": alerts,
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -8630,6 +8663,10 @@ def main():
             "risk_free_rate": RISK_FREE_RATE,
             # beta di portafoglio da regressione log-return vs ^NDX, pesi mark-to-market
             "portfolio_beta_ndx": risk.get("portfolio_beta_ndx"),
+            # freschezza/provenienza rischio: compute_risk_metrics calcola la finestra (v430)
+            # ma main non la copiava: finestraRischio() in app.js dichiarava sempre "non nota"
+            "finestra_sedute": risk.get("finestra_sedute"),
+            "finestra_da": risk.get("finestra_da"), "finestra_a": risk.get("finestra_a"),
             # correlazione media tra le coppie di posizioni (diversificazione interna)
             "avg_pairwise_corr": risk.get("avg_pairwise_corr"),
             # VaR/ES parametrici 1g 95% sul comparto azionario (il BTP non ha serie):
@@ -8670,7 +8707,7 @@ def main():
         "metrics_history": metrics_history,
         "sanity_filtered": SANITY_FILTERED,   # anomalie API scartate dal sanity check in questo run
         # DATA ASSERTIONS: esito della validazione age+threshold sul macro (per UI e gate CI)
-        "data_quality": validate_macro(macro),
+        "data_quality": validate_macro(macro, righe=watchlist + equities),
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

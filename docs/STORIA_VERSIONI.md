@@ -10169,3 +10169,12 @@ Richiesta CEO: eliminare le regole imposte; sistema solo fonte di lettura dati a
 - LIBRO/CLAUDE/DECISIONI: regole storiche revocate e archiviate; posizioni, liquidita' 5.000 euro, tesi, operazioni e fisco intatti.
 - data.json non rigenerato localmente: snapshot 11/12/2026 17:42 CET resta con campi giudizio legacy finche' la pipeline CI non rigenera; UI/pacchetto non li usano piu' per signal/health/fin_health/disciplina.
 - File serviti al browser: versione 551.
+
+
+## v552 — freschezza, registro decisioni, fisco dichiarato, candidati (11/12/2026)
+Richiesta CEO: procedere su priorita' 1-4, zainetto minus assente dichiarato, priorita' 5 sicurezza no.
+- Freschezza: check data_quality prezzi_seduta e trimestrali_posizioni, earnings_src dichiarato, finestra rischio copiata in totals (bug: calcolata e buttata), audit HARD su campi legacy v551 nel payload, provenienza prezzi/trimestrali nel pacchetto, istruzioni rigenerazione sicura in OROLOGIO.
+- Registro decisioni/esiti memoria/registro_decisioni.jsonl + REGISTRO_DECISIONI.md: ORCL 14/12 e MU 17/12 pre-evento senza azioni imposte, esiti vuoti, confronto Nasdaq/SOX/non-fare-nulla; 8 storiche documentate.
+- Fisco/liquidita': zainetto minus zero dichiarato 11/12/2026 in LIBRO/calcolo vendite/script, minus residua simulata mostrata, piano liquidita' 5.000 € aritmetico, incrementi ANT/CRWV/MRVL/MSTR dati mancanti elencati senza inventare.
+- Candidati memoria/candidati/META.md, AVGO.md, confronto: fondamentali primari, valutazione, tecnica, consenso, fattore/correlazione, sostituzione rischio debole, incertezze. Nessuna raccomandazione imposta.
+- File serviti al browser: versione 552.
