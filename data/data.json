@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T19:24:06Z",
+ "updated_at": "2026-12-12T20:02:38Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -6079,7 +6079,7 @@
      "a1": -31.35,
      "a3": 158.68,
      "a5": 336.17,
-     "a10": 4770.58
+     "a10": 4770.59
     },
     "stagionalita": [
      {
@@ -9668,7 +9668,7 @@
      "a1": 75.47,
      "a3": 148.9,
      "a5": 73.21,
-     "a10": 1044.77
+     "a10": 1044.78
     },
     "stagionalita": [
      {
@@ -18334,16 +18334,16 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 47736.6,
+   "price": 47779.78,
    "price_asof": "2026-12-12",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 1.72,
+   "change_pct": 1.81,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -62.2,
+   "ath_dist_pct": -62.1,
    "sma200_dist_pct": -31.6,
-   "sma50_dist_pct": -26.6,
+   "sma50_dist_pct": -26.5,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
    "w52_dist_pct": -51.2,
@@ -18351,18 +18351,18 @@
    "day_low": 46934.47,
    "support": 40863.93,
    "resistance": 64478.36,
-   "rsi": 32.6,
-   "volume": 17351817216,
+   "rsi": 32.7,
+   "volume": 17192204288,
    "vol_ratio": 0.61,
    "atr_14": 3408.13,
-   "atr_pct": 7.14,
+   "atr_pct": 7.13,
    "sparks": {
     "w1": [
      47297.52,
      50420.13,
      46876.63,
      46930.45,
-     47736.6
+     47779.78
     ],
     "m6": [
      64844.89,
@@ -18490,7 +18490,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47736.6
+     47779.78
     ],
     "all": [
      386.94,
@@ -18640,7 +18640,7 @@
      83553.85,
      77434.75,
      59535.66,
-     47736.6
+     47772.05
     ],
     "m1": [
      60094.09,
@@ -18664,7 +18664,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47736.6
+     47779.78
     ],
     "m3": [
      81676.34,
@@ -18732,7 +18732,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47736.6
+     47779.78
     ],
     "y1": [
      90270.41,
@@ -18808,7 +18808,7 @@
      59866.37,
      58867.99,
      47403.43,
-     47736.6
+     47779.78
     ],
     "d1": [
      46973.66,
@@ -18926,7 +18926,11 @@
      47696.71,
      47673.02,
      47650.0,
-     47730.66
+     47730.66,
+     47717.58,
+     47731.41,
+     47754.36,
+     47764.45
     ]
    },
    "earnings_date": null,
@@ -18940,8 +18944,8 @@
    "sharpe_6m": -1.39,
    "sortino_6m": -1.74,
    "prepost": null,
-   "prezzo_limite_aggiustato": 47736.6,
-   "risk_reward": "1:2.5",
+   "prezzo_limite_aggiustato": 47779.78,
+   "risk_reward": "1:2.4",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -18956,22 +18960,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": 0.93
+     "change_pct": 1.02
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -20.56
+     "change_pct": -20.49
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.55
+     "change_pct": -41.5
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -30.8
+     "change_pct": -30.74
     }
    },
    "financials": [],
@@ -18997,74 +19001,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 47736.6,
+     "prezzo": 47779.78,
      "medie": {
       "sma10": {
-       "liv": 47421.12,
-       "dist_pct": 0.67
+       "liv": 47425.44,
+       "dist_pct": 0.75
       },
       "ema10": {
-       "liv": 49175.28,
-       "dist_pct": -2.93
+       "liv": 49183.13,
+       "dist_pct": -2.85
       },
       "sma20": {
-       "liv": 53660.77,
-       "dist_pct": -11.04
+       "liv": 53662.93,
+       "dist_pct": -10.96
       },
       "ema20": {
-       "liv": 53047.06,
-       "dist_pct": -10.01
+       "liv": 53051.17,
+       "dist_pct": -9.94
       },
       "sma30": {
-       "liv": 56853.05,
-       "dist_pct": -16.04
+       "liv": 56854.49,
+       "dist_pct": -15.96
       },
       "ema30": {
-       "liv": 56601.05,
-       "dist_pct": -15.66
+       "liv": 56603.84,
+       "dist_pct": -15.59
       },
       "sma50": {
-       "liv": 64996.84,
-       "dist_pct": -26.56
+       "liv": 64997.7,
+       "dist_pct": -26.49
       },
       "ema50": {
-       "liv": 61833.51,
-       "dist_pct": -22.8
+       "liv": 61835.2,
+       "dist_pct": -22.73
       },
       "sma100": {
-       "liv": 73387.59,
-       "dist_pct": -34.95
+       "liv": 73388.02,
+       "dist_pct": -34.89
       },
       "ema100": {
-       "liv": 67559.38,
-       "dist_pct": -29.34
+       "liv": 67560.24,
+       "dist_pct": -29.28
       },
       "sma200": {
-       "liv": 69836.6,
-       "dist_pct": -31.65
+       "liv": 69836.82,
+       "dist_pct": -31.58
       },
       "ema200": {
-       "liv": 70802.96,
-       "dist_pct": -32.58
+       "liv": 70803.39,
+       "dist_pct": -32.52
       }
      },
      "medie_battute": 1,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 32.6,
+      "rsi14": 32.7,
       "macd": {
-       "linea": -5320.63,
-       "segnale": -5388.36,
-       "istogramma": 67.73
+       "linea": -5317.19,
+       "segnale": -5387.67,
+       "istogramma": 70.48
       },
-      "stoch_k": 33.4,
-      "stoch_d": 30.4,
-      "williams_r": -66.6,
-      "cci20": -57.8,
+      "stoch_k": 33.6,
+      "stoch_d": 30.5,
+      "williams_r": -66.4,
+      "cci20": -57.7,
       "adx14": 50.1,
       "di_su": 15.3,
       "di_giu": 33.6,
-      "momentum10": -11131.39
+      "momentum10": -11088.21
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19557,19 +19561,19 @@
       "o": 46934.47,
       "h": 48234.84,
       "l": 46934.47,
-      "c": 47736.6
+      "c": 47779.78
      }
     ],
     "performance": {
-     "s1": 0.7,
-     "m1": -18.81,
-     "m3": -42.68,
-     "m6": -26.45,
-     "a1": -29.06,
-     "ytd": -46.2,
-     "a3": 12.95,
-     "a5": 3.09,
-     "a10": 4853.25
+     "s1": 0.79,
+     "m1": -18.74,
+     "m3": -42.62,
+     "m6": -26.38,
+     "a1": -28.99,
+     "ytd": -46.15,
+     "a3": 13.05,
+     "a5": 3.18,
+     "a10": 4857.73
     },
     "stagionalita": [
      {
@@ -19682,9 +19686,9 @@
      }
     ]
    },
-   "rs_1m": -13.3,
+   "rs_1m": -13.2,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -13.3,
+   "rs_ndx_1m": -13.2,
    "beta_ndx": 0.62,
    "avg_corr": 0.35,
    "max_corr": 0.76,
@@ -44247,7 +44251,7 @@
      },
      {
       "d": "2026-09-04",
-      "o": 419.44,
+      "o": 419.45,
       "h": 427.34,
       "l": 417.0,
       "c": 426.43
@@ -62369,7 +62373,7 @@
      247.18,
      258.21,
      275.82,
-     303.04,
+     303.03,
      295.92,
      264.25,
      230.35,
@@ -69253,7 +69257,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.64,
+      "mediana": 1.63,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -91204,7 +91208,7 @@
      179.42,
      185.01,
      191.9,
-     196.25,
+     196.26,
      202.44,
      193.85,
      183.7,
@@ -94436,7 +94440,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.76,
+      "mediana": 1.75,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -95128,7 +95132,7 @@
      140.26,
      150.21,
      160.86,
-     166.38,
+     166.39,
      149.99,
      148.7,
      158.18,
@@ -101480,7 +101484,7 @@
      284.33,
      290.47,
      309.08,
-     312.51,
+     312.5,
      301.63,
      299.71,
      266.92,
@@ -105217,7 +105221,7 @@
      344.76,
      305.88,
      342.21,
-     344.34,
+     344.33,
      369.93,
      349.13,
      353.5,
@@ -119579,7 +119583,7 @@
      38.0,
      36.89,
      43.67,
-     43.91,
+     43.9,
      43.91,
      44.54,
      46.31,
@@ -119672,7 +119676,7 @@
      141.58,
      132.37,
      118.02,
-     118.41,
+     118.42,
      118.72,
      124.03,
      125.39,
@@ -119759,7 +119763,7 @@
      391.48,
      390.13,
      352.49,
-     374.71,
+     374.72,
      388.22,
      416.14,
      425.58,
@@ -121777,7 +121781,7 @@
      27.21,
      26.54,
      27.08,
-     26.9,
+     26.91,
      26.52,
      26.65,
      27.5,
@@ -121900,7 +121904,7 @@
      246.53,
      220.53,
      243.16,
-     237.51,
+     237.52,
      264.5,
      234.98,
      240.34,
@@ -144640,6 +144644,13 @@
   "news": {
    "voci": [
     {
+     "titolo": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
+     "riassunto": "Americans have felt inflation at the gas pump, grocery store and just about everywhere else since the Iran war began.",
+     "fonte": "MarketWatch",
+     "quando": "2026-12-12T19:50:00Z",
+     "url": "https://www.marketwatch.com/story/the-iran-war-is-costing-american-families-2-340-each-the-feds-rate-hikes-could-make-things-worse-098c7a97?mod=mw_rss_topstories"
+    },
+    {
      "titolo": "Over 65? You have 2 years left to convert to a Roth with this tax break.",
      "riassunto": "The case against converting disregards an expiring tax break and what tax rates may be in the future",
      "fonte": "MarketWatch",
@@ -144757,13 +144768,6 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-06T15:06:45Z",
      "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html"
-    },
-    {
-     "titolo": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
-     "riassunto": "The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-04T15:52:20Z",
-     "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
     }
    ],
    "fonti": [
@@ -158517,8 +158521,15 @@
       "titolo": "Stocks Rebound as Oil Prices Plunge",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
       "fonte": "Nasdaq",
-      "quando": "2026-12-12T18:58:53Z",
+      "quando": "2026-12-12T19:35:18Z",
       "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
+     },
+     {
+      "titolo": "Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027.",
+      "riassunto": "Key PointsNvidia is dealing with governance issues that could linger for a while.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T18:59:02Z",
+      "url": "https://www.nasdaq.com/articles/not-nvidia-not-micron-ai-chip-stock-im-buying-dip-heading-2027"
      },
      {
       "titolo": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
@@ -158547,16 +158558,30 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-12T00:20:02Z",
       "url": "https://www.nasdaq.com/articles/micron-down-36-its-high-history-suggests-5000-investment-now-will-be-worth-much-end-2027"
-     },
-     {
-      "titolo": "Stocks Rebound Higher as Oil Prices Plunge",
-      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is up +0.60%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.43%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +1.13%. December E-mini S&P futures (ESZ26 ) are up +0.58%, and December E-mini Nasdaq futures (NQZ26...",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T00:03:01Z",
-      "url": "https://www.nasdaq.com/articles/stocks-rebound-higher-oil-prices-plunge"
      }
     ],
     "NVDA": [
+     {
+      "titolo": "Nvidia's Cautionary Tale, or Why You Should Sometimes Sell Great Stocks",
+      "riassunto": "Key PointsNvidia's revenue growth is accelerating.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T19:25:02Z",
+      "url": "https://www.nasdaq.com/articles/nvidias-cautionary-tale-or-why-you-should-sometimes-sell-great-stocks"
+     },
+     {
+      "titolo": "Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027.",
+      "riassunto": "Key PointsNvidia is dealing with governance issues that could linger for a while.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T18:59:02Z",
+      "url": "https://www.nasdaq.com/articles/not-nvidia-not-micron-ai-chip-stock-im-buying-dip-heading-2027"
+     },
+     {
+      "titolo": "Prediction: Nvidia Will Be Forced to Move On From Jensen Huang",
+      "riassunto": "Key PointsTraders on Kalshi are predicting a 54% chance that Jensen Huang will leave Nvidia by the end of 2027.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T18:35:02Z",
+      "url": "https://www.nasdaq.com/articles/prediction-nvidia-will-be-forced-move-jensen-huang"
+     },
      {
       "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027",
       "riassunto": "Key PointsManagement recently raised its guidance for next year's sales growth from 70% to 75%.",
@@ -158577,27 +158602,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-12T13:55:02Z",
       "url": "https://www.nasdaq.com/articles/should-you-buy-ishares-semiconductor-etf-after-its-38-crash-answer-might-surprise-you"
-     },
-     {
-      "titolo": "Jensen Huang Says Nvidia's Vera Rubin Platform Will Generate $40 Billion in Revenue Per Gigawatt, Up From $25 Billion for Grace Blackwell. What That Means for Nvidia's Growth Runwa",
-      "riassunto": "Key PointsWhile Nvidia is dealing with issues on a few fronts, the company's new Vera Rubin platform is poised to be a powerful driver.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T12:27:02Z",
-      "url": "https://www.nasdaq.com/articles/jensen-huang-says-nvidias-vera-rubin-platform-will-generate-40-billion-revenue-gigawatt-25"
-     },
-     {
-      "titolo": "Broadcom Just Proved Why It's a Better Buy Than Nvidia for 2027",
-      "riassunto": "Key PointsNvidia's 10-Q discloses federal and state investigations, a 2025 grand jury subpoena, and new shareholder lawsuits.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T12:23:01Z",
-      "url": "https://www.nasdaq.com/articles/broadcom-just-proved-why-its-better-buy-nvidia-2027"
-     },
-     {
-      "titolo": "MarketBeat Week in Review - 12/7 - 12/11",
-      "riassunto": "Stocks remained under pressure this week, with all three major averages facing significant weekly losses despite some relief following Thursday's sharp sell-off. Interest rate concerns were a primary culprit. The Federal Reserve announced a 25-basis-point rate increase on Dec. 9",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T12:00:00Z",
-      "url": "https://www.nasdaq.com/articles/marketbeat-week-review-12-7-12-11"
      }
     ],
     "ORCL": [
@@ -158800,23 +158804,23 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-12T19:24:05Z"
+   "letto_il": "2026-12-12T20:02:37Z"
   },
   "blocchi_freschezza": {
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-12T19:24:06Z"
+    "letto_il": "2026-12-12T20:02:38Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-12T19:24:06Z"
+    "letto_il": "2026-12-12T20:02:38Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-12T19:24:06Z"
+    "letto_il": "2026-12-12T20:02:38Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -159093,8 +159097,15 @@
      "titolo": "Stocks Rebound as Oil Prices Plunge",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
      "fonte": "Nasdaq",
-     "quando": "2026-12-12T18:58:53Z",
+     "quando": "2026-12-12T19:35:18Z",
      "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
+    },
+    {
+     "titolo": "Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027.",
+     "riassunto": "Key PointsNvidia is dealing with governance issues that could linger for a while.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T18:59:02Z",
+     "url": "https://www.nasdaq.com/articles/not-nvidia-not-micron-ai-chip-stock-im-buying-dip-heading-2027"
     },
     {
      "titolo": "Should You Buy the iShares Semiconductor ETF After Its 38% Crash? The Answer Might Surprise You.",
@@ -159123,16 +159134,30 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-12T00:20:02Z",
      "url": "https://www.nasdaq.com/articles/micron-down-36-its-high-history-suggests-5000-investment-now-will-be-worth-much-end-2027"
-    },
-    {
-     "titolo": "Stocks Rebound Higher as Oil Prices Plunge",
-     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) is up +0.60%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.43%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +1.13%. December E-mini S&P futures (ESZ26 ) are up +0.58%, and December E-mini Nasdaq futures (NQZ26...",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T00:03:01Z",
-     "url": "https://www.nasdaq.com/articles/stocks-rebound-higher-oil-prices-plunge"
     }
    ],
    "NVDA": [
+    {
+     "titolo": "Nvidia's Cautionary Tale, or Why You Should Sometimes Sell Great Stocks",
+     "riassunto": "Key PointsNvidia's revenue growth is accelerating.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T19:25:02Z",
+     "url": "https://www.nasdaq.com/articles/nvidias-cautionary-tale-or-why-you-should-sometimes-sell-great-stocks"
+    },
+    {
+     "titolo": "Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027.",
+     "riassunto": "Key PointsNvidia is dealing with governance issues that could linger for a while.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T18:59:02Z",
+     "url": "https://www.nasdaq.com/articles/not-nvidia-not-micron-ai-chip-stock-im-buying-dip-heading-2027"
+    },
+    {
+     "titolo": "Prediction: Nvidia Will Be Forced to Move On From Jensen Huang",
+     "riassunto": "Key PointsTraders on Kalshi are predicting a 54% chance that Jensen Huang will leave Nvidia by the end of 2027.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T18:35:02Z",
+     "url": "https://www.nasdaq.com/articles/prediction-nvidia-will-be-forced-move-jensen-huang"
+    },
     {
      "titolo": "Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027",
      "riassunto": "Key PointsManagement recently raised its guidance for next year's sales growth from 70% to 75%.",
@@ -159153,27 +159178,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-12T13:55:02Z",
      "url": "https://www.nasdaq.com/articles/should-you-buy-ishares-semiconductor-etf-after-its-38-crash-answer-might-surprise-you"
-    },
-    {
-     "titolo": "Jensen Huang Says Nvidia's Vera Rubin Platform Will Generate $40 Billion in Revenue Per Gigawatt, Up From $25 Billion for Grace Blackwell. What That Means for Nvidia's Growth Runwa",
-     "riassunto": "Key PointsWhile Nvidia is dealing with issues on a few fronts, the company's new Vera Rubin platform is poised to be a powerful driver.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T12:27:02Z",
-     "url": "https://www.nasdaq.com/articles/jensen-huang-says-nvidias-vera-rubin-platform-will-generate-40-billion-revenue-gigawatt-25"
-    },
-    {
-     "titolo": "Broadcom Just Proved Why It's a Better Buy Than Nvidia for 2027",
-     "riassunto": "Key PointsNvidia's 10-Q discloses federal and state investigations, a 2025 grand jury subpoena, and new shareholder lawsuits.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T12:23:01Z",
-     "url": "https://www.nasdaq.com/articles/broadcom-just-proved-why-its-better-buy-nvidia-2027"
-    },
-    {
-     "titolo": "MarketBeat Week in Review - 12/7 - 12/11",
-     "riassunto": "Stocks remained under pressure this week, with all three major averages facing significant weekly losses despite some relief following Thursday's sharp sell-off. Interest rate concerns were a primary culprit. The Federal Reserve announced a 25-basis-point rate increase on Dec. 9",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T12:00:00Z",
-     "url": "https://www.nasdaq.com/articles/marketbeat-week-review-12-7-12-11"
     }
    ],
    "ORCL": [
@@ -159376,7 +159380,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-12T19:24:05Z"
+  "letto_il": "2026-12-12T20:02:37Z"
  },
  "predictions": [
   {
@@ -159406,7 +159410,7 @@
   },
   {
    "question": "Will the price of Ethereum be above $1,500 on December 13?",
-   "yes": 11,
+   "yes": 15,
    "link": "https://polymarket.com/event/ethereum-above-1500-on-december-13-2026"
   }
  ],
@@ -239960,7 +239964,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-12T19:24:06Z"
+    "note": "64 elementi letti il 2026-12-12T20:02:38Z"
    },
    {
     "key": "blocco_predictions",
@@ -239968,7 +239972,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-12T19:24:06Z"
+    "note": "6 elementi letti il 2026-12-12T20:02:38Z"
    },
    {
     "key": "blocco_futures",
@@ -239976,7 +239980,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-12T19:24:06Z"
+    "note": "2 elementi letti il 2026-12-12T20:02:38Z"
    },
    {
     "key": "snapshot_eta",
@@ -239988,6 +239992,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-12T19:24:06Z"
+  "generated_at": "2026-12-12T20:02:38Z"
  }
 }
