@@ -1,8 +1,29 @@
 {
-  "nota": "v553 — date trimestrali future: solo stato confermata (IR/comunicato societario con URL) sovrascrive la stima Yahoo; stimata e assente_dichiarata vengono dichiarate in earnings_src senza inventare date. EDGAR 8-K item 2.02 chiude l'evento ex post.",
+  "nota": "v553/v555 — date trimestrali future: solo stato confermata (IR/comunicato societario con URL) sovrascrive la stima Yahoo; stimata e assente_dichiarata vengono dichiarate in earnings_src senza inventare date. EDGAR 8-K item 2.02 chiude l'evento ex post.",
   "trimestrali": [
-    {"ticker": "ORCL", "data": "2026-12-14", "stato": "stimata", "fonte": "Investing.com calendario trimestrali, rilevato 2026-12-11", "url": "https://www.investing.com/earnings-calendar", "verificato_il": "2026-12-11"},
-    {"ticker": "MU", "data": "2026-12-17", "stato": "stimata", "fonte": "Investing.com calendario trimestrali, rilevato 2026-12-11", "url": "https://www.investing.com/earnings-calendar", "verificato_il": "2026-12-11"},
-    {"ticker": "ANT", "data": null, "stato": "assente_dichiarata", "fonte": "nessuna data confermata IR/EDGAR nota al 2026-12-11", "url": null, "verificato_il": "2026-12-11"}
+    {
+      "ticker": "ORCL",
+      "data": "2026-12-14",
+      "stato": "confermata",
+      "fonte": "Oracle, comunicato 2026-12-07: risultati Q2 FY2027 il 14/12/2026 dopo la chiusura, call 16:00 CT",
+      "url": "https://www.prnewswire.com/news-releases/oracle-sets-the-date-for-its-second-quarter-fiscal-year-2027-earnings-announcement-302958203.html",
+      "verificato_il": "2026-12-12"
+    },
+    {
+      "ticker": "MU",
+      "data": "2026-12-17",
+      "stato": "confermata",
+      "fonte": "Micron IR, comunicato 2026-11-19: risultati Q1 FY2027 il 17/12/2026 dopo la chiusura, call 14:30 MT",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026",
+      "verificato_il": "2026-12-12"
+    },
+    {
+      "ticker": "ANT",
+      "data": null,
+      "stato": "assente_dichiarata",
+      "fonte": "nessuna data confermata IR/EDGAR nota al 2026-12-11",
+      "url": null,
+      "verificato_il": "2026-12-11"
+    }
   ]
 }

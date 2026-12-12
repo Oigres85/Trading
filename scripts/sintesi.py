@@ -429,10 +429,11 @@ def cambiamenti(base, foto):
 
 # ── agenda, livelli, ingressi ─────────────────────────────────────────────────────────────────────────────────────
 USCITE_AGENDA = (("cpi", "inflazione CPI"), ("nfp", "rapporto sul lavoro (posti e disoccupazione)"), ("pce", "inflazione PCE"),
-                 ("gdp", "PIL"), ("retail", "vendite al dettaglio"))   # v525 — le uscite macro dell'agenda (calendario FRED)
+                 ("gdp", "PIL"), ("retail", "vendite al dettaglio"),
+                 ("ppi", "prezzi alla produzione PPI"))   # v525/v555 — le uscite macro dell'agenda (calendario FRED)
 
 
-def agenda(libro, fw, pos, oggi, cal=None, aste=None):
+def agenda(libro, fw, pos, oggi, cal=None, aste=None, macro=None):
     """v525 — anche le uscite dei dati macro (calendario ufficiale FRED: la data DICHIARATA, mai proiettata, v396) e le
     aste del Tesoro annunciate (TreasuryDirect, con l'ora gia' convertita col fuso)."""
     ev = []
@@ -461,6 +462,21 @@ def agenda(libro, fw, pos, oggi, cal=None, aste=None):
     mens = (pos or {}).get("mensile")
     if mens and mens.get("data"):
         ev.append((mens["data"], "scadenza mensile delle opzioni" + (" (trimestrale)" if mens.get("trimestrale") else "")))
+    # v555 — banche centrali non-Fed e quadruple witching: erano nel payload (banche_centrali,
+    # carry.boj_meetings, witching) ma fuori dall'agenda, quindi fuori dalla sintesi in chat.
+    bc = (macro or {}).get("banche_centrali") or {}
+    boj_date = ((bc.get("boj") or {}).get("decisioni")
+                or ((macro or {}).get("carry") or {}).get("boj_meetings") or [])
+    for nome, date in (("decisione BCE", (bc.get("bce") or {}).get("decisioni")),
+                       ("decisione Bank of England", (bc.get("boe") or {}).get("decisioni")),
+                       ("decisione Bank of Japan", boj_date)):
+        for g in date or []:
+            if oggi.isoformat() <= str(g)[:10] <= fine:
+                ev.append((str(g)[:10], nome + " (calendario ufficiale)"))
+                break
+    wt = ((macro or {}).get("witching") or {}).get("next")
+    if wt and oggi.isoformat() <= str(wt)[:10] <= fine:
+        ev.append((str(wt)[:10], "quadruple witching (scadenze tecniche)"))
     return sorted(ev)
 
 
@@ -1388,7 +1404,7 @@ def main():
     camb = cambiamenti(base, foto)
     oggi = adesso.astimezone(ZoneInfo("America/New_York")).date()
     ev = agenda(libro, macro.get("fedwatch"), giro["posizionamento"], oggi, macro.get("calendario_uscite"),
-                (giro["brief"] or {}).get("aste"))
+                (giro["brief"] or {}).get("aste"), macro=macro)
     ev_r = rischio_eventi(libro, giro["posizionamento"])
     nuove = {"eventi": righe_rischio_eventi(ev_r, libro),
              "macro": quadro_macro(macro, scelta, libro, giro["indici"], giro["posizionamento"], giro["brief"],

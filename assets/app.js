@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "554";
+const BUILD_VERSION = "555";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -2987,6 +2987,42 @@ function prossimiEventi(giorni = 7) {
               stimata: false, calendario: c.calendario || null });
   }
 
+  /* v555 — GLI EVENTI CHE IL PAYLOAD GIA' PORTAVA E IL CALENDARIO NON LEGGEVA. Misurato il
+     12/12/2026 sulla settimana 14-18/12: la pagina mostrava ORCL, retail e MU, mentre PPI
+     (calendario FRED), decisioni BCE/BoE/BoJ (calendari ufficiali in macro.banche_centrali /
+     carry.boj_meetings) e quadruple witching (macro.witching) cadevano negli stessi giorni.
+     Un calendario che tace su tre banche centrali in una settimana non e' prudente, e' monco:
+     qui entrano solo date dichiarate dalle fonti, con la provenienza scritta sulla riga. */
+  const _inFinestra = (g) => { const d = new Date(String(g).slice(0, 10) + "T00:00:00");
+    return !isNaN(d) && d >= oggi && d <= limite; };
+  const _calUscite = ((DATA && DATA.macro && DATA.macro.calendario_uscite
+                       && DATA.macro.calendario_uscite.per_chiave) || {});
+  const _ppi = ((_calUscite.ppi || {}).prossime || [])[0];
+  if (_ppi && _inFinestra(_ppi)) {
+    ev.push({ giorno: String(_ppi).slice(0, 10), tipo: "macro",
+              nome: "Prezzi alla produzione USA (PPI)", fonte: "BLS via calendario FRED",
+              passo: "mensile", stimata: false, calendario: (_calUscite.ppi || {}).release || null });
+  }
+  const _bc = (DATA && DATA.macro && DATA.macro.banche_centrali) || {};
+  const _bojDate = ((_bc.boj || {}).decisioni)
+    || (((DATA && DATA.macro && DATA.macro.carry) || {}).boj_meetings) || [];
+  for (const [nome, date, fonte] of [
+        ["Decisione BCE", (_bc.bce || {}).decisioni, (_bc.bce || {}).fonte],
+        ["Decisione Bank of England", (_bc.boe || {}).decisioni, (_bc.boe || {}).fonte],
+        ["Decisione Bank of Japan", _bojDate, (_bc.boj || {}).fonte || "calendario ufficiale Bank of Japan"]]) {
+    const g = (date || []).find(_inFinestra);
+    if (g) ev.push({ giorno: String(g).slice(0, 10), tipo: "macro", nome,
+                     fonte: fonte || "calendario ufficiale della banca", passo: "",
+                     stimata: false, calendario: null, chip: "calendario ufficiale" });
+  }
+  const _witch = ((DATA && DATA.macro && DATA.macro.witching) || {}).next;
+  if (_witch && _inFinestra(_witch)) {
+    ev.push({ giorno: String(_witch).slice(0, 10), tipo: "macro",
+              nome: "Quadruple witching (scadenze tecniche)",
+              fonte: "calcolo pipeline: terzo venerdi' del mese trimestrale",
+              passo: "", stimata: false, calendario: null, chip: "data tecnica" });
+  }
+
   /* TRIMESTRALI: i titoli che la pipeline segue e per cui ha una data. */
   const titoli = [...((DATA && DATA.portfolio) || []), ...((DATA && DATA.watchlist) || [])];
   const visti = new Set();
@@ -2996,8 +3032,13 @@ function prossimiEventi(giorni = 7) {
     const d = new Date(String(r.earnings_date).slice(0, 10) + "T00:00:00");
     if (isNaN(d) || d < oggi || d > limite) continue;
     visti.add(tk);
+    /* v555 — la provenienza la dice earnings_src (config/trimestrali_confermate.json via
+       pipeline), non una costante: ORCL 14/12 e MU 17/12 sono confermate dai comunicati IR,
+       e chiamarle "stima emittente" era la stessa cautela che non distingue di v396/v548. */
+    const _confIR = String(r.earnings_src || "").startsWith("confermata IR");
     ev.push({ giorno: String(r.earnings_date).slice(0, 10), tipo: "utili", nome: tk,
-              societa: r.name || tk, fonte: "Yahoo Finance", stimata: true });
+              societa: r.name || tk, fonte: r.earnings_src || "Yahoo Finance",
+              stimata: !_confIR, chip: _confIR ? "confermata IR" : "stima emittente" });
   }
 
   ev.sort((a, b) => a.giorno.localeCompare(b.giorno) || a.tipo.localeCompare(b.tipo));
@@ -3691,10 +3732,10 @@ function renderCalendario() {
     const righe = lista.map(e => e.tipo === "utili"
       ? `<div class="cal-riga"><span class="cal-tag cal-utili">utili</span>
            <b>${esc(e.nome)}</b><span class="cal-sub">${esc(e.societa || "")}</span>
-           <span class="cal-st" title="data pubblicata dall'emittente come stima: la sposta lui">stima emittente</span></div>`
+           <span class="cal-st" title="${esc(e.fonte || "")}">${esc(e.chip || "stima emittente")}</span></div>`
       : `<div class="cal-riga"><span class="cal-tag cal-macro">macro</span>
            <b>${esc(e.nome)}</b><span class="cal-sub">${esc(e.fonte)}${e.precedente ? ` · precedente ${esc(String(e.precedente))}` : ""}</span>
-           <span class="cal-st" title="calendario ufficiale dell'ente che pubblica, via FRED">confermata</span></div>`).join("");
+           <span class="cal-st" title="data dichiarata dalla fonte indicata sulla riga">${esc(e.chip || "confermata")}</span></div>`).join("");
     return `<div class="cal-giorno${scarto === 0 ? " cal-oggi" : ""}">
       <div class="cal-data">${etichetta}</div>${righe}</div>`;
   }).join("");
@@ -3725,10 +3766,11 @@ function renderCalendario() {
        ammette in calendario solo uscite macro con data da calendario ufficiale: la
        didascalia era rimasta indietro rispetto al codice, e una cautela che non distingue
        e' cautela buttata via. */
-    nota.innerHTML = "⚠ <b>Le date macro sono confermate, quelle delle trimestrali sono stime.</b> "
-      + "Le uscite macro entrano qui solo se il calendario ufficiale dell'ente che pubblica le data; "
-      + "le date delle trimestrali sono quelle che l'emittente ha comunicato a Yahoo, le sposta lui "
-      + "e cambiano spesso. Per una data che conta, verifica sul sito della fonte "
+    nota.innerHTML = "⚠ <b>Le date macro sono confermate; le trimestrali sono stime, salvo chip «confermata IR».</b> "
+      + "Le uscite macro, le decisioni delle banche centrali e la scadenza tecnica entrano qui solo "
+      + "con data dichiarata dalla fonte scritta sulla riga; le altre date delle trimestrali sono "
+      + "quelle che l'emittente ha comunicato a Yahoo, le sposta lui e cambiano spesso. "
+      + "Per una data che conta, verifica sul sito della fonte "
       + "o su quello investor relations della società.";
   }
 }

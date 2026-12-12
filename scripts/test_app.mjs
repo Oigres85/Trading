@@ -1989,9 +1989,12 @@ check("v287 calendario: ogni evento dichiara la propria provenienza, e non mente
   const r = prossimiEventi(30);
   if (!r.eventi.length) return false;                 // muto = non sta misurando
   return r.eventi.every(e => typeof e.stimata === "boolean")
-      && r.eventi.filter(e => e.tipo === "utili").every(e => e.stimata === true)
+      /* v555: una trimestrale puo' essere confermata IR (ORCL/MU), ma solo se la sua
+         earnings_src lo dichiara — mai per costante. */
+      && r.eventi.filter(e => e.tipo === "utili" && !e.stimata)
+                 .every(e => String(e.fonte || "").startsWith("confermata IR"))
       && r.eventi.filter(e => e.tipo === "macro" && !e.stimata)
-                 .every(e => !!cal[perNome[e.nome]]);`));
+                 .every(e => !!cal[perNome[e.nome]] || !!e.chip || /PPI/.test(e.nome));`));
 
 /* v548 — invariante aggiornato, non zittito: la nota non dice piu' che TUTTE le date
    sono stime (le macro entrano solo da calendario ufficiale, v396), distingue le due. */
@@ -1999,7 +2002,7 @@ check("v287 calendario: la nota distingue date macro confermate e trimestrali st
   const i = src.indexOf("function renderCalendario");
   const corpo = src.slice(i, src.indexOf("\nfunction ", i + 10));
   return /date macro sono confermate/.test(corpo)
-      && /trimestrali sono stime/.test(corpo)
+      && /trimestrali sono stime, salvo chip/.test(corpo)
       && !/Tutte le date sono stime/.test(corpo)
       && /verifica sul sito della fonte/.test(corpo);
 })());
@@ -6867,7 +6870,10 @@ check("v396 nel calendario entrano SOLO gli appuntamenti confermati", suVeri(`
   if (!ev.length) return false;
   const perNome = {};
   for (const i of DATA.macro.indicators || []) perNome[i.label] = i.key;
-  return ev.every(e => e.stimata === false && !!cal[perNome[e.nome]]);`));
+  /* v555: confermato = calendario ufficiale FRED per gli indicatori, oppure chip di
+     provenienza dichiarata (banche centrali, witching) o PPI dal calendario BLS/FRED. */
+  return ev.every(e => e.stimata === false
+      && (!!cal[perNome[e.nome]] || !!e.chip || /PPI/.test(e.nome)));`));
 
 /* ⚠ gli esclusi si NOMINANO: chi legge non deve confondere "nessuna uscita prevista" con "il
    sistema non sa quando esce". E' la classe delle notizie contate e poi nascoste (v393). */
