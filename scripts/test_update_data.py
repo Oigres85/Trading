@@ -1007,7 +1007,7 @@ try:
           "STORICO_IND" in _SRC_UD_CODICE
           and _SRC_UD_CODICE.count("STORICO_IND = [") == 1
           and _SRC_UD_CODICE.count("CALENDARIO_EXTRA = [") == 1
-          and "calendario_uscite_fred(STORICO_IND + CALENDARIO_EXTRA)" in _SRC_UD_CODICE
+          and "calendario_uscite_fred(STORICO_IND + CALENDARIO_EXTRA + CALENDARIO_SOLO_DATE)" in _SRC_UD_CODICE
           and not ({k for k, _s in ud.CALENDARIO_EXTRA} & _chiavi_storico)
           and all(f'fred_series(SERIE_FUORI_STORICO["{k}"], 1)' in _SRC_UD_CODICE for k, _s in ud.CALENDARIO_EXTRA))
 
@@ -4057,10 +4057,18 @@ check("v553 Tiingo primaria, Stooq rimosso, trimestrali config, blocchi freschez
       "def tiingo_daily" in _SRC_UD_CODICE and "stooq.com" not in _SRC_UD_CODICE
       and "trimestrali_confermate.json" in _SRC_UD_CODICE
       and "blocchi_freschezza" in _SRC_UD_CODICE and "backup_primarie" in _SRC_UD_CODICE)
-check("v553 config trimestrali: ORCL/MU stimate, ANT assenza dichiarata",
-      ud.trimestrale_config("ORCL")["stato"] == "stimata"
+check("v555 config trimestrali: ORCL/MU confermate IR con URL, ANT assenza dichiarata",
+      ud.trimestrale_config("ORCL")["stato"] == "confermata"
+      and ud.trimestrale_config("ORCL")["data"] == "2026-12-14"
+      and ud.trimestrale_config("MU")["stato"] == "confermata"
       and ud.trimestrale_config("MU")["data"] == "2026-12-17"
+      and bool(ud.trimestrale_config("MU").get("url"))
       and ud.trimestrale_config("ANT")["data"] is None)
+check("v555 calendari BCE/BoE e PPI nel calendario FRED: la settimana 14-18/12/2026 non e' monca",
+      "2026-12-17" in ud.BCE_DECISIONI and "2026-12-17" in ud.BOE_DECISIONI
+      and "2026-12-18" in ud.BOJ_DECISIONI
+      and ("ppi", "PPIFIS") in ud.CALENDARIO_SOLO_DATE
+      and "banche_centrali" in _SRC_UD_CODICE)
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)

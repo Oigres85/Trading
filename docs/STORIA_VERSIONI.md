@@ -10185,3 +10185,19 @@ Tiingo primaria prezzi USA con cache/limiti, Yahoo cross-check, Stooq rimosso; c
 ## v554 — senior analyst (12/12/2026)
 Richiesta CEO: applicare tutte le proposte senior analyst. Tesi falsificabili/KPI/variant perception/scenari in config/senior_analyst.json (probabilità null finché non dichiarate, ANT solo fatti); processo memoria/SENIOR_ANALYST.md; registri scenari/Gemini/attribuzione mensile; scripts/senior_analyst.py calcola dimensione/contributo rischio/impatto, revisioni/guidance bridge, debito/CDS, short/opzioni implied move, capitale scarso, attribuzione, alert materiali. UI sezione Senior analyst e blocco pacchetto dagli stessi dati snapshot; prompt macro/istruzioni aggiornati, testata CEO config/prompt_header.txt intatta. Gemini workflow avversario pronto, API non attiva senza chiave sicura a Muse, nessuna chiave dashboard. Per ora niente rotazioni in perdita su indicazione CEO. Posizioni/liquidità/fisco/diario intatti.
 - File serviti al browser: versione 554.
+
+
+## v555 — calendario completo e trimestrali confermate IR (12/12/2026)
+
+Rilievo del CEO: le analisi in chat erano scarne rispetto a quanto il sistema genera; nel
+ricostruire il rapporto integrale dal PDF di pagina sono emersi buchi del calendario stesso.
+La settimana 14-18/12/2026 in pagina mostrava ORCL, retail e MU, mentre PPI (15/12, BLS),
+decisioni BCE e Bank of England (17/12), Bank of Japan (18/12) e quadruple witching (18/12)
+cadevano negli stessi giorni ed erano gia' nel payload o nei calendari ufficiali.
+Fix: `BCE_DECISIONI`/`BOE_DECISIONI` in pipeline con sorveglianza `validate_macro` come
+FOMC/BoJ, `macro.banche_centrali`, PPI (`PPIFIS`) in `CALENDARIO_EXTRA` per la sola data di
+uscita FRED/BLS, calendario di pagina e agenda della sintesi leggono banche centrali,
+witching e PPI. ORCL 14/12/2026 e MU 17/12/2026 promosse da `stimata` a `confermata` in
+`config/trimestrali_confermate.json` con comunicati IR (Oracle 07/12/2026, Micron 19/11/2026);
+la chip di pagina segue `earnings_src` invece di una costante. Nessuna regola imposta,
+posizioni/liquidita'/fisco intatti.

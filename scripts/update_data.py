@@ -235,6 +235,17 @@ BOJ_DECISIONI = ["2026-01-23", "2026-03-19", "2026-04-28", "2026-06-16",
                  "2027-01-22", "2027-03-18", "2027-04-28", "2027-06-11",
                  "2027-07-22", "2027-09-22", "2027-10-29", "2027-12-17"]
 
+# v555 — BCE e Bank of England con la stessa regola del FOMC/BoJ: giorno della DECISIONE dai
+# calendari ufficiali delle due banche (verificati 12/12/2026: BCE e BoE decidono entrambe il
+# 17/12/2026, BoJ il 18/12). Prima il calendario di pagina e l'agenda della sintesi mostravano
+# solo uscite USA e trimestrali: la settimana 14-18/12/2026 sembrava ORCL+retail+MU, mentre
+# PPI, BCE, BoE, BoJ e quadruple witching cadevano negli stessi cinque giorni. Liste a mano
+# sorvegliate da validate_macro (bce_calendario/boe_calendario) come boj_calendario.
+BCE_DECISIONI = ["2026-12-17", "2027-02-04", "2027-03-18", "2027-04-29",
+                 "2027-06-10", "2027-07-22", "2027-09-09", "2027-10-28", "2027-12-16"]
+BOE_DECISIONI = ["2026-12-17", "2027-02-04", "2027-03-18", "2027-04-29",
+                 "2027-06-17", "2027-07-29", "2027-09-16", "2027-11-04", "2027-12-16"]
+
 
 def movimenti_impliciti_fomc(implied, effr, riunione, mese_contratto, esito=None):
     """La metodologia CME FedWatch, invece della nostra approssimazione (v441).
@@ -4339,6 +4350,11 @@ STORICO_IND = [
 #   lavorativo. Qui la corrispondenza chiave→serie: non tocca lo storico, e la leggono ANCHE i due indicatori, cosi'
 #   il calendario descrive per costruzione la serie da cui esce il valore — una corrispondenza sola (v395), non due.
 CALENDARIO_EXTRA = [("curve", "T10Y2Y"), ("t30", "DGS30")]
+# v555 — "ppi": la serie final demand (PPIFIS) serve solo a far leggere al calendario FRED la
+# data di uscita dichiarata BLS (15/12/2026 per novembre); non diventa un indicatore di pagina,
+# quindi sta fuori da CALENDARIO_EXTRA, la cui invariante (v395/v510) e' che ogni chiave sia
+# letta anche dal suo indicatore via SERIE_FUORI_STORICO.
+CALENDARIO_SOLO_DATE = [("ppi", "PPIFIS")]
 SERIE_FUORI_STORICO = dict(CALENDARIO_EXTRA)
 
 
@@ -4979,7 +4995,7 @@ def fetch_macro():
     # ⚠ Il fallimento e' RUMOROSO e sorvegliato da validate_macro: una fonte che nessun check
     # guarda puo' morire il giorno in cui nasce, ed e' costato la vita intera alle news (v389).
     try:
-        _cal = calendario_uscite_fred(STORICO_IND + CALENDARIO_EXTRA)
+        _cal = calendario_uscite_fred(STORICO_IND + CALENDARIO_EXTRA + CALENDARIO_SOLO_DATE)
         if _cal:
             macro["calendario_uscite"] = {
                 "per_chiave": _cal,
@@ -5282,6 +5298,15 @@ def fetch_macro():
     macro["signposts"] = fetch_signposts()
     macro["tilt"] = fetch_sector_tilt()
     macro["witching"] = quadruple_witching()
+    _oggi_bc = datetime.now(timezone.utc).date().isoformat()
+    macro["banche_centrali"] = {
+        "bce": {"decisioni": [d for d in BCE_DECISIONI if d >= _oggi_bc],
+                "fonte": "calendario ufficiale BCE (Governing Council), verificato 2026-12-12"},
+        "boe": {"decisioni": [d for d in BOE_DECISIONI if d >= _oggi_bc],
+                "fonte": "calendario ufficiale Bank of England (MPC dates), verificato 2026-12-12"},
+        "boj": {"decisioni": [d for d in BOJ_DECISIONI if d >= _oggi_bc],
+                "fonte": "calendario ufficiale Bank of Japan, " + BOJ_CALENDARIO_URL},
+    }
 
     # Rischio Credito: ICE BofA US High Yield OAS (BAMLH0A0HYM2) — proxy CDS gratuito
     try:
@@ -7434,6 +7459,13 @@ def validate_macro(macro, righe=None):
         "" if len(_futuri_boj) >= 2 else
         (f"riunioni future nel calendario Bank of Japan scritto nella pipeline: {len(_futuri_boj)} (l'ultima e' il "
          f"{BOJ_DECISIONI[-1]}); l'anno nuovo e' nella pagina della banca, {BOJ_CALENDARIO_URL}"))
+    for _bc_nome, _bc_lista in (("bce", BCE_DECISIONI), ("boe", BOE_DECISIONI)):
+        _futuri_bc = [d for d in _bc_lista if d >= today.isoformat()]
+        add(f"{_bc_nome}_calendario", _futuri_bc[0] if _futuri_bc else _bc_lista[-1], None,
+            "ok" if len(_futuri_bc) >= 2 else "stale",
+            "" if len(_futuri_bc) >= 2 else
+            f"decisioni future nel calendario {_bc_nome.upper()} scritto nella pipeline: {len(_futuri_bc)} "
+            f"(l'ultima e' il {_bc_lista[-1]}); aggiornare la lista dal calendario ufficiale della banca")
 
     # --- valutazione mercato (forward P/E, S&P P/E): se mancano il quadro leva è monco ---
     for k, obj in (("forward_pe", macro.get("forward_pe")), ("sp500_pe", macro.get("sp500_pe"))):
