@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T20:02:38Z",
+ "updated_at": "2026-12-12T20:18:41Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -1943,7 +1943,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -18334,11 +18334,11 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 47779.78,
+   "price": 47771.81,
    "price_asof": "2026-12-12",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 1.81,
+   "change_pct": 1.79,
    "pe": null,
    "ath": 126198.07,
    "ath_dist_pct": -62.1,
@@ -18352,7 +18352,7 @@
    "support": 40863.93,
    "resistance": 64478.36,
    "rsi": 32.7,
-   "volume": 17192204288,
+   "volume": 16969726976,
    "vol_ratio": 0.61,
    "atr_14": 3408.13,
    "atr_pct": 7.13,
@@ -18362,7 +18362,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47779.78
+     47771.81
     ],
     "m6": [
      64844.89,
@@ -18490,7 +18490,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47779.78
+     47771.81
     ],
     "all": [
      386.94,
@@ -18640,7 +18640,7 @@
      83553.85,
      77434.75,
      59535.66,
-     47772.05
+     47771.81
     ],
     "m1": [
      60094.09,
@@ -18664,7 +18664,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47779.78
+     47771.81
     ],
     "m3": [
      81676.34,
@@ -18732,7 +18732,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47779.78
+     47771.81
     ],
     "y1": [
      90270.41,
@@ -18808,7 +18808,7 @@
      59866.37,
      58867.99,
      47403.43,
-     47779.78
+     47771.81
     ],
     "d1": [
      46973.66,
@@ -18930,7 +18930,9 @@
      47717.58,
      47731.41,
      47754.36,
-     47764.45
+     47764.45,
+     47779.47,
+     47764.56
     ]
    },
    "earnings_date": null,
@@ -18944,8 +18946,8 @@
    "sharpe_6m": -1.39,
    "sortino_6m": -1.74,
    "prepost": null,
-   "prezzo_limite_aggiustato": 47779.78,
-   "risk_reward": "1:2.4",
+   "prezzo_limite_aggiustato": 47771.81,
+   "risk_reward": "1:2.5",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -18960,22 +18962,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": 1.02
+     "change_pct": 1.0
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -20.49
+     "change_pct": -20.5
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.5
+     "change_pct": -41.51
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -30.74
+     "change_pct": -30.75
     }
    },
    "financials": [],
@@ -19001,55 +19003,55 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 47779.78,
+     "prezzo": 47771.81,
      "medie": {
       "sma10": {
-       "liv": 47425.44,
-       "dist_pct": 0.75
+       "liv": 47424.64,
+       "dist_pct": 0.73
       },
       "ema10": {
-       "liv": 49183.13,
-       "dist_pct": -2.85
+       "liv": 49181.68,
+       "dist_pct": -2.87
       },
       "sma20": {
-       "liv": 53662.93,
-       "dist_pct": -10.96
+       "liv": 53662.53,
+       "dist_pct": -10.98
       },
       "ema20": {
-       "liv": 53051.17,
-       "dist_pct": -9.94
+       "liv": 53050.41,
+       "dist_pct": -9.95
       },
       "sma30": {
-       "liv": 56854.49,
-       "dist_pct": -15.96
+       "liv": 56854.23,
+       "dist_pct": -15.97
       },
       "ema30": {
-       "liv": 56603.84,
-       "dist_pct": -15.59
+       "liv": 56603.33,
+       "dist_pct": -15.6
       },
       "sma50": {
-       "liv": 64997.7,
-       "dist_pct": -26.49
+       "liv": 64997.54,
+       "dist_pct": -26.5
       },
       "ema50": {
-       "liv": 61835.2,
-       "dist_pct": -22.73
+       "liv": 61834.89,
+       "dist_pct": -22.74
       },
       "sma100": {
-       "liv": 73388.02,
-       "dist_pct": -34.89
+       "liv": 73387.94,
+       "dist_pct": -34.91
       },
       "ema100": {
-       "liv": 67560.24,
-       "dist_pct": -29.28
+       "liv": 67560.08,
+       "dist_pct": -29.29
       },
       "sma200": {
-       "liv": 69836.82,
-       "dist_pct": -31.58
+       "liv": 69836.78,
+       "dist_pct": -31.6
       },
       "ema200": {
-       "liv": 70803.39,
-       "dist_pct": -32.52
+       "liv": 70803.31,
+       "dist_pct": -32.53
       }
      },
      "medie_battute": 1,
@@ -19057,9 +19059,9 @@
      "oscillatori": {
       "rsi14": 32.7,
       "macd": {
-       "linea": -5317.19,
-       "segnale": -5387.67,
-       "istogramma": 70.48
+       "linea": -5317.82,
+       "segnale": -5387.8,
+       "istogramma": 69.97
       },
       "stoch_k": 33.6,
       "stoch_d": 30.5,
@@ -19068,7 +19070,7 @@
       "adx14": 50.1,
       "di_su": 15.3,
       "di_giu": 33.6,
-      "momentum10": -11088.21
+      "momentum10": -11096.18
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19561,19 +19563,19 @@
       "o": 46934.47,
       "h": 48234.84,
       "l": 46934.47,
-      "c": 47779.78
+      "c": 47771.81
      }
     ],
     "performance": {
-     "s1": 0.79,
-     "m1": -18.74,
-     "m3": -42.62,
-     "m6": -26.38,
-     "a1": -28.99,
-     "ytd": -46.15,
-     "a3": 13.05,
-     "a5": 3.18,
-     "a10": 4857.73
+     "s1": 0.78,
+     "m1": -18.75,
+     "m3": -42.63,
+     "m6": -26.4,
+     "a1": -29.01,
+     "ytd": -46.16,
+     "a3": 13.03,
+     "a5": 3.16,
+     "a10": 4856.9
     },
     "stagionalita": [
      {
@@ -37478,7 +37480,7 @@
      98.35,
      84.39,
      94.22,
-     99.65,
+     99.64,
      83.74,
      89.74,
      116.26,
@@ -48424,7 +48426,7 @@
       "positivi_pct": 60,
       "campione": 42,
       "peggio": -45.3,
-      "meglio": 24.6
+      "meglio": 24.5
      },
      {
       "mese": 11,
@@ -62373,7 +62375,7 @@
      247.18,
      258.21,
      275.82,
-     303.03,
+     303.04,
      295.92,
      264.25,
      230.35,
@@ -68055,7 +68057,7 @@
      702.69,
      704.46,
      696.35,
-     643.46,
+     643.47,
      573.45,
      583.34,
      667.8,
@@ -70153,7 +70155,7 @@
      108.51,
      112.35,
      116.08,
-     96.42,
+     96.43,
      101.44,
      101.46,
      93.48,
@@ -71344,7 +71346,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.42,
+      "mediana": 1.43,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -72238,7 +72240,7 @@
      89.67,
      84.81,
      81.51,
-     76.13,
+     76.14,
      71.27,
      77.61,
      69.12,
@@ -74435,7 +74437,7 @@
      213.11,
      217.04,
      217.4,
-     238.26,
+     238.25,
      230.59,
      218.76,
      221.0,
@@ -90882,7 +90884,7 @@
      40.75,
      41.92,
      40.05,
-     36.23,
+     36.22,
      38.7,
      36.23,
      34.54,
@@ -94440,7 +94442,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.75,
+      "mediana": 1.76,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -95115,7 +95117,7 @@
      123.58,
      115.79,
      115.57,
-     127.36,
+     127.35,
      140.21,
      140.59,
      129.75,
@@ -95132,7 +95134,7 @@
      140.26,
      150.21,
      160.86,
-     166.39,
+     166.38,
      149.99,
      148.7,
      158.18,
@@ -105221,7 +105223,7 @@
      344.76,
      305.88,
      342.21,
-     344.33,
+     344.34,
      369.93,
      349.13,
      353.5,
@@ -109176,7 +109178,7 @@
      324.5,
      348.61,
      345.54,
-     336.45,
+     336.46,
      329.49,
      337.78,
      353.14,
@@ -115560,7 +115562,7 @@
      198.48,
      203.34,
      209.18,
-     219.97,
+     219.96,
      216.5,
      207.38,
      196.24,
@@ -119611,7 +119613,7 @@
      92.55,
      88.23,
      93.48,
-     103.23,
+     103.24,
      98.0,
      96.6,
      92.52,
@@ -119740,7 +119742,7 @@
      338.05,
      334.1,
      356.49,
-     375.42,
+     375.41,
      399.62,
      411.66,
      450.2,
@@ -152775,7 +152777,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 67
+     "score": 68
     },
     {
      "label": "Treasury 10A",
@@ -158804,23 +158806,23 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-12T20:02:37Z"
+   "letto_il": "2026-12-12T20:18:41Z"
   },
   "blocchi_freschezza": {
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-12T20:02:38Z"
+    "letto_il": "2026-12-12T20:18:41Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-12T20:02:38Z"
+    "letto_il": "2026-12-12T20:18:41Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-12T20:02:38Z"
+    "letto_il": "2026-12-12T20:18:41Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -159380,7 +159382,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-12T20:02:37Z"
+  "letto_il": "2026-12-12T20:18:41Z"
  },
  "predictions": [
   {
@@ -159394,9 +159396,9 @@
    "link": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
   },
   {
-   "question": "Will Satoshi move any Bitcoin in 2026?",
-   "yes": 2,
-   "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
+   "question": "Will the price of Ethereum be above $1,500 on December 13?",
+   "yes": 15,
+   "link": "https://polymarket.com/event/ethereum-above-1500-on-december-13-2026"
   },
   {
    "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
@@ -159409,9 +159411,9 @@
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-7-13-2026"
   },
   {
-   "question": "Will the price of Ethereum be above $1,500 on December 13?",
-   "yes": 15,
-   "link": "https://polymarket.com/event/ethereum-above-1500-on-december-13-2026"
+   "question": "Will Ethereum reach $1,500 December 7-13?",
+   "yes": 36,
+   "link": "https://polymarket.com/event/will-ethereum-reach-1500-december-7-13-2026-from-december-10"
   }
  ],
  "options": {
@@ -239964,7 +239966,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-12T20:02:38Z"
+    "note": "64 elementi letti il 2026-12-12T20:18:41Z"
    },
    {
     "key": "blocco_predictions",
@@ -239972,7 +239974,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-12T20:02:38Z"
+    "note": "6 elementi letti il 2026-12-12T20:18:41Z"
    },
    {
     "key": "blocco_futures",
@@ -239980,7 +239982,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-12T20:02:38Z"
+    "note": "2 elementi letti il 2026-12-12T20:18:41Z"
    },
    {
     "key": "snapshot_eta",
@@ -239992,6 +239994,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-12T20:02:38Z"
+  "generated_at": "2026-12-12T20:18:42Z"
  }
 }
