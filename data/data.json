@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T07:25:05Z",
+ "updated_at": "2026-12-12T08:06:11Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -14,6 +14,9 @@
   "portfolio_sortino_ratio": -1.54,
   "risk_free_rate": 0.0363,
   "portfolio_beta_ndx": 2.34,
+  "finestra_sedute": 108,
+  "finestra_da": "2026-07-13",
+  "finestra_a": "2026-12-11",
   "avg_pairwise_corr": 0.58,
   "var95_1d_pct": 7.18,
   "es95_1d_pct": 9.0,
@@ -978,6 +981,7 @@
     ]
    },
    "earnings_date": "2026-12-17",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 45,
@@ -1939,7 +1943,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -3106,6 +3110,7 @@
     ]
    },
    "earnings_date": "2027-02-02",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 49,
@@ -5140,6 +5145,7 @@
     ]
    },
    "earnings_date": "2027-02-24",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 58,
@@ -6073,7 +6079,7 @@
      "a1": -31.35,
      "a3": 158.68,
      "a5": 336.17,
-     "a10": 4770.59
+     "a10": 4770.58
     },
     "stagionalita": [
      {
@@ -6916,6 +6922,7 @@
     ]
    },
    "earnings_date": "2027-02-01",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 31,
@@ -8725,6 +8732,7 @@
     ]
    },
    "earnings_date": "2027-03-04",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 38,
@@ -10420,6 +10428,7 @@
     ]
    },
    "earnings_date": "2027-03-04",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 13,
@@ -12013,6 +12022,7 @@
     ]
    },
    "earnings_date": "2027-02-04",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 26,
@@ -13590,11 +13600,12 @@
     ]
    },
    "earnings_date": "2027-01-27",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 14,
-    "target": 244.21,
-    "upside_pct": 89.5
+    "target": 238.14,
+    "upside_pct": 84.8
    },
    "analisti": {
     "eps_ora": 39.7663,
@@ -13610,7 +13621,7 @@
     "eps_n": 5,
     "target_min": 129.0,
     "target_max": 400.0,
-    "target_mediana": 245.0
+    "target_mediana": 237.5
    },
    "eps": 18.07,
    "beta": 2.48,
@@ -13646,7 +13657,7 @@
     "debt_to_equity": 5.865,
     "dividend_yield": 0.0009,
     "price_to_book": null,
-    "target_mean": 244.2143,
+    "target_mean": 238.1429,
     "fcf": null,
     "gross_margin": 0.7738,
     "enterprise_value": null,
@@ -15459,6 +15470,7 @@
     ]
    },
    "earnings_date": "2027-02-04",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 15,
@@ -17100,6 +17112,7 @@
     ]
    },
    "earnings_date": "2027-02-25",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 41,
@@ -18321,35 +18334,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 47684.12,
+   "price": 47466.2,
    "price_asof": "2026-12-12",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 1.61,
+   "change_pct": 1.14,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -62.2,
-   "sma200_dist_pct": -31.7,
-   "sma50_dist_pct": -26.6,
+   "ath_dist_pct": -62.4,
+   "sma200_dist_pct": -32.0,
+   "sma50_dist_pct": -27.0,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -51.3,
-   "day_high": 47676.82,
+   "w52_dist_pct": -51.5,
+   "day_high": 47677.69,
    "day_low": 46934.47,
    "support": 40863.93,
    "resistance": 64478.36,
-   "rsi": 32.5,
-   "volume": 24154363904,
+   "rsi": 31.9,
+   "volume": 23584176128,
    "vol_ratio": 0.61,
-   "atr_14": 3368.28,
-   "atr_pct": 7.06,
+   "atr_14": 3368.34,
+   "atr_pct": 7.1,
    "sparks": {
     "w1": [
      47297.52,
      50420.13,
      46876.63,
      46930.45,
-     47684.12
+     47466.2
     ],
     "m6": [
      64844.89,
@@ -18477,7 +18490,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47684.12
+     47466.2
     ],
     "all": [
      386.94,
@@ -18627,7 +18640,7 @@
      83553.85,
      77434.75,
      59535.66,
-     47684.12
+     47466.2
     ],
     "m1": [
      60094.09,
@@ -18651,7 +18664,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47684.12
+     47466.2
     ],
     "m3": [
      81676.34,
@@ -18719,7 +18732,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47684.12
+     47466.2
     ],
     "y1": [
      90270.41,
@@ -18795,7 +18808,7 @@
      59866.37,
      58867.99,
      47403.43,
-     47684.12
+     47466.2
     ],
     "d1": [
      46973.66,
@@ -18842,20 +18855,25 @@
      47582.66,
      47556.83,
      47599.42,
-     47684.12
+     47583.55,
+     47542.44,
+     47555.25,
+     47462.25,
+     47467.0
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.16,
-   "sortino_1y": -1.49,
-   "sharpe_6m": -1.4,
-   "sortino_6m": -1.75,
+   "sharpe_1y": -1.17,
+   "sortino_1y": -1.5,
+   "sharpe_6m": -1.42,
+   "sortino_6m": -1.77,
    "prepost": null,
-   "prezzo_limite_aggiustato": 47684.12,
+   "prezzo_limite_aggiustato": 47466.2,
    "risk_reward": "1:2.5",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -18871,22 +18889,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": 0.82
+     "change_pct": 0.36
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -20.65
+     "change_pct": -21.01
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.62
+     "change_pct": -41.89
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -30.87
+     "change_pct": -31.19
     }
    },
    "financials": [],
@@ -18912,74 +18930,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 47684.12,
+     "prezzo": 47466.2,
      "medie": {
       "sma10": {
-       "liv": 47415.87,
-       "dist_pct": 0.57
+       "liv": 47394.08,
+       "dist_pct": 0.15
       },
       "ema10": {
-       "liv": 49165.74,
-       "dist_pct": -3.01
+       "liv": 49126.12,
+       "dist_pct": -3.38
       },
       "sma20": {
-       "liv": 53658.15,
-       "dist_pct": -11.13
+       "liv": 53647.25,
+       "dist_pct": -11.52
       },
       "ema20": {
-       "liv": 53042.06,
-       "dist_pct": -10.1
+       "liv": 53021.3,
+       "dist_pct": -10.48
       },
       "sma30": {
-       "liv": 56851.31,
-       "dist_pct": -16.12
+       "liv": 56844.04,
+       "dist_pct": -16.5
       },
       "ema30": {
-       "liv": 56597.67,
-       "dist_pct": -15.75
+       "liv": 56583.61,
+       "dist_pct": -16.11
       },
       "sma50": {
-       "liv": 64995.79,
-       "dist_pct": -26.64
+       "liv": 64991.43,
+       "dist_pct": -26.97
       },
       "ema50": {
-       "liv": 61831.45,
-       "dist_pct": -22.88
+       "liv": 61822.9,
+       "dist_pct": -23.22
       },
       "sma100": {
-       "liv": 73387.07,
-       "dist_pct": -35.02
+       "liv": 73384.89,
+       "dist_pct": -35.32
       },
       "ema100": {
-       "liv": 67558.34,
-       "dist_pct": -29.42
+       "liv": 67554.03,
+       "dist_pct": -29.74
       },
       "sma200": {
-       "liv": 69836.34,
-       "dist_pct": -31.72
+       "liv": 69835.25,
+       "dist_pct": -32.03
       },
       "ema200": {
-       "liv": 70802.44,
-       "dist_pct": -32.65
+       "liv": 70800.27,
+       "dist_pct": -32.96
       }
      },
      "medie_battute": 1,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 32.5,
+      "rsi14": 31.9,
       "macd": {
-       "linea": -5324.82,
-       "segnale": -5389.2,
-       "istogramma": 64.38
+       "linea": -5342.2,
+       "segnale": -5392.67,
+       "istogramma": 50.47
       },
-      "stoch_k": 33.2,
-      "stoch_d": 30.3,
-      "williams_r": -66.8,
-      "cci20": -59.5,
+      "stoch_k": 32.1,
+      "stoch_d": 30.0,
+      "williams_r": -67.9,
+      "cci20": -60.1,
       "adx14": 50.3,
       "di_su": 14.3,
       "di_giu": 34.0,
-      "momentum10": -11183.87
+      "momentum10": -11401.79
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19470,21 +19488,21 @@
      {
       "d": "2026-12-12",
       "o": 46934.47,
-      "h": 47676.82,
+      "h": 47677.69,
       "l": 46934.47,
-      "c": 47684.12
+      "c": 47466.2
      }
     ],
     "performance": {
-     "s1": 0.59,
-     "m1": -18.9,
-     "m3": -42.74,
-     "m6": -26.53,
-     "a1": -29.14,
-     "ytd": -46.26,
-     "a3": 12.82,
-     "a5": 2.98,
-     "a10": 4847.8
+     "s1": 0.13,
+     "m1": -19.27,
+     "m3": -43.0,
+     "m6": -26.87,
+     "a1": -29.46,
+     "ytd": -46.51,
+     "a3": 12.31,
+     "a5": 2.5,
+     "a10": 4825.19
     },
     "stagionalita": [
      {
@@ -19597,9 +19615,9 @@
      }
     ]
    },
-   "rs_1m": -13.4,
+   "rs_1m": -13.8,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -13.4,
+   "rs_ndx_1m": -13.7,
    "beta_ndx": 0.62,
    "avg_corr": 0.35,
    "max_corr": 0.76,
@@ -20442,6 +20460,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -21883,6 +21902,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -23352,6 +23372,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -24857,6 +24878,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -26442,6 +26464,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -27929,6 +27952,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -29375,6 +29399,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -30821,6 +30846,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": null,
    "analisti": null,
    "eps": null,
@@ -32172,6 +32198,7 @@
     ]
    },
    "earnings_date": "2027-02-02",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": null,
    "analisti": {
     "eps_ora": 6.9451,
@@ -33856,6 +33883,7 @@
     ]
    },
    "earnings_date": "2027-03-16",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 22,
@@ -35661,6 +35689,7 @@
     ]
    },
    "earnings_date": "2027-02-04",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 61,
@@ -37590,6 +37619,7 @@
     ]
    },
    "earnings_date": "2027-01-26",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 24,
@@ -39466,6 +39496,7 @@
     ]
    },
    "earnings_date": "2027-02-03",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 55,
@@ -41728,6 +41759,7 @@
     ]
    },
    "earnings_date": "2027-01-28",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 24,
@@ -43706,6 +43738,7 @@
     ]
    },
    "earnings_date": "2027-01-14",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 20,
@@ -45386,6 +45419,7 @@
     ]
    },
    "earnings_date": "2027-03-18",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 13,
@@ -47296,6 +47330,7 @@
     ]
    },
    "earnings_date": "2027-01-28",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 42,
@@ -48318,7 +48353,7 @@
       "positivi_pct": 60,
       "campione": 42,
       "peggio": -45.3,
-      "meglio": 24.5
+      "meglio": 24.6
      },
      {
       "mese": 11,
@@ -48971,6 +49006,7 @@
     ]
    },
    "earnings_date": "2027-02-09",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 39,
@@ -50678,6 +50714,7 @@
     ]
    },
    "earnings_date": "2027-01-27",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 42,
@@ -52427,6 +52464,7 @@
     ]
    },
    "earnings_date": "2027-02-24",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 23,
@@ -54300,6 +54338,7 @@
     ]
    },
    "earnings_date": "2027-01-19",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 44,
@@ -56480,6 +56519,7 @@
     ]
    },
    "earnings_date": "2027-01-27",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 54,
@@ -58669,6 +58709,7 @@
     ]
    },
    "earnings_date": "2027-01-28",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 38,
@@ -60527,6 +60568,7 @@
     ]
    },
    "earnings_date": "2027-01-27",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 59,
@@ -62267,7 +62309,7 @@
      252.61,
      254.68,
      248.87,
-     269.78,
+     269.77,
      287.18,
      325.25,
      329.9,
@@ -62484,6 +62526,7 @@
     ]
    },
    "earnings_date": "2027-02-24",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 52,
@@ -64269,6 +64312,7 @@
     ]
    },
    "earnings_date": "2027-01-27",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 46,
@@ -66092,6 +66136,7 @@
     ]
    },
    "earnings_date": "2027-03-03",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 47,
@@ -67025,7 +67070,7 @@
      "a1": 1.92,
      "a3": 223.15,
      "a5": 472.26,
-     "a10": 2470.99
+     "a10": 2470.98
     },
     "stagionalita": [
      {
@@ -67939,7 +67984,7 @@
      702.69,
      704.46,
      696.35,
-     643.47,
+     643.46,
      573.45,
      583.34,
      667.8,
@@ -68169,6 +68214,7 @@
     ]
    },
    "earnings_date": "2027-01-27",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 16,
@@ -70269,6 +70315,7 @@
     ]
    },
    "earnings_date": "2026-12-17",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "hold",
     "n": 38,
@@ -71226,7 +71273,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.42,
+      "mediana": 1.43,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -72369,6 +72416,7 @@
     ]
    },
    "earnings_date": "2026-12-14",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 41,
@@ -74566,6 +74614,7 @@
     ]
    },
    "earnings_date": "2027-02-11",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 29,
@@ -76614,6 +76663,7 @@
     ]
    },
    "earnings_date": "2027-02-12",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 9,
@@ -78582,6 +78632,7 @@
     ]
    },
    "earnings_date": "2027-02-09",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 28,
@@ -80338,6 +80389,7 @@
     ]
    },
    "earnings_date": "2027-02-09",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 29,
@@ -82032,6 +82084,7 @@
     ]
    },
    "earnings_date": "2027-03-02",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 48,
@@ -83698,6 +83751,7 @@
     ]
    },
    "earnings_date": "2027-02-16",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 52,
@@ -85391,6 +85445,7 @@
     ]
    },
    "earnings_date": "2027-02-09",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 32,
@@ -86970,6 +87025,7 @@
     ]
    },
    "earnings_date": "2027-02-11",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 48,
@@ -88119,7 +88175,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -5.26,
-   "pe": 16.6,
+   "pe": 15.7,
    "ath": 187.32,
    "ath_dist_pct": -18.6,
    "sma200_dist_pct": -2.1,
@@ -88966,6 +89022,7 @@
     ]
    },
    "earnings_date": "2027-01-29",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 22,
@@ -88988,7 +89045,7 @@
     "target_max": 213.0,
     "target_mediana": 183.0
    },
-   "eps": 9.21,
+   "eps": 9.72,
    "beta": 0.19,
    "sharpe_1y": 0.87,
    "sortino_1y": 1.2,
@@ -89009,10 +89066,10 @@
     "float_shares": 4067922998.0,
     "float_pct": 99.7,
     "avg_volume_30d": 13539185.0,
-    "pe_ttm": 16.5624,
-    "forward_pe": 12.3176,
-    "eps_ttm": 9.21,
-    "eps_forward": 12.3839,
+    "pe_ttm": 15.6934,
+    "forward_pe": 12.4036,
+    "eps_ttm": 9.72,
+    "eps_forward": 12.298,
     "revenue_fy": 388231987200.0,
     "net_income_fy": 40621998080.0,
     "revenue_growth": 0.326,
@@ -91080,7 +91137,7 @@
      179.42,
      185.01,
      191.9,
-     196.26,
+     196.25,
      202.44,
      193.85,
      183.7,
@@ -91162,6 +91219,7 @@
     ]
    },
    "earnings_date": "2027-01-29",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 24,
@@ -93361,6 +93419,7 @@
     ]
    },
    "earnings_date": "2027-02-04",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 28,
@@ -94310,7 +94369,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.76,
+      "mediana": 1.75,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -95225,6 +95284,7 @@
     ]
    },
    "earnings_date": "2027-02-03",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 27,
@@ -97410,6 +97470,7 @@
     ]
    },
    "earnings_date": "2027-02-02",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 26,
@@ -99446,6 +99507,7 @@
     ]
    },
    "earnings_date": "2027-02-09",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 26,
@@ -100722,7 +100784,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.14,
-   "pe": 27.3,
+   "pe": 27.4,
    "ath": 488.53,
    "ath_dist_pct": -3.3,
    "sma200_dist_pct": 22.3,
@@ -101569,6 +101631,7 @@
     ]
    },
    "earnings_date": "2027-02-02",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "hold",
     "n": 30,
@@ -101591,7 +101654,7 @@
     "target_max": 550.0,
     "target_mediana": 446.0
    },
-   "eps": 17.27,
+   "eps": 17.25,
    "beta": 0.42,
    "sharpe_1y": 1.33,
    "sortino_1y": 2.04,
@@ -101612,9 +101675,9 @@
     "float_shares": 539445620.0,
     "float_pct": 99.7,
     "avg_volume_30d": 2850439.0,
-    "pe_ttm": 27.3492,
+    "pe_ttm": 27.3809,
     "forward_pe": 18.7613,
-    "eps_ttm": 17.27,
+    "eps_ttm": 17.25,
     "eps_forward": 25.1752,
     "revenue_fy": 38903001088.0,
     "net_income_fy": 9390999552.0,
@@ -103487,6 +103550,7 @@
     ]
    },
    "earnings_date": "2027-01-26",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 38,
@@ -105345,6 +105409,7 @@
     ]
    },
    "earnings_date": "2027-01-28",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 40,
@@ -107182,6 +107247,7 @@
     ]
    },
    "earnings_date": "2027-02-04",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 16,
@@ -109039,7 +109105,7 @@
      324.5,
      348.61,
      345.54,
-     336.45,
+     336.46,
      329.49,
      337.78,
      353.14,
@@ -109296,6 +109362,7 @@
     ]
    },
    "earnings_date": "2027-02-11",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 23,
@@ -111496,6 +111563,7 @@
     ]
    },
    "earnings_date": "2027-02-01",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 32,
@@ -113695,6 +113763,7 @@
     ]
    },
    "earnings_date": "2027-02-02",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 26,
@@ -115420,7 +115489,7 @@
      198.48,
      203.34,
      209.18,
-     219.97,
+     219.96,
      216.5,
      207.38,
      196.24,
@@ -115493,7 +115562,7 @@
      320.18,
      361.65,
      360.0,
-     367.3,
+     367.31,
      394.34,
      402.86,
      433.61,
@@ -115717,6 +115786,7 @@
     ]
    },
    "earnings_date": "2027-01-19",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 21,
@@ -117897,6 +117967,7 @@
     ]
    },
    "earnings_date": "2027-01-14",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 24,
@@ -119441,7 +119512,7 @@
      38.0,
      36.89,
      43.67,
-     43.9,
+     43.91,
      43.91,
      44.54,
      46.31,
@@ -119469,7 +119540,7 @@
      92.55,
      88.23,
      93.48,
-     103.23,
+     103.24,
      98.0,
      96.6,
      92.52,
@@ -119593,7 +119664,7 @@
      303.29,
      302.1,
      302.93,
-     322.36,
+     322.37,
      334.78,
      338.05,
      334.1,
@@ -119898,6 +119969,7 @@
     ]
    },
    "earnings_date": "2027-01-14",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 18,
@@ -122012,6 +122084,7 @@
     ]
    },
    "earnings_date": "2027-02-03",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 30,
@@ -123745,6 +123818,7 @@
     ]
    },
    "earnings_date": "2027-02-25",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 25,
@@ -125573,6 +125647,7 @@
     ]
    },
    "earnings_date": "2027-02-02",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 26,
@@ -127288,6 +127363,7 @@
     ]
    },
    "earnings_date": "2027-02-10",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "strong_buy",
     "n": 30,
@@ -129455,6 +129531,7 @@
     ]
    },
    "earnings_date": "2027-02-03",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "hold",
     "n": 13,
@@ -131577,6 +131654,7 @@
     ]
    },
    "earnings_date": "2027-01-27",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "buy",
     "n": 19,
@@ -133372,6 +133450,7 @@
     ]
    },
    "earnings_date": "2027-02-12",
+   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
    "rating": {
     "key": "hold",
     "n": 19,
@@ -134769,6 +134848,7 @@
     ]
    },
    "earnings_date": null,
+   "earnings_src": null,
    "rating": {
     "key": "buy",
     "n": 19,
@@ -152623,7 +152703,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 65
+     "score": 61
     },
     {
      "label": "Treasury 10A",
@@ -158575,7 +158655,7 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-12T07:25:05Z"
+   "letto_il": "2026-12-12T08:06:11Z"
   }
  },
  "broker": null,
@@ -159133,7 +159213,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-12T07:25:05Z"
+  "letto_il": "2026-12-12T08:06:11Z"
  },
  "predictions": [
   {
@@ -159148,13 +159228,13 @@
   },
   {
    "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-   "yes": 27,
+   "yes": 28,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
   },
   {
-   "question": "Will Bitcoin reach $52,000 December 7-13?",
-   "yes": 2,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-52k-december-7-13-2026"
+   "question": "Will the price of Ethereum be above $1,500 on December 13?",
+   "yes": 15,
+   "link": "https://polymarket.com/event/ethereum-above-1500-on-december-13-2026"
   },
   {
    "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
@@ -239613,7 +239693,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 7 ore"
+    "note": "18 voci, la piu' recente di 8 ore"
    },
    {
     "key": "sec_calendario",
@@ -239694,9 +239774,25 @@
     "max_age": 1,
     "status": "ok",
     "note": "12 titoli con voci su 13, 1 strozzati"
+   },
+   {
+    "key": "prezzi_seduta",
+    "date": "2026-12-11",
+    "age_days": 1,
+    "max_age": 4,
+    "status": "ok",
+    "note": "seduta di maggioranza 72/73 righe; fonti: yahoo 73"
+   },
+   {
+    "key": "trimestrali_posizioni",
+    "date": "2026-12-12",
+    "age_days": 0,
+    "max_age": null,
+    "status": "ok",
+    "note": "senza data attesa, assenza dichiarata (emittente senza 8-K): ANT; fonte: yahoo-calendar, data attesa non confermata; incrocio Investing/SEC 8-K passato"
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-12T07:25:06Z"
+  "generated_at": "2026-12-12T08:06:12Z"
  }
 }
