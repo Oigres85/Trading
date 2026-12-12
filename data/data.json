@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T08:26:53Z",
+ "updated_at": "2026-12-12T10:03:40Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -981,7 +981,7 @@
     ]
    },
    "earnings_date": "2026-12-17",
-   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
+   "earnings_src": "stimata non confermata IR: Investing.com calendario trimestrali, rilevato 2026-12-11",
    "rating": {
     "key": "strong_buy",
     "n": 45,
@@ -6079,7 +6079,7 @@
      "a1": -31.35,
      "a3": 158.68,
      "a5": 336.17,
-     "a10": 4770.58
+     "a10": 4770.59
     },
     "stagionalita": [
      {
@@ -9668,7 +9668,7 @@
      "a1": 75.47,
      "a3": 148.9,
      "a5": 73.21,
-     "a10": 1044.78
+     "a10": 1044.77
     },
     "stagionalita": [
      {
@@ -18334,35 +18334,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 47498.45,
+   "price": 47599.12,
    "price_asof": "2026-12-12",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 1.21,
+   "change_pct": 1.42,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -62.4,
-   "sma200_dist_pct": -32.0,
-   "sma50_dist_pct": -26.9,
+   "ath_dist_pct": -62.3,
+   "sma200_dist_pct": -31.8,
+   "sma50_dist_pct": -26.8,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -51.5,
-   "day_high": 47677.69,
+   "w52_dist_pct": -51.4,
+   "day_high": 47686.29,
    "day_low": 46934.47,
    "support": 40863.93,
    "resistance": 64478.36,
-   "rsi": 32.0,
-   "volume": 23323936768,
+   "rsi": 32.2,
+   "volume": 23064184832,
    "vol_ratio": 0.61,
-   "atr_14": 3368.34,
-   "atr_pct": 7.09,
+   "atr_14": 3368.95,
+   "atr_pct": 7.08,
    "sparks": {
     "w1": [
      47297.52,
      50420.13,
      46876.63,
      46930.45,
-     47498.45
+     47599.12
     ],
     "m6": [
      64844.89,
@@ -18490,7 +18490,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47498.45
+     47599.12
     ],
     "all": [
      386.94,
@@ -18640,7 +18640,7 @@
      83553.85,
      77434.75,
      59535.66,
-     47498.45
+     47599.12
     ],
     "m1": [
      60094.09,
@@ -18664,7 +18664,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47498.45
+     47599.12
     ],
     "m3": [
      81676.34,
@@ -18732,7 +18732,7 @@
      50420.13,
      46876.63,
      46930.45,
-     47498.45
+     47599.12
     ],
     "y1": [
      90270.41,
@@ -18808,7 +18808,7 @@
      59866.37,
      58867.99,
      47403.43,
-     47498.45
+     47599.12
     ],
     "d1": [
      46974.6,
@@ -18861,7 +18861,16 @@
      47462.25,
      47450.87,
      47397.85,
-     47498.45
+     47509.63,
+     47428.97,
+     47460.23,
+     47529.63,
+     47572.54,
+     47687.56,
+     47551.79,
+     47650.88,
+     47607.4,
+     47592.24
     ]
    },
    "earnings_date": null,
@@ -18872,10 +18881,10 @@
    "beta": null,
    "sharpe_1y": -1.17,
    "sortino_1y": -1.5,
-   "sharpe_6m": -1.41,
-   "sortino_6m": -1.77,
+   "sharpe_6m": -1.4,
+   "sortino_6m": -1.76,
    "prepost": null,
-   "prezzo_limite_aggiustato": 47498.45,
+   "prezzo_limite_aggiustato": 47599.12,
    "risk_reward": "1:2.5",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -18891,22 +18900,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": 0.42
+     "change_pct": 0.64
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -20.96
+     "change_pct": -20.79
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.85
+     "change_pct": -41.72
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -31.14
+     "change_pct": -31.0
     }
    },
    "financials": [],
@@ -18932,74 +18941,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 47498.45,
+     "prezzo": 47599.12,
      "medie": {
       "sma10": {
-       "liv": 47397.31,
-       "dist_pct": 0.21
+       "liv": 47407.37,
+       "dist_pct": 0.4
       },
       "ema10": {
-       "liv": 49131.98,
-       "dist_pct": -3.32
+       "liv": 49150.29,
+       "dist_pct": -3.16
       },
       "sma20": {
-       "liv": 53648.86,
-       "dist_pct": -11.46
+       "liv": 53653.9,
+       "dist_pct": -11.28
       },
       "ema20": {
-       "liv": 53024.38,
-       "dist_pct": -10.42
+       "liv": 53033.96,
+       "dist_pct": -10.25
       },
       "sma30": {
-       "liv": 56845.12,
-       "dist_pct": -16.44
+       "liv": 56848.47,
+       "dist_pct": -16.27
       },
       "ema30": {
-       "liv": 56585.69,
-       "dist_pct": -16.06
+       "liv": 56592.19,
+       "dist_pct": -15.89
       },
       "sma50": {
-       "liv": 64992.08,
-       "dist_pct": -26.92
+       "liv": 64994.09,
+       "dist_pct": -26.76
       },
       "ema50": {
-       "liv": 61824.17,
-       "dist_pct": -23.17
+       "liv": 61828.11,
+       "dist_pct": -23.01
       },
       "sma100": {
-       "liv": 73385.21,
-       "dist_pct": -35.28
+       "liv": 73386.22,
+       "dist_pct": -35.14
       },
       "ema100": {
-       "liv": 67554.66,
-       "dist_pct": -29.69
+       "liv": 67556.66,
+       "dist_pct": -29.54
       },
       "sma200": {
-       "liv": 69835.41,
-       "dist_pct": -31.99
+       "liv": 69835.91,
+       "dist_pct": -31.84
       },
       "ema200": {
-       "liv": 70800.59,
-       "dist_pct": -32.91
+       "liv": 70801.59,
+       "dist_pct": -32.77
       }
      },
      "medie_battute": 1,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 32.0,
+      "rsi14": 32.2,
       "macd": {
-       "linea": -5339.63,
-       "segnale": -5392.16,
-       "istogramma": 52.53
+       "linea": -5331.6,
+       "segnale": -5390.55,
+       "istogramma": 58.95
       },
-      "stoch_k": 32.3,
-      "stoch_d": 30.0,
-      "williams_r": -67.7,
-      "cci20": -60.0,
+      "stoch_k": 32.8,
+      "stoch_d": 30.2,
+      "williams_r": -67.2,
+      "cci20": -59.7,
       "adx14": 50.3,
       "di_su": 14.3,
       "di_giu": 34.0,
-      "momentum10": -11369.54
+      "momentum10": -11268.87
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19490,21 +19499,21 @@
      {
       "d": "2026-12-12",
       "o": 46934.47,
-      "h": 47677.69,
+      "h": 47686.29,
       "l": 46934.47,
-      "c": 47498.45
+      "c": 47599.12
      }
     ],
     "performance": {
-     "s1": 0.2,
-     "m1": -19.22,
-     "m3": -42.96,
-     "m6": -26.82,
-     "a1": -29.41,
-     "ytd": -46.47,
-     "a3": 12.38,
-     "a5": 2.57,
-     "a10": 4828.54
+     "s1": 0.41,
+     "m1": -19.05,
+     "m3": -42.84,
+     "m6": -26.66,
+     "a1": -29.26,
+     "ytd": -46.36,
+     "a3": 12.62,
+     "a5": 2.79,
+     "a10": 4838.98
     },
     "stagionalita": [
      {
@@ -19617,9 +19626,9 @@
      }
     ]
    },
-   "rs_1m": -13.7,
+   "rs_1m": -13.5,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -13.7,
+   "rs_ndx_1m": -13.5,
    "beta_ndx": 0.62,
    "avg_corr": 0.35,
    "max_corr": 0.76,
@@ -33926,7 +33935,7 @@
    "stats": {
     "market_cap": 3540600320.0,
     "shares": 195289593.0,
-    "float_shares": 172874254.0,
+    "float_shares": 172805902.0,
     "float_pct": 88.5,
     "avg_volume_30d": 9649365.0,
     "pe_ttm": null,
@@ -34041,7 +34050,7 @@
      "pct": 5.44
     },
     "rotazione": {
-     "pct": 5.54,
+     "pct": 5.55,
      "sedute": 63,
      "dal": "2026-09-15",
      "al": "2026-12-11",
@@ -34954,7 +34963,7 @@
     "dal": "2025-12-15",
     "nome": "Oklo Inc.",
     "giorni": 4.32,
-    "pct_flottante": 20.83,
+    "pct_flottante": 20.84,
     "pct_yahoo": 20.79,
     "var1": {
      "da": "2026-11-13",
@@ -37662,7 +37671,7 @@
    "stats": {
     "market_cap": 116970569728.0,
     "shares": 229561109.0,
-    "float_shares": 228792079.0,
+    "float_shares": 228789784.0,
     "float_pct": 99.7,
     "avg_volume_30d": 4990023.0,
     "pe_ttm": 26.7195,
@@ -43046,7 +43055,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 2.07,
-   "pe": 21.9,
+   "pe": 21.4,
    "ath": 485.96,
    "ath_dist_pct": -31.9,
    "sma200_dist_pct": -17.3,
@@ -43763,7 +43772,7 @@
     "target_max": 1000.0,
     "target_mediana": 560.0
    },
-   "eps": 15.12,
+   "eps": 15.43,
    "beta": 1.24,
    "sharpe_1y": 0.22,
    "sortino_1y": 0.3,
@@ -43784,9 +43793,9 @@
     "float_shares": 37842996515.0,
     "float_pct": null,
     "avg_volume_30d": 14136076.0,
-    "pe_ttm": 21.8896,
+    "pe_ttm": 21.4498,
     "forward_pe": 14.1348,
-    "eps_ttm": 15.12,
+    "eps_ttm": 15.43,
     "eps_forward": 23.4153,
     "revenue_fy": null,
     "net_income_fy": null,
@@ -58487,7 +58496,7 @@
      187.52,
      190.07,
      182.04,
-     178.67,
+     178.66,
      169.5,
      168.37,
      190.29,
@@ -67986,7 +67995,7 @@
      702.69,
      704.46,
      696.35,
-     643.47,
+     643.46,
      573.45,
      583.34,
      667.8,
@@ -69188,7 +69197,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.63,
+      "mediana": 1.64,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -70358,7 +70367,7 @@
    "stats": {
     "market_cap": 50738147328.0,
     "shares": 1203921077.0,
-    "float_shares": 1178533143.0,
+    "float_shares": 1178518290.0,
     "float_pct": 97.9,
     "avg_volume_30d": 32067639.0,
     "pe_ttm": 16.4231,
@@ -71585,7 +71594,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.43,
-   "pe": 15.3,
+   "pe": 15.2,
    "ath": 340.56,
    "ath_dist_pct": -71.5,
    "sma200_dist_pct": -34.7,
@@ -72418,7 +72427,7 @@
     ]
    },
    "earnings_date": "2026-12-14",
-   "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)",
+   "earnings_src": "stimata non confermata IR: Investing.com calendario trimestrali, rilevato 2026-12-11",
    "rating": {
     "key": "strong_buy",
     "n": 41,
@@ -72441,7 +72450,7 @@
     "target_max": 400.0,
     "target_mediana": 225.0
    },
-   "eps": 6.35,
+   "eps": 6.38,
    "beta": 1.81,
    "sharpe_1y": -1.14,
    "sortino_1y": -1.6,
@@ -72462,9 +72471,9 @@
     "float_shares": 1894158942.0,
     "float_pct": 60.8,
     "avg_volume_30d": 34663287.0,
-    "pe_ttm": 15.3039,
+    "pe_ttm": 15.232,
     "forward_pe": 8.8026,
-    "eps_ttm": 6.35,
+    "eps_ttm": 6.38,
     "eps_forward": 11.0399,
     "revenue_fy": 71776002048.0,
     "net_income_fy": 18736001024.0,
@@ -74657,7 +74666,7 @@
    "stats": {
     "market_cap": 200287600640.0,
     "shares": 705784744.0,
-    "float_shares": 704782530.0,
+    "float_shares": 704775472.0,
     "float_pct": 99.9,
     "avg_volume_30d": 5588055.0,
     "pe_ttm": 22.4509,
@@ -76706,7 +76715,7 @@
    "stats": {
     "market_cap": 27669409792.0,
     "shares": 435532978.0,
-    "float_shares": 434487700.0,
+    "float_shares": 434478989.0,
     "float_pct": 99.8,
     "avg_volume_30d": 3667615.0,
     "pe_ttm": 96.2576,
@@ -82078,7 +82087,7 @@
    "stats": {
     "market_cap": 238480031744.0,
     "shares": 1030596521.0,
-    "float_shares": 1014694417.0,
+    "float_shares": 1014715029.0,
     "float_pct": 98.5,
     "avg_volume_30d": 11069633.0,
     "pe_ttm": 1928.3334,
@@ -85439,7 +85448,7 @@
    "stats": {
     "market_cap": 110897315840.0,
     "shares": 325093979.0,
-    "float_shares": 322868415.0,
+    "float_shares": 322864831.0,
     "float_pct": 99.3,
     "avg_volume_30d": 3858571.0,
     "pe_ttm": null,
@@ -87019,7 +87028,7 @@
    "stats": {
     "market_cap": 59698388992.0,
     "shares": 337307033.0,
-    "float_shares": 335444629.0,
+    "float_shares": 335441018.0,
     "float_pct": 99.4,
     "avg_volume_30d": 4126095.0,
     "pe_ttm": 229.6528,
@@ -99501,7 +99510,7 @@
    "stats": {
     "market_cap": 206181466112.0,
     "shares": 1240338614.0,
-    "float_shares": 1237795920.0,
+    "float_shares": 1237833130.0,
     "float_pct": 99.8,
     "avg_volume_30d": 6399363.0,
     "pe_ttm": null,
@@ -105103,7 +105112,7 @@
      344.76,
      305.88,
      342.21,
-     344.34,
+     344.33,
      369.93,
      349.13,
      353.5,
@@ -108969,7 +108978,7 @@
      64.33,
      64.69,
      66.58,
-     72.6,
+     72.59,
      68.33,
      68.3,
      72.59,
@@ -109056,7 +109065,7 @@
      250.07,
      268.43,
      324.5,
-     348.61,
+     348.6,
      345.54,
      336.46,
      329.49,
@@ -110275,7 +110284,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 55,
+      "positivi_pct": 57,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -115780,7 +115789,7 @@
    "stats": {
     "market_cap": 228593074176.0,
     "shares": 288434583.0,
-    "float_shares": 298414334.0,
+    "float_shares": 298216315.0,
     "float_pct": null,
     "avg_volume_30d": 2373049.0,
     "pe_ttm": 11.3951,
@@ -117943,7 +117952,7 @@
     "target_max": 425.0,
     "target_mediana": 371.0
    },
-   "eps": 23.86,
+   "eps": 23.84,
    "beta": 1.03,
    "sharpe_1y": -0.3,
    "sortino_1y": -0.4,
@@ -117964,9 +117973,9 @@
     "float_shares": 2641508223.0,
     "float_pct": 99.5,
     "avg_volume_30d": 7669174.0,
-    "pe_ttm": 12.6949,
+    "pe_ttm": 12.7055,
     "forward_pe": 11.7985,
-    "eps_ttm": 23.86,
+    "eps_ttm": 23.84,
     "eps_forward": 25.6727,
     "revenue_fy": 190732992512.0,
     "net_income_fy": 64526999552.0,
@@ -119252,7 +119261,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -0.36,
-   "pe": 24.7,
+   "pe": 24.8,
    "ath": 1235.84,
    "ath_dist_pct": -12.0,
    "sma200_dist_pct": 2.3,
@@ -119465,7 +119474,7 @@
      38.0,
      36.89,
      43.67,
-     43.91,
+     43.9,
      43.91,
      44.54,
      46.31,
@@ -119493,7 +119502,7 @@
      92.55,
      88.23,
      93.48,
-     103.24,
+     103.23,
      98.0,
      96.6,
      92.52,
@@ -119622,7 +119631,7 @@
      338.05,
      334.1,
      356.49,
-     375.41,
+     375.42,
      399.62,
      411.66,
      450.2,
@@ -119945,7 +119954,7 @@
     "target_max": 1531.0,
     "target_mediana": 1377.5
    },
-   "eps": 44.08,
+   "eps": 43.92,
    "beta": 1.36,
    "sharpe_1y": -0.06,
    "sortino_1y": -0.08,
@@ -119966,9 +119975,9 @@
     "float_shares": 143377514.0,
     "float_pct": 92.8,
     "avg_volume_30d": 638900.0,
-    "pe_ttm": 24.6624,
+    "pe_ttm": 24.7523,
     "forward_pe": 16.7853,
-    "eps_ttm": 44.08,
+    "eps_ttm": 43.92,
     "eps_forward": 64.7661,
     "revenue_fy": 28541999104.0,
     "net_income_fy": 6912000000.0,
@@ -122078,7 +122087,7 @@
    "stats": {
     "market_cap": 1224649736192.0,
     "shares": 890745031.0,
-    "float_shares": 888482539.0,
+    "float_shares": 888473631.0,
     "float_pct": 99.7,
     "avg_volume_30d": 2735780.0,
     "pe_ttm": 44.6238,
@@ -123812,8 +123821,8 @@
    "stats": {
     "market_cap": 187558461440.0,
     "shares": 305575956.0,
-    "float_shares": 286513024.0,
-    "float_pct": 93.8,
+    "float_shares": 282297946.0,
+    "float_pct": 92.4,
     "avg_volume_30d": 8373417.0,
     "pe_ttm": 12.3888,
     "forward_pe": 8.6038,
@@ -123961,7 +123970,7 @@
      "pct": -1.3
     },
     "rotazione": {
-     "pct": 2.95,
+     "pct": 3.0,
      "sedute": 63,
      "dal": "2026-09-15",
      "al": "2026-12-11",
@@ -125081,7 +125090,7 @@
     "dal": "2025-12-15",
     "nome": "Dell Technologies Inc.",
     "giorni": 0.97,
-    "pct_flottante": 4.27,
+    "pct_flottante": 4.34,
     "pct_yahoo": 4.22,
     "var1": {
      "da": "2026-11-13",
@@ -132578,7 +132587,7 @@
      {
       "mese": 5,
       "media": 2.24,
-      "mediana": 2.15,
+      "mediana": 2.14,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -11.1,
@@ -134801,7 +134810,7 @@
     ]
    },
    "earnings_date": null,
-   "earnings_src": null,
+   "earnings_src": "assenza dichiarata: nessuna data confermata IR/EDGAR nota al 2026-12-11",
    "rating": {
     "key": "buy",
     "n": 19,
@@ -144547,13 +144556,6 @@
      "url": "https://www.bloomberg.com/news/videos/2026-12-11/sahm-fed-can-t-wait-for-inflation-to-fix-itself-video"
     },
     {
-     "titolo": "Wall Street’s Great Money Machine Cracks as Fed Turns the Screws",
-     "riassunto": "The exuberance that carried Wall Street through much of 2026 is giving way to something darker.",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-11T21:12:01Z",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-11/wall-street-s-great-money-machine-cracks-as-fed-turns-the-screws"
-    },
-    {
      "titolo": "Government stock-trading ban tops voters’ priorities as corruption concerns grip U.S.: CNBC survey",
      "riassunto": "Forty-eight percent of registered voters believe the most crucial issue for the incoming Congress should be a ban on government officials owning stocks.",
      "fonte": "CNBC Economia",
@@ -144650,6 +144652,13 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-07T00:52:54Z",
      "url": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html"
+    },
+    {
+     "titolo": "AI is changing the labor market — even if it’s not killing jobs",
+     "riassunto": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
+     "fonte": "CNBC Economia",
+     "quando": "2026-12-06T15:06:45Z",
+     "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html"
     }
    ],
    "fonti": [
@@ -152656,7 +152665,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 62
+     "score": 65
     },
     {
      "label": "Treasury 10A",
@@ -157807,6 +157816,83 @@
    "fetched_at": "2026-12-09",
    "carried": true
   },
+  "backup_primarie": {
+   "fonti": [
+    {
+     "blocco": "prezzi USA",
+     "fonte": "Tiingo (secret CI)",
+     "stato": "primaria",
+     "ritardo": "EOD",
+     "licenza": "free tier, uso personale; limiti 50/ora 1000/giorno"
+    },
+    {
+     "blocco": "prezzi USA",
+     "fonte": "Yahoo/yfinance",
+     "stato": "cross-check/fallback non bloccante",
+     "ritardo": "variabile",
+     "licenza": "API non ufficiale"
+    },
+    {
+     "blocco": "debito/fondamentali/eventi realizzati",
+     "fonte": "SEC EDGAR 8-K 2.02 + XBRL",
+     "stato": "primaria",
+     "ritardo": "deposito",
+     "licenza": "pubblica, User-Agent dichiarata, throttle"
+    },
+    {
+     "blocco": "macro",
+     "fonte": "FRED (secret CI)",
+     "stato": "aggregatore",
+     "ritardo": "cadenza serie",
+     "licenza": "API key gratuita"
+    },
+    {
+     "blocco": "macro backup",
+     "fonte": "Treasury XML / BCE SDMX / BoJ / BLS v1",
+     "stato": "backup keyless",
+     "ritardo": "cadenza serie",
+     "licenza": "pubblica"
+    },
+    {
+     "blocco": "trimestrali future",
+     "fonte": "config IR confermata/stimata + EDGAR ex post",
+     "stato": "dichiarata",
+     "ritardo": "annuncio societario",
+     "licenza": "comunicati societari"
+    },
+    {
+     "blocco": "BTP Italia 2028",
+     "fonte": "manuale datato / broker",
+     "stato": "non disponibile automatico lecito gratuito",
+     "ritardo": "manuale",
+     "licenza": "feed Euronext a licenza"
+    },
+    {
+     "blocco": "consenso analisti / CDS single-name",
+     "fonte": "Investing controllo manuale datato",
+     "stato": "non disponibile gratuito affidabile",
+     "ritardo": "manuale",
+     "licenza": "niente scraping"
+    },
+    {
+     "blocco": "respinte",
+     "fonte": "Investing scraping, Nasdaq API non documentata, Stooq, proxy critici, Borsa Italiana scraping",
+     "stato": "respinte v553",
+     "ritardo": "-",
+     "licenza": "ToS/stabilita' inadeguati"
+    }
+   ],
+   "treasury_curve": null,
+   "bce_eurusd": null,
+   "bls": {
+    "errore": "Expecting value: line 1 column 1 (char 0)",
+    "fonte": "BLS public API v1"
+   },
+   "boj": {
+    "stato": "parser pronto, serie mirata da collegare",
+    "fonte": "Bank of Japan"
+   }
+  },
   "posizioni": {
    "quante": 14,
    "aggiornato": "2026-12-11",
@@ -158102,6 +158188,13 @@
     ],
     "ANT": [
      {
+      "titolo": "Prediction: Anthropic Stock Will Be Worth This Much by the End of 2027",
+      "riassunto": "Key PointsAnthropic's sales have been growing by quadruple digits, but Wall Street expects that to slow down.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T05:50:02Z",
+      "url": "https://www.nasdaq.com/articles/prediction-anthropic-stock-will-be-worth-much-end-2027"
+     },
+     {
       "titolo": "Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline",
       "riassunto": "(RTTNews) - Nasdaq (NDAQ) announced the results of its annual reconstitution of the Nasdaq-100 Index, with the changes set to take effect before the market opens on Dec. 21, 2026.",
       "fonte": "Nasdaq",
@@ -158135,13 +158228,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-11T16:40:00Z",
       "url": "https://www.nasdaq.com/articles/neocloud-sell-exposing-growing-divide-between-these-3-stocks"
-     },
-     {
-      "titolo": "Prediction: Anthropic Will Become a $3 Trillion Company in 2027",
-      "riassunto": "Key PointsAnthropic continues to impress investors.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-11T15:51:01Z",
-      "url": "https://www.nasdaq.com/articles/prediction-anthropic-will-become-3-trillion-company-2027"
      }
     ],
     "BE": [
@@ -158366,6 +158452,13 @@
     ],
     "NVDA": [
      {
+      "titolo": "Nvidia Is Still Down 42% From Its High After Jensen Huang's Testimony in Congress. Here's What I'm Doing Before 2027.",
+      "riassunto": "Key PointsNvidia's late 10-Q filing is a red flag for many investors.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-12T06:20:02Z",
+      "url": "https://www.nasdaq.com/articles/nvidia-still-down-42-its-high-after-jensen-huangs-testimony-congress-heres-what-im-doing"
+     },
+     {
       "titolo": "Chartstopper: December 11, 2026",
       "riassunto": "The Federal Reserve’s rate path was the big driver for markets this week, along with more developments in the artificial intelligence (AI) trade (as usual), and risks (that appear to be fading) of a partial government shutdown at midnight.",
       "fonte": "Nasdaq",
@@ -158399,13 +158492,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-11T20:37:01Z",
       "url": "https://www.nasdaq.com/articles/nvidia-stock-about-44-below-its-record-heres-what-1000-stake-could-be-worth-10-years"
-     },
-     {
-      "titolo": "Nvidia Stock in 2027: The Best Case, Base Case, and Worst Case",
-      "riassunto": "Key PointsAccelerating earnings growth and renewed enthusiasm could propel Nvidia stock to new all-time highs.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-11T20:20:00Z",
-      "url": "https://www.nasdaq.com/articles/nvidia-stock-2027-best-case-base-case-and-worst-case"
      }
     ],
     "ORCL": [
@@ -158608,7 +158694,25 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-12T08:26:53Z"
+   "letto_il": "2026-12-12T10:03:39Z"
+  },
+  "blocchi_freschezza": {
+   "options": {
+    "presente": true,
+    "conteggio": 64,
+    "letto_il": "2026-12-12T10:03:40Z"
+   },
+   "predictions": {
+    "presente": true,
+    "conteggio": 6,
+    "letto_il": "2026-12-12T10:03:40Z"
+   },
+   "futures": {
+    "presente": true,
+    "conteggio": 2,
+    "letto_il": "2026-12-12T10:03:40Z"
+   },
+   "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
  },
  "broker": null,
@@ -158660,6 +158764,13 @@
    ],
    "ANT": [
     {
+     "titolo": "Prediction: Anthropic Stock Will Be Worth This Much by the End of 2027",
+     "riassunto": "Key PointsAnthropic's sales have been growing by quadruple digits, but Wall Street expects that to slow down.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T05:50:02Z",
+     "url": "https://www.nasdaq.com/articles/prediction-anthropic-stock-will-be-worth-much-end-2027"
+    },
+    {
      "titolo": "Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline",
      "riassunto": "(RTTNews) - Nasdaq (NDAQ) announced the results of its annual reconstitution of the Nasdaq-100 Index, with the changes set to take effect before the market opens on Dec. 21, 2026.",
      "fonte": "Nasdaq",
@@ -158693,13 +158804,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-11T16:40:00Z",
      "url": "https://www.nasdaq.com/articles/neocloud-sell-exposing-growing-divide-between-these-3-stocks"
-    },
-    {
-     "titolo": "Prediction: Anthropic Will Become a $3 Trillion Company in 2027",
-     "riassunto": "Key PointsAnthropic continues to impress investors.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-11T15:51:01Z",
-     "url": "https://www.nasdaq.com/articles/prediction-anthropic-will-become-3-trillion-company-2027"
     }
    ],
    "BE": [
@@ -158924,6 +159028,13 @@
    ],
    "NVDA": [
     {
+     "titolo": "Nvidia Is Still Down 42% From Its High After Jensen Huang's Testimony in Congress. Here's What I'm Doing Before 2027.",
+     "riassunto": "Key PointsNvidia's late 10-Q filing is a red flag for many investors.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-12T06:20:02Z",
+     "url": "https://www.nasdaq.com/articles/nvidia-still-down-42-its-high-after-jensen-huangs-testimony-congress-heres-what-im-doing"
+    },
+    {
      "titolo": "Chartstopper: December 11, 2026",
      "riassunto": "The Federal Reserve’s rate path was the big driver for markets this week, along with more developments in the artificial intelligence (AI) trade (as usual), and risks (that appear to be fading) of a partial government shutdown at midnight.",
      "fonte": "Nasdaq",
@@ -158957,13 +159068,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-11T20:37:01Z",
      "url": "https://www.nasdaq.com/articles/nvidia-stock-about-44-below-its-record-heres-what-1000-stake-could-be-worth-10-years"
-    },
-    {
-     "titolo": "Nvidia Stock in 2027: The Best Case, Base Case, and Worst Case",
-     "riassunto": "Key PointsAccelerating earnings growth and renewed enthusiasm could propel Nvidia stock to new all-time highs.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-11T20:20:00Z",
-     "url": "https://www.nasdaq.com/articles/nvidia-stock-2027-best-case-base-case-and-worst-case"
     }
    ],
    "ORCL": [
@@ -159166,7 +159270,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-12T08:26:53Z"
+  "letto_il": "2026-12-12T10:03:39Z"
  },
  "predictions": [
   {
@@ -159185,19 +159289,19 @@
    "link": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
   },
   {
-   "question": "Government shutdown by December 31?",
+   "question": "Will Bitcoin reach $52,000 December 7-13?",
    "yes": 2,
-   "link": "https://polymarket.com/event/government-shutdown-by-december-31"
+   "link": "https://polymarket.com/event/will-bitcoin-reach-52k-december-7-13-2026"
   },
   {
    "question": "Will the price of Ethereum be above $1,500 on December 13?",
-   "yes": 16,
+   "yes": 17,
    "link": "https://polymarket.com/event/ethereum-above-1500-on-december-13-2026"
   },
   {
-   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 10,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
+   "question": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+   "yes": 70,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-45000-by-december-31-2026-from-december-9"
   }
  ],
  "options": {
@@ -239646,7 +239750,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 8 ore"
+    "note": "18 voci, la piu' recente di 10 ore"
    },
    {
     "key": "sec_calendario",
@@ -239743,9 +239847,41 @@
     "max_age": null,
     "status": "ok",
     "note": "senza data attesa, assenza dichiarata (emittente senza 8-K): ANT; fonte: yahoo-calendar, data attesa non confermata; incrocio Investing/SEC 8-K passato"
+   },
+   {
+    "key": "blocco_options",
+    "date": "2026-12-12",
+    "age_days": 0,
+    "max_age": 4,
+    "status": "ok",
+    "note": "64 elementi letti il 2026-12-12T10:03:40Z"
+   },
+   {
+    "key": "blocco_predictions",
+    "date": "2026-12-12",
+    "age_days": 0,
+    "max_age": 2,
+    "status": "ok",
+    "note": "6 elementi letti il 2026-12-12T10:03:40Z"
+   },
+   {
+    "key": "blocco_futures",
+    "date": "2026-12-12",
+    "age_days": 0,
+    "max_age": 4,
+    "status": "ok",
+    "note": "2 elementi letti il 2026-12-12T10:03:40Z"
+   },
+   {
+    "key": "snapshot_eta",
+    "date": "2026-12-12",
+    "age_days": 0,
+    "max_age": 2,
+    "status": "ok",
+    "note": "snapshot generato in questo run; se updated_at supera 36h senza nuovi run, watchdog Issue"
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-12T08:26:54Z"
+  "generated_at": "2026-12-12T10:03:40Z"
  }
 }
