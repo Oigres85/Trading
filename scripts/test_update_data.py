@@ -478,7 +478,7 @@ check("v269 pipeline: il dizionario finale non riscrive i blocchi morti",
 # ⚠ predictions RESTA: e' Polymarket, e le sue righe finiscono nel pacchetto macro. Un taglio
 # che si porta via anche i vivi e' peggio di nessun taglio.
 check("v269 pipeline: predictions (Polymarket) e' rimasta, la usa il pacchetto macro",
-      '"predictions": fetch_predictions()' in _src)
+      '"predictions": _predictions' in _src and "_predictions = fetch_predictions()" in _src)
 
 # ═══ v272 — UNA SOLA LISTA DI SIMBOLI ═══════════════════════════════════════════════════
 # Il CEO: "ci sono punti morti del precedente sistema che rallentano il workflow?". Si': la
@@ -4053,6 +4053,14 @@ check("v545 fred_series senza chiave: `freq` arriva al csv pubblico (era ignorat
       len(_url545) == 2 and "fq=Monthly" in _url545[0] and "fas=avg" in _url545[0] and "fq=" not in _url545[1]
       and _csv545 == [("2026-09-01", 7669.41), ("2026-10-01", 7726.69)])
 
+check("v553 Tiingo primaria, Stooq rimosso, trimestrali config, blocchi freschezza",
+      "def tiingo_daily" in _SRC_UD_CODICE and "stooq.com" not in _SRC_UD_CODICE
+      and "trimestrali_confermate.json" in _SRC_UD_CODICE
+      and "blocchi_freschezza" in _SRC_UD_CODICE and "backup_primarie" in _SRC_UD_CODICE)
+check("v553 config trimestrali: ORCL/MU stimate, ANT assenza dichiarata",
+      ud.trimestrale_config("ORCL")["stato"] == "stimata"
+      and ud.trimestrale_config("MU")["data"] == "2026-12-17"
+      and ud.trimestrale_config("ANT")["data"] is None)
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)

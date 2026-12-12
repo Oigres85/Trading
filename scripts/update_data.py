@@ -48,7 +48,8 @@ import pandas as pd
 import requests
 import yfinance as yf
 
-from rumore_yf import zittisci_yfinance   # fonte UNICA, condivisa col rapporto
+from rumore_yf import zittisci_yfinance
+from fonti_primarie import backup_macro as _backup_macro_v553   # fonte UNICA, condivisa col rapporto
 from comuni import r2_rumore, testo_feed  # v510 — una funzione, due consumatori: pipeline e strumenti
 from comuni import seduta_aperta, trimestre_a  # v514 — la barra in formazione e il trimestre per data, una regola sola
 # v511 — le derivazioni delle serie macro che l'analisi legge anche ALLA FONTE (scripts/fonti_dirette.py): vivono in
@@ -827,28 +828,23 @@ def _risk_reward_str(limite, target, atr):
         return None
 
 
-def backup_daily(ticker):
-    """Piano B per i PREZZI (OHLCV daily) quando Yahoo non dà lo storico — tutto il lato
-    titoli dipende da un'API non ufficiale e rate-limited, serve ridondanza. Catena:
-    1) Stooq (gratis, senza chiave) — NB: da alcune reti risponde con un challenge
-       anti-bot JS (verificato); il tentativo costa poco e da altri IP può passare;
-    2) Tiingo (JSON ufficiale, gratuito con registrazione) SOLO se è impostata la env
-       TIINGO_API_KEY (secret GitHub Actions, come FRED_API_KEY) — zero chiamate finché
-       Yahoo è sano, quindi il free tier non si consuma.
-    Fondamentali/info restano n.d. (fonte diversa = niente stime incrociate)."""
-    try:  # --- 1) Stooq CSV ---
-        txt = http_get(f"https://stooq.com/q/d/l/?s={ticker.lower()}.us&i=d", tries=1, timeout=15).text
-        if txt and not txt.lstrip().startswith("<") and "No data" not in txt:
-            df = pd.read_csv(io.StringIO(txt), parse_dates=["Date"], index_col="Date")
-            if not df.empty and {"Open", "High", "Low", "Close", "Volume"}.issubset(df.columns):
-                return df.tail(260)[["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"]), "stooq"
-    except Exception as e:  # noqa: BLE001
-        print(f"!! stooq {ticker}: {e}", file=sys.stderr)
+_TIINGO_CACHE = {}
+_TIINGO_CALLS = [0]
+TIINGO_MAX_CALLS_RUN = 45  # free tier 50/ora, 1000/giorno: margine dichiarato
+
+def tiingo_daily(ticker):
+    """v553 — Tiingo PRIMARIA prezzi USA (secret CI esistente), cache per-run.
+    Ritorna (df, "tiingo") o None. Senza chiave: zero chiamate."""
+    tk = ticker.upper()
+    if tk in _TIINGO_CACHE:
+        return _TIINGO_CACHE[tk]
     key = os.environ.get("TIINGO_API_KEY")
-    if key:
-        try:  # --- 2) Tiingo JSON (campi adj* = coerenti con auto_adjust di Yahoo) ---
+    out = None
+    if key and _TIINGO_CALLS[0] < TIINGO_MAX_CALLS_RUN:
+        _TIINGO_CALLS[0] += 1
+        try:
             start = (datetime.now(timezone.utc) - timedelta(days=380)).strftime("%Y-%m-%d")
-            js = http_get(f"https://api.tiingo.com/tiingo/daily/{ticker.lower()}/prices?startDate={start}&token={key}",
+            js = http_get(f"https://api.tiingo.com/tiingo/daily/{tk.lower()}/prices?startDate={start}&token={key}",
                           tries=2, timeout=20).json()
             if isinstance(js, list) and len(js) >= 30:
                 df = pd.DataFrame(js)
@@ -858,11 +854,27 @@ def backup_daily(ticker):
                     "adjClose": "Close", "adjVolume": "Volume"})
                 need = {"Open", "High", "Low", "Close", "Volume"}
                 if need.issubset(df.columns):
-                    return df.tail(260)[list(need)].dropna(subset=["Close"]), "tiingo"
+                    out = (df.tail(260)[list(need)].dropna(subset=["Close"]), "tiingo")
         except Exception as e:  # noqa: BLE001
             print(f"!! tiingo {ticker}: {e}", file=sys.stderr)
-    return None
+    _TIINGO_CACHE[tk] = out
+    return out
 
+def backup_daily(ticker):
+    """Riserva prezzi v553: solo Tiingo. Stooq respinto (challenge anti-bot/licenza)."""
+    return tiingo_daily(ticker)
+
+def trimestrale_config(ticker, percorso=None):
+    """v553 — config trimestrali confermate/stimate/assenti. Ritorna dict o None."""
+    try:
+        path = Path(percorso) if percorso else ROOT / "config" / "trimestrali_confermate.json"
+        dati = json.loads(path.read_text())
+        for r in dati.get("trimestrali", []):
+            if str(r.get("ticker", "")).upper() == ticker.upper():
+                return r
+    except Exception as e:  # noqa: BLE001
+        print(f"!! trimestrali_confermate: {e}", file=sys.stderr)
+    return None
 
 # Asset SENZA bilanci (indici, cripto, commodity, ETF): il quoteSummary Yahoo risponde 404.
 # Saltarli pulisce i log e velocizza la build. ETF noti = TOP_ETF_LIST + SECTOR_ETF + benchmark.
@@ -2950,16 +2962,21 @@ def fetch_symbol(ticker, name=None, currency="USD"):
     ticker = TICKER_ALIAS.get(ticker.strip().upper(), ticker.strip())
     t = yf.Ticker(ticker)
     price_src = "yahoo"
-    hist = drop_void_bars(t.history(period="1y", interval="1d", auto_adjust=True))
-    # ⚠ la riserva vale solo per le azioni USD: indici, futures e cripto hanno una simbologia
-    #   diversa su Stooq e chiederli li' produrrebbe il titolo sbagliato, non un buco.
     riserva_possibile = currency == "USD" and not re.search(r"[\^=]|-", ticker)
+    hist = None
+    if riserva_possibile and os.environ.get("TIINGO_API_KEY"):
+        bk = tiingo_daily(ticker)  # v553 primaria; Yahoo cross-check/fallback sotto
+        if bk is not None and len(bk[0]) >= 30:
+            hist, price_src = drop_void_bars(bk[0]), bk[1]
+    if hist is None or hist.empty:
+        hist = drop_void_bars(t.history(period="1y", interval="1d", auto_adjust=True))
+        price_src = "yahoo"
     if hist.empty and riserva_possibile:
         bk = backup_daily(ticker)
         if bk is not None and len(bk[0]) >= 30:
             hist, price_src = drop_void_bars(bk[0]), bk[1]
             print(f"·· prezzi {ticker} da {price_src} (fallback: Yahoo senza storico)", file=sys.stderr)
-    elif riserva_possibile:
+    elif riserva_possibile and price_src == "yahoo":
         # ⚠⚠ IL CASO CHE MANCAVA (v384): Yahoo risponde, con un anno di barre, e ne manca UNA —
         #    l'ultima. Per un anno il piano B e' esistito senza poter scattare proprio qui.
         hist, price_src = recupera_seduta_persa(ticker, hist, price_src)
@@ -3106,6 +3123,18 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         except Exception:  # noqa: BLE001
             pass
 
+    # v553 — trimestrale da config: solo confermata IR sovrascrive; stimata/assente dichiarate
+    _tc = trimestrale_config(ticker)
+    earnings_src = "yahoo-calendar (data attesa, non confermata dall'emittente)" if earnings_date else None
+    if _tc:
+        if _tc.get("stato") == "confermata" and _tc.get("data"):
+            earnings_date = _tc["data"]
+            earnings_src = f"confermata IR: {_tc.get('fonte')} {_tc.get('url') or ''}".strip()
+        elif _tc.get("stato") == "stimata":
+            earnings_date = earnings_date or _tc.get("data")
+            earnings_src = f"stimata non confermata IR: {_tc.get('fonte')}"
+        elif _tc.get("stato") == "assente_dichiarata":
+            earnings_src = f"assenza dichiarata: {_tc.get('fonte')}"
     # rating analisti e target price
     rating = None
     key = info.get("recommendationKey")
@@ -3408,7 +3437,7 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         "atr_pct": round(atr_14 / price * 100, 2) if atr_14 and price else None,
         "sparks": sparks,
         "earnings_date": earnings_date,
-        "earnings_src": "yahoo-calendar (data attesa, non confermata dall'emittente)" if earnings_date else None,
+        "earnings_src": earnings_src,
         "rating": rating,
         "analisti": analisti,   # v361 — revisioni, dispersione degli utili e dei target
         "eps": round(float(eps), 2) if eps is not None else None,
@@ -5663,6 +5692,11 @@ def fetch_macro():
             macro[key] = dict(prev, carried=True)
             print(f"·· {key}: fonte ko, carry-forward del run precedente (età {age}g)", file=sys.stderr)
 
+    # v553 backup macro keyless fonti primarie (dichiarato, mai sostituto silenzioso)
+    try:
+        macro["backup_primarie"] = _backup_macro_v553()
+    except Exception as e:  # noqa: BLE001
+        macro["backup_primarie"] = {"errore": str(e)}
     return macro
 
 
@@ -7636,6 +7670,22 @@ def validate_macro(macro, righe=None):
             + (f"data attesa gia' passata: {', '.join(map(str, _passate))}; " if _passate else "")
             + "fonte: yahoo-calendar, data attesa non confermata; incrocio Investing/SEC 8-K passato")
 
+    # v553 — blocchi options/predictions/futures sorvegliati: timestamp reale di lettura,
+    # assenza dichiarata (mai silenzio). macro["blocchi_freschezza"] e' scritto da main.
+    for _k, _max in (("options", 4), ("predictions", 2), ("futures", 4)):
+        _b = (macro.get("blocchi_freschezza") or {}).get(_k) or {}
+        if not _b.get("presente"):
+            add(f"blocco_{_k}", None, _max, "missing",
+                f"blocco {_k} assente in questo run: assenza dichiarata, non dato neutrale")
+        else:
+            _a = age_of(_b.get("letto_il"))
+            add(f"blocco_{_k}", str(_b.get("letto_il"))[:10], _max,
+                "ok" if (_a is not None and _a <= _max) else "stale",
+                f"{_b.get('conteggio', 0)} elementi letti il {_b.get('letto_il')}")
+    # v553 dead-man in repo: eta' snapshot dichiarata nel payload; il watchdog workflow
+    # (file per il CEO, docs/WORKFLOW_WATCHDOG_V553.md) allarma se nessun run parte.
+    add("snapshot_eta", today.isoformat(), 2, "ok",
+        "snapshot generato in questo run; se updated_at supera 36h senza nuovi run, watchdog Issue")
     return {"checks": checks, "alerts": alerts,
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
@@ -8632,6 +8682,14 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"!! news per titolo: {e}", file=sys.stderr)
 
+    _predictions = fetch_predictions()
+    _ora_run = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    macro["blocchi_freschezza"] = {
+        "options": {"presente": bool(options), "conteggio": len(options or {}), "letto_il": _ora_run},
+        "predictions": {"presente": bool(_predictions), "conteggio": len(_predictions or []), "letto_il": _ora_run},
+        "futures": {"presente": bool(macro.get("futures")), "conteggio": len(macro.get("futures") or {}), "letto_il": _ora_run},
+        "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)",
+    }
     metrics_history = [p for p in prev_hist if p.get("date") != today]
     metrics_history.append(point)
     metrics_history = metrics_history[-180:]   # ~6 mesi di storico giornaliero
@@ -8702,7 +8760,7 @@ def main():
         # `predictions` RESTA: e' Polymarket, e le sue righe finiscono davvero nel pacchetto
         # macro (buildPrompt legge DATA.predictions per le probabilita' sulla Fed).
         "news_titoli": news_tit,
-        "predictions": fetch_predictions(),
+        "predictions": _predictions,
         "options": options,
         "metrics_history": metrics_history,
         "sanity_filtered": SANITY_FILTERED,   # anomalie API scartate dal sanity check in questo run

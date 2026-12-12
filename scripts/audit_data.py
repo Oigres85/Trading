@@ -115,6 +115,11 @@ for r in posizioni:
     if r.get("earnings_date") and d.get("updated_at") and str(r["earnings_date"])[:10] < d["updated_at"][:10]:
         soft.append(f"{r['ticker']}: earnings_date {r['earnings_date']} gia' passata allo snapshot")
 
+# SOFT v553: blocchi options/predictions/futures devono avere check freschezza o assenza dichiarata
+_keys={c.get("key") for c in (d.get("data_quality") or {}).get("checks",[])}
+for _k in ("blocco_options","blocco_predictions","blocco_futures","snapshot_eta"):
+    if _k not in _keys:
+        soft.append(f"data_quality: check {_k} assente (snapshot pre-v553 o regressione sorveglianza)")
 # SOFT: alert dichiarati dalla validazione macro (degradi noti, non blocking)
 for a in (d.get("data_quality") or {}).get("alerts", []):
     soft.append(f"data_quality: {a}")
