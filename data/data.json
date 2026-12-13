@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T20:02:22Z",
+ "updated_at": "2026-12-13T21:05:59Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -1939,7 +1939,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -18294,11 +18294,11 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 47958.31,
+   "price": 47947.06,
    "price_asof": "2026-12-13",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 0.75,
+   "change_pct": 0.72,
    "pe": null,
    "ath": 126198.07,
    "ath_dist_pct": -62.0,
@@ -18312,8 +18312,8 @@
    "support": 40863.93,
    "resistance": 62104.9,
    "rsi": 33.3,
-   "volume": 15888089088,
-   "vol_ratio": 0.39,
+   "volume": 15794258944,
+   "vol_ratio": 0.38,
    "atr_14": 3246.19,
    "atr_pct": 6.77,
    "sparks": {
@@ -18322,7 +18322,7 @@
      46876.63,
      46930.45,
      47602.06,
-     47958.31
+     47947.06
     ],
     "m6": [
      63910.59,
@@ -18450,7 +18450,7 @@
      46876.63,
      46930.45,
      47602.06,
-     47958.31
+     47947.06
     ],
     "all": [
      386.94,
@@ -18600,7 +18600,7 @@
      83553.85,
      77434.75,
      59535.66,
-     47958.31
+     47947.06
     ],
     "m1": [
      61161.91,
@@ -18624,7 +18624,7 @@
      46876.63,
      46930.45,
      47602.06,
-     47958.31
+     47947.06
     ],
     "m3": [
      82546.32,
@@ -18692,7 +18692,7 @@
      46876.63,
      46930.45,
      47602.06,
-     47958.31
+     47947.06
     ],
     "y1": [
      90298.71,
@@ -18768,7 +18768,7 @@
      59321.42,
      52760.89,
      47297.52,
-     47958.31
+     47947.06
     ],
     "d1": [
      47584.7,
@@ -18890,7 +18890,14 @@
      47905.89,
      47945.76,
      47950.36,
-     47950.78
+     47950.78,
+     47904.66,
+     47888.08,
+     47989.15,
+     47927.4,
+     47936.39,
+     47959.84,
+     47947.06
     ]
    },
    "earnings_date": null,
@@ -18904,7 +18911,7 @@
    "sharpe_6m": -1.37,
    "sortino_6m": -1.71,
    "prepost": null,
-   "prezzo_limite_aggiustato": 47958.31,
+   "prezzo_limite_aggiustato": 47947.06,
    "risk_reward": "1:2.2",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -18920,22 +18927,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": -4.88
+     "change_pct": -4.9
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -21.59
+     "change_pct": -21.61
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.9
+     "change_pct": -41.91
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -30.35
+     "change_pct": -30.37
     }
    },
    "financials": [],
@@ -18961,55 +18968,55 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 47958.31,
+     "prezzo": 47947.06,
      "medie": {
       "sma10": {
-       "liv": 46927.41,
-       "dist_pct": 2.2
+       "liv": 46926.29,
+       "dist_pct": 2.18
       },
       "ema10": {
-       "liv": 48934.0,
-       "dist_pct": -1.99
+       "liv": 48931.95,
+       "dist_pct": -2.01
       },
       "sma20": {
-       "liv": 52991.41,
-       "dist_pct": -9.5
+       "liv": 52990.85,
+       "dist_pct": -9.52
       },
       "ema20": {
-       "liv": 52550.82,
-       "dist_pct": -8.74
+       "liv": 52549.75,
+       "dist_pct": -8.76
       },
       "sma30": {
-       "liv": 56172.2,
-       "dist_pct": -14.62
+       "liv": 56171.83,
+       "dist_pct": -14.64
       },
       "ema30": {
-       "liv": 56035.34,
-       "dist_pct": -14.41
+       "liv": 56034.61,
+       "dist_pct": -14.43
       },
       "sma50": {
-       "liv": 64337.5,
-       "dist_pct": -25.46
+       "liv": 64337.27,
+       "dist_pct": -25.48
       },
       "ema50": {
-       "liv": 61284.31,
-       "dist_pct": -21.74
+       "liv": 61283.87,
+       "dist_pct": -21.76
       },
       "sma100": {
-       "liv": 73069.11,
-       "dist_pct": -34.37
+       "liv": 73069.0,
+       "dist_pct": -34.38
       },
       "ema100": {
-       "liv": 67168.65,
-       "dist_pct": -28.6
+       "liv": 67168.42,
+       "dist_pct": -28.62
       },
       "sma200": {
-       "liv": 69704.0,
-       "dist_pct": -31.2
+       "liv": 69703.94,
+       "dist_pct": -31.21
       },
       "ema200": {
-       "liv": 70575.05,
-       "dist_pct": -32.05
+       "liv": 70574.94,
+       "dist_pct": -32.06
       }
      },
      "medie_battute": 1,
@@ -19017,9 +19024,9 @@
      "oscillatori": {
       "rsi14": 33.3,
       "macd": {
-       "linea": -5091.95,
-       "segnale": -5330.79,
-       "istogramma": 238.84
+       "linea": -5092.85,
+       "segnale": -5330.97,
+       "istogramma": 238.12
       },
       "stoch_k": 34.5,
       "stoch_d": 32.3,
@@ -19028,7 +19035,7 @@
       "adx14": 49.0,
       "di_su": 15.8,
       "di_giu": 32.8,
-      "momentum10": -4802.58
+      "momentum10": -4813.83
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19521,19 +19528,19 @@
       "o": 47601.47,
       "h": 48631.35,
       "l": 47504.68,
-      "c": 47958.31
+      "c": 47947.06
      }
     ],
     "performance": {
-     "s1": 1.4,
-     "m1": -20.19,
-     "m3": -41.28,
-     "m6": -26.04,
-     "a1": -30.48,
-     "ytd": -45.95,
-     "a3": 13.47,
-     "a5": 3.57,
-     "a10": 4876.26
+     "s1": 1.37,
+     "m1": -20.21,
+     "m3": -41.3,
+     "m6": -26.06,
+     "a1": -30.49,
+     "ytd": -45.96,
+     "a3": 13.44,
+     "a5": 3.54,
+     "a10": 4875.09
     },
     "stagionalita": [
      {
@@ -37114,7 +37121,7 @@
      98.35,
      84.39,
      94.22,
-     99.65,
+     99.64,
      83.74,
      89.74,
      116.26,
@@ -40571,7 +40578,7 @@
      643.28,
      674.82,
      585.95,
-     651.32,
+     651.33,
      638.18,
      597.86,
      538.54,
@@ -48036,7 +48043,7 @@
       "positivi_pct": 60,
       "campione": 42,
       "peggio": -45.3,
-      "meglio": 24.5
+      "meglio": 24.6
      },
      {
       "mese": 11,
@@ -61964,7 +61971,7 @@
      252.61,
      254.68,
      248.87,
-     269.77,
+     269.78,
      287.18,
      325.25,
      329.9,
@@ -67627,7 +67634,7 @@
      702.69,
      704.46,
      696.35,
-     643.46,
+     643.47,
      573.45,
      583.34,
      667.8,
@@ -67640,7 +67647,7 @@
      1002.69,
      920.05,
      887.8,
-     818.43,
+     818.44,
      662.13,
      675.97,
      682.34,
@@ -68825,7 +68832,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.64,
+      "mediana": 1.63,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -70908,7 +70915,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.43,
+      "mediana": 1.42,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -100967,7 +100974,7 @@
      211.27,
      198.17,
      237.69,
-     253.54,
+     253.53,
      232.5,
      223.44,
      206.89,
@@ -108575,7 +108582,7 @@
      64.33,
      64.69,
      66.58,
-     72.6,
+     72.59,
      68.33,
      68.3,
      72.59,
@@ -108662,7 +108669,7 @@
      250.07,
      268.43,
      324.5,
-     348.6,
+     348.61,
      345.54,
      336.45,
      329.49,
@@ -115036,7 +115043,7 @@
      198.48,
      203.34,
      209.18,
-     219.96,
+     219.97,
      216.5,
      207.38,
      196.24,
@@ -119079,7 +119086,7 @@
      92.55,
      88.23,
      93.48,
-     103.24,
+     103.23,
      98.0,
      96.6,
      92.52,
@@ -121368,7 +121375,7 @@
      246.53,
      220.53,
      243.16,
-     237.52,
+     237.51,
      264.5,
      234.98,
      240.34,
@@ -141998,8 +142005,8 @@
    {
     "key": "EURJPY=X",
     "label": "EUR/JPY",
-    "value": "173.94",
-    "change_pct": 0.04,
+    "value": "173.92",
+    "change_pct": 0.03,
     "suffix": "%"
    }
   ],
@@ -144076,6 +144083,13 @@
   "news": {
    "voci": [
     {
+     "titolo": "Calls to ‘Sell America’ Give Way to Global Rush Into the Dollar",
+     "riassunto": "One year after the “Sell America” trade coursed through global markets and sparked dire warnings of the end of dollar hegemony, the greenback is soaring into a new year.",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-13T20:00:00Z",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-13/calls-to-sell-america-give-way-to-global-rush-into-the-dollar"
+    },
+    {
      "titolo": "‘I’m tired of being gouged’: Buying an SUV could break my ‘rate lock’ and double my $1,700 car insurance. What can I do?",
      "riassunto": "“We have been under a rate lock with a major car-insurance company for a couple of years.”",
      "fonte": "MarketWatch",
@@ -144193,13 +144207,6 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-09T03:15:59Z",
      "url": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html"
-    },
-    {
-     "titolo": "Jensen Huang spotlight hides bigger shift in U.S.-China tech race",
-     "riassunto": "China spent more than $5 trillion on industrial policy from 2019 to 2024, over five times the U.S., according to CSIS.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-09T02:19:47Z",
-     "url": "https://www.cnbc.com/2026/12/09/us-china-tech-industrial-policy.html"
     }
    ],
    "fonti": [
@@ -157950,18 +157957,18 @@
     ],
     "MU": [
      {
+      "titolo": "Stocks Rebound as Oil Prices Plunge",
+      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-13T20:16:14Z",
+      "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
+     },
+     {
       "titolo": "The 5 Best Stocks to Buy for 2027",
       "riassunto": "Key PointsBroadcom sees strong demand for next year.",
       "fonte": "Nasdaq",
       "quando": "2026-12-13T18:05:01Z",
       "url": "https://www.nasdaq.com/articles/5-best-stocks-buy-2027"
-     },
-     {
-      "titolo": "Stocks Rebound as Oil Prices Plunge",
-      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-13T14:42:50Z",
-      "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
      },
      {
       "titolo": "Micron Could Buy Back $150 Billion of Its Own Stock by the End of 2027. Should You Buy the Stock Before It Does?",
@@ -158236,23 +158243,23 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-13T20:02:22Z"
+   "letto_il": "2026-12-13T21:05:59Z"
   },
   "blocchi_freschezza": {
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-13T20:02:22Z"
+    "letto_il": "2026-12-13T21:05:59Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-13T20:02:22Z"
+    "letto_il": "2026-12-13T21:05:59Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-13T20:02:22Z"
+    "letto_il": "2026-12-13T21:05:59Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -158526,18 +158533,18 @@
    ],
    "MU": [
     {
+     "titolo": "Stocks Rebound as Oil Prices Plunge",
+     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-13T20:16:14Z",
+     "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
+    },
+    {
      "titolo": "The 5 Best Stocks to Buy for 2027",
      "riassunto": "Key PointsBroadcom sees strong demand for next year.",
      "fonte": "Nasdaq",
      "quando": "2026-12-13T18:05:01Z",
      "url": "https://www.nasdaq.com/articles/5-best-stocks-buy-2027"
-    },
-    {
-     "titolo": "Stocks Rebound as Oil Prices Plunge",
-     "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-13T14:42:50Z",
-     "url": "https://www.nasdaq.com/articles/stocks-rebound-oil-prices-plunge"
     },
     {
      "titolo": "Micron Could Buy Back $150 Billion of Its Own Stock by the End of 2027. Should You Buy the Stock Before It Does?",
@@ -158812,7 +158819,7 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-13T20:02:22Z"
+  "letto_il": "2026-12-13T21:05:59Z"
  },
  "predictions": [
   {
@@ -158826,18 +158833,18 @@
    "link": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
   },
   {
+   "question": "Will Bitcoin reach $50,000 December 7-13?",
+   "yes": 3,
+   "link": "https://polymarket.com/event/will-bitcoin-reach-50k-december-7-13-2026-from-december-10"
+  },
+  {
    "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "yes": 9,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
   },
   {
-   "question": "Will Bitcoin reach $50,000 December 7-13?",
-   "yes": 4,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-50k-december-7-13-2026-from-december-10"
-  },
-  {
    "question": "Will Bitcoin dip to $46,000 December 7-13?",
-   "yes": 6,
+   "yes": 4,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-46k-december-7-13-2026-from-december-11"
   },
   {
@@ -239342,7 +239349,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 4 ore"
+    "note": "18 voci, la piu' recente di 1 ore"
    },
    {
     "key": "sec_calendario",
@@ -239446,7 +239453,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-13T20:02:22Z"
+    "note": "64 elementi letti il 2026-12-13T21:05:59Z"
    },
    {
     "key": "blocco_predictions",
@@ -239454,7 +239461,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-13T20:02:22Z"
+    "note": "6 elementi letti il 2026-12-13T21:05:59Z"
    },
    {
     "key": "blocco_futures",
@@ -239462,7 +239469,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-13T20:02:22Z"
+    "note": "2 elementi letti il 2026-12-13T21:05:59Z"
    },
    {
     "key": "snapshot_eta",
@@ -239474,6 +239481,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-13T20:02:23Z"
+  "generated_at": "2026-12-13T21:06:00Z"
  }
 }
