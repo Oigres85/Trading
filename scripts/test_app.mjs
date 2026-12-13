@@ -11105,7 +11105,7 @@ check("v554 senior analyst: pacchetto porta tesi/rischio/revisioni/debito/posizi
   return t.indexOf("SENIOR ANALYST v554") >= 0 && t.indexOf("variant perception") >= 0
     && t.indexOf("contributo rischio") >= 0 && t.indexOf("revisioni EPS") >= 0
     && t.indexOf("niente rotazioni in perdita") >= 0 && t.indexOf("API Gemini non attiva") >= 0
-    && t.indexOf("ANT: solo fatti e misure") >= 0;`));
+    && t.indexOf("ANT si giudica come ogni altra posizione") >= 0;`));
 check("v554 senior analyst: implied move da straddle ATM e assenza dichiarata senza opzioni", suVeri(`
   const salva = DATA.options;
   try {

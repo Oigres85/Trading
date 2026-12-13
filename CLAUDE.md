@@ -1,4 +1,4 @@
-# CLAUDE.md — regole d'ingaggio del progetto Trading (v551)
+# CLAUDE.md — regole d'ingaggio del progetto Trading (v556)
 
 > Leggi questo file PRIMA di modificare qualsiasi cosa. Contiene solo le **regole vive**. La storia completa — perché
 > esiste ogni regola, gate e trappola, versione per versione (v101 → v526) — è in **`docs/STORIA_VERSIONI.md`**: si
@@ -39,8 +39,9 @@ che servono, mai output interi), niente giri lunghi di iniezioni senza necessit�
    ricavato di INTC è andato su AVGO (02/11). **Le regole sono guide, non obblighi (07/11)**: l'obiettivo è far
    crescere il portafoglio nel lungo periodo; le soglie dicono quando decidere, decide il CEO (LIBRO §0).
 6. **Conflitti d'interessi, sempre dichiarati**: NVDA, GOOGL, AMZN, MSFT, BLK, GS, CRM sono investitori di Anthropic;
-   CRWV, ORCL, CBRS clienti di OpenAI; SpaceX possiede xAI. **Su Anthropic stessa** (Claude è un suo prodotto): solo i
-   fatti del prospetto, nessun giudizio. Il pregiudizio si MISURA (v539): sui nomi in conflitto il giudizio si dà prima alla
+   CRWV, ORCL, CBRS clienti di OpenAI; SpaceX possiede xAI. **Su Anthropic stessa** (Claude è un suo prodotto): conflitto
+   dichiarato, ma dal 13/12/2026 (v556, decisione CEO) ANT si giudica come ogni altra posizione, con tesi falsificabile,
+   KPI, scenari e invalidazione. Il pregiudizio si MISURA (v539): sui nomi in conflitto il giudizio si dà prima alla
    cieca (`cieca.py`), poi col nome.
 7. **Privacy: il repository è PUBBLICO.** Nome, indirizzo, numeri di conto o di deposito, IBAN, codice fiscale del CEO
    non si scrivono in nessun file, test compresi (i gate usano sonde di FORMA). Nessun segreto nel repo. L'email

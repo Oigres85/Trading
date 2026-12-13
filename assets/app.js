@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "555";
+const BUILD_VERSION = "556";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -6035,7 +6035,7 @@ function renderSeniorAnalyst(){
       +`<div class="disc-spiega">Revisioni EPS consenso (opinion terzi): 90g ${seniorFmt(r.rev90,"%")}, 7g ${seniorFmt(r.rev7,"%")}, su/giù 30g ${r.su??"n.d."}/${r.giu??"n.d."}; target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)}. `
       +`Debito/credito: CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?` (conto al ${esc(r.contoAl)})`:""}; scadenze/covenant/FCF dopo capex da filing EDGAR, n.d. in questo blocco se non presenti. `
       +`Posizionamento: short ${seniorFmt(r.shortPct,"% flottante")}, ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?` al ${esc(r.shortData)}`:""}; implied move opzioni ${r.implied?`${seniorFmt(r.implied.pct,"%")} (scadenza ${esc(r.implied.scadenza)}, strike ${seniorFmt(r.implied.strike)})`:"n.d."}; insider/flussi ETF n.d. senza fonte affidabile in snapshot. `
-      +`${kpi?`KPI tesi: ${esc(kpi)}. `:""}${t.tesi?`Tesi falsificabile: ${esc(t.tesi)}`:(r.tk==="ANT"?"ANT: solo fatti e misure, nessun giudizio.":"")}</div></div>`;
+      +`${kpi?`KPI tesi: ${esc(kpi)}. `:""}${t.tesi?`Tesi falsificabile: ${esc(t.tesi)}`:""}</div></div>`;
   }).join("");
   box.innerHTML=`<div class="disc-sommario"><b>Senior analyst, misure nude.</b> Tesi falsificabili e KPI in <code>config/senior_analyst.json</code>, processo in <code>memoria/SENIOR_ANALYST.md</code>. Variant perception e probabilità scenari restano da dichiarare in analisi: nessun valore atteso inventato. Capitale: liquidità, nuovo capitale, BTP o guadagni decisi dal CEO; per ora niente rotazioni in perdita. Gemini avversario pronto come workflow, API non attiva senza chiave sicura a Muse. Alert solo materiali: guidance, revisioni, debito/CDS, KPI tesi, macro. Attribuzione mensile vs QQQ/SMH/non fare nulla e revisione capitale trimestrale nei registri memoria.</div>`+righeHtml;
   const nota=$("#senior-note");
@@ -6049,7 +6049,7 @@ function seniorTesto(){
     "Capitale scarso: fonti liquidita' dichiarata, nuovo capitale, BTP, alleggerimenti in guadagno decisi dal CEO. Indicazione CEO 12/12/2026: per ora niente rotazioni in perdita come piano operativo. Costo fiscale/opportunita' dichiarato, minus assente, incrementi ANT/CRWV/MRVL/MSTR senza dati fiscali completi.",
     "Attribuzione mensile vs QQQ, SMH e non fare nulla; revisioni stime/guidance bridge con buchi dichiarati; debito vero da EDGAR (scadenze, tassi, covenant, liquidita', FCF dopo capex) oltre CDS parziale; opzioni implied move/skew, short interest, insider/flussi ETF solo con fonte, altrimenti n.d.",
     "Secondo analista Gemini avversario: stesso pacchetto e prompt, obbligo citare dati e invalidazioni, confronto divergenze Muse vs Gemini nel registro; API Gemini non attiva finche' CEO non fornisce chiave Google AI Studio a Muse tramite scheda sicura. Alert solo materiali: cambio guidance, revisioni, debito/CDS, KPI tesi, macro. Revisione capitale trimestrale: nuovo capitale, esposizione fattore desiderata dal CEO, tesi che guadagnano/perdono diritto a capitale.",
-    "ANT: solo fatti e misure, nessun giudizio."];
+    "ANT si giudica come ogni altra posizione: conflitto dichiarato, tesi falsificabile, KPI, scenari e invalidazione."];
   for(const r of righe){
     L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; trimestrale attesa ${r.earnings||"n.d."}.`);
   }
@@ -9001,7 +9001,7 @@ ANALISI
 - Presenta scenari con conseguenze su patrimonio, rischio e fisco, opzioni aperte con pro/contro e cosa le invaliderebbe. Le quantità sono aritmetica dichiarata su liquidità, prezzi e fisco noti; se un input manca, mostra la formula o l'intervallo, non un numero inventato.
 - Livelli di prezzo e stop sono strumenti descrittivi/opzionali da motivare con volatilità e tesi, mai obbligatori per formato.
 - Candidati fuori portafoglio separati dalle posizioni; un nome correlato al fattore esistente aggiunge alla stessa esposizione e va dichiarato.
-- Su Anthropic solo fatti e misure, nessun giudizio.
+- Anthropic si giudica come ogni altra posizione: dichiara il conflitto, poi tesi, evidenze, scenari e invalidazione.
 - Scrivi in italiano, chiaro e numerico. La decisione finale è del CEO.
 
 

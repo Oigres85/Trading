@@ -42,7 +42,7 @@ Regole di compilazione (qualità del dato, non regole di investimento):
    commissioni e cambio **reali** (nota broker), non stimati.
 4. Decisioni storiche: solo quelle documentate nel libro; campi non registrati
    all'epoca restano `null` dichiarati, mai ricostruiti a intuito.
-5. ANT: solo fatti e misure, nessun giudizio dell'analista (conflitto dichiarato).
+5. ANT: dal 13/12/2026 giudizio come ogni altra posizione, conflitto dichiarato; regola precedente solo fatti revocata dal CEO.
 
 ## Schede aperte (sintesi; dettaglio nel `.jsonl`)
 

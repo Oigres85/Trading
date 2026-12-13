@@ -18,8 +18,8 @@ Registri: `memoria/registro_scenari.jsonl`, `memoria/registro_gemini.jsonl`,
 - **Probabilità mai inventate.** Probabilità e rendimenti di scenario restano
   `null` finché un'analisi esplicita e datata non li assegna con motivazione.
   Un `null` dichiarato vale più di un numero riempito per forma.
-- **ANT solo fatti.** Per ANT questa scheda registra fatti e misure da
-  osservare: nessun giudizio, nessuna tesi direzionale.
+- **ANT giudicata come le altre.** Dal 13/12/2026, decisione CEO: conflitto
+  dichiarato, ma tesi falsificabile, KPI, scenari e invalidazione come ogni posizione.
 
 ## Dati reali già in `data/data.json` (da usare, non da reinventare)
 
@@ -144,7 +144,7 @@ HBM/prezzi DRAM-NAND/guidance; NVDA/AMD GPU/backlog/data center; ORCL
 RPO/capex/FCF/debito; CRWV contratti/backlog/debito/costo; MSTR BTC per
 azione/premio NAV/debito convertibile; PLTR crescita commerciale/AIP; MRVL
 custom silicon/optical; RGTI ricavi/contratti/cassa; BE backlog/margini; WDC
-HDD cloud/prezzi; BTP-V28 rendimento/scadenza; ANT solo fatti da osservare.
+HDD cloud/prezzi; BTP-V28 rendimento/scadenza; ANT con tesi/KPI come le altre posizioni.
 In analisi si citano i KPI con valore, fonte e data; un KPI non disponibile è
 `n.d.`, non un'opinione.
 

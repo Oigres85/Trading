@@ -47,7 +47,7 @@ calo dal massimo, l'esito della tenuta e le tesi restano MISURE: informano, non 
 | BE | 40 | 214,00 | USD | |
 | ORCL | 60 | 129,60 | USD | acquisto del **30/10/2026** a mercato, con la borsa USA aperta (testuale: *"Eseguito a mercato usa aperta due ore fa circa"*). Il prezzo l'ha corretto il CEO la sera stessa (testuale: *"Scusa … aggiungi acquisto Oracle 129.6 60 azioni"*): il primo dichiarato, 126,50, stava sotto il minimo della seduta (129,00 su due fonti, pre-market e after-hours compresi); 129,60 cade nell'intervallo della seduta (129,00–135,20). Carico in euro nel registro §1decies |
 | WDC | 24 | 342,00 | USD | acquisto del **02/11/2026** dalla riserva, speculazione sul rimbalzo (testuale: *"Entrato 24 a pmc 342 Wdc"*). Carico in euro nel registro §1decies |
-| ANT | 150 | 100,40 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies). Anthropic — acquisto iniziale del **19/11/2026**, primo giorno di contrattazione al Nasdaq (testuale: *"Entrato in ant 120 pezzi a 105 euro"*): 105 **dollari**, confermati dal CEO il 20/11/2026 (*"Ant dollari"*); nessuno stop attivo (CEO, 20/11/2026). ⚠ Claude è un prodotto di Anthropic: solo fatti e misure, nessun giudizio (CLAUDE.md, istruzione 6). Carico in euro nel registro §1decies |
+| ANT | 150 | 100,40 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies). Anthropic — acquisto iniziale del **19/11/2026**, primo giorno di contrattazione al Nasdaq (testuale: *"Entrato in ant 120 pezzi a 105 euro"*): 105 **dollari**, confermati dal CEO il 20/11/2026 (*"Ant dollari"*); nessuno stop attivo (CEO, 20/11/2026). ⚠ Claude è un prodotto di Anthropic: conflitto dichiarato; dal 13/12/2026 ANT si giudica come ogni altra posizione (CLAUDE.md, istruzione 6). Carico in euro nel registro §1decies |
 | BTP-V28 | 40.000 nominali | 100 | EUR | BTP Valore Ott 2028 — valorizzato nominale × prezzo/100 |
 
 ⚠ **SMCI — venduta per intero il 19/10/2026**: 250 azioni a **32,81 $**, comprate il 16/10 a 31,60 con l'ordine
@@ -1579,11 +1579,11 @@ scritta PRIMA dell'acquisto (comando COMPRO, `memoria/FORMATO_ANALISI.md`).
 - romperebbe: (1) stime a 90 giorni in calo oltre il 10%; (2) prezzi delle memorie in calo ai conti; (3) perdita di quota nelle HBM
 - verdetto (08/11/2026): TIENI — con MU pesa il 21,6%: lo stesso ciclo conta due volte
 
-### ANT — ⚠ Anthropic: Claude è un suo prodotto, l'analista non giudica
-- perché: decisione del CEO — riserva destinata alla quotazione dal 02/11/2026, ingresso il primo giorno «con stop stretto per fare anche speculazione» (CEO, 17/11/2026); l'analista non scrive una tesi sul nome, solo fatti e misure
-- deve essere vero: (1) nessuno stop attivo (CEO, 20/11/2026: «Nessuno stop»): l'uscita è una decisione del CEO; (2) prezzo non in tendenza rotta, quando lo storico basterà a misurarla {tendenza}; (3) ciò che il CEO aggiunge leggendo i primi conti da società quotata
-- romperebbe: (1) un livello d'uscita che il CEO dichiara, toccato; (2) la tendenza rotta, quando sarà misurabile; (3) ciò che il CEO dichiara come motivo d'uscita
-- verdetto (19/11/2026): NESSUNO — sul nome l'analista non giudica (CLAUDE.md, istruzione 6); decide il CEO
+### ANT — ⚠ Anthropic: conflitto dichiarato, giudizio come le altre posizioni
+- perché: decisione del CEO — riserva destinata alla quotazione dal 02/11/2026, ingresso il primo giorno «con stop stretto per fare anche speculazione» (CEO, 17/11/2026); dal 13/12/2026 regola solo fatti revocata dal CEO
+- deve essere vero: (1) ricavi API/enterprise e margini crescono abbastanza da finanziare impegni compute e diluizione; (2) FCF e cassa migliorano senza dipendenza crescente da capitale esterno; (3) revisioni consenso e contratti confermano domanda
+- romperebbe: (1) crescita in decelerazione con perdite/FCF negativo in peggioramento; (2) impegni compute o diluizione in accelerazione senza ricavi corrispondenti; (3) tagli guidance/consenso o finanziamento a condizioni peggiori
+- verdetto (13/12/2026): da aggiornare in analisi con tesi falsificabile, KPI, scenari e invalidazione; decide il CEO
 
 ### BTP-V28
 - perché: BTP Valore ottobre 2028, la parte non azionaria del patrimonio: cedole e rimborso a scadenza dallo Stato

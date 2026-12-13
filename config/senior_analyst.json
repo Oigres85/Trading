@@ -1,12 +1,12 @@
 {
-  "versione": 554,
-  "aggiornato": "2026-12-12",
+  "versione": 556,
+  "aggiornato": "2026-12-13",
   "principio": {
     "misure_nude": "La dashboard e questa scheda riportano misure con fonte e data. Nessuna soglia, stato, segnale o azione prescritta.",
     "no_regole_imposte": "Nessuna regola imposta dal sistema: tetti, gate, veto e stop prescrittivi non esistono in questa scheda. Le decisioni restano del CEO, preparate con tesi falsificabili, scenari e conseguenze quantificate.",
     "no_rotazioni_in_perdita": "Indicazione del CEO del 12/12/2026: per ora niente vendite di posizioni in perdita per finanziare ingressi o sostituzioni. Indicazione revocabile solo dal CEO; finche vale, le fonti di capitale ammesse sono quelle elencate in memoria/SENIOR_ANALYST.md.",
     "probabilita_mai_inventate": "Probabilita e rendimenti di scenario sono null finche un'analisi esplicita, datata e firmata dal processo non li assegna con motivazione. Mai riempire i null per completezza formale.",
-    "ant_solo_fatti": "ANT: solo fatti e misure da osservare, nessun giudizio e nessuna tesi direzionale."
+    "ant_giudizio": "ANT si giudica come ogni altra posizione dal 13/12/2026: conflitto dichiarato, tesi falsificabile, KPI, scenari e invalidazione."
   },
   "titoli": [
     {
@@ -659,32 +659,29 @@
     },
     {
       "ticker": "ANT",
-      "orizzonte": "Osservazione continua; aggiornamento scheda a ogni trimestrale, filing o misura nuova. Nessun orizzonte direzionale.",
-      "fatti_da_osservare": [
-        "Prezzo, variazione, volumi e peso/valore della posizione allo snapshot",
-        "Ricavi, margini, cassa e debito da filing EDGAR quando disponibili",
-        "Guidance dichiarata dalla societa, se e quando comunicata",
-        "Data trimestrale: assente/non confermata finche non dichiarata da fonte primaria",
-        "Target, rating e revisioni EPS analisti in data.json (misura del consenso, non giudizio)",
-        "Short interest, opzioni chain e CDS se presenti in data.json; assenze dichiarate n.d.",
-        "Notizie per titolo e filing 8-K/10-Q/10-K EDGAR"
-      ],
+      "orizzonte": "Prossimi 2-4 trimestri; revisione a ogni trimestrale, filing, lock-up, flussi indice e cambio guidance/contratti compute.",
       "kpi": [
-        "Prezzo e valore posizione (euro)",
-        "Ricavi/margini/cassa/debito da filing",
-        "Azioni in circolazione e diluizione da filing",
-        "Volume e volatilita realizzata",
-        "Revisioni EPS 7/90 giorni (misura consenso)"
+        "Ricavi totali/API/enterprise e crescita q/q e a/a",
+        "Margine lordo, perdita operativa, FCF e cassa/debito da filing",
+        "Impegni compute/cloud, prepagamenti e scadenze contrattuali",
+        "Clienti enterprise, retention/espansione e concentrazione ricavi se dichiarati",
+        "Azioni in circolazione, diluizione, lock-up e flottante",
+        "Prezzo, volumi, volatilita, short interest e implied move opzioni"
       ],
       "conferma": [
-        "Fatto nuovo osservato e registrato con fonte e data (aggiorna la scheda, non conferma alcuna tesi)"
+        "Ricavi e margini sopra consenso con FCF in miglioramento",
+        "Impegni compute coperti da ricavi/contratti e finanziamento non diluitivo crescente",
+        "Revisioni EPS/ricavi nette positive dopo conti o filing"
       ],
       "smentita": [
-        "Fatto nuovo osservato in direzione opposta a una misura precedente, registrato con fonte e data (nessuna tesi da smentire in questa scheda)"
+        "Crescita ricavi in decelerazione con perdite/FCF negativo in peggioramento",
+        "Impegni compute o diluizione in accelerazione senza ricavi corrispondenti",
+        "Tagli guidance/consenso o finanziamento a condizioni peggiori"
       ],
       "catalizzatori": [
-        "Trimestrali e filing EDGAR quando datati da fonte primaria",
-        "Comunicazioni societarie e notizie per titolo"
+        "Trimestrali e filing EDGAR",
+        "Scadenze lock-up e flussi Nasdaq-100",
+        "Contratti compute, partnership cloud e initiation analisti"
       ],
       "variant_perception": {
         "consenso_osservabile": "Target, rating e revisioni EPS 7/90 giorni degli analisti in data/data.json (campo analisti per titolo), incrociati con Investing.com; valori da leggere allo snapshot usato in analisi, non riportati qui per non invecchiare.",
@@ -693,21 +690,22 @@
       },
       "scenari": {
         "bear": {
-          "descrizione": "Descrizione da compilare in analisi solo con fatti osservati e fonte; nessuna tesi direzionale in questa scheda.",
+          "descrizione": "Crescita insufficiente a coprire impegni compute: perdite, diluizione e multiplo in compressione.",
           "probabilita": null,
           "rendimento_pct": null
         },
         "base": {
-          "descrizione": "Descrizione da compilare in analisi solo con fatti osservati e fonte; nessuna tesi direzionale in questa scheda.",
+          "descrizione": "Crescita forte ma gia nel prezzo: esecuzione in linea, rendimento legato a margini e FCF.",
           "probabilita": null,
           "rendimento_pct": null
         },
         "bull": {
-          "descrizione": "Descrizione da compilare in analisi solo con fatti osservati e fonte; nessuna tesi direzionale in questa scheda.",
+          "descrizione": "Ricavi enterprise/API e margini sopra consenso con leva operativa: revisioni al rialzo e rerating.",
           "probabilita": null,
           "rendimento_pct": null
         }
-      }
+      },
+      "tesi": "ANT crea valore se ricavi API/enterprise e margini crescono abbastanza da finanziare impegni compute, capex e diluizione senza dipendenza crescente da capitale esterno: la tesi richiede conversione di domanda modelli in ricavi ricorrenti e FCF; cade se crescita rallenta mentre impegni, perdite o diluizione accelerano."
     }
   ]
 }

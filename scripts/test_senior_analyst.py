@@ -410,10 +410,10 @@ class TestDatiRealiRepo(unittest.TestCase):
                 self.assertAlmostEqual(r["impatto"]["+10%"]["eur"],
                                        r["valore_eur"] * 0.10)
 
-    def test_ant_solo_fatti(self):
+    def test_ant_riga_senza_rating_imposto(self):
         if "ANT" not in self.righe:
             self.skipTest("ANT non in portafoglio")
-        # Nessuna chiave di giudizio nella riga ANT; opzioni null senza
+        # Nessun rating imposto nella riga misure ANT; tesi in config senior. Opzioni null senza
         # data earnings (se la data resta assente nello snapshot).
         for chiave in self.righe["ANT"]:
             self.assertNotIn("rating", chiave)

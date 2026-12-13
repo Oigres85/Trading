@@ -10201,3 +10201,6 @@ witching e PPI. ORCL 14/12/2026 e MU 17/12/2026 promosse da `stimata` a `conferm
 `config/trimestrali_confermate.json` con comunicati IR (Oracle 07/12/2026, Micron 19/11/2026);
 la chip di pagina segue `earnings_src` invece di una costante. Nessuna regola imposta,
 posizioni/liquidita'/fisco intatti.
+
+## v556 — ANT giudicata come le altre posizioni (13/12/2026)
+Decisione CEO: eliminata la regola che escludeva Anthropic dal giudizio. Conflitto dichiarato resta; ANT entra in tesi falsificabile, KPI, scenari e invalidazione come ogni posizione. Aggiornati CLAUDE.md, istruzioni progetto, prompt titolo/macro e fallback app, config senior analyst, memoria senior/registro/libro, UI/pacchetto senior e test. Posizioni, liquidità 5.000 €, fisco e workflow intatti; nessuna regola decisionale imposta reintrodotta.
