@@ -178,7 +178,7 @@ CATALOGO = {
         Blocco(r"FUORI SESSIONE|POSIZIONI$|RIFERIMENTI$|SORVEGLIATI$", "premarket", (_RIGA_PREZZO,)),
     )),
     "numeri_libro": Strumento("semaforo", (
-        Blocco(r"SEMAFORO D'USCITA", "semaforo"),
+        Blocco(r"SEGNALI MACRO", "semaforo"),
         Blocco(r"CALO DAL MASSIMO", "salvavita"),
         Blocco(r"Periodo ", "risultato"),
         Blocco(r"REGISTRO DELLA PERFORMANCE", "registro"),
@@ -192,7 +192,7 @@ CATALOGO = {
         Blocco(r"RIMANDATE DI PROPOSITO", "decisioni"),
         Blocco(r"ORDINI APERTI", "ordini"),
         Blocco(r"CREDITO SUL LIBRO", "credito_libro"),
-        Blocco(r"TENUTA DELLE POSIZIONI", "tenuta", (Nome(rf"  {TK} +[A-Z]", "tenuta"),)),
+        Blocco(r"BILANCIO EVIDENZA POSIZIONI", "tenuta", (Nome(rf"  {TK} +[A-Z]", "tenuta"),)),
         Blocco(r"NOTIZIE ULTIMISSIME", "notizie_posizioni", (Nome(rf"  {TK} — ", "notizie"),)),
     )),
     "brief": Strumento("brief", (

@@ -72,7 +72,7 @@ AZIONE_CASELLA = {
     ("rotto", "forte"): "CONFLITTO: si decide ai conti successivi, con l'esame scritto prima e mandato al CEO 7 giorni prima (14/10); "
                         "la media solo se la tesi regge — mai prima dei conti, che e' una scommessa binaria (§1quater, §1sexies)",
     ("sano", "senza"): "il motore della tesi non si vede nei numeri: la tenuta dice cosa guardare, la decisione e' del CEO (§1sexies)",
-    ("rotto", "senza"): "con un'altra prova contro e' la VENDITA PER EVIDENZA: si propone al CEO, la decisione e' sua (§1sexies)",
+    ("rotto", "senza"): "con un'altra prova contro e' la EVIDENZA CONTRARIA FORTE: si propone al CEO, la decisione e' sua (§1sexies)",
     ("nm", "forte"): "la tendenza non si misura (storia corta): l'esito della tenuta e' provvisorio, e lo dice (§1sexies)",
     ("nm", "senza"): "la tendenza non si misura (storia corta): l'esito della tenuta e' provvisorio, e lo dice (§1sexies)"}
 
@@ -1149,7 +1149,7 @@ def righe_rischio_eventi(ev, libro):
 
 def cosa_conta(r, rw, x, s, ev, debito_sec, adesso):
     """▶ — i FATTI di oggi per un nome, nell'ordine (convenzione dichiarata): i conti entro EVENTO_GIORNI col loro ±$;
-    l'esame del CONFLITTO da mandare; la decisione della tenuta (CONFLITTO, VENDITA PER EVIDENZA); gli EVENTI del
+    l'esame del CONFLITTO da mandare; la decisione della tenuta (CONFLITTO, EVIDENZA CONTRARIA FORTE); gli EVENTI del
     credito (rincaro, allargamento, divergenza); la struttura (rottura, doppio confermato o rotto di recente); i livelli
     entro LIVELLO_ATR; i volumi dal VOLUMI_ALTI-esimo percentile; l'impennata sul forum. Ognuno con la regola che gia'
     lo accende nel cruscotto (v161). Le CONDIZIONI — short alta, Altman, diluizione, quota del debito — restano con la
@@ -1169,8 +1169,8 @@ def cosa_conta(r, rw, x, s, ev, debito_sec, adesso):
     es = (r or {}).get("esito")
     if es == NL.CONFLITTO:
         out.append("tenuta in CONFLITTO: si decide ai conti successivi (§1sexies)")
-    elif es == NL.ESITI[0]:                 # «VENDITA PER EVIDENZA»: il primo esito, il piu' urgente
-        out.append("tenuta VENDITA PER EVIDENZA" + (" con la vendita gia' aperta" if (r or {}).get("vendita_aperta")
+    elif es == NL.ESITI[0]:                 # «EVIDENZA CONTRARIA FORTE»: il primo esito, il piu' urgente
+        out.append("tenuta EVIDENZA CONTRARIA FORTE" + (" con la vendita gia' aperta" if (r or {}).get("vendita_aperta")
                                                     else ": da proporre al CEO"))
     if rw:
         for tp, t in CR.segnali(rw, ((debito_sec or {}).get("per_titolo") or {}).get(rw.get("ticker")),

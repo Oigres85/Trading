@@ -343,7 +343,7 @@ posizione e ogni ordine attivo. Convenzioni scelte da Claude e dichiarate come t
 - **Lettura** (convenzione): sopra il VWAP chi ha comprato dopo i conti è in media in guadagno, sotto in perdita. È un
   livello accanto ai pavimenti, **non una prova della tenuta e non un ordine**.
 
-## 1ter. SEMAFORO D'USCITA — deciso col CEO il 06/10/2026, si controlla a OGNI analisi
+## 1ter. SEGNALI MACRO — deciso col CEO il 06/10/2026, si controlla a OGNI analisi
 
 Domanda del CEO: *"quando capire di dover uscire, onde evitare di subire in pieno un prossimo
 crollo"*, con la tesi che l'AI abbia margine di crescita fino al 2029. Il momento del crollo non
@@ -361,7 +361,7 @@ perché un numero scritto a mano invecchia da solo (v410, v424).
 | **Fondamentali AI** | revisioni delle stime che girano al ribasso su NVDA/MU (più tagli che rialzi a 30 giorni), oppure un hyperscaler (MSFT, GOOGL, META, AMZN) che TAGLIA la guida sugli investimenti | revisioni da `data.json` → `analisti` (acceso se su ALMENO UNO dei due i tagli superano i rialzi); la guida sugli investimenti NON è calcolabile: ricerca web e conti di fine ottobre |
 | **Leva** | il margin debt FINRA comincia a scendere dal picco (variazione mensile negativa) | `data.json` → `macro.margin_debt.history`, ultimo mese contro il precedente |
 
-**Il colore lo calcola `numeri_libro.py`** (blocco «SEMAFORO D'USCITA», v474, decisione del CEO del
+**Il colore lo calcola `numeri_libro.py`** (blocco «SEGNALI MACRO», v474, decisione del CEO del
 09/10/2026). Della famiglia «Fondamentali AI» lo script calcola le revisioni; la guida sugli
 investimenti degli hyperscaler non è una serie e resta da ricerca web: se un hyperscaler l'ha
 tagliata, la famiglia è accesa anche con le revisioni spente. Una famiglia senza dati si dichiara
@@ -617,7 +617,7 @@ ora attendo"*, poi *"1no · 2 in attesa · 3giornalieri"*.
 2. **CRWV — si esce solo almeno in pari, e si aspetta** (sostituita il 24/10/2026: ora l'uscita si decide ai conti sul
    finanziamento, non sul carico — vedi sopra). Nessun alleggerimento sui rimbalzi sotto il carico; il
    conflitto (§1sexies) si decide ai conti, con l'esame scritto prima. Il 16/10 (chiusura 61,39) servivano +41,8% per
-   tornare al carico. ⚠ Se ai conti la tenuta dicesse VENDITA PER EVIDENZA, questa regola direbbe di non uscire sotto il
+   tornare al carico. ⚠ Se ai conti la tenuta dicesse EVIDENZA CONTRARIA FORTE, questa regola direbbe di non uscire sotto il
    carico: le due cose si portano al CEO insieme, non si risolvono da sole — come una decisione aperta che la tenuta
    contraddice (§1sexies).
 3. **ORCL — per ora nessun ordine.** Quando il CEO li inserirà saranno **giornalieri**. Un ordine entra in §1septies solo
@@ -654,7 +654,7 @@ il CEO.
   e lo si dice.
 ⚠ È un conto a posteriori: misura il costo dell'attesa, non dice se aspettare fosse sbagliato.
 
-## 1sexies. TENUTA DELLE POSIZIONI — si lascia correre, si vende per EVIDENZA, e si valuta l'insieme (decisioni del CEO del 14/10/2026)
+## 1sexies. BILANCIO EVIDENZA POSIZIONI — si lascia correre, si vende per EVIDENZA, e si valuta l'insieme (decisioni del CEO del 14/10/2026)
 
 ⚠ **03/11/2026 — la vendita per EVIDENZA è sospesa** fino al recupero di tutti i rami secchi (decisione del CEO, §1undecies):
 l'esito della tenuta resta calcolato e riportato come informazione; l'unica vendita è il salvavita (§1ter).
@@ -748,7 +748,7 @@ iniziarlo già a misurare adesso meglio"*.
 
 **Gli esiti**, in ordine di urgenza. Conta **quali** prove ci sono, non quante: nessun punteggio
 (v200).
-- **VENDITA PER EVIDENZA** — tendenza ROTTA **e** almeno un'altra prova contro **e nessuna prova
+- **EVIDENZA CONTRARIA FORTE** — tendenza ROTTA **e** almeno un'altra prova contro **e nessuna prova
   di crescita a favore** (stime, revisioni, ricavi). L'evidenza va tutta da una parte.
 - **CONFLITTO — DA VALUTARE** — tendenza ROTTA, ma la crescita è a favore: il prezzo e il bilancio
   dicono cose opposte. È il caso di AMD a 170 nel 2025. Lo script non decide: decidono le notizie,
@@ -757,12 +757,12 @@ iniziarlo già a misurare adesso meglio"*.
 - **IN OSSERVAZIONE** — la tendenza rotta da sola, oppure una prova contro con la tendenza non
   rotta. Non si vende: si guarda.
 - **NON MISURABILE** — nessuna prova si misura.
-- **LASCIAR CORRERE** — nessuna prova contro.
+- **EVIDENZA NON CONTRARIA** — nessuna prova contro.
 
 Una prova senza dati si dichiara **non misurata**, mai neutra, e l'esito diventa **provvisorio**
 quando il dato mancante potrebbe cambiarlo: la riga nomina gli esiti possibili (era il «minimo»
 della v481, che guardava un verso solo).
-⚠ L'esito è la regola applicata, non un ordine: una VENDITA PER EVIDENZA su un nome senza
+⚠ L'esito è la regola applicata, non un ordine: una EVIDENZA CONTRARIA FORTE su un nome senza
 decisione aperta si **propone** al CEO, e diventa una decisione (§1quinquies) solo quando lui la
 prende. Una vendita aperta su un nome che la regola non sostiene da sola si ridiscute col CEO.
 
@@ -773,7 +773,7 @@ scendendo: ha senso **se la tesi regge**, e la tesi la dicono le prove a favore 
 il prezzo. Per ogni posizione in perdita il blocco stampa cosa fa **un'unità di calcolo da
 5.000 €** (la stessa degli ingressi, `rotazione.py`): azioni intere, carico nuovo, rialzo per
 tornare al carico prima e dopo, peso, volatilità e beta del libro. **Non è una quantità**: dice
-cosa comporta, non se farlo. Su una VENDITA PER EVIDENZA mediare è comprare contro l'evidenza:
+cosa comporta, non se farlo. Su una EVIDENZA CONTRARIA FORTE mediare è comprare contro l'evidenza:
 speculativo, ammesso e dichiarato. Con una vendita aperta sullo stesso nome, mediare e vendere
 non stanno insieme: la decisione va presa prima.
 
@@ -1309,7 +1309,7 @@ aggiornato):
 incassati. Il ROI dall'inizio del conto resta **non calcolabile** (§1undecies, chiusa il 31/10/2026); il rendimento del
 trimestre qui sopra non ne ha bisogno, perché misura i titoli e non il conto.
 
-## 1quattuordecies. LE LUCI DEL REGIME — la sintesi operativa (v524, decisione del CEO del 31/10/2026)
+## 1quattuordecies. MISURE DI REGIME — la sintesi operativa (v524, decisione del CEO del 31/10/2026)
 
 Il CEO, testuale: *"Procedi su tutto e facciamo una prova"*, sull'analisi per INCROCI (regime × libro, tesi × prezzo,
 credito × prezzo, eventi × tutto). `scripts/sintesi.py` raccoglie i dati del mercato in **sei famiglie**, e ogni famiglia
@@ -1370,7 +1370,7 @@ posizione coi conti nei prossimi 21 giorni, il movimento implicito fino alla sca
 il valore della posizione: ±$, con la somma dichiarata come un TETTO (i conti cadono in giorni diversi, e nessun
 movimento implicito ha un verso). Il movimento si attribuisce solo se le opzioni misurano fino agli stessi conti del
 calendario. In testa a ogni nome del cruscotto la riga ▶ coi FATTI di oggi, in quest'ordine (convenzione): conti entro 14
-giorni col loro ±$, l'esame del conflitto da mandare, la decisione della tenuta (CONFLITTO, VENDITA PER EVIDENZA), gli
+giorni col loro ±$, l'esame del conflitto da mandare, la decisione della tenuta (CONFLITTO, EVIDENZA CONTRARIA FORTE), gli
 EVENTI del credito, la struttura (rottura, doppio confermato o rotto di recente), i livelli entro `LIVELLO_ATR`, i volumi
 dal `VOLUMI_ALTI`-esimo percentile, l'impennata sul forum. Le CONDIZIONI (short alta, Altman, diluizione, quota del
 debito) restano con la loro ⚠ nella riga: cambiano coi bilanci e coi regolamenti, e un avviso che suona ogni giorno non
