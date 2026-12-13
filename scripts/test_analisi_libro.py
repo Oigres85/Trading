@@ -2143,8 +2143,8 @@ check("v474 resa: la reazione del colore esce parola per parola dal libro, e la 
 _sm_min = NL.semaforo(_barre474(_sale), {k: _barre474(_sale, vol=_alto) for k in NL.LEADER}, {**_seg474, "t10": None}, _ALLE17)
 _sm_min["reazioni"] = {}
 _r_min = "\n".join(NL.righe_semaforo(_sm_min, None))
-check("v474 resa: un dato mancante rende il colore MINIMO nell'intestazione, e una reazione non letta si dichiara",
-      "(MINIMO)" in _r_min.splitlines()[0] and "colore MINIMO: tassi non misurabile" in _r_min and "NON letta da LIBRO.md" in _r_min)
+check("v474 resa: un dato mancante rende il colore MINIMO nell'intestazione, nessuna reazione prescritta",
+      "(MINIMO)" in _r_min.splitlines()[0] and "colore MINIMO: tassi non misurabile" in _r_min and "misura nuda: nessuna reazione prescritta" in _r_min)
 _sm_ar = NL.semaforo(_barre474(_sale[:-1] + [150.0]), {k: _barre474(_sale, vol=_alto) for k in NL.LEADER}, _seg474, _ALLE17)
 _sm_ar["reazioni"] = _rz
 _r_ar = "\n".join(NL.righe_semaforo(_sm_ar, None, {"MU": 0.35, "AMD": 0.25, "NVDA": 0.12}))
