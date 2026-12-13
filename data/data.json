@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T09:03:40Z",
+ "updated_at": "2026-12-13T14:32:18Z",
  "eurusd": 1.0762,
  "totals": {
   "usd_value": 236726.77,
@@ -480,7 +480,7 @@
      33.88,
      30.71,
      34.61,
-     44.62,
+     44.63,
      33.36,
      40.49,
      44.24,
@@ -18294,35 +18294,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 48228.3,
+   "price": 47902.75,
    "price_asof": "2026-12-13",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 1.32,
+   "change_pct": 0.63,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -61.8,
-   "sma200_dist_pct": -30.8,
-   "sma50_dist_pct": -25.0,
+   "ath_dist_pct": -62.0,
+   "sma200_dist_pct": -31.3,
+   "sma50_dist_pct": -25.5,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -50.7,
+   "w52_dist_pct": -51.1,
    "day_high": 48631.35,
-   "day_low": 47595.43,
+   "day_low": 47534.83,
    "support": 40863.93,
    "resistance": 62104.9,
-   "rsi": 34.1,
-   "volume": 15045774336,
+   "rsi": 33.1,
+   "volume": 15312749568,
    "vol_ratio": 0.39,
-   "atr_14": 3239.71,
-   "atr_pct": 6.72,
+   "atr_14": 3244.04,
+   "atr_pct": 6.77,
    "sparks": {
     "w1": [
      50420.13,
      46876.63,
      46930.45,
      47602.06,
-     48228.3
+     47902.75
     ],
     "m6": [
      63910.59,
@@ -18450,7 +18450,7 @@
      46876.63,
      46930.45,
      47602.06,
-     48228.3
+     47902.75
     ],
     "all": [
      386.94,
@@ -18600,7 +18600,7 @@
      83553.85,
      77434.75,
      59535.66,
-     48228.3
+     47902.75
     ],
     "m1": [
      61161.91,
@@ -18624,7 +18624,7 @@
      46876.63,
      46930.45,
      47602.06,
-     48228.3
+     47902.75
     ],
     "m3": [
      82546.32,
@@ -18692,7 +18692,7 @@
      46876.63,
      46930.45,
      47602.06,
-     48228.3
+     47902.75
     ],
     "y1": [
      90298.71,
@@ -18768,7 +18768,7 @@
      59321.42,
      52760.89,
      47297.52,
-     48228.3
+     47902.75
     ],
     "d1": [
      47584.7,
@@ -18824,7 +18824,40 @@
      48423.64,
      48429.84,
      48411.66,
-     48381.26
+     48381.26,
+     48244.98,
+     48189.53,
+     48249.55,
+     48225.12,
+     48229.14,
+     48245.31,
+     48025.3,
+     48018.76,
+     47889.08,
+     47707.71,
+     47631.22,
+     47724.63,
+     47639.17,
+     47647.72,
+     47786.22,
+     47768.91,
+     47648.8,
+     47686.03,
+     47571.18,
+     47640.78,
+     47618.02,
+     47674.64,
+     47746.74,
+     47672.57,
+     47749.06,
+     47725.63,
+     47759.16,
+     47752.24,
+     47963.47,
+     47859.73,
+     47820.22,
+     47876.32,
+     47861.94
     ]
    },
    "earnings_date": null,
@@ -18833,13 +18866,13 @@
    "analisti": null,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.14,
-   "sortino_1y": -1.47,
-   "sharpe_6m": -1.34,
-   "sortino_6m": -1.68,
+   "sharpe_1y": -1.16,
+   "sortino_1y": -1.48,
+   "sharpe_6m": -1.37,
+   "sortino_6m": -1.72,
    "prepost": null,
-   "prezzo_limite_aggiustato": 48228.3,
-   "risk_reward": "1:2.1",
+   "prezzo_limite_aggiustato": 47902.75,
+   "risk_reward": "1:2.2",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -18854,22 +18887,22 @@
     "w1": {
      "support": 45646.02,
      "resistance": 51023.45,
-     "change_pct": -4.35
+     "change_pct": -4.99
     },
     "m1": {
      "support": 40863.93,
      "resistance": 64478.36,
-     "change_pct": -21.15
+     "change_pct": -21.68
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -41.57
+     "change_pct": -41.97
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -29.96
+     "change_pct": -30.43
     }
    },
    "financials": [],
@@ -18883,7 +18916,7 @@
     "last_fvg": {
      "dir": "rialzista",
      "lo": 47395.79,
-     "hi": 47595.43
+     "hi": 47534.83
     },
     "liq_above": 51023.45,
     "liq_below": 45646.02,
@@ -18895,74 +18928,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 48228.3,
+     "prezzo": 47902.75,
      "medie": {
       "sma10": {
-       "liv": 46954.41,
-       "dist_pct": 2.71
+       "liv": 46921.85,
+       "dist_pct": 2.09
       },
       "ema10": {
-       "liv": 48983.09,
-       "dist_pct": -1.54
+       "liv": 48923.9,
+       "dist_pct": -2.09
       },
       "sma20": {
-       "liv": 53004.91,
-       "dist_pct": -9.01
+       "liv": 52988.63,
+       "dist_pct": -9.6
       },
       "ema20": {
-       "liv": 52576.53,
-       "dist_pct": -8.27
+       "liv": 52545.53,
+       "dist_pct": -8.84
       },
       "sma30": {
-       "liv": 56181.2,
-       "dist_pct": -14.16
+       "liv": 56170.35,
+       "dist_pct": -14.72
       },
       "ema30": {
-       "liv": 56052.76,
-       "dist_pct": -13.96
+       "liv": 56031.75,
+       "dist_pct": -14.51
       },
       "sma50": {
-       "liv": 64342.9,
-       "dist_pct": -25.04
+       "liv": 64336.39,
+       "dist_pct": -25.54
       },
       "ema50": {
-       "liv": 61294.9,
-       "dist_pct": -21.32
+       "liv": 61282.13,
+       "dist_pct": -21.83
       },
       "sma100": {
-       "liv": 73071.81,
-       "dist_pct": -34.0
+       "liv": 73068.55,
+       "dist_pct": -34.44
       },
       "ema100": {
-       "liv": 67173.99,
-       "dist_pct": -28.2
+       "liv": 67167.55,
+       "dist_pct": -28.68
       },
       "sma200": {
-       "liv": 69705.35,
-       "dist_pct": -30.81
+       "liv": 69703.72,
+       "dist_pct": -31.28
       },
       "ema200": {
-       "liv": 70577.74,
-       "dist_pct": -31.67
+       "liv": 70574.5,
+       "dist_pct": -32.12
       }
      },
      "medie_battute": 1,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 34.1,
+      "rsi14": 33.1,
       "macd": {
-       "linea": -5070.41,
-       "segnale": -5326.49,
-       "istogramma": 256.07
+       "linea": -5096.38,
+       "segnale": -5331.68,
+       "istogramma": 235.3
       },
-      "stoch_k": 35.8,
-      "stoch_d": 32.7,
-      "williams_r": -64.2,
-      "cci20": -47.0,
+      "stoch_k": 34.2,
+      "stoch_d": 32.2,
+      "williams_r": -65.8,
+      "cci20": -48.1,
       "adx14": 49.0,
       "di_su": 15.8,
       "di_giu": 32.8,
-      "momentum10": -4532.59
+      "momentum10": -4858.14
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19454,20 +19487,20 @@
       "d": "2026-12-13",
       "o": 47601.47,
       "h": 48631.35,
-      "l": 47595.43,
-      "c": 48228.3
+      "l": 47534.83,
+      "c": 47902.75
      }
     ],
     "performance": {
-     "s1": 1.97,
-     "m1": -19.75,
-     "m3": -40.95,
-     "m6": -25.63,
-     "a1": -30.09,
-     "ytd": -45.65,
-     "a3": 14.11,
-     "a5": 4.15,
-     "a10": 4904.27
+     "s1": 1.28,
+     "m1": -20.29,
+     "m3": -41.35,
+     "m6": -26.13,
+     "a1": -30.56,
+     "ytd": -46.01,
+     "a3": 13.34,
+     "a5": 3.45,
+     "a10": 4870.49
     },
     "stagionalita": [
      {
@@ -19580,9 +19613,9 @@
      }
     ]
    },
-   "rs_1m": -13.9,
+   "rs_1m": -14.4,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -13.9,
+   "rs_ndx_1m": -14.4,
    "beta_ndx": 0.62,
    "avg_corr": 0.35,
    "max_corr": 0.76,
@@ -40505,7 +40538,7 @@
      643.28,
      674.82,
      585.95,
-     651.32,
+     651.33,
      638.18,
      597.86,
      538.54,
@@ -47970,7 +48003,7 @@
       "positivi_pct": 60,
       "campione": 42,
       "peggio": -45.3,
-      "meglio": 24.5
+      "meglio": 24.6
      },
      {
       "mese": 11,
@@ -70842,7 +70875,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.42,
+      "mediana": 1.43,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -78212,7 +78245,7 @@
     "target_max": 350.0,
     "target_mediana": 295.5
    },
-   "eps": -1.31,
+   "eps": -1.29,
    "beta": 0.82,
    "sharpe_1y": -0.2,
    "sortino_1y": -0.28,
@@ -78234,9 +78267,9 @@
     "float_pct": 99.6,
     "avg_volume_30d": 3576101.0,
     "pe_ttm": null,
-    "forward_pe": 22.1438,
-    "eps_ttm": -1.31,
-    "eps_forward": 10.4752,
+    "forward_pe": 22.2124,
+    "eps_ttm": -1.29,
+    "eps_forward": 10.4428,
     "revenue_fy": 6409699840.0,
     "net_income_fy": -240500000.0,
     "revenue_growth": -0.156,
@@ -90340,7 +90373,7 @@
      40.75,
      41.92,
      40.05,
-     36.23,
+     36.22,
      38.7,
      36.23,
      34.54,
@@ -90666,7 +90699,7 @@
      179.42,
      185.01,
      191.9,
-     196.25,
+     196.26,
      202.44,
      193.85,
      183.7,
@@ -93890,7 +93923,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.76,
+      "mediana": 1.75,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -100922,7 +100955,7 @@
      284.33,
      290.47,
      309.08,
-     312.5,
+     312.51,
      301.63,
      299.71,
      266.92,
@@ -103096,7 +103129,7 @@
    "stats": {
     "market_cap": 800530038784.0,
     "shares": 1722972355.0,
-    "float_shares": 1699926191.0,
+    "float_shares": 1699816301.0,
     "float_pct": 98.7,
     "avg_volume_30d": 6637590.0,
     "pe_ttm": 34.8539,
@@ -109811,7 +109844,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -119137,7 +119170,7 @@
      303.29,
      302.1,
      302.93,
-     322.37,
+     322.36,
      334.78,
      338.05,
      334.1,
@@ -129025,8 +129058,8 @@
    "stats": {
     "market_cap": 179112361984.0,
     "shares": 3329169869.0,
-    "float_shares": 3154462147.0,
-    "float_pct": 94.8,
+    "float_shares": 3154153499.0,
+    "float_pct": 94.7,
     "avg_volume_30d": 12564675.0,
     "pe_ttm": 10.2962,
     "forward_pe": 11.5788,
@@ -144010,6 +144043,27 @@
   "news": {
    "voci": [
     {
+     "titolo": "Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.",
+     "riassunto": "Financial markets are flashing several warning signs about the U.S. economy’s resilience.",
+     "fonte": "MarketWatch",
+     "quando": "2026-12-13T14:00:00Z",
+     "url": "https://www.marketwatch.com/story/markets-fear-tighter-fed-policy-will-choke-economic-growth-these-gauges-show-its-already-happening-d8c20cd4?mod=mw_rss_topstories"
+    },
+    {
+     "titolo": "Mastercard’s Meyer Sees Global Growth Accelerating in 2027",
+     "riassunto": "Michelle Meyer of the Mastercard Economics Institute tells Bloomberg This Weekend hosts David Gura and Lisa Mateo why she expects global economic growth to accelerate to 3.5% in 2027 as inflation moderates and consumers remain resilient. Meyer also discusses the likelihood of another Federal Reserve interest rate hike,",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-13T13:23:25Z",
+     "url": "https://www.bloomberg.com/news/videos/2026-12-13/mastercard-s-meyer-sees-global-growth-accelerating-video"
+    },
+    {
+     "titolo": "Fermat Gains 10% as Bets on Catastrophe Bonds Defy Market Turmoil",
+     "riassunto": "The world’s largest hedge-fund manager in insurance-linked securities is up more than 10% this year, as the strategy proves resilient to the broader market turmoil triggered by anxiety over investments in artificial intelligence.",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-13T12:15:00Z",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-13/fermat-gains-10-as-bets-on-catastrophe-bonds-defy-market-turmoil"
+    },
+    {
      "titolo": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
      "riassunto": "Americans have felt inflation at the gas pump, grocery store and just about everywhere else since the Iran war began.",
      "fonte": "MarketWatch",
@@ -144113,36 +144167,14 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-08T14:32:57Z",
      "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html"
-    },
-    {
-     "titolo": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
-     "riassunto": "Modern China's first generation of entrepreneurs face a business transition test.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-07T00:52:54Z",
-     "url": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html"
-    },
-    {
-     "titolo": "AI is changing the labor market — even if it’s not killing jobs",
-     "riassunto": "AI has not caused massive U.S. job losses, but data shows it is changing hiring, job hunting and how employees spend their time.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-06T15:06:45Z",
-     "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html"
-    },
-    {
-     "titolo": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
-     "riassunto": "The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-04T15:52:20Z",
-     "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
     }
    ],
    "fonti": [
     "CNBC Economia",
+    "Bloomberg",
     "MarketWatch"
    ],
-   "fonti_mute": [
-    "Bloomberg"
-   ],
+   "fonti_mute": [],
    "fonti_non_lette": [],
    "filtro": "CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione"
   },
@@ -152081,7 +152113,7 @@
    "calls": 751355
   },
   "risk_sentiment": {
-   "score": 44,
+   "score": 43,
    "label": "Neutrale",
    "components": [
     {
@@ -152098,7 +152130,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 62
+     "score": 55
     },
     {
      "label": "Treasury 10A",
@@ -157665,6 +157697,13 @@
     ],
     "ANT": [
      {
+      "titolo": "Anthropic's Latest Wall Street Backers See a Future Far Beyond Claude Code",
+      "riassunto": "While most of the market has been heading for the exit in recent sessions, Anthropic, PBC (NASDAQ: ANT) has been collecting fresh votes of confidence. Two Wall Street firms, Rosenblatt Securities and Evercore ISI, have initiated coverage of the newly public AI company with Buy a",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-13T13:15:00Z",
+      "url": "https://www.nasdaq.com/articles/anthropics-latest-wall-street-backers-see-future-far-beyond-claude-code"
+     },
+     {
       "titolo": "SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?",
       "riassunto": "Key PointsSpaceX expects to be launching two rockets a week by the end of 2027.",
       "fonte": "Nasdaq",
@@ -157698,13 +157737,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-12T10:20:02Z",
       "url": "https://www.nasdaq.com/articles/anthropic-millionaire-maker-stock"
-     },
-     {
-      "titolo": "Prediction: Anthropic Stock Will Be Worth This Much by the End of 2027",
-      "riassunto": "Key PointsAnthropic's sales have been growing by quadruple digits, but Wall Street expects that to slow down.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T05:50:02Z",
-      "url": "https://www.nasdaq.com/articles/prediction-anthropic-stock-will-be-worth-much-end-2027"
      }
     ],
     "BE": [
@@ -157885,6 +157917,13 @@
     ],
     "MU": [
      {
+      "titolo": "Palantir Billionaire Peter Thiel Buys an AI Index Fund That Can Crush the S&P 500 in 2027 (and Beyond)",
+      "riassunto": "Key PointsPeter Thiel’s hedge fund, Thiel Macro, opened a position in the iShares Semiconductor ETF in the third quarter. It accounts for 35% of the portfolio and ranks as the largest holding.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-13T10:32:02Z",
+      "url": "https://www.nasdaq.com/articles/palantir-billionaire-peter-thiel-buys-ai-index-fund-can-crush-sp-500-2027-and-beyond"
+     },
+     {
       "titolo": "Stocks Rebound as Oil Prices Plunge",
       "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
       "fonte": "Nasdaq",
@@ -157918,16 +157957,23 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-12T13:55:02Z",
       "url": "https://www.nasdaq.com/articles/should-you-buy-ishares-semiconductor-etf-after-its-38-crash-answer-might-surprise-you"
-     },
-     {
-      "titolo": "Micron Just Grabbed the Lead in Automotive Memory. Are the Cyclical Fears Overdone?",
-      "riassunto": "Key PointsMicron's stock trades at about 3.9 times forward earnings, a multiple that has historically signaled a market expecting a peak and a bust.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T06:20:02Z",
-      "url": "https://www.nasdaq.com/articles/micron-just-grabbed-lead-automotive-memory-are-cyclical-fears-overdone"
      }
     ],
     "NVDA": [
+     {
+      "titolo": "Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.",
+      "riassunto": "Key PointsNvidia’s stock price has tumbled amid turmoil linked to chief executive officer Jensen Huang.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-13T11:30:02Z",
+      "url": "https://www.nasdaq.com/articles/here-are-my-2-scenarios-nvidias-stock-price-end-2027"
+     },
+     {
+      "titolo": "Palantir Billionaire Peter Thiel Buys an AI Index Fund That Can Crush the S&P 500 in 2027 (and Beyond)",
+      "riassunto": "Key PointsPeter Thiel’s hedge fund, Thiel Macro, opened a position in the iShares Semiconductor ETF in the third quarter. It accounts for 35% of the portfolio and ranks as the largest holding.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-13T10:32:02Z",
+      "url": "https://www.nasdaq.com/articles/palantir-billionaire-peter-thiel-buys-ai-index-fund-can-crush-sp-500-2027-and-beyond"
+     },
      {
       "titolo": "SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?",
       "riassunto": "Key PointsSpaceX expects to be launching two rockets a week by the end of 2027.",
@@ -157955,23 +158001,16 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-12T21:35:46Z",
       "url": "https://www.nasdaq.com/articles/nvidia-vs-taiwan-semiconductor-manufacturing-which-artificial-intelligence-stock-better"
-     },
-     {
-      "titolo": "Nvidia's Cautionary Tale, or Why You Should Sometimes Sell Great Stocks",
-      "riassunto": "Key PointsNvidia's revenue growth is accelerating.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T19:25:02Z",
-      "url": "https://www.nasdaq.com/articles/nvidias-cautionary-tale-or-why-you-should-sometimes-sell-great-stocks"
-     },
-     {
-      "titolo": "Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027.",
-      "riassunto": "Key PointsNvidia is dealing with governance issues that could linger for a while.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-12T18:59:02Z",
-      "url": "https://www.nasdaq.com/articles/not-nvidia-not-micron-ai-chip-stock-im-buying-dip-heading-2027"
      }
     ],
     "ORCL": [
+     {
+      "titolo": "Still Bullish on AI? This 1 Popular Stock Is the One to Sell Before 2027.",
+      "riassunto": "Key PointsOracle's heavy reliance on OpenAI is causing concern.",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-13T13:20:02Z",
+      "url": "https://www.nasdaq.com/articles/still-bullish-ai-1-popular-stock-one-sell-2027"
+     },
      {
       "titolo": "MarketBeat Week in Review - 12/7 - 12/11",
       "riassunto": "Stocks remained under pressure this week, with all three major averages facing significant weekly losses despite some relief following Thursday's sharp sell-off. Interest rate concerns were a primary culprit. The Federal Reserve announced a 25-basis-point rate increase on Dec. 9",
@@ -158006,16 +158045,16 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-11T18:43:01Z",
       "url": "https://www.nasdaq.com/articles/openais-revenue-growth-slowed-down-and-ai-stocks-took-big-hit-heres-why-its-buying"
-     },
-     {
-      "titolo": "Will Oracle's AI Infrastructure Momentum Drive Results in Q2?",
-      "riassunto": "ORCL's AI infrastructure expansion and multi-cloud momentum are likely to have fueled fiscal Q2 growth, but heavy investments and rising financing costs pose risks.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-11T15:05:00Z",
-      "url": "https://www.nasdaq.com/articles/will-oracles-ai-infrastructure-momentum-drive-results-q2"
      }
     ],
     "PLTR": [
+     {
+      "titolo": "Palantir Is Defying the Tech Sell-Off—and Its Growth Story Could Get Stronger",
+      "riassunto": "Palantir Technologies (NASDAQ: PLTR) can claim something many tech stocks cannot as 2026 nears its end. Its stock is still in the green. Shares have held on to modest gains for 2026, despite significant volatility across the technology sector. The stock has also gained approxima",
+      "fonte": "Nasdaq",
+      "quando": "2026-12-13T14:05:00Z",
+      "url": "https://www.nasdaq.com/articles/palantir-defying-tech-sell-and-its-growth-story-could-get-stronger"
+     },
      {
       "titolo": "Palantir's Stock Is Flat in 2026. Is It a Buy for 2027?",
       "riassunto": "Key PointsPalantir's revenue growth continues to blow investors away.",
@@ -158050,13 +158089,6 @@
       "fonte": "Nasdaq",
       "quando": "2026-12-10T16:59:56Z",
       "url": "https://www.nasdaq.com/articles/palantir-thinking-machines-partner-offer-ai-model-training-tools-customers"
-     },
-     {
-      "titolo": "Palantir Technologies Inc. (PLTR) Beats Stock Market Upswing: What Investors Need to Know",
-      "riassunto": "In the latest trading session, Palantir Technologies Inc. (PLTR) closed at $188.41, marking a +2.16% move from the previous day.",
-      "fonte": "Nasdaq",
-      "quando": "2026-12-09T21:45:03Z",
-      "url": "https://www.nasdaq.com/articles/palantir-technologies-inc-pltr-beats-stock-market-upswing-what-investors-need-know-0"
      }
     ],
     "RGTI": [
@@ -158171,23 +158203,23 @@
     "Yahoo Finance"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-13T09:03:40Z"
+   "letto_il": "2026-12-13T14:32:17Z"
   },
   "blocchi_freschezza": {
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-13T09:03:40Z"
+    "letto_il": "2026-12-13T14:32:18Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-13T09:03:40Z"
+    "letto_il": "2026-12-13T14:32:18Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-13T09:03:40Z"
+    "letto_il": "2026-12-13T14:32:18Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -158241,6 +158273,13 @@
    ],
    "ANT": [
     {
+     "titolo": "Anthropic's Latest Wall Street Backers See a Future Far Beyond Claude Code",
+     "riassunto": "While most of the market has been heading for the exit in recent sessions, Anthropic, PBC (NASDAQ: ANT) has been collecting fresh votes of confidence. Two Wall Street firms, Rosenblatt Securities and Evercore ISI, have initiated coverage of the newly public AI company with Buy a",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-13T13:15:00Z",
+     "url": "https://www.nasdaq.com/articles/anthropics-latest-wall-street-backers-see-future-far-beyond-claude-code"
+    },
+    {
      "titolo": "SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?",
      "riassunto": "Key PointsSpaceX expects to be launching two rockets a week by the end of 2027.",
      "fonte": "Nasdaq",
@@ -158274,13 +158313,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-12T10:20:02Z",
      "url": "https://www.nasdaq.com/articles/anthropic-millionaire-maker-stock"
-    },
-    {
-     "titolo": "Prediction: Anthropic Stock Will Be Worth This Much by the End of 2027",
-     "riassunto": "Key PointsAnthropic's sales have been growing by quadruple digits, but Wall Street expects that to slow down.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T05:50:02Z",
-     "url": "https://www.nasdaq.com/articles/prediction-anthropic-stock-will-be-worth-much-end-2027"
     }
    ],
    "BE": [
@@ -158461,6 +158493,13 @@
    ],
    "MU": [
     {
+     "titolo": "Palantir Billionaire Peter Thiel Buys an AI Index Fund That Can Crush the S&P 500 in 2027 (and Beyond)",
+     "riassunto": "Key PointsPeter Thiel’s hedge fund, Thiel Macro, opened a position in the iShares Semiconductor ETF in the third quarter. It accounts for 35% of the portfolio and ranks as the largest holding.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-13T10:32:02Z",
+     "url": "https://www.nasdaq.com/articles/palantir-billionaire-peter-thiel-buys-ai-index-fund-can-crush-sp-500-2027-and-beyond"
+    },
+    {
      "titolo": "Stocks Rebound as Oil Prices Plunge",
      "riassunto": "The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...",
      "fonte": "Nasdaq",
@@ -158494,16 +158533,23 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-12T13:55:02Z",
      "url": "https://www.nasdaq.com/articles/should-you-buy-ishares-semiconductor-etf-after-its-38-crash-answer-might-surprise-you"
-    },
-    {
-     "titolo": "Micron Just Grabbed the Lead in Automotive Memory. Are the Cyclical Fears Overdone?",
-     "riassunto": "Key PointsMicron's stock trades at about 3.9 times forward earnings, a multiple that has historically signaled a market expecting a peak and a bust.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T06:20:02Z",
-     "url": "https://www.nasdaq.com/articles/micron-just-grabbed-lead-automotive-memory-are-cyclical-fears-overdone"
     }
    ],
    "NVDA": [
+    {
+     "titolo": "Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.",
+     "riassunto": "Key PointsNvidia’s stock price has tumbled amid turmoil linked to chief executive officer Jensen Huang.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-13T11:30:02Z",
+     "url": "https://www.nasdaq.com/articles/here-are-my-2-scenarios-nvidias-stock-price-end-2027"
+    },
+    {
+     "titolo": "Palantir Billionaire Peter Thiel Buys an AI Index Fund That Can Crush the S&P 500 in 2027 (and Beyond)",
+     "riassunto": "Key PointsPeter Thiel’s hedge fund, Thiel Macro, opened a position in the iShares Semiconductor ETF in the third quarter. It accounts for 35% of the portfolio and ranks as the largest holding.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-13T10:32:02Z",
+     "url": "https://www.nasdaq.com/articles/palantir-billionaire-peter-thiel-buys-ai-index-fund-can-crush-sp-500-2027-and-beyond"
+    },
     {
      "titolo": "SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?",
      "riassunto": "Key PointsSpaceX expects to be launching two rockets a week by the end of 2027.",
@@ -158531,23 +158577,16 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-12T21:35:46Z",
      "url": "https://www.nasdaq.com/articles/nvidia-vs-taiwan-semiconductor-manufacturing-which-artificial-intelligence-stock-better"
-    },
-    {
-     "titolo": "Nvidia's Cautionary Tale, or Why You Should Sometimes Sell Great Stocks",
-     "riassunto": "Key PointsNvidia's revenue growth is accelerating.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T19:25:02Z",
-     "url": "https://www.nasdaq.com/articles/nvidias-cautionary-tale-or-why-you-should-sometimes-sell-great-stocks"
-    },
-    {
-     "titolo": "Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027.",
-     "riassunto": "Key PointsNvidia is dealing with governance issues that could linger for a while.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-12T18:59:02Z",
-     "url": "https://www.nasdaq.com/articles/not-nvidia-not-micron-ai-chip-stock-im-buying-dip-heading-2027"
     }
    ],
    "ORCL": [
+    {
+     "titolo": "Still Bullish on AI? This 1 Popular Stock Is the One to Sell Before 2027.",
+     "riassunto": "Key PointsOracle's heavy reliance on OpenAI is causing concern.",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-13T13:20:02Z",
+     "url": "https://www.nasdaq.com/articles/still-bullish-ai-1-popular-stock-one-sell-2027"
+    },
     {
      "titolo": "MarketBeat Week in Review - 12/7 - 12/11",
      "riassunto": "Stocks remained under pressure this week, with all three major averages facing significant weekly losses despite some relief following Thursday's sharp sell-off. Interest rate concerns were a primary culprit. The Federal Reserve announced a 25-basis-point rate increase on Dec. 9",
@@ -158582,16 +158621,16 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-11T18:43:01Z",
      "url": "https://www.nasdaq.com/articles/openais-revenue-growth-slowed-down-and-ai-stocks-took-big-hit-heres-why-its-buying"
-    },
-    {
-     "titolo": "Will Oracle's AI Infrastructure Momentum Drive Results in Q2?",
-     "riassunto": "ORCL's AI infrastructure expansion and multi-cloud momentum are likely to have fueled fiscal Q2 growth, but heavy investments and rising financing costs pose risks.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-11T15:05:00Z",
-     "url": "https://www.nasdaq.com/articles/will-oracles-ai-infrastructure-momentum-drive-results-q2"
     }
    ],
    "PLTR": [
+    {
+     "titolo": "Palantir Is Defying the Tech Sell-Off—and Its Growth Story Could Get Stronger",
+     "riassunto": "Palantir Technologies (NASDAQ: PLTR) can claim something many tech stocks cannot as 2026 nears its end. Its stock is still in the green. Shares have held on to modest gains for 2026, despite significant volatility across the technology sector. The stock has also gained approxima",
+     "fonte": "Nasdaq",
+     "quando": "2026-12-13T14:05:00Z",
+     "url": "https://www.nasdaq.com/articles/palantir-defying-tech-sell-and-its-growth-story-could-get-stronger"
+    },
     {
      "titolo": "Palantir's Stock Is Flat in 2026. Is It a Buy for 2027?",
      "riassunto": "Key PointsPalantir's revenue growth continues to blow investors away.",
@@ -158626,13 +158665,6 @@
      "fonte": "Nasdaq",
      "quando": "2026-12-10T16:59:56Z",
      "url": "https://www.nasdaq.com/articles/palantir-thinking-machines-partner-offer-ai-model-training-tools-customers"
-    },
-    {
-     "titolo": "Palantir Technologies Inc. (PLTR) Beats Stock Market Upswing: What Investors Need to Know",
-     "riassunto": "In the latest trading session, Palantir Technologies Inc. (PLTR) closed at $188.41, marking a +2.16% move from the previous day.",
-     "fonte": "Nasdaq",
-     "quando": "2026-12-09T21:45:03Z",
-     "url": "https://www.nasdaq.com/articles/palantir-technologies-inc-pltr-beats-stock-market-upswing-what-investors-need-know-0"
     }
    ],
    "RGTI": [
@@ -158747,38 +158779,38 @@
    "Yahoo Finance"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-13T09:03:40Z"
+  "letto_il": "2026-12-13T14:32:17Z"
  },
  "predictions": [
   {
    "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-   "yes": 74,
+   "yes": 76,
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
   },
   {
    "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-   "yes": 24,
+   "yes": 22,
    "link": "https://polymarket.com/event/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
   },
   {
    "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 9,
+   "yes": 10,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
   },
   {
-   "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
-   "yes": 14,
-   "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-by-june-30-2027"
-  },
-  {
    "question": "Will the price of Bitcoin be above $46,000 on December 13?",
-   "yes": 98,
+   "yes": 99,
    "link": "https://polymarket.com/event/bitcoin-above-46k-on-december-13-2026"
   },
   {
-   "question": "Will Bitcoin dip to $44,000 December 7-13?",
-   "yes": 2,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-7-13-2026"
+   "question": "Will Bitcoin dip to $46,000 December 7-13?",
+   "yes": 12,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-46k-december-7-13-2026-from-december-11"
+  },
+  {
+   "question": "Will Bitcoin reach $50,000 December 7-13?",
+   "yes": 6,
+   "link": "https://polymarket.com/event/will-bitcoin-reach-50k-december-7-13-2026-from-december-10"
   }
  ],
  "options": {
@@ -239083,7 +239115,7 @@
    "titles": {},
    "macro_scores": {
     "fear_greed": 24,
-    "risk_sentiment": 44,
+    "risk_sentiment": 43,
     "credit": 73,
     "systemic_risk": 66,
     "corp_profit": 52,
@@ -239277,7 +239309,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 13 ore"
+    "note": "18 voci, la piu' recente di 1 ore"
    },
    {
     "key": "sec_calendario",
@@ -239381,7 +239413,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-13T09:03:40Z"
+    "note": "64 elementi letti il 2026-12-13T14:32:18Z"
    },
    {
     "key": "blocco_predictions",
@@ -239389,7 +239421,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-13T09:03:40Z"
+    "note": "6 elementi letti il 2026-12-13T14:32:18Z"
    },
    {
     "key": "blocco_futures",
@@ -239397,7 +239429,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-13T09:03:40Z"
+    "note": "2 elementi letti il 2026-12-13T14:32:18Z"
    },
    {
     "key": "snapshot_eta",
@@ -239409,6 +239441,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-13T09:03:40Z"
+  "generated_at": "2026-12-13T14:32:19Z"
  }
 }
