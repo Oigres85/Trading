@@ -1,4 +1,4 @@
-⟦ BUILD v556 · generato 13/12/2026 18:56 ⟧
+⟦ BUILD v556 · generato 13/12/2026 19:39 ⟧
 
 Sei il motore di sintesi per un fondo growth privato speculativo di lungo termine. Obiettivo dichiarato dal CEO: far crescere il più possibile il portafoglio. La dashboard è solo fonte di lettura di dati datati e provenienziati; Investing.com, quando disponibile, è controllo incrociato per calendario, consenso analisti, tecnica e notizie. Nessuna regola, soglia, tetto o gate imposto dal sistema decide al posto del CEO.
 
@@ -28,10 +28,10 @@ SENIOR ANALYST v554
 - Gemini secondo analista avversario sullo stesso pacchetto/prompt quando attivo; API non attiva senza chiave sicura a Muse, nessuna chiave nella dashboard. Alert solo materiali. Revisione capitale trimestrale senza regole imposte.
 
 
-DATI AL 13/12/2026, 18:56:03 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 13:56, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,36% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,94% · Fut S&P +0,57% · BTC +0,85% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~19.6h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 7 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 13/12/2026, 19:39:36 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 14:39, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -5,36% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +1,94% · Fut S&P +0,57% · BTC +0,75% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~18.9h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 7 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 13/12/2026, 18:56:03 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-11 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 13/12/2026, 19:39:36 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-11 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · PROVENIENZA PREZZI: yahoo 73 · Borsa Italiana, prezzo di riferimento 1 (righe) · TRIMESTRALI: yahoo-calendar (data attesa, non confermata dall'emittente) 61 · confermata IR: Micron IR, comunicato 2026-11-19: risultati Q1 FY2027 il 17/12/2026 dopo la chiusura, call 14:30 MT https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026 1 · confermata IR: Oracle, comunicato 2026-12-07: risultati Q2 FY2027 il 14/12/2026 dopo la chiusura, call 16:00 CT https://www.prnewswire.com/news-releases/oracle-sets-the-date-for-its-second-quarter-fiscal-year-2027-earnings-announcement-302958203.html 1 · assenza dichiarata: nessuna data confermata IR/EDGAR nota al 2026-12-11 1 · incrocio: Investing (calendario) e SEC 8-K passato in macro.sec_calendario.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): novembre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): ottobre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): novembre 2026 · Curva 10A-2A: 11/12/2026 · Curva 10A-3M: 11/12/2026 · Treasury USA 30A: 10/12/2026 · Tasso reale 10A (TIPS): 10/12/2026 · Inflazione attesa 10A (breakeven): 11/12/2026 · Manifattura Philly Fed (al posto dell'ISM): novembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
@@ -72,15 +72,15 @@ QUADRO MACRO:
 - TITOLI MACRO — 5 dentro le ultime 8 ORE (fonti: CNBC Economia, Bloomberg, MarketWatch) · 7 pubblicate DOPO l'ultima chiusura USA del 2026-12-11, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
     · [MarketWatch, 3h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] ‘I’m tired of being gouged’: Buying an SUV could break my ‘rate lock’ and double my $1,700 car insurance. What can I do?
       “We have been under a rate lock with a major car-insurance company for a couple of years.”
-    · [MarketWatch, 3h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] What made the Fed change its tune on inflation — and start talking tough about raising rates
+    · [MarketWatch, 4h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] What made the Fed change its tune on inflation — and start talking tough about raising rates
       Why are Federal Reserve officials suddenly talking and acting so aggressively after more than a year of stubbornly high U.S. inflation? In two words, spillover effects.
-    · [MarketWatch, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.
+    · [MarketWatch, 6h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Markets fear tighter Fed policy will choke economic growth. These gauges show it’s already happening.
       Financial markets are flashing several warning signs about the U.S. economy’s resilience.
     · [Bloomberg, 6h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Mastercard’s Meyer Sees Global Growth Accelerating in 2027
       Michelle Meyer of the Mastercard Economics Institute tells Bloomberg This Weekend hosts David Gura and Lisa Mateo why she expects global economic growth to accelerate to 3.5% in 2027 as inflation moderates and consumers remain resilient. Meyer also discusses the likelihood of another Federal Reserve interest rate hike,
     · [Bloomberg, 7h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Fermat Gains 10% as Bets on Catastrophe Bonds Defy Market Turmoil
       The world’s largest hedge-fund manager in insurance-linked securities is up more than 10% this year, as the strategy proves resilient to the broader market turmoil triggered by anxiety over investments in artificial intelligence.
-    · [MarketWatch, 23h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.
+    · [MarketWatch, 24h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.
       Americans have felt inflation at the gas pump, grocery store and just about everywhere else since the Iran war began.
     · [MarketWatch, 24h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Over 65? You have 2 years left to convert to a Roth with this tax break.
       The case against converting disregards an expiring tax break and what tax rates may be in the future
@@ -103,7 +103,7 @@ QUADRO MACRO:
 - Disaccoppiamento S&P 500 vs PIL reale: gap +68 pp su una finestra di 2,8 anni (azionario +75,2% contro PIL reale +7,1% dal 2023-10-01). ⚠ COME SI LEGGE: è una differenza CUMULATA, quindi cresce meccanicamente con la lunghezza della finestra — la soglia dei "40 pp" citata in letteratura NON è confrontabile con finestre di durata diversa, e su 2,8 anni di mercato al rialzo viene superata quasi sempre. Serve come contesto di valutazione, NON come segnale di uscita.
 - Curva 10A-2A: +0.14 pp (rilevazione 2026-12-11, serie GIORNALIERA FRED T10Y2Y, ultima chiusura) — positiva (distanza dall'ultima inversione non disponibile: non se ne deduce se la dis-inversione sia recente)
 - Curva vs Recessione (modello storico FRED, stessa curva della riga qui sopra): 12m fa +0.54 pp (media mensile del modello), Curva normale. PIL reale YoY 2.29%, sussidi disocc. 194000. NB: la curva NON si sta irripidendo (0.14 all'ultima rilevazione contro 0.54 di 12 mesi fa): la regola "irripidimento post-inversione → recessione entro ~12 mesi" NON è attiva adesso, e va citata solo se e quando lo diventa.
-- FedWatch prossima riunione 2027-01-27 (fra 45 giorni) (dal future Fed Funds di febbraio 2027 (ZQG27.CBT), mese SENZA riunioni: il suo tasso medio 4,34% E' il tasso atteso dopo questa riunione, contro l'EFFR del 10/12/2026 4,14% (NY Fed)): RIALZO 80% · invariato 20% · taglio 0% · POLYMARKET sulla stessa riunione: sull'INVARIATO Polymarket quota 22% contro il 20% dei futures · sul RIALZO quota 76% contro il 80%
+- FedWatch prossima riunione 2027-01-27 (fra 45 giorni) (dal future Fed Funds di febbraio 2027 (ZQG27.CBT), mese SENZA riunioni: il suo tasso medio 4,34% E' il tasso atteso dopo questa riunione, contro l'EFFR del 10/12/2026 4,14% (NY Fed)): RIALZO 80% · invariato 20% · taglio 0% · POLYMARKET sulla stessa riunione: sull'INVARIATO Polymarket quota 20% contro il 20% dei futures · sul RIALZO quota 78% contro il 80%
 - RIUNIONI SUCCESSIVE (17/03, 28/04, 09/06), dalla catena dei contratti mensili: 17/03: +0,66 movimenti da 25bp a quella riunione (+1,46 cumulati da oggi), cioe' RIALZO 66% su quella riunione · 28/04: +0,32 movimenti da 25bp a quella riunione (+1,78 cumulati da oggi), cioe' RIALZO 32% su quella riunione · 09/06: +0,34 movimenti da 25bp a quella riunione (+2,12 cumulati da oggi), cioe' RIALZO 34% su quella riunione. ⚠ I movimenti di ogni riunione sono quelli IN PIU' rispetto alla precedente; sopra il movimento intero non e' una probabilita'. Il numero di una riunione non prezzata non c'e', e non e' zero.
 - PROIEZIONI DEL FOMC (dot plot: mediana del tasso sui Fed Funds a fine anno), riunione del 09/12/2026: 2026 4,1% (a settembre 4,1%) · 2027 4,6% (a settembre 4,1%) · 2028 4,1% (a settembre 3,9%) · 2029 3,6% (a settembre 3,6%) · lungo periodo 3,4% (a settembre 3,2%) — fonte: tabella 1 delle proiezioni economiche, https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm
 
@@ -142,10 +142,10 @@ STRUTTURA DELLE MEDIE dove il breve e il lungo NON concordano (l'unico posto in 
 - Prossime "4 streghe" (quadruple witching): 18/12/2026 (tra 4 gg — volumi record e prezzo "attratto" dai muri di opzioni: prudenza sugli ordini a ridosso)
 
 MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment speculativo macro — accelerazioni repentine sulle aspettative tassi Fed pesano di più):
-- Will the Fed increase interest rates by 25 bps after the January 2027 meeting?: 76% [Δ7g —]
-- Will there be no change in Fed interest rates after the January 2027 meeting?: 22% [Δ7g —]
+- Will the Fed increase interest rates by 25 bps after the January 2027 meeting?: 78% [Δ7g —]
+- Will there be no change in Fed interest rates after the January 2027 meeting?: 20% [Δ7g —]
 - Will Bitcoin dip to $35,000 by December 31, 2026?: 9% [Δ7g —]
-- Will Bitcoin reach $50,000 December 7-13?: 5% [Δ7g —]
+- Will Bitcoin reach $50,000 December 7-13?: 4% [Δ7g —]
 - Will Bitcoin dip to $46,000 December 7-13?: 6% [Δ7g —]
 ⚠ 1 mercato escluso perche' quota sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
 
@@ -169,10 +169,10 @@ TECNICA E FONDAMENTALI DI OGNI POSIZIONE (gia' calcolati dal sistema sulle barre
 - AMD: medie: -7,5% dalla 20, -17,86% dalla 50, -5,73% dalla 200 · RSI 43,2 · -36,2% dal massimo 52s · forza relativa 1M -10,8 pp vs SOX · ampiezza tipica di seduta 8,8% · P/E prospettico 23,9× · ricavi +44,7% a/a · trimestrale fra 51 giorni
 - NVDA: medie: -12,39% dalla 20, -30,91% dalla 50, -36,14% dalla 200 · RSI 32,6 · -47,5% dal massimo 52s · forza relativa 1M -13,3 pp vs SOX · ampiezza tipica di seduta 7,9% · P/E prospettico 7,7× · ricavi +103,2% a/a · trimestrale fra 73 giorni
 - ANT: -5,2% dal massimo 52s · forza relativa 1M +32,4 pp vs SP500 · ampiezza tipica di seduta 12,2% · P/E prospettico 316,1× · ricavi +1126,9% a/a
-- PLTR: medie: +5,82% dalla 20, -0,7% dalla 50, +14,65% dalla 200 · RSI 53,3 · -15,5% dal massimo 52s · forza relativa 1M +11,6 pp vs NDX · ampiezza tipica di seduta 4,9% · P/E prospettico 70,1× · ricavi +95,9% a/a · trimestrale fra 50 giorni
+- PLTR: medie: +5,82% dalla 20, -0,7% dalla 50, +14,65% dalla 200 · RSI 53,3 · -15,5% dal massimo 52s · forza relativa 1M +11,6 pp vs NDX · ampiezza tipica di seduta 4,9% · P/E prospettico 70,7× · ricavi +95,9% a/a · trimestrale fra 50 giorni
 - MSTR: medie: -24,67% dalla 20, -48,62% dalla 50, -52,93% dalla 200 · RSI 27,3 · -69,5% dal massimo 52s · forza relativa 1M -43,6 pp vs NDX · ampiezza tipica di seduta 12,5% · P/E prospettico 3,5× · ricavi -2,5% a/a · trimestrale fra 53 giorni
 - CRWV: medie: -13,13% dalla 20, -28,77% dalla 50, -51,85% dalla 200 · RSI 39,2 · -70,5% dal massimo 52s · forza relativa 1M -25,7 pp vs SP500 · ampiezza tipica di seduta 13% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi +168,2% a/a · trimestrale fra 74 giorni
-- MRVL: medie: +2,23% dalla 20, -22,18% dalla 50, -22,96% dalla 200 · RSI 45 · -54,9% dal massimo 52s · forza relativa 1M +1,4 pp vs SOX · ampiezza tipica di seduta 8,8% · P/E prospettico 17× · ricavi +52,1% a/a · trimestrale fra 81 giorni
+- MRVL: medie: +2,23% dalla 20, -22,18% dalla 50, -22,96% dalla 200 · RSI 45 · -54,9% dal massimo 52s · forza relativa 1M +1,4 pp vs SOX · ampiezza tipica di seduta 8,8% · P/E prospettico 17,2× · ricavi +52,1% a/a · trimestrale fra 81 giorni
 - WDC: medie: +1,63% dalla 20, -8,97% dalla 50, -28,27% dalla 200 · RSI 47,6 · -62% dal massimo 52s · forza relativa 1M +4,3 pp vs SP500 · ampiezza tipica di seduta 8,1% · P/E prospettico 7,7× · ricavi +55,5% a/a · trimestrale fra 46 giorni
 - BE: medie: -4,55% dalla 20, -16,55% dalla 50, -22,29% dalla 200 · RSI 44,1 · -49,9% dal massimo 52s · forza relativa 1M -8,7 pp vs SP500 · ampiezza tipica di seduta 11% · P/E prospettico 32,9× · ricavi +138,1% a/a · trimestrale fra 53 giorni
 - RGTI: medie: +8,85% dalla 20, -8,02% dalla 50, -35,25% dalla 200 · RSI 49,2 · -63,4% dal massimo 52s · forza relativa 1M +5,7 pp vs SOX · ampiezza tipica di seduta 9,9% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi -27,5% a/a · trimestrale fra 81 giorni
@@ -218,45 +218,45 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (84,7% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
-  [AMD] · [Nasdaq, 30h fa] Why AMD Could Be a Top AI Stock for 2027
+  [AMD] · [Nasdaq, 31h fa] Why AMD Could Be a Top AI Stock for 2027
       Key PointsAMD's Helios AI racks began shipping in the third quarter, and CEO Lisa Su says the production and sales ramp-up will continue throughout 2027.
-  [AMD] · [Nasdaq, 33h fa] Cathie Wood Goes Bargain Hunting: 3 AI Stocks She’s Buying Before the New Year.
+  [AMD] · [Nasdaq, 34h fa] Cathie Wood Goes Bargain Hunting: 3 AI Stocks She’s Buying Before the New Year.
       Key PointsCathie Wood favors investing in innovators and holding on for the long term.
-  [BE] · [Nasdaq, 15h fa] SpaceX's 4.3-Gigawatt Bloom Energy Plan Could Be Worth $14 Billion -- More Than 3 Times Bloom's 2026 Revenue. Here's Why I'm Still Not Chasing the Stock.
+  [BE] · [Nasdaq, 16h fa] SpaceX's 4.3-Gigawatt Bloom Energy Plan Could Be Worth $14 Billion -- More Than 3 Times Bloom's 2026 Revenue. Here's Why I'm Still Not Chasing the Stock.
       Key PointsThe proposed SpaceX project could generate substantial revenue for Bloom Energy, but its profitability remains uncertain.
-  [BE] · [Nasdaq, 20h fa] Bloom Energy Stock Has Fallen About 23% in 6 Trading Days. Here's Why I'm Not Buying.
+  [BE] · [Nasdaq, 21h fa] Bloom Energy Stock Has Fallen About 23% in 6 Trading Days. Here's Why I'm Not Buying.
       Key PointsBloom Energy shares fell about 23% in the six trading sessions that ended Dec. 11.
-  [CRWV] · [Nasdaq, 33h fa] Cathie Wood Goes Bargain Hunting: 3 AI Stocks She’s Buying Before the New Year.
+  [CRWV] · [Nasdaq, 34h fa] Cathie Wood Goes Bargain Hunting: 3 AI Stocks She’s Buying Before the New Year.
       Key PointsCathie Wood favors investing in innovators and holding on for the long term.
   [CRWV] · [Nasdaq, 42h fa] Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline
       (RTTNews) - Nasdaq (NDAQ) announced the results of its annual reconstitution of the Nasdaq-100 Index, with the changes set to take effect before the market opens on Dec. 21, 2026.
   [MRVL] · [Nasdaq, 48h fa] Stocks Settle Sharply Lower on AI Funding Concerns and Fed Tightening Fears
       The S&P 500 Index ($SPX ) (SPY ) closed down -2.91% on Thursday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -3.13%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -3.25%. December E-mini S&P futures (ESZ26 ) fell -2.95%, and December E-mini Nasdaq futures...
-  [MRVL] · [Nasdaq, 49h fa] Daily Dividend Report: PM,MRVL,WU,TRN,ZTS,PFE,AMAT
+  [MRVL] · [Nasdaq, 50h fa] Daily Dividend Report: PM,MRVL,WU,TRN,ZTS,PFE,AMAT
       The Board of Directors of Philip Morris International declared a regular quarterly dividend of $1.60 per common share, payable on January 20, 2027, to shareholders of record as of December 24, 2026. The ex-dividend date is December 24, 2026. Marvell Technology announced a quart
-  [MSTR] · [Nasdaq, 22h fa] Strategy's 853,000 Bitcoins Are Worth 37% Less Than What It Paid for Them
+  [MSTR] · [Nasdaq, 23h fa] Strategy's 853,000 Bitcoins Are Worth 37% Less Than What It Paid for Them
       Key PointsMost of the recent stock sale's proceeds went to buying back preferred shares.
   [MSTR] · [Nasdaq, 43h fa] Stocks Stabilize as Oil Prices Plunge
       The S&P 500 Index ($SPX ) (SPY ) is up +0.25%, the Dow Jones Industrial Average ($DOWI ) (DIA ) is up +0.14%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.61%. December E-mini S&P futures (ESZ26 ) are unchanged, and December E-mini Nasdaq futures (NQZ26 )...
-  [MU] · [Nasdaq, 1h fa] The 5 Best Stocks to Buy for 2027
+  [MU] · [Nasdaq, 2h fa] The 5 Best Stocks to Buy for 2027
       Key PointsBroadcom sees strong demand for next year.
-  [MU] · [Nasdaq, 4h fa] Stocks Rebound as Oil Prices Plunge
+  [MU] · [Nasdaq, 5h fa] Stocks Rebound as Oil Prices Plunge
       The S&P 500 Index ($SPX ) (SPY ) rose +0.29% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) fell -0.22%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) rose +1.15%. December E-mini S&P futures (ESZ26 ) rose +0.19%, and December E-mini Nasdaq futures (NQZ26 ) roes...
-  [NVDA] · [Nasdaq, 1h fa] The 5 Best Stocks to Buy for 2027
+  [NVDA] · [Nasdaq, 2h fa] The 5 Best Stocks to Buy for 2027
       Key PointsBroadcom sees strong demand for next year.
-  [NVDA] · [Nasdaq, 7h fa] Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.
+  [NVDA] · [Nasdaq, 8h fa] Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.
       Key PointsNvidia’s stock price has tumbled amid turmoil linked to chief executive officer Jensen Huang.
   [ORCL] · [Nasdaq, 6h fa] Still Bullish on AI? This 1 Popular Stock Is the One to Sell Before 2027.
       Key PointsOracle's heavy reliance on OpenAI is causing concern.
-  [ORCL] · [Nasdaq, 31h fa] MarketBeat Week in Review - 12/7 - 12/11
+  [ORCL] · [Nasdaq, 32h fa] MarketBeat Week in Review - 12/7 - 12/11
       Stocks remained under pressure this week, with all three major averages facing significant weekly losses despite some relief following Thursday's sharp sell-off. Interest rate concerns were a primary culprit. The Federal Reserve announced a 25-basis-point rate increase on Dec. 9
-  [RGTI] · [Nasdaq, 48h fa] QBTS Rallies in December: 3 Reasons to Buy D-Wave Stock for 2027
+  [RGTI] · [Nasdaq, 1h fa] Forget Rigetti Computing: These 2 Quantum Stocks Offer Far Better Risk-Reward Profiles Right Now
+      Key PointsRigetti's technology is fast, but it has struggled with accuracy.
+  [RGTI] · [Nasdaq, 49h fa] QBTS Rallies in December: 3 Reasons to Buy D-Wave Stock for 2027
       D-Wave's commercial traction, CHIPS Act funding and defense expansion strengthen its 2027 outlook. Is QBTS a quantum stock to buy now?
-  [RGTI] · [Nasdaq, 73h fa] D-Wave Quantum vs. Rigetti Computing: Which Quantum Computing Stock Is a Better Buy for 2027?
-      Key PointsD-Wave Quantum saw strong revenue growth last year and sells both annealing and superconducting quantum systems.
   [WDC] · [Nasdaq, 72h fa] Stocks Recover as Chipmakers Rally and Bond Yields Fall
       The S&P 500 Index ($SPX ) (SPY ) closed up +0.01% on Wednesday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.01%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed up +0.60%. December E-mini S&P futures (ESZ26 ) rose +0.02%, and December E-mini Nasdaq futures...
-  [WDC] · [Nasdaq, 85h fa] Zacks.com featured highlights include Western Digital, Keysight and Pebblebrook
+  [WDC] · [Nasdaq, 86h fa] Zacks.com featured highlights include Western Digital, Keysight and Pebblebrook
       Western Digital, Keysight and Pebblebrook have been highlighted in this Screen of The Week article.
 ⚠ NON LETTI in questo run (nessuno dei canali ha risposto): SKHY. Per questi titoli l'assenza di notizie qui NON e' un'informazione: e' un buco della raccolta.
 
