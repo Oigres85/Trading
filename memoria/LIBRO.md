@@ -1579,7 +1579,7 @@ scritta PRIMA dell'acquisto (comando COMPRO, `memoria/FORMATO_ANALISI.md`).
 
 ### ANT — ⚠ Anthropic: conflitto dichiarato, giudizio come le altre posizioni
 - perché: decisione del CEO — riserva destinata alla quotazione dal 02/11/2026, ingresso il primo giorno «con stop stretto per fare anche speculazione» (CEO, 17/11/2026); dal 13/12/2026 regola solo fatti revocata dal CEO
-- deve essere vero: (1) ricavi API/enterprise e margini crescono abbastanza da finanziare impegni compute e diluizione; (2) FCF e cassa migliorano senza dipendenza crescente da capitale esterno; (3) revisioni consenso e contratti confermano domanda
+- deve essere vero: (1) ricavi API/enterprise a un anno sopra +15% e margini in miglioramento {ricavi>=15}; (2) cassa e finanziamenti per almeno 6 mesi di investimenti {cassa>=6}; (3) revisioni stime a 90 giorni non in calo oltre il 10% {stime>=-10}
 - romperebbe: (1) crescita in decelerazione con perdite/FCF negativo in peggioramento; (2) impegni compute o diluizione in accelerazione senza ricavi corrispondenti; (3) tagli guidance/consenso o finanziamento a condizioni peggiori
 - verdetto (13/12/2026): da aggiornare in analisi con tesi falsificabile, KPI, scenari e invalidazione; decide il CEO
 
