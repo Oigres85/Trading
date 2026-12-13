@@ -32,7 +32,7 @@ esattamente quelli nominati qui sotto: uno strumento nuovo si aggiunge in tutti 
 *"Ok procedi come dici tu"*: il metodo del comitato d'investimento vive qui, sui dati del sistema. Il CEO scrive la
 parola; la routine parte allora, mai da sola (v387). Nelle **decisioni** (COMPRO, VENDO, DIVERSIFICA, TRIMESTRE e ogni
 «cosa faccio?») parlano **quattro voci**, una o due righe ciascuna: l'**ANALISTA** (la tesi e i numeri), il **RISK
-MANAGER** (il portafoglio intero, i pesi contro la politica di `LIBRO.md` §1vicies, il fisco), l'**AVVOCATO DEL
+MANAGER** (il portafoglio intero, pesi, concentrazione, fattore e fisco), l'**AVVOCATO DEL
 DIAVOLO** (il miglior argomento contro e il pre-mortem; parla per primo se una condizione della tesi è violata), il
 **SEGRETARIO** (cosa va scritto nel libro, la riga pronta).
 - **SETTIMANA** → il giro di `analisi.py`, resa in 10-15 righe: cosa è cambiato nei fatti, le condizioni delle tesi
@@ -42,20 +42,16 @@ DIAVOLO** (il miglior argomento contro e il pre-mortem; parla per primo se una c
   regge sì o no. Su un nome in conflitto, prima alla cieca (`cieca.py`).
 - **COMPRO <TICKER> <PREZZO> [IMPORTO]** → la tesi scritta PRIMA (un nome nuovo entra in §1novodecies), `statistica.py
   ingresso … --registra` — che da v544 dà anche l'acquisto in euro: carico per azione e pareggio ai vari cambi —,
-  peso e tema dopo l'acquisto contro la politica, pre-mortem, l'alternativa per lo stesso denaro, le quattro voci.
+  peso, tema e fattore dopo l'acquisto, pre-mortem, l'alternativa per lo stesso denaro, le quattro voci.
 - **VENDO <TICKER>** → è cambiata la tesi (condizioni violate) o solo il prezzo? `statistica.py uscita TICKER PREZZO`
-  (v544: incasso in euro, risultato fra prezzo, cambio e costi, imposta, pareggio in euro), dove va il ricavato
-  secondo la politica, le quattro voci.
-- **PANICO** → solo fatti: semaforo e calo dal massimo, il piano di calo scritto (§1vicies), cosa NON fare oggi, quando si
-  decide (il giorno dopo).
+  (v544: incasso in euro, risultato fra prezzo, cambio e costi, imposta, pareggio in euro), destinazioni possibili del ricavato con conseguenze, le quattro voci.
+- **PANICO** → solo fatti: calo dal massimo, esposizione fattore, liquidità, scenari e conseguenze; decisione CEO.
 - **STOP** (CEO, 11/11/2026: *"Mi servono anche eventuali stop loss ed interventi"*) → per ogni posizione
   `python3 scripts/statistica.py ingresso TICKER PREZZO` senza `--registra`: il livello d'allerta (sotto il pavimento
   meno 1 ATR, o lo stop standard), la distanza, la perdita in dollari se scattasse, e «gli stop nei casi simili»
-  (tenere contro lo stop fisso a 1, 2 e 3 ATR). Poi chi supera il peso massimo della politica (§1vicies), in unità da
-  5.000 € con l'imposta per unità. Sono livelli d'allerta, non ordini: decide il CEO.
-- **DIVERSIFICA** → il piano a tappe della politica: prese di profitto sui rialzi sopra il peso massimo (unità
-  da 5.000 €, v439), minusvalenze da compensare, strumenti da scegliere; le quattro voci.
-- **TRIMESTRE** → l'analisi completa, ogni tesi contro le sue condizioni, la politica rivista, il diario degli ingressi
+  (tenere contro lo stop fisso a 1, 2 e 3 ATR). Poi concentrazione e contributo rischio per posizione, in unità aritmetiche da 5.000 € con imposta per unità. Sono livelli d'allerta, non ordini: decide il CEO.
+- **DIVERSIFICA** → candidati che riducono fattore comune, costo opportunità, fisco e conseguenze; strumenti da scegliere; le quattro voci.
+- **TRIMESTRE** → l'analisi completa, ogni tesi contro le sue condizioni, il diario degli ingressi
   (`statistica.py bilancio`), la cieca, le previsioni dal vivo, il rendimento contro QQQ.
 
 ## Come si produce

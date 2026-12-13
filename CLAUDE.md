@@ -68,7 +68,7 @@ che servono, mai output interi), niente giri lunghi di iniezioni senza necessit�
   decisioni ed esami (§1quinquies), tenuta (§1sexies), ordini (§1septies), conti dichiarati dall'emittente (§1octies),
   credito (§1novies), operazioni col cambio (§1decies), domande al CEO (§1undecies), fotografia del broker
   (§1duodecies), rendiconti (§1terdecies), soglie della sintesi (§1quattuordecies),
-  laboratorio (§1sexdecies), previsioni (§1septdecies), giudizio alla cieca (§1octodecies), tesi (§1novodecies), politica (§1vicies). Le soglie che il codice confronta
+  laboratorio (§1sexdecies), previsioni (§1septdecies), giudizio alla cieca (§1octodecies), tesi (§1novodecies). Le soglie che il codice confronta
   stanno anche nel codice e un gate le rilegge dal libro.
 - **Il comitato (v540)**: SETTIMANA, CONTI, COMPRO, VENDO, PANICO, DIVERSIFICA, TRIMESTRE sono comandi del CEO
   (`memoria/FORMATO_ANALISI.md`, «I comandi del comitato»); nelle decisioni parlano quattro voci (analista, risk

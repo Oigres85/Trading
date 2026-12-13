@@ -29,7 +29,7 @@ libro non c'è **nessuna vendita automatica** e nessuna vendita vietata. Tenere,
 l'**analisi finanziaria** del momento — conti, valutazione, credito, macro, tecnica, rischio — e decide il CEO. Il
 calo dal massimo, l'esito della tenuta e le tesi restano MISURE: informano, non comandano.
 
-**11/12/2026 — regole decisionali revocate (v551, richiesta CEO: "elimina tutte le regole imposte dal sistema").** Dashboard solo fonte di lettura di dati affidabili e aggiornati, con fonte/timestamp/denominatore; Investing.com controllo incrociato (calendario, consenso, tecnica, notizie); Muse motore di sintesi con quadro chiaro, scenari e conseguenze. Nessun tetto, gate, soglia o stato imposto. Semaforo, tenuta, politica, luci di regime e altre regole storiche in questo libro restano **archiviate come storia**, non vigenti; tesi fattuali, operazioni, fisco e diario restano intatti. Controlli qualità/coerenza/freschezza restano perché verificano i dati, non decidono investimenti.
+**11/12/2026 — regole decisionali revocate (v551, richiesta CEO: "elimina tutte le regole imposte dal sistema").** Dashboard solo fonte di lettura di dati affidabili e aggiornati, con fonte/timestamp/denominatore; Investing.com controllo incrociato (calendario, consenso, tecnica, notizie); Muse motore di sintesi con quadro chiaro, scenari e conseguenze. Nessun tetto, gate, soglia o stato imposto. Regole decisionali storiche eliminate dalle superfici vive il 13/12/2026 su richiesta CEO; tesi fattuali, operazioni, fisco e diario restano intatti. Controlli qualità/coerenza/freschezza restano perché verificano i dati, non decidono investimenti.
 
 ## 1. POSIZIONI — rettificate sull'estratto del broker fornito dal CEO l'11/12/2026
 
@@ -1052,7 +1052,7 @@ scegli tu soluzione migliore"*):
 
 **Chiuse il 01/11/2026** (CEO: *"Ok per amd ma anche per corewaeve · Liquidità per ipo antropic o per mediare · Ok sposta storia su claude.md"*):
 - l'esame prima dei conti: **sì, per AMD e per CoreWeave** → scritti in §1quinquies, «Esami dei conflitti», da confermare (la domanda qui sotto);
-- la liquidità: **riserva**, per l'eventuale quotazione di Anthropic o per mediare dopo i conti. Gli ingressi che diversificano (MRK, VLO, DIS) restano un'informazione dell'analisi, non un piano. ⚠ Su Anthropic l'analista ha un conflitto d'interessi diretto (Claude è un prodotto di Anthropic): ne riporta solo i fatti del prospetto, nessun giudizio;
+- la liquidità: **riserva**, per l'eventuale quotazione di Anthropic o per mediare dopo i conti. Gli ingressi che diversificano (MRK, VLO, DIS) restano un'informazione dell'analisi, non un piano. ⚠ Su Anthropic conflitto d'interessi diretto dichiarato (Claude è un prodotto di Anthropic);
 - la storia delle versioni esce da CLAUDE.md e va in `docs/STORIA_VERSIONI.md` (v527).
 
 **Chiusa il 02/11/2026** (CEO: *"Sì confermo"*): i due esami di AMD (conti del 03/11) e CRWV (conti del 10/11)
@@ -1099,10 +1099,8 @@ dirmelo tu · 4 prezzo carico meglio se massimo storico"*):
 ora. L'elenco RGTI, CRWV, MSTR, ORCL resta la LETTURA dell'analista, non una decisione: si sorveglia, e il
 momento di tagliare lo decide il CEO (§0: le regole sono guide).
 
-**Chiuse l'08/11/2026** (CEO: *"Ok per tutto tranne 3 niente zero nada!"*): le 15 tesi di §1novodecies e la
-politica di §1vicies sono **confermate** (15% per titolo; semiconduttori al 50% in 12-24 mesi, a tappe e sui
-rialzi; il piano a −20/−30/−40%). Cuscinetto per la vita e risparmi mensili: **nessuno** — la diversificazione
-viene solo dalle prese di profitto sui rialzi, e se servisse denaro il primo è il BTP.
+**Chiuse l'08/11/2026** (CEO: *"Ok per tutto tranne 3 niente zero nada!"*): le 15 tesi di §1novodecies sono
+confermate. Cuscinetto per la vita e risparmi mensili: **nessuno**.
 
 **Decisione del 12/11/2026** (CEO: *"Blocca tutto … Da oggi in poi, lavorerò lì"*): lo sciame lanciato l'11/11
 (stop e interventi, lettura dei conti da SEC, misura della politica, revisore) si è fermato sul limite d'uso del
@@ -1511,7 +1509,7 @@ scritta PRIMA dell'acquisto (comando COMPRO, `memoria/FORMATO_ANALISI.md`).
 - perché: il fornitore dominante degli acceleratori per l'AI; il motore è la spesa in data center
 - deve essere vero: (1) ricavi a un anno sopra +30% {ricavi>=30}; (2) stime d'utile a 90 giorni non in calo oltre il 10% {stime>=-10}; (3) ai conti, la guida del trimestre dopo e il margine lordo tengono contro il trimestre prima
 - romperebbe: (1) ricavi a un anno sotto +15%; (2) stime a 90 giorni in calo oltre il 10%; (3) revisioni in maggioranza in giù per due mesi di fila
-- verdetto (08/11/2026): TIENI — sopra il peso massimo proposto (§1vicies): si alleggerisce sui rialzi, mai sui ribassi
+- verdetto (08/11/2026): TIENI
 
 ### MU
 - perché: memorie per l'AI (HBM e DRAM); il nome più ciclico del nucleo
@@ -1523,7 +1521,7 @@ scritta PRIMA dell'acquisto (comando COMPRO, `memoria/FORMATO_ANALISI.md`).
 - perché: la seconda fonte di acceleratori e processori per i data center
 - deve essere vero: (1) ricavi a un anno sopra +20% {ricavi>=20}; (2) stime a 90 giorni non in calo oltre il 10% {stime>=-10}; (3) ai conti, il data center cresce più del gruppo
 - romperebbe: (1) ricavi a un anno sotto +10%; (2) stime a 90 giorni in calo oltre il 10%; (3) guida del data center sotto le attese per due trimestri
-- verdetto (08/11/2026): TIENI — sopra il peso massimo proposto: si alleggerisce sui rialzi
+- verdetto (08/11/2026): TIENI
 
 ### MSTR
 - perché: compra bitcoin con debito e nuove azioni: una scommessa a leva su bitcoin, l'unico nome lontano dall'AI
@@ -1589,27 +1587,8 @@ scritta PRIMA dell'acquisto (comando COMPRO, `memoria/FORMATO_ANALISI.md`).
 - perché: BTP Valore ottobre 2028, la parte non azionaria del patrimonio: cedole e rimborso a scadenza dallo Stato
 - deve essere vero: (1) l'Italia resta col debito nel grado d'investimento; (2) il CEO non ha bisogno di venderlo prima della scadenza (il prezzo di mercato conta solo se si vende prima); (3) l'inflazione italiana non resta a lungo sopra il suo rendimento
 - romperebbe: (1) un declassamento sotto il grado d'investimento; (2) una vendita forzata prima della scadenza con i prezzi bassi; (3) inflazione sopra il rendimento per anni
-- verdetto (08/11/2026): TIENI — è già, in parte, il cuscinetto fuori dalle azioni (§1vicies)
+- verdetto (08/11/2026): TIENI — parte non azionaria del patrimonio
 
-## 1vicies. LA POLITICA — proposta dall'analista, confermata dal CEO l'08/11/2026 (v540)
-
-L'unico vincolo è l'obiettivo (§0): far crescere il portafoglio nel lungo periodo. Queste sono guide: dicono quando
-fermarsi a decidere. Confermate dal CEO l'08/11/2026 (*"Ok per tutto tranne 3 niente zero nada!"*): niente
-cuscinetto e niente risparmi mensili.
-- **Peso massimo di un titolo: 15%** (al 06/11 NVDA 20,1%, MU 19,3%, AMD 17,9%).
-- **Peso massimo dei semiconduttori del libro (§1ter): 50%, come obiettivo in 12-24 mesi** (al 06/11 il 64,8%).
-- **Come ci si arriva, senza mai vendere sui ribassi**: nuovi risparmi non ce ne sono (CEO, 08/11), quindi la parte
-  diversificata nasce SOLO dalle prese di profitto: sopra il peso massimo si prende profitto **sui rialzi**, un'unità da 5.000 € alla volta (v439), compensando le minusvalenze; la
-  riserva resta per la quotazione di Anthropic e per le medie dopo i conti.
-- **Cuscinetto per la vita: nessuno** (CEO, 08/11: *"niente zero nada"*). L'unica parte fuori dalle azioni è il BTP
-  Valore 2028 (40.000 nominali, §1): se servisse denaro, il sistema lo indica come primo da usare, prima di vendere
-  azioni in un calo.
-- **Piano di calo** (dal massimo del 09/10/2026): a −20% si rileggono le tesi, nessuna vendita; a −30% **nessuna vendita
-  automatica** (il salvavita è eliminato dal 14/11/2026, §1ter): si decide con l'analisi del momento; a −40% revisione
-  straordinaria: si tiene ciò che ha
-  le condizioni rispettate, e dove due condizioni su tre sono violate si propone l'uscita sul primo rimbalzo.
-- **La parte diversificata**: la base è un ETF azionario globale a basso costo; poi settori lontani dall'AI (salute,
-  consumi, energia, finanza), a tappe. Gli strumenti si scelgono col CEO (comando DIVERSIFICA).
 
 ## 2. LIVELLO C — RICALCOLABILE, e la mia affermazione contraria era sbagliata
 

@@ -5179,10 +5179,10 @@ const _TABELLA_FERMA = `
        veri: l'11/11/2026, il giorno dopo i conti di CRWV, e' diventata vuota, e su codice corretto il ramo debole
        della diagnosi (v397) e' andato rosso e il check del verso della crescita (v357) dormiente — bloccando ogni
        pubblicazione. Ora la data e' costruita: 133 giorni dopo il bilancio, com'era quando i check sono nati. */
-    if (r) r.earnings_date = new Date(new Date(base + "T00:00:00").getTime() + 133 * 86400000).toISOString().slice(0, 10);
+    if (r) r.earnings_date = new Date(Date.parse(base + "T12:00:00Z") + 133 * 86400000).toISOString().slice(0, 10);
     /* v500 — 120 giorni, non 100: la soglia e' ora la fine del trimestre successivo piu' dieci giorni (101), e un
        deposito a 100 giorni dal bilancio e' per costruzione ancora dentro il ciclo di quel trimestre */
-    const dep = new Date(new Date(base + "T00:00:00").getTime() + 120 * 86400000).toISOString().slice(0, 10);
+    const dep = new Date(Date.parse(base + "T12:00:00Z") + 120 * 86400000).toISOString().slice(0, 10);
     DATA.macro.sec_calendario = DATA.macro.sec_calendario || {};
     DATA.macro.sec_calendario.per_titolo = DATA.macro.sec_calendario.per_titolo || {};
     DATA.macro.sec_calendario.per_titolo.CRWV =
@@ -8544,7 +8544,7 @@ check("v415 uno strumento sempre aperto non sposta la data della barra dichiarat
   const base = ultimaBarraDisponibile();
   if (!base) return "ultimaBarraDisponibile non ha risposto: il check non misura niente";
   /* si costruisce il caso: un cambio e un future gia' passati al giorno dopo */
-  const domani = new Date(new Date(base + "T00:00:00").getTime() + 86400000).toISOString().slice(0, 10);
+  const domani = new Date(Date.parse(base + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
   DATA.watchlist = [...(DATA.watchlist || []),
     { ticker: "EURUSD=X", price_asof: domani },
     { ticker: "ES=F", price_asof: domani }];
@@ -8560,7 +8560,7 @@ check("v415 la data della barra e' quella della maggioranza, non di una riga sol
   const quante = [...((DATA.portfolio) || []), ...((DATA.watchlist) || [])]
     .filter(r => r && r.price_asof === base && !/(-(USD|USDT|EUR)|=[XF])$/i.test(String(r.ticker || ""))).length;
   if (quante < 5) return "solo " + quante + " righe sulla data dichiarata: il check non misura niente";
-  const domani = new Date(new Date(base + "T00:00:00").getTime() + 86400000).toISOString().slice(0, 10);
+  const domani = new Date(Date.parse(base + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
   DATA.watchlist = [...(DATA.watchlist || []), { ticker: "ZZTEST", price_asof: domani }];
   const dopo = ultimaBarraDisponibile();
   return dopo === base ? true
@@ -9112,7 +9112,10 @@ check("v422 la riga di freschezza dichiara le quotazioni piu' fresche della magg
   if (allineate.indexOf("MA NON TUTTE") >= 0)
     guai.push("con tutte le sedute allineate la riga dichiara comunque un disallineamento");
 
-  const dopo = new Date(Date.parse(base + "T00:00:00") + 86400000).toISOString().slice(0, 10);
+  /* mezzogiorno UTC, non mezzanotte locale: con T00:00:00 in fuso positivo (Europe/Rome)
+     +86400000 ricadeva sullo stesso giorno ISO e il caso costruito spariva (v422 rosso in
+     locale, verde in UTC; i due v415 gemelli passavano a vuoto). */
+  const dopo = new Date(Date.parse(base + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
   az[0].price_asof = dopo;                                    // una sola riga piu' avanti
   const sfasate = testa();
   if (sfasate.indexOf("MA NON TUTTE") < 0)
