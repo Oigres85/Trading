@@ -14,7 +14,7 @@ Posizioni da memoria/LIBRO.md (mai dalla pipeline, v439); barre giornaliere vere
 stockanalysis.com via brief.barre(); macro dalla pipeline via brief.macro_dalla_pipeline().
 
 v474 (decisioni del CEO del 09/10/2026) — tre blocchi nuovi, tutti CALCOLATI qui:
-  SEMAFORO D'USCITA   il colore di LIBRO.md §1ter dalle sue sei famiglie, con le soglie che il
+  SEGNALI MACRO   il colore di LIBRO.md §1ter dalle sue sei famiglie, con le soglie che il
                       libro dichiara convenzioni; la reazione si legge dal libro parola per parola;
   DECISIONI APERTE    per ogni decisione confermata e non eseguita (LIBRO.md §1quinquies) quanto
                       e' costato o ha fatto guadagnare aspettare dalla chiusura della conferma;
@@ -759,7 +759,7 @@ def reazioni_libro(testo):
 def righe_semaforo(s, precedente=None, mcr=None):
     f = s["famiglie"]
     st = lambda x: {"acceso": "ACCESO", "spento": "spento", "non misurabile": "NON MISURABILE"}[x["stato"]]
-    L = [f"SEMAFORO D'USCITA — {COLORI[s['colore']]} {s['colore'].upper()}"
+    L = [f"SEGNALI MACRO — {COLORI[s['colore']]} {s['colore'].upper()}"
          + (" (MINIMO)" if s["minimo"] else "")
          + f" · famiglie accese: {', '.join(s['accesi']) or 'nessuna'} ({len(s['accesi'])} su {len(GRUPPI_COLORE)} per il colore:"
          + " prezzo e leader contano come una, B3)"
@@ -816,9 +816,7 @@ def righe_semaforo(s, precedente=None, mcr=None):
     else:
         L.append(f"  ⚠⚠ COLORE CAMBIATO: da {precedente['colore']} ({precedente['seduta']}) a {s['colore']} — "
                  "va in cima alla risposta, prima di tutto il resto")
-    reaz = (s.get("reazioni") or {}).get(s["colore"])
-    L.append(f"  reazione {ARTICOLO[s['colore']]} (LIBRO.md §1ter, parola per parola): «{reaz}»" if reaz else
-             f"  ⚠ reazione {ARTICOLO[s['colore']]} NON letta da LIBRO.md §1ter: la regola va riletta a mano")
+    L.append("  misura nuda: nessuna reazione prescritta, nessuna vendita o divieto automatico; decide il CEO")
     if s["colore"] in ("arancione", "rosso") and mcr:
         L.append("  chi pesa di più nel rischio oggi (contributo di Euler) — un'informazione, non una vendita: dal "
                  "15/10/2026 arancione e rosso non vendono, e dal 14/11/2026 non c'è nessuna vendita automatica (LIBRO.md §1ter): "
@@ -1344,7 +1342,7 @@ def righe_ordini(oo, finestra=45):
                  "lo storno, non la risalita · DISCESA = tendenza rotta: lo sconto è il rischio e il limite resta sul "
                  "pavimento · lo stop resta quello del pavimento sotto il limite: alzare il limite allunga la distanza "
                  "dallo stop, e il rischio in più si scrive in dollari · struttura delle oscillazioni: convenzioni nel "
-                 "blocco TENUTA DELLE POSIZIONI")
+                 "blocco BILANCIO EVIDENZA POSIZIONI")
     for x in oo["righe"]:
         testa = (f"  {x['tk']} {x['verso_testo']} {_it(x['qta'], 0)} a {_it(x['limite'])} (inserito {x['inserito']}"
                  + testo_attivo_alle(x) + ")" + testo_validita(x))
@@ -1478,7 +1476,7 @@ def testo_validita(x):
 
 
 
-# ════════════════════════════════════════════════════════════════ v481-v482 — TENUTA DELLE POSIZIONI
+# ════════════════════════════════════════════════════════════════ v481-v482 — BILANCIO EVIDENZA POSIZIONI
 # v481 — decisione del CEO del 14/10/2026 (LIBRO.md §1sexies): si lascia correre, si vende per EVIDENZA.
 # v482 — lo stesso giorno, dopo il primo giro: "bisogna valutare l'insieme dei fattori macro news
 #   bilanci etc e non solo analisi tecnica … se si ha la possibilita' che esploda a rialzo per x
@@ -1498,7 +1496,7 @@ AUTONOMIA_CORTA, AUTONOMIA_SOLIDA = 12, 24     # mesi: sotto 12 il bilancio e' c
 #   scripts/credito.py, che la usa anche per l'ALLARGAMENTO del monitor del credito: una soglia, un posto (v161)
 from credito import SOGLIA_MESE as SOGLIA_CDS  # noqa: E402
 CONFLITTO = "CONFLITTO — DA VALUTARE"
-ESITI = ("VENDITA PER EVIDENZA", CONFLITTO, "IN OSSERVAZIONE", "NON MISURABILE", "LASCIAR CORRERE")  # urgenza
+ESITI = ("EVIDENZA CONTRARIA FORTE", CONFLITTO, "IN OSSERVAZIONE", "NON MISURABILE", "EVIDENZA NON CONTRARIA")  # urgenza
 PROVE = ("tendenza", "stime", "revisioni", "ricavi", "bilancio", "macro", "cds")
 CRESCITA = ("stime", "revisioni", "ricavi")    # le sole prove a favore che possono opporsi a una tendenza rotta
 VERSI_POSSIBILI = {**{p: ("contro", "neutro", "favore") for p in PROVE}, "macro": ("contro", "neutro")}
@@ -1684,13 +1682,13 @@ def regola_esito(versi):
     VENDITA = tendenza ROTTA + un'altra prova contro + nessuna prova di crescita a favore · CONFLITTO =
     tendenza ROTTA con la crescita a favore (il prezzo e il bilancio dicono cose opposte) · IN
     OSSERVAZIONE = la tendenza rotta da sola, o una prova contro con la tendenza non rotta ·
-    LASCIAR CORRERE = nessuna prova contro."""
+    EVIDENZA NON CONTRARIA = nessuna prova contro."""
     rotta = versi.get("tendenza") == "contro"
     altre = any(v == "contro" for k, v in versi.items() if k != "tendenza")
     crescita = any(versi.get(k) == "favore" for k in CRESCITA)
     if rotta:
-        return CONFLITTO if crescita else ("VENDITA PER EVIDENZA" if altre else "IN OSSERVAZIONE")
-    return "IN OSSERVAZIONE" if altre else "LASCIAR CORRERE"
+        return CONFLITTO if crescita else ("EVIDENZA CONTRARIA FORTE" if altre else "IN OSSERVAZIONE")
+    return "IN OSSERVAZIONE" if altre else "EVIDENZA NON CONTRARIA"
 
 
 def esito_bilancio(prove):
@@ -1820,9 +1818,9 @@ def valuta_tenuta(barre, riga, sem, adesso=None):
 
 def tenuta_posizioni(tks, barre, righe, sem, prezzi, pmc, qta, pesi, adesso=None, decisioni=None, media=None,
                      pav=None, cinque=None, storia=None, struttura=None):
-    """decisioni: la tabella di LIBRO.md §1quinquies. Una VENDITA PER EVIDENZA con una vendita gia'
+    """decisioni: la tabella di LIBRO.md §1quinquies. Una EVIDENZA CONTRARIA FORTE con una vendita gia'
     aperta e' una decisione presa; senza, e' una PROPOSTA al CEO. Una vendita aperta su un nome che la
-    regola non sostiene da sola (CONFLITTO, OSSERVAZIONE, LASCIAR CORRERE) e' una premessa da
+    regola non sostiene da sola (CONFLITTO, OSSERVAZIONE, EVIDENZA NON CONTRARIA) e' una premessa da
     ridiscutere col CEO. media: cambio, valore del libro e serie per l'aritmetica della media sulle
     posizioni in perdita (media_aritmetica); None = non calcolata, e la resa lo dice. pav: {tk: pavimenti} di
     rotazione.pavimenti sul prezzo di adesso (v489), per la media sui pavimenti sotto il carico; None = non
@@ -1860,7 +1858,7 @@ def segnali_uscita(r):
     Lista vuota = nessuno."""
     import rotazione
     s = []
-    if r.get("esito") in ("VENDITA PER EVIDENZA", CONFLITTO, "IN OSSERVAZIONE"):
+    if r.get("esito") in ("EVIDENZA CONTRARIA FORTE", CONFLITTO, "IN OSSERVAZIONE"):
         s.append(f"tenuta: {r['esito']}")
     st = r.get("struttura") or {}
     if st.get("rottura") == "ribasso":
@@ -2014,15 +2012,15 @@ def etichetta_esito(v):
 
 def righe_tenuta(t):
     if not t or not t.get("righe"):
-        return ["TENUTA DELLE POSIZIONI: nessuna posizione azionaria"]
+        return ["BILANCIO EVIDENZA POSIZIONI: nessuna posizione azionaria"]
     col = t.get("colore")
-    L = [f"TENUTA DELLE POSIZIONI — bilancio dell'evidenza (LIBRO.md §1sexies, decisioni del CEO del 14/10/2026: si "
+    L = [f"BILANCIO EVIDENZA POSIZIONI — bilancio dell'evidenza (LIBRO.md §1sexies, decisioni del CEO del 14/10/2026: si "
          f"lascia correre, si vende per EVIDENZA, e si valuta l'insieme — non la sola tecnica) · ultima chiusura "
          f"{t.get('seduta') or 'n.d.'} · semaforo {col or 'n.d.'}" + (" (MINIMO)" if t.get("minimo_semaforo") else ""),
-         "  regola: VENDITA PER EVIDENZA = tendenza ROTTA + un'altra prova CONTRO e nessuna prova di CRESCITA a favore · "
+         "  regola: EVIDENZA CONTRARIA FORTE = tendenza ROTTA + un'altra prova CONTRO e nessuna prova di CRESCITA a favore · "
          f"{CONFLITTO} = tendenza ROTTA con la crescita a favore (ricavi, stime o revisioni): il prezzo e il bilancio "
          "dicono cose opposte, e decidono notizie e giudizio · IN OSSERVAZIONE = la tendenza rotta da sola, o una prova "
-         "contro con la tendenza non rotta · LASCIAR CORRERE = nessuna prova contro · conta QUALI prove ci sono, non "
+         "contro con la tendenza non rotta · EVIDENZA NON CONTRARIA = nessuna prova contro · conta QUALI prove ci sono, non "
          "quante: nessun punteggio · soglie = convenzioni scelte col CEO (LIBRO.md §1sexies) · l'esito è la regola "
          "applicata, non un ordine"]
     L.append("  " + riga_regola_cds([(r["tk"], (r.get("prove") or {}).get("cds")) for r in t["righe"]]))
@@ -2092,7 +2090,7 @@ def righe_tenuta(t):
             if m.get("giorni_trim") is not None and m["giorni_trim"] <= rotazione.TRIMESTRALE_VICINA:
                 s += (f" · ⚠ trimestrale fra {m['giorni_trim']} giorni: mediare prima dei conti è una scommessa "
                       "binaria (LIBRO.md §1quater)")
-            if r["esito"] == "VENDITA PER EVIDENZA":
+            if r["esito"] == "EVIDENZA CONTRARIA FORTE":
                 s += " · ⚠ con questo esito mediare è comprare CONTRO l'evidenza: speculativo, ammesso e dichiarato"
             if r["vendita_aperta"]:
                 s += " · ⚠ c'è una vendita APERTA su questo nome: mediare e vendere non stanno insieme, va decisa prima"
@@ -2120,7 +2118,7 @@ def righe_tenuta(t):
                 if gt is not None and gt <= rotazione.TRIMESTRALE_VICINA:
                     s += (f" · ⚠ conti fra {gt} giorni: un ordine sul pavimento attivo durante i conti può eseguirsi "
                           "all'apertura dopo, anche sotto")
-                if r["esito"] == "VENDITA PER EVIDENZA":
+                if r["esito"] == "EVIDENZA CONTRARIA FORTE":
                     s += " · ⚠ con questo esito mediare è comprare CONTRO l'evidenza: speculativo, ammesso e dichiarato"
                 L.append(s)
         if "vwap" in r:                 # v500 — il VWAP dall'ultima trimestrale, accanto ai pavimenti (v500: fuori dal
@@ -2156,19 +2154,19 @@ def righe_tenuta(t):
     if col in ("arancione", "rosso"):
         L.append(f"  ⚠ semaforo {col}: è una prova CONTRO per ogni nome (famiglia macro), non una vendita — dal 15/10/2026 "
                  "arancione e rosso non vendono, e dal 14/11/2026 non c'è nessuna vendita automatica (LIBRO.md §1ter)")
-    vend = [r for r in t["righe"] if r["esito"] == "VENDITA PER EVIDENZA"]
+    vend = [r for r in t["righe"] if r["esito"] == "EVIDENZA CONTRARIA FORTE"]
     gia = [r["tk"] for r in vend if r["vendita_aperta"]]
     nuove = [r["tk"] for r in vend if not r["vendita_aperta"]]
     if gia:
-        L.append(f"  VENDITA PER EVIDENZA con la decisione già aperta (blocco DECISIONI APERTE): {', '.join(gia)}")
+        L.append(f"  EVIDENZA CONTRARIA FORTE con la decisione già aperta (blocco DECISIONI APERTE): {', '.join(gia)}")
     if nuove:
-        L.append(f"  VENDITA PER EVIDENZA SENZA decisione aperta: {', '.join(nuove)} — si PROPONE al CEO, la decisione è sua")
+        L.append(f"  EVIDENZA CONTRARIA FORTE SENZA decisione aperta: {', '.join(nuove)} — si PROPONE al CEO, la decisione è sua")
     conf = [r["tk"] for r in t["righe"] if r["esito"] == CONFLITTO]
     if conf:
         L.append(f"  {CONFLITTO}: {', '.join(conf)} — prezzo e bilancio dicono cose opposte: la lettura la fanno le "
                  "notizie, nei due versi, e la decisione è del CEO · ciascuno si decide ai propri conti, con l'esame "
                  f"scritto prima e mandato al CEO {GIORNI_ESAME} giorni prima (LIBRO.md §1sexies)")
-    senza = [f"{r['tk']} ({r['esito']})" for r in t["righe"] if r["vendita_aperta"] and r["esito"] != "VENDITA PER EVIDENZA"]
+    senza = [f"{r['tk']} ({r['esito']})" for r in t["righe"] if r["vendita_aperta"] and r["esito"] != "EVIDENZA CONTRARIA FORTE"]
     if senza:
         L.append(f"  ⚠ vendita APERTA che la regola non sostiene da sola: {', '.join(senza)} — la premessa va ridiscussa "
                  "col CEO")

@@ -93,11 +93,11 @@ DIAVOLO** (il miglior argomento contro e il pre-mortem; parla per primo se una c
    ⚠ Il pre-market ha volumi sottili: è un'indicazione dell'apertura, non un prezzo su cui decidere.
 1. `python3 scripts/numeri_libro.py` — l'ultima seduta (`--sedute 5` per la settimana).
    Lo script CALCOLA e basta; il giudizio lo scrive il modello. Da v474 (decisioni del CEO del
-   09/10) apre col **SEMAFORO D'USCITA calcolato** (sei famiglie, la reazione letta da `LIBRO.md`
+   09/10) apre col **SEGNALI MACRO calcolato** (sei famiglie, la reazione letta da `LIBRO.md`
    §1ter), porta il **REGISTRO DELLA PERFORMANCE** contro QQQ (`--registra` scrive la riga della
    seduta conclusa, mai durante la seduta: lo passa il comando unico) e le **DECISIONI APERTE**
    (`LIBRO.md` §1quinquies) col costo dell'attesa dalla conferma. Da v481 (decisione del CEO del
-   14/10) chiude con la **TENUTA DELLE POSIZIONI** (`LIBRO.md` §1sexies): da v482 un bilancio
+   14/10) chiude con la **BILANCIO EVIDENZA POSIZIONI** (`LIBRO.md` §1sexies): da v482 un bilancio
    dell'evidenza — per ogni posizione le prove CONTRO e A FAVORE (tendenza, stime, revisioni,
    ricavi, bilancio, macro), l'esito, il consenso degli analisti come opinione accanto, il pareggio
    fiscale e, per chi è in perdita, l'aritmetica della media.
@@ -348,7 +348,7 @@ che non spostano niente restano nella scheda, la FAMIGLIA no. «Nella norma» è
    e ogni voce di **DA CERCARE IN RETE** si cerca nelle notizie (comunicato della società, 10-Q, calendario dell'ente)
    con fonte e data; se non si trova si scrive dato non disponibile, mai un numero ricordato o stimato.
 0. **Semaforo d'uscita** (decisione del CEO del 06/10; calcolato da v474): il colore di oggi in
-   UNA riga dal blocco `SEMAFORO D'USCITA` di `numeri_libro.py`, con i segnali accesi nominati —
+   UNA riga dal blocco `SEGNALI MACRO` di `numeri_libro.py`, con i segnali accesi nominati —
    regole in `memoria/LIBRO.md` §1ter. La guida sugli investimenti degli hyperscaler non è calcolata:
    va verificata in rete. Se il blocco dice COLORE CAMBIATO, va in cima alla risposta e prima di tutto
    il resto; se dice MINIMO, si nomina la famiglia che non si misura.
@@ -499,8 +499,8 @@ che non spostano niente restano nella scheda, la FAMIGLIA no. «Nella norma» è
    INFORMAZIONE: nessuna prova della tenuta, nessun colore, nessuna vendita. Un nome senza registro si nomina.
 6. **Tenuta e piano** (decisioni del CEO del 14/10/2026, regola in `memoria/LIBRO.md` §1sexies:
    *si lascia correre, si vende per EVIDENZA, e si valuta l'insieme — non la sola tecnica*) — dal
-   blocco `TENUTA DELLE POSIZIONI` di `numeri_libro.py`, per ogni posizione l'esito (VENDITA PER
-   EVIDENZA · CONFLITTO — DA VALUTARE · IN OSSERVAZIONE · NON MISURABILE · LASCIAR CORRERE), le
+   blocco `BILANCIO EVIDENZA POSIZIONI` di `numeri_libro.py`, per ogni posizione l'esito (VENDITA PER
+   EVIDENZA · CONFLITTO — DA VALUTARE · IN OSSERVAZIONE · NON MISURABILE · EVIDENZA NON CONTRARIA), le
    prove CONTRO e A FAVORE, il consenso degli analisti (un'opinione, accanto), il **pareggio
    fiscale** — di quanto deve scendere il titolo perché vendere oggi convenga, cioè l'interesse
    composto misurato — e per le posizioni in perdita **l'aritmetica della media** su un'unità di
@@ -552,7 +552,7 @@ che non spostano niente restano nella scheda, la FAMIGLIA no. «Nella norma» è
    d'ingresso (decisioni del CEO del 09/10 e del 15/10), ma ogni ingresso porta le sue conseguenze di
    rischio e chi è nella stessa scommessa del libro lo dichiara. **Gli ingressi speculativi sono ammessi** (CEO, 14/10: *"se ci sono
    margini di speculazione, ben venga"*): dove la riga «tenuta se fosse in portafoglio» dice
-   VENDITA PER EVIDENZA, l'ingresso è una scommessa contro l'evidenza e si dichiara tale; dove dice
+   EVIDENZA CONTRARIA FORTE, l'ingresso è una scommessa contro l'evidenza e si dichiara tale; dove dice
    CONFLITTO, è il caso AMD visto da fuori e lo leggono le notizie, nei due versi.
    7a. i settori IN TENDENZA con bassa correlazione col libro (dove il denaro va senza replicare
        la nostra scommessa), col CONTESTO MACRO del settore da ricerca web, fonte e data;

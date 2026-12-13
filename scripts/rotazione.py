@@ -2033,11 +2033,11 @@ def riga_rendimento(t):
 
 
 LETTURA_INGRESSO = {   # v481-v482 — l'esito della tenuta letto da chi NON possiede il nome
-    "VENDITA PER EVIDENZA": "un ingresso qui e' speculativo, CONTRO l'evidenza: ammesso, e si dichiara tale",
+    "EVIDENZA CONTRARIA FORTE": "un ingresso qui e' speculativo, CONTRO l'evidenza: ammesso, e si dichiara tale",
     "CONFLITTO — DA VALUTARE": ("prezzo e crescita dicono cose opposte: e' il caso in cui un ingresso puo' essere "
                                 "un'occasione (AMD, LIBRO.md §1sexies) o una trappola — decidono le notizie, nei due versi"),
     "IN OSSERVAZIONE": "una parte dell'evidenza e' contraria",
-    "LASCIAR CORRERE": "nessuna evidenza contraria: se entra, si lascia correre",
+    "EVIDENZA NON CONTRARIA": "nessuna evidenza contraria: se entra, si lascia correre",
     "NON MISURABILE": "nessuna prova si misura ancora",
 }
 

@@ -2138,7 +2138,7 @@ check("v474 resa: giallo dal solo credito; COLORE CAMBIATO quando il registro di
       and "giallo → invariato" in _r_uguale and "n.d." in _r_nessuno.split("colore della seduta precedente")[1][:20],
       _r_cambiato[:300])
 check("v474 resa: la reazione del colore esce parola per parola dal libro, e la guida capex si dichiara non calcolata",
-      "reazione del giallo (LIBRO.md §1ter, parola per parola)" in _r_uguale and "nessun divieto d'ingresso" in _r_uguale
+      "misura nuda: nessuna reazione prescritta" in _r_uguale
       and "hyperscaler NON è calcolata" in _r_uguale and "agosto 2026" in _r_uguale)
 _sm_min = NL.semaforo(_barre474(_sale), {k: _barre474(_sale, vol=_alto) for k in NL.LEADER}, {**_seg474, "t10": None}, _ALLE17)
 _sm_min["reazioni"] = {}
@@ -2525,7 +2525,7 @@ check("v480 ogni posizione di LIBRO.md e' seguita dalla pipeline",
       len(_posiz480) > 0 and _posiz480 <= set(_ui480),
       f"posizioni non seguite: {sorted(_posiz480 - set(_ui480))}")
 
-# ============================ v481-v482 — TENUTA DELLE POSIZIONI: IL BILANCIO DELL'EVIDENZA ============================
+# ============================ v481-v482 — BILANCIO EVIDENZA POSIZIONI: IL BILANCIO DELL'EVIDENZA ============================
 # v481 — decisione del CEO del 14/10/2026 (LIBRO.md §1sexies): si lascia correre, si vende per EVIDENZA.
 # v482 — lo stesso giorno: "bisogna valutare l'insieme dei fattori macro news bilanci etc e non solo analisi
 # tecnica". Le prove stanno nei DUE versi con la stessa soglia; il CONFLITTO (prezzo contro crescita) non e' una
@@ -2658,13 +2658,13 @@ check("v482 esito: il caso CRWV — tendenza rotta, perdita attesa allargata, bi
       and _re482({"tendenza": "contro", "stime": "favore", "ricavi": "favore", "bilancio": "favore", "macro": "neutro"}) == NL.CONFLITTO)
 check("v482 esito: VENDITA solo con l'evidenza tutta da una parte — rotta + un'altra prova contro e NESSUNA crescita a "
       "favore; un bilancio solido da solo non apre un conflitto",
-      _re482({"tendenza": "contro", "revisioni": "contro", "ricavi": "neutro", "bilancio": "favore"}) == "VENDITA PER EVIDENZA"
-      and _re482({"tendenza": "contro", "macro": "contro"}) == "VENDITA PER EVIDENZA"
+      _re482({"tendenza": "contro", "revisioni": "contro", "ricavi": "neutro", "bilancio": "favore"}) == "EVIDENZA CONTRARIA FORTE"
+      and _re482({"tendenza": "contro", "macro": "contro"}) == "EVIDENZA CONTRARIA FORTE"
       and _re482({"tendenza": "contro"}) == "IN OSSERVAZIONE"
       and _re482({"tendenza": "contro", "bilancio": "favore"}) == "IN OSSERVAZIONE"
       and _re482({"tendenza": "neutro", "macro": "contro", "stime": "favore"}) == "IN OSSERVAZIONE"
-      and _re482({"tendenza": "favore", "stime": "favore"}) == "LASCIAR CORRERE"
-      and _re482({"tendenza": "neutro"}) == "LASCIAR CORRERE")
+      and _re482({"tendenza": "favore", "stime": "favore"}) == "EVIDENZA NON CONTRARIA"
+      and _re482({"tendenza": "neutro"}) == "EVIDENZA NON CONTRARIA")
 # le proprieta' su TUTTE le combinazioni (3^5 x 2): una regola sbagliata non le soddisfa per caso (v326)
 _ordine482 = {"favore": 0, "neutro": 1, "contro": 2}
 _tutte482 = [dict(zip(NL.PROVE, c)) for c in _it482.product(*(NL.VERSI_POSSIBILI[k] for k in NL.PROVE))]
@@ -2680,14 +2680,14 @@ for _v in _tutte482:
     _altre = any(_v[k] == "contro" for k in NL.PROVE if k != "tendenza")
     if (_e == NL.CONFLITTO) != (_rotta and _crescita):
         _viol482.append(("conflitto", _v))
-    if (_e == "VENDITA PER EVIDENZA") != (_rotta and _altre and not _crescita):
+    if (_e == "EVIDENZA CONTRARIA FORTE") != (_rotta and _altre and not _crescita):
         _viol482.append(("vendita", _v))
-    if (_e == "LASCIAR CORRERE") != (not any(x == "contro" for x in _v.values())):
+    if (_e == "EVIDENZA NON CONTRARIA") != (not any(x == "contro" for x in _v.values())):
         _viol482.append(("correre", _v))
-    if _e == "VENDITA PER EVIDENZA" and any(_re482(w) != "VENDITA PER EVIDENZA" for w in _peggiora482(_v)):
+    if _e == "EVIDENZA CONTRARIA FORTE" and any(_re482(w) != "EVIDENZA CONTRARIA FORTE" for w in _peggiora482(_v)):
         _viol482.append(("peggiorare toglie la vendita", _v))
 check("v482 esito su TUTTE le " + str(len(_tutte482)) + " combinazioni: CONFLITTO se e solo se rotta con crescita a favore; "
-      "VENDITA se e solo se rotta, un'altra contro e nessuna crescita; LASCIAR CORRERE se e solo se nessuna contro; e "
+      "VENDITA se e solo se rotta, un'altra contro e nessuna crescita; EVIDENZA NON CONTRARIA se e solo se nessuna contro; e "
       "peggiorare una prova non toglie mai una vendita",
       # v498 — RIAGGANCIATO, non zittito: pretendeva 486 (3^5 x 2), cioe' il NUMERO delle famiglie di oggi, ed e'
       #   andato rosso quando il CEO ha aggiunto il CDS (3^6 x 2 = 1458). L'invariante e' che le combinazioni siano
@@ -2700,7 +2700,7 @@ _eb482 = lambda **v: NL.esito_bilancio({k: {"verso": v.get(k)} for k in NL.PROVE
 _skhy482 = _eb482(revisioni="favore", ricavi="favore", bilancio="favore", macro="neutro")
 check("v482 provvisorio: la tendenza non misurata (SKHY, 66 sedute) con la crescita a favore lascia correre DICHIARANDO "
       "che col dato potrebbe essere CONFLITTO; tutto misurato non e' provvisorio; nulla misurato e' NON MISURABILE",
-      _skhy482["esito"] == "LASCIAR CORRERE" and _skhy482["provvisorio"] and NL.CONFLITTO in _skhy482["possibili"]
+      _skhy482["esito"] == "EVIDENZA NON CONTRARIA" and _skhy482["provvisorio"] and NL.CONFLITTO in _skhy482["possibili"]
       and "tendenza" in _skhy482["ignoti"]
       # v498 — «tutto misurato» comprende il CDS: la prova che il CEO ha aggiunto il 17/10/2026
       and not _eb482(tendenza="favore", stime="favore", revisioni="favore", ricavi="favore", bilancio="favore",
@@ -2774,11 +2774,11 @@ _rtn481 = "\n".join(NL.righe_tenuta(_tn481))
 check("v481-v482 blocco: in ordine di URGENZA e poi di peso; una vendita gia' aperta si distingue da una da PROPORRE al CEO",
       [r["tk"] for r in _tn481["righe"]] == ["DDD", "AAA", "EEE", "CCC", "BBB"]
       and "con la decisione già aperta (blocco DECISIONI APERTE): AAA" in _rtn481
-      and "VENDITA PER EVIDENZA SENZA decisione aperta: DDD — si PROPONE al CEO" in _rtn481, _rtn481[-900:])
+      and "EVIDENZA CONTRARIA FORTE SENZA decisione aperta: DDD — si PROPONE al CEO" in _rtn481, _rtn481[-900:])
 check("v482 blocco: il CONFLITTO si nomina e si lascia al CEO; una vendita APERTA su un nome in conflitto o da lasciar "
       "correre e' una premessa da ridiscutere; una decisione chiusa non conta",
       _tn481["righe"][2]["esito"] == NL.CONFLITTO and f"{NL.CONFLITTO}: EEE" in _rtn481
-      and "vendita APERTA che la regola non sostiene da sola: EEE (CONFLITTO — DA VALUTARE), CCC (LASCIAR CORRERE)" in _rtn481
+      and "vendita APERTA che la regola non sostiene da sola: EEE (CONFLITTO — DA VALUTARE), CCC (EVIDENZA NON CONTRARIA)" in _rtn481
       and "BBB (" not in _rtn481.split("non sostiene da sola")[-1])
 _riga_eee482 = _rtn481[_rtn481.find("  EEE"):_rtn481.find("  CCC")]
 check("v482 resa: contro e a favore su righe proprie; macro e bilancio dello stesso canale dichiarati una prova; la media "
@@ -2814,13 +2814,13 @@ check("v481 resa: in arancione il colore e' una prova CONTRO e NON una vendita (
       "semaforo arancione: è una prova CONTRO per ogni nome (famiglia macro), non una vendita" in _rar481
       and "vale anche per i nomi da lasciar correre" not in _rar481
       and "minusvalenza ~200 $" in _rar481 and _tn481_ar["righe"][0]["esito"] == "IN OSSERVAZIONE"
-      and NL.righe_tenuta({"righe": []}) == ["TENUTA DELLE POSIZIONI: nessuna posizione azionaria"], _rar481)
+      and NL.righe_tenuta({"righe": []}) == ["BILANCIO EVIDENZA POSIZIONI: nessuna posizione azionaria"], _rar481)
 _tn482_pv = NL.tenuta_posizioni(["GGG"], {"GGG": _barre474(_sale[:120])}, {"GGG": _riga481(prima=None)}, _sem481(),
                                 {"GGG": 100.0}, {"GGG": 50.0}, {"GGG": 10}, {"GGG": 1.0}, _ALLE17, None)
 _rpv482 = "\n".join(NL.righe_tenuta(_tn482_pv))
 check("v482 resa: un esito PROVVISORIO si marca sulla riga coi possibili e si spiega in fondo; le prove non misurate si "
       "nominano",
-      _tn482_pv["righe"][0]["provvisorio"] and "LASCIAR CORRERE (PROVVISORIO: con i dati mancanti può essere" in _rpv482
+      _tn482_pv["righe"][0]["provvisorio"] and "EVIDENZA NON CONTRARIA (PROVVISORIO: con i dati mancanti può essere" in _rpv482
       and "esito PROVVISORIO per GGG" in _rpv482 and "non misurate: tendenza NON MISURABILE" in _rpv482, _rpv482)
 
 # --- collegamento (v399, v443): calcola produce la tenuta con decisioni e media, la sintesi la stampa ---
@@ -2851,7 +2851,7 @@ _o481 = {"watchlist": [_w473("SPEC", tenuta=_v481), _w473("OCCA", tenuta=_v482c)
 _rw481 = "\n".join(ROT.righe_watchlist(_o481))
 check("v481-v482 resa dei sorvegliati: CONTRO l'evidenza e' speculativo, ammesso e dichiarato; un CONFLITTO e' il caso "
       "AMD visto da fuori; contro e a favore sulla stessa riga; l'intestazione porta il semaforo",
-      "tenuta se fosse in portafoglio (LIBRO.md §1sexies): VENDITA PER EVIDENZA — un ingresso qui e' speculativo, "
+      "tenuta se fosse in portafoglio (LIBRO.md §1sexies): EVIDENZA CONTRARIA FORTE — un ingresso qui e' speculativo, "
       "CONTRO l'evidenza" in _rw481 and f"tenuta se fosse in portafoglio (LIBRO.md §1sexies): {NL.CONFLITTO}" in _rw481
       and "un'occasione (AMD" in _rw481 and "contro: tendenza ROTTA" in _rw481 and "a favore: ricavi +50,0%" in _rw481
       and "semaforo giallo sugli stessi dati" in _rw481 and set(ROT.LETTURA_INGRESSO) == set(NL.ESITI), _rw481[-1200:])
@@ -2861,7 +2861,7 @@ _fmt481 = (_ROOT / "memoria" / "FORMATO_ANALISI.md").read_text(encoding="utf-8")
 _s6_481 = _fmt481[_fmt481.find("6. **Tenuta e piano**"):_fmt481.find("7. **Watchlist e rotazione**")]
 check("v481-v482 il piano (FORMATO §6) porta il bilancio dell'evidenza, la ricerca nei due versi e la media, e NON ha "
       "piu' vendite a fascia di prezzo; il giallo non prende profitti per prezzo; il registro delle richieste porta le regole",
-      "TENUTA DELLE POSIZIONI" in _s6_481 and "Niente vendite a fascia di prezzo" in _s6_481
+      "BILANCIO EVIDENZA POSIZIONI" in _s6_481 and "Niente vendite a fascia di prezzo" in _s6_481
       and "nei due versi" in _s6_481 and NL.CONFLITTO in _s6_481 and "aritmetica della media" in _s6_481
       and "compensando la plusvalenza" not in _s6_481
       and "Nessuna presa di profitto per prezzo" in NL.reazioni_libro(_lib474).get("giallo", "")
@@ -4368,16 +4368,16 @@ check("v494 INGRESSO POSSIBILE = un pavimento entro 1 ATR (la decisione del CEO 
 _doppiom494 = lambda k: {"doppi": [{"tipo": "massimo", "esito": "confermato", "sedute_dal": k, "dal": "2026-10-08"}]}
 check("v494 USCITA ACCESA = la tenuta che non lascia correre, la chiusura sotto l'ultimo minimo, massimi e minimi "
       "decrescenti, un doppio massimo sotto il collo da non piu' di 10 sedute — e niente se non c'e' niente",
-      NL.segnali_uscita({"esito": "LASCIAR CORRERE", "struttura": None}) == []
+      NL.segnali_uscita({"esito": "EVIDENZA NON CONTRARIA", "struttura": None}) == []
       and NL.segnali_uscita({"esito": NL.CONFLITTO}) == [f"tenuta: {NL.CONFLITTO}"]
-      and NL.segnali_uscita({"esito": "LASCIAR CORRERE", "struttura": {"rottura": "ribasso"}})
+      and NL.segnali_uscita({"esito": "EVIDENZA NON CONTRARIA", "struttura": {"rottura": "ribasso"}})
       == ["chiusura sotto l'ultimo minimo di oscillazione"]
-      and NL.segnali_uscita({"esito": "LASCIAR CORRERE", "struttura": {"stato": "RIBASSISTA"}})
+      and NL.segnali_uscita({"esito": "EVIDENZA NON CONTRARIA", "struttura": {"stato": "RIBASSISTA"}})
       == ["massimi e minimi decrescenti"]
-      and NL.segnali_uscita({"esito": "LASCIAR CORRERE", "struttura": _doppiom494(3)})
+      and NL.segnali_uscita({"esito": "EVIDENZA NON CONTRARIA", "struttura": _doppiom494(3)})
       == ["doppio massimo sotto il collo dal 2026-10-08"]
-      and NL.segnali_uscita({"esito": "LASCIAR CORRERE", "struttura": _doppiom494(ROT.STR_RECENTE + 1)}) == [])
-_sl494b = NL.segnali_libro({"righe": [{"tk": "AAA", "esito": "IN OSSERVAZIONE"}, {"tk": "BBB", "esito": "LASCIAR CORRERE"}]},
+      and NL.segnali_uscita({"esito": "EVIDENZA NON CONTRARIA", "struttura": _doppiom494(ROT.STR_RECENTE + 1)}) == [])
+_sl494b = NL.segnali_libro({"righe": [{"tk": "AAA", "esito": "IN OSSERVAZIONE"}, {"tk": "BBB", "esito": "EVIDENZA NON CONTRARIA"}]},
                            {"righe": [{"tk": "CCC", "verso": "acquisto", "limite": 24.0},
                                       {"tk": "DDD", "verso": "vendita", "limite": 50.0}]})
 check("v494 i segnali del libro: le posizioni con un'uscita accesa, poi gli ordini d'ACQUISTO attivi (un ordine e' un "
@@ -4518,7 +4518,7 @@ check("v495 la struttura e' «solo informazione» (CEO, 17/10): esito, prove e i
       _rib494["stato"] == "RIBASSISTA" and _dmr494["rottura"] == "ribasso" and _ril495["stato"] == "RIALZISTA"
       and all(_senza495(v) == _senza495(_var495["senza"]) for v in _var495.values())
       and all("struttura" in r for n, v in _var495.items() if n != "senza" for r in v["righe"])
-      and {r["esito"] for r in _var495["senza"]["righe"]} >= {"VENDITA PER EVIDENZA", NL.CONFLITTO, "LASCIAR CORRERE"},
+      and {r["esito"] for r in _var495["senza"]["righe"]} >= {"EVIDENZA CONTRARIA FORTE", NL.CONFLITTO, "EVIDENZA NON CONTRARIA"},
       str({n: [(r["tk"], r["esito"]) for r in v["righe"]] for n, v in _var495.items()}))
 
 # ============================== v496 — POSIZIONAMENTO: PUT E CALL, SCADENZE, GRANDI OPERATORI, BITCOIN ==============================
@@ -4939,22 +4939,22 @@ _eb498 = lambda c: NL.esito_bilancio({**{k: {"verso": v} for k, v in _tutto498.i
 _e498 = {k: _eb498(_p498[k]) for k in ("assente", "corto", "buco")}
 check("v498 esito: senza CDS o con lo storico ancora corto il nome lascia correre SENZA diventare provvisorio (non e' "
       "un dato che manca); col CDS mancante per un buco e' provvisorio e nomina IN OSSERVAZIONE",
-      all(_e498[k]["esito"] == "LASCIAR CORRERE" and not _e498[k]["provvisorio"] and "cds" not in _e498[k]["ignoti"]
+      all(_e498[k]["esito"] == "EVIDENZA NON CONTRARIA" and not _e498[k]["provvisorio"] and "cds" not in _e498[k]["ignoti"]
           for k in ("assente", "corto"))
       and _e498["buco"]["provvisorio"] and "IN OSSERVAZIONE" in _e498["buco"]["possibili"] and "cds" in _e498["buco"]["ignoti"],
       str(_e498))
-check("v498 regola: tendenza rotta + CDS contro senza crescita = VENDITA PER EVIDENZA; il CDS a favore NON e' crescita e "
+check("v498 regola: tendenza rotta + CDS contro senza crescita = EVIDENZA CONTRARIA FORTE; il CDS a favore NON e' crescita e "
       "non apre un conflitto; il CDS contro con la tendenza intatta mette in osservazione",
-      NL.regola_esito({"tendenza": "contro", "cds": "contro"}) == "VENDITA PER EVIDENZA"
+      NL.regola_esito({"tendenza": "contro", "cds": "contro"}) == "EVIDENZA CONTRARIA FORTE"
       and NL.regola_esito({"tendenza": "contro", "cds": "favore"}) == "IN OSSERVAZIONE"
       and NL.regola_esito({"tendenza": "favore", "cds": "contro"}) == "IN OSSERVAZIONE"
       and "cds" in NL.PROVE and "cds" not in NL.CRESCITA and NL.VERSI_POSSIBILI["cds"] == ("contro", "neutro", "favore"))
 _vt498 = NL.valuta_tenuta(_barre474(_sale), {**_riga481(), **_cds498(eccesso=_s498 + 5)}, _sem481(), _ALLE17)
 check("v498 collegamento eseguito: valuta_tenuta legge il CDS dalla riga della pipeline, e la sua prova entra nell'esito "
-      "(LASCIAR CORRERE diventa IN OSSERVAZIONE)",
+      "(EVIDENZA NON CONTRARIA diventa IN OSSERVAZIONE)",
       _vt498["prove"]["cds"]["verso"] == "contro" and _vt498["esito"] == "IN OSSERVAZIONE"
       and NL.valuta_tenuta(_barre474(_sale), {**_riga481(), **_cds498(cds_stato="assente")}, _sem481(), _ALLE17)["esito"]
-      == "LASCIAR CORRERE", str(_vt498["prove"]["cds"]))
+      == "EVIDENZA NON CONTRARIA", str(_vt498["prove"]["cds"]))
 _soglie498 = {"soglia": (_num481(r"di oltre il \*\*(\d+)%\*\* PIÙ"), NL.SOGLIA_CDS),
               "giorni": (_num481(r"in \*\*(\d+)\*\* giorni di compensazione"), UD.CDS_SEDUTE_PROVA)}
 check("v498 la soglia e la finestra del CDS nel codice sono QUELLE di LIBRO.md §1sexies, lette dal libro (v474), e il "
@@ -6870,7 +6870,7 @@ _U505 = {
         "  QQQ      707,87  -0,27% · res +5,2 ATR · supp +0,1 ATR", "SORVEGLIATI",
         "  WWW       30,00  -0,50% · res +1,0 ATR · supp +0,5 ATR"],
     "numeri_libro": [
-        "SEMAFORO D'USCITA — 🟠 ARANCIONE · famiglie accese: prezzo", "  prezzo: SMH chiusura 539,79 — ACCESO",
+        "SEGNALI MACRO — 🟠 ARANCIONE · famiglie accese: prezzo", "  prezzo: SMH chiusura 539,79 — ACCESO",
         "  leva: margin debt FINRA di settembre 2026 +1,8% sul mese — spento · sull'anno +31,4%",
         "CALO DAL MASSIMO (LIBRO.md §1ter: una misura, nessuna vendita automatica) — azionario -12,79% dal massimo",
         "Periodo 2026-10-15 -> 2026-10-16 (1 seduta) · azionario 1.000 $", "Libro -1,00% · QQQ -0,50%",
@@ -6891,8 +6891,8 @@ _U505 = {
         "  dal 30/06/2026 al 30/09/2026: +7,76% · guadagno +23.000 € su un capitale medio di 296.264 €",
         "DECISIONI APERTE: nessuna in LIBRO.md §1quinquies", "RIMANDATE DI PROPOSITO — si riprendono all'evento",
         "  BBB — l'uscita: in pari", "ORDINI APERTI: nessuno attivo in LIBRO.md §1septies",
-        "CREDITO SUL LIBRO — chi brucia cassa: 40,0% · BBB", "TENUTA DELLE POSIZIONI — bilancio dell'evidenza",
-        "  regola: VENDITA PER EVIDENZA = tendenza ROTTA e un'altra prova CONTRO",
+        "CREDITO SUL LIBRO — chi brucia cassa: 40,0% · BBB", "BILANCIO EVIDENZA POSIZIONI — bilancio dell'evidenza",
+        "  regola: EVIDENZA CONTRARIA FORTE = tendenza ROTTA e un'altra prova CONTRO",
         "  AAA   IN OSSERVAZIONE · peso 60,0%", "      contro: macro ACCESA",
         "      struttura delle oscillazioni (ultimo anno) — LATERALE", "         una chiusura sopra 10 fa un massimo crescente",
         # v511 — oscillatori, supporto e accumulo, stagionalita' del titolo: dentro il blocco del nome
@@ -6975,7 +6975,7 @@ _U505 = {
         "mediana 35,00 · beta S&P 500 1,20 (R2 0,50, 250 sedute) · volatilita' annua 30%",
         "      valutazione: P/E 20×",
         "      rendimento del capitale (12 mesi al 30/06/2026): ROIC 10,0% · ROE 12,0%",
-        "      tenuta se fosse in portafoglio (LIBRO.md §1sexies): VENDITA PER EVIDENZA — un ingresso qui e' speculativo, "
+        "      tenuta se fosse in portafoglio (LIBRO.md §1sexies): EVIDENZA CONTRARIA FORTE — un ingresso qui e' speculativo, "
         "CONTRO l'evidenza: ammesso, e si dichiara tale", "",
         "CALENDARIO FISCALE DI FINE ANNO — fuori finestra: si accende da ottobre a gennaio (decisione del 25/10/2026)", "",
         "NOTIZIE ULTIMISSIME — TUTTI I SORVEGLIATI", "  WWW — candidato · prezzo dentro la zona d'ingresso",
@@ -7143,7 +7143,7 @@ check("v505 un blocco che il catalogo non conosce: resta dove lo strumento l'ha 
                                                          _r505u, "x.md")[0]))
 check("v505 GOOGL ha una lettera in piu': numeri_libro scrive f\"  {tk:5} ...\" e dopo un ticker di cinque lettere resta UNO "
       "spazio solo — il nome si riconosce dalla parola che segue, non dall'incolonnamento",
-      "GOOGL" in SC.raccogli(_es505({"numeri_libro": ["TENUTA DELLE POSIZIONI — x", "  GOOGL IN OSSERVAZIONE · peso 5,0%",
+      "GOOGL" in SC.raccogli(_es505({"numeri_libro": ["BILANCIO EVIDENZA POSIZIONI — x", "  GOOGL IN OSSERVAZIONE · peso 5,0%",
                                                        "      contro: nessuna"]}), {"GOOGL"}).schede)
 
 # --- 5. la resa: Markdown inerte, rientri come annidamento, e nessuna riga persa nella resa ---
@@ -10316,16 +10316,16 @@ check("v524 il confronto e' con l'ultima analisi di una SEDUTA diversa; se non c
       and SI524.base_confronto(_reg524, "2026-11-02")["quando"] == "2026-10-31T09:00+00:00"
       and SI524.base_confronto([], "2026-10-30") is None)
 _b524 = {"semaforo": "giallo", "luci": {"credito": "🟡", "flussi": "🔴"}, "caselle": {"AAA": "sano/forte", "BBB": "sano/forte",
-         "CCC": "rotto/forte"}, "esiti": {"AAA": "LASCIAR CORRERE", "BBB": "IN OSSERVAZIONE", "CCC": NL.CONFLITTO}}
+         "CCC": "rotto/forte"}, "esiti": {"AAA": "EVIDENZA NON CONTRARIA", "BBB": "IN OSSERVAZIONE", "CCC": NL.CONFLITTO}}
 _f524 = {"semaforo": "arancione", "luci": {"credito": "🟠", "flussi": "🟠"}, "caselle": {"AAA": "rotto/forte", "BBB": "sano/forte",
-         "DDD": "sano/senza"}, "esiti": {"AAA": NL.CONFLITTO, "BBB": "LASCIAR CORRERE", "DDD": "IN OSSERVAZIONE"}}
+         "DDD": "sano/senza"}, "esiti": {"AAA": NL.CONFLITTO, "BBB": "EVIDENZA NON CONTRARIA", "DDD": "IN OSSERVAZIONE"}}
 _c524 = " | ".join(SI524.cambiamenti(_b524, _f524))
 check("v524 COSA E' CAMBIATO: il semaforo, le luci con la freccia nel verso giusto, i nomi che cambiano casella, quelli che "
       "cambiano solo esito, i nuovi e gli usciti — e senza registro lo dice",
       "semaforo: da giallo a arancione" in _c524 and "CREDITO: ↑ peggiorata da 🟡" in _c524
       and "FLUSSI VERSO IL LIBRO: ↓ migliorata da 🔴" in _c524
       and "AAA: da PREZZO SANO · TESI FORTE a PREZZO ROTTO · TESI FORTE" in _c524
-      and "BBB: esito da IN OSSERVAZIONE a LASCIAR CORRERE" in _c524 and "DDD: nuovo nella mappa" in _c524
+      and "BBB: esito da IN OSSERVAZIONE a EVIDENZA NON CONTRARIA" in _c524 and "DDD: nuovo nella mappa" in _c524
       and "CCC: uscito dalla mappa" in _c524
       and SI524.cambiamenti(_f524, _f524) == ["nessun cambiamento: luci, semaforo, caselle ed esiti invariati"]
       and SI524.cambiamenti(None, _f524)[0].startswith("primo giro del registro"))
@@ -10577,7 +10577,7 @@ _ten525 = {"righe": [
      "oscillatori": {"seduta": "2026-10-30", "rsi": 25, "stocastico": 10, "williams": -90, "cci": -150},
      "volumi": {"vol_pct_seduta": 95.0, "vol_pct_20": 50.0}, "pavimenti": {"minimi": [{"alto": 95.0, "pct": -5.0, "atr": -0.5}]},
      "vwap": {"vwap": 101.0, "dist_pct": -1.0, "comunicato": "2026-08-01"}, "cinque_anni": {"posizione": 40.0, "dmax_pct": -30.0}},
-    {"tk": "BBB", "peso": 0.30, "esito": "LASCIAR CORRERE", "prove": {}}]}
+    {"tk": "BBB", "peso": 0.30, "esito": "EVIDENZA NON CONTRARIA", "prove": {}}]}
 _lib525 = {"tenuta": _ten525, "attesa": {"scadenze": [{"tk": "AAA", "data": "2026-11-02", "giorni": 1}]},
            "notizie": {"AAA": _nwl525["AAA"], "BBB": _nwl525["BBB"], "CCC": _nwl525["CCC"]}}
 _rwl525 = {"AAA": {"ticker": "AAA", "short_interest": {"stato": "misurato", "pct_flottante": 21.0},
@@ -10745,12 +10745,12 @@ check("v526 la riga ▶: conti vicini col loro ±$ (quello del rischio degli eve
       "forum — in quest'ordine; le CONDIZIONI restano nella riga — " + _tcc526[:200],
       all(x in _tcc526 for x in _ord526) and [_tcc526.find(x) for x in _ord526] == sorted(_tcc526.find(x) for x in _ord526)
       and "Altman" not in _tcc526)
-_r526b = {"tk": "BBB", "esito": "LASCIAR CORRERE", "scadenza": {"data": "2026-11-17", "giorni": 16},
+_r526b = {"tk": "BBB", "esito": "EVIDENZA NON CONTRARIA", "scadenza": {"data": "2026-11-17", "giorni": 16},
           "struttura": {"doppi": [{"tipo": "minimo", "esito": "confermato", "sedute_dal": 11}]}, "volumi": {"vol_pct_seduta": 89.4}}
 _cc526b = SI524.cosa_conta(_r526b, None, None, _r526b["scadenza"], [], None, _ad525)
 check("v526 la riga ▶ resta vuota quando non c'e' niente di oggi: conti a 16 giorni (oltre i 14), un doppio di 11 sedute "
       "fa (oltre STR_RECENTE), volumi 89,4 (si stampano 89)", _cc526b == [])
-_ten526 = {"righe": [dict(_r526), {"tk": "BBB", "peso": 0.1, "esito": "LASCIAR CORRERE", "prove": {}}]}
+_ten526 = {"righe": [dict(_r526), {"tk": "BBB", "peso": 0.1, "esito": "EVIDENZA NON CONTRARIA", "prove": {}}]}
 _cr526 = SI524.cruscotto({"tenuta": _ten526, "attesa": {"scadenze": [_r526["scadenza"] | {"tk": "AAA"}]}},
                          {"titoli": {}}, {}, {}, None, {}, _ad525, ev=_ev526)
 check("v526 il cruscotto apre ogni nome con la riga ▶, anche vuota (detta: «nessun evento, decisione o livello vicino»)",
