@@ -2,11 +2,14 @@
  "last_alerted": {
   "stops": [],
   "dq": [
-   "blocco_options: missing \u2014 blocco options assente in questo run: assenza dichiarata, non dato neutrale",
-   "trimestrali_posizioni: stale \u2014 senza data attesa, assenza dichiarata (emittente senza 8-K): ANT; data attesa gia' passata: ORCL; fonte: yahoo-calendar, data attesa non confermata; incrocio Investing/SEC 8-K passato"
+   "fonti_prezzi"
+  ],
+  "dq_dettaglio": [
+   "fonti_prezzi: stale \u2014 Tiingo righe operative 0; configurata=False; chiamate=0; successi=0; fallimenti=0; Tiingo NON primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"
   ],
   "squeeze": [],
-  "shock": []
+  "shock": [],
+  "shock_dettaglio": []
  },
- "updated": "2026-12-15T15:20:10Z"
+ "updated": "2026-12-15T16:14:05Z"
 }
