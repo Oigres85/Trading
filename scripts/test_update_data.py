@@ -4080,6 +4080,9 @@ check("v558 alert firme stabili/label famiglie/watchdog dedicato",
       "alert-macro-shock" in open("scripts/notify_alerts.py",encoding="utf-8").read()
       and "alert-freshness" in open(".github/workflows/freshness-watchdog.yml",encoding="utf-8").read()
       and "chiudi_superate" in open("scripts/notify_alerts.py",encoding="utf-8").read())
+check("v559 chiusura issue senza salto pagina e nuova conservata",
+      "per_page=100&page=1" in open("scripts/notify_alerts.py",encoding="utf-8").read()
+      and "conserva_numero=numero" in open("scripts/notify_alerts.py",encoding="utf-8").read())
 check("v558 TradingView free watchlist<=30 Pine RS/ATR/VWAP/alertcondition",
       len([x for x in open("docs/tradingview/watchlist-free.txt",encoding="utf-8").read().splitlines() if x.strip()])<=30
       and all(k in open("docs/tradingview/sergio-growth-free.pine",encoding="utf-8").read() for k in ("NASDAQ:QQQ","NASDAQ:SMH","ta.atr","avwap","alertcondition")))
