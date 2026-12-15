@@ -128,14 +128,19 @@ def chiudi_superate(label, conserva_numero=None):
         visti = set()
         for lab in labels:
             q = urllib.parse.quote(lab)
-            for page in range(1, 6):
-                issues = _api(f"/issues?state=open&labels={q}&per_page=100&page={page}") or []
-                if not issues:
+            # v559: chiudendo mentre si pagina, la lista si accorcia e la pagina 2
+            # salta 100 issue (208 -> 98 al primo run v558). Si rilegge sempre la
+            # prima pagina finche' non restano issue chiudibili.
+            for _ in range(20):
+                issues = _api(f"/issues?state=open&labels={q}&per_page=100&page=1") or []
+                chiudibili = [i for i in issues
+                              if i.get("number") and i.get("number") not in visti
+                              and i.get("number") != conserva_numero
+                              and not i.get("pull_request")]
+                if not chiudibili:
                     break
-                for issue in issues:
+                for issue in chiudibili:
                     n = issue.get("number")
-                    if not n or n in visti or n == conserva_numero or issue.get("pull_request"):
-                        continue
                     visti.add(n)
                     _api(f"/issues/{n}", "PATCH", {"state": "closed", "state_reason": "not_planned"})
     except Exception as e:  # noqa: BLE001
@@ -173,8 +178,15 @@ def send_github_issue(msg, label="alert-data-quality"):
                  "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
         ok = r.status in (200, 201)
+        numero = None
+        if ok:
+            try:
+                numero = json.loads(r.read() or b"{}").get("number")
+            except Exception:
+                numero = None
     print("notify: GitHub Issue", "creata" if ok else f"HTTP {r.status}")
-    return ok
+    # v559: restituisce il numero, cosi' la pulizia delle superate conserva la nuova.
+    return numero if ok else None
 
 
 def _load_state():
@@ -197,8 +209,9 @@ def send_custom(text):
         return
     msg = "⚠ TRADING DASHBOARD — RED TEAM\n" + text
     try:
-        if send_github_issue(msg, "alert-pipeline"):
-            chiudi_superate("alert-pipeline")
+        numero = send_github_issue(msg, "alert-pipeline")
+        if numero:
+            chiudi_superate("alert-pipeline", conserva_numero=numero)
             state["last_custom"] = sig
             STATE.write_text(json.dumps(state, indent=1))
             return
@@ -232,9 +245,10 @@ def main():
     sent = False
     try:
         label = famiglia_alert(new)
-        sent = bool(send_github_issue(msg, label))
+        numero = send_github_issue(msg, label)
+        sent = bool(numero)
         if sent:
-            chiudi_superate(label)
+            chiudi_superate(label, conserva_numero=numero)
     except Exception as e:  # noqa: BLE001
         print(f"!! notify: {e}", file=sys.stderr)
     if sent:

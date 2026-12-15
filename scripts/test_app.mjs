@@ -6269,7 +6269,7 @@ check("v439 · senza la riga della pipeline il BTP ripiega sul carico E lo dichi
    e' peggio di un denominatore dichiarato mancante. */
 check("v371 · senza lo stato patrimoniale il pacchetto lo dichiara invece di inventare un totale",
   suVeriEsito(`
-    STATO_PTF = null;
+    STATO_PTF = null; DATA.portfolio_state = null; /* v559: senza anche lo stato incorporato v558 */
     const tk = (DATA.watchlist.find(r => r && Number(r.qta) > 0 && !String(r.ticker).startsWith("^")) || {}).ticker;
     const p = buildPromptTicker(tk);
     if (/MA NON E' IL PATRIMONIO/.test(p)) return "senza dati dichiara comunque una quota del patrimonio";
@@ -8927,7 +8927,7 @@ check("v551 la riga dei dati parziali non nega la cassa che il pacchetto usa nei
   if (conCassa.indexOf("MA NON E' IL PATRIMONIO") < 0)
     guai.push("il blocco dei pesi non usa la cassa: il check non sta misurando la contraddizione");
 
-  STATO_PTF = null;
+  STATO_PTF = null; DATA.portfolio_state = null; /* v559: idem, stato incorporato v558 */
   const senza = riga(buildPromptTicker(tk));
   if (senza.indexOf("Liquidita' dichiarata non presente in questo run") < 0)
     guai.push("senza stato patrimoniale la riga non dichiara che la liquidita' manca");
