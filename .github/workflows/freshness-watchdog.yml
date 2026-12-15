@@ -17,7 +17,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          gh label create alert --color B60205 --description "Freschezza dati Trading" --force
+          gh label create alert-freshness --color B60205 --description "Snapshot Trading fermo" --force
           eta=$(python3 - <<'PY'
           import json,datetime
           d=json.load(open('data/data.json'))
@@ -26,10 +26,11 @@ jobs:
           PY
           )
           echo "eta snapshot ore: $eta"
-          aperta=$(gh issue list --state open --label alert --limit 1 --json number --jq '.[0].number // empty')
+          # v558: solo la label dedicata; mai la generica alert (208 storiche la rendevano inutile)
+          aperta=$(gh issue list --state open --label alert-freshness --limit 1 --json number --jq '.[0].number // empty')
           stale=$(python3 -c "print(1 if float('$eta')>36 else 0)")
           if [ "$stale" = "1" ] && [ -z "$aperta" ]; then
-            gh issue create --title "Snapshot Trading fermo oltre 36h" --label alert --body "data/data.json updated_at oltre 36h: nessun run riuscito. Controllare scheduler esterno e Actions update-data."
+            gh issue create --title "Snapshot Trading fermo oltre 36h" --label alert-freshness --body "data/data.json updated_at oltre 36h: nessun run riuscito. Controllare scheduler esterno e Actions update-data."
           elif [ "$stale" = "0" ] && [ -n "$aperta" ]; then
-            gh issue close "$aperta" --comment "Snapshot fresco: watchdog chiude."
+            gh issue close "$aperta" --comment "Snapshot fresco: watchdog chiude solo alert-freshness."
           fi

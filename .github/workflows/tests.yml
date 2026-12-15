@@ -14,10 +14,10 @@ name: tests
 on:
   pull_request:
     branches: [main]
-    paths: ["assets/**", "scripts/**", "index.html", ".github/workflows/tests.yml"]
+    paths: ["assets/**", "scripts/**", "config/**", "docs/**", "memoria/REGISTRO_DECISIONI.md", "index.html", ".github/workflows/tests.yml", ".github/workflows/update-data.yml", ".github/workflows/freshness-watchdog.yml"]
   push:
     branches: [main]
-    paths: ["assets/**", "scripts/**", "index.html", ".github/workflows/tests.yml"]
+    paths: ["assets/**", "scripts/**", "config/**", "docs/**", "memoria/REGISTRO_DECISIONI.md", "index.html", ".github/workflows/tests.yml", ".github/workflows/update-data.yml", ".github/workflows/freshness-watchdog.yml"]
   workflow_dispatch:
 
 jobs:
