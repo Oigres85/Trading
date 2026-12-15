@@ -1,6 +1,6 @@
 # Registro decisioni ed esiti — schema e vista leggibile
 
-Proposta di integrazione (pronta, non ancora in repo): fonte strutturata
+Stato v558 (in repo): fonte strutturata
 `memoria/registro_decisioni.jsonl` (una riga JSON per decisione/evento, append-only,
 come `registro_performance.jsonl`, `diario_ingressi.jsonl`, `previsioni.jsonl`).
 Questo file `.md` è la **vista leggibile e lo schema**: i numeri vivono nel `.jsonl`;
@@ -18,7 +18,7 @@ la decisione resta del CEO (v551, 11/12/2026).
 | Campo | Contenuto |
 |---|---|
 | `id` | `AAAA-MM-GG-TICKER-slug`, stabile, mai riusato |
-| `tipo` | `scheda_pre_evento` · `decisione_storica_documentata` · (futuro) `decisione_ceo` |
+| `tipo` | `scheda_pre_evento` · `decisione_storica_documentata` · `decisione` · `non_decisione` · `esito_finestra` (append-only, ref alla scheda) |
 | `stato` | `aperto_pre_evento` → `chiuso_esito_compilato`; `storico` per le documentate |
 | `creato_il` | data di scrittura della scheda (prima dell'evento, se pre-evento) |
 | `evento` | ticker, data, quando, data di lettura, fonte della data |
@@ -88,3 +88,12 @@ denominatori dichiarati — non inventati qui.
 ```json
 {"id":"AAAA-MM-GG-TICKER-slug","tipo":"scheda_pre_evento","stato":"aperto_pre_evento","creato_il":"AAAA-MM-GG","evento":{"ticker":"","data":"","quando":"","lettura":"","fonte_data":""},"posizione_snapshot":{"data":"","fonte":"","azioni":null,"pmc_usd":null,"valore_eur_approx":null,"peso_patrimonio_pct_approx":null,"peso_azionario_pct_approx":null,"plus_minus_latente_eur_approx":null},"evidenze_prima":[{"fatto":"","fonte":""}],"scenari":[{"nome":"","evidenza_se_accade":"","opzioni_aperte":[],"conseguenze":""}],"dimensione_aritmetica":{"sensibilita":"","unita_liquidita_eur":[1000,2500,5000],"nota":"unita di calcolo, nessuna quantita imposta"},"invalidazione_fattuale":[],"effetto_atteso":"","decisione_ceo_pre_evento":null,"confronto":{"benchmark":["Nasdaq-100/QQQ","SOX/SMH"],"finestre_misura":["seduta successiva","5 sedute","20 sedute"],"non_fare_nulla":"posizioni e liquidita invariate dalla scheda; operazioni misurate contro questo controfattuale al netto di imposta/commissioni/cambio reali"},"esito":{"compilato_il":null,"risultati_evento":null,"guidance_o_fatti_nuovi":null,"reazione_titolo_pct":{"seduta_successiva":null,"cinque_sedute":null,"venti_sedute":null},"confronto_benchmark_pct":{"nasdaq100_o_qqq":{"seduta_successiva":null,"cinque_sedute":null,"venti_sedute":null},"sox_o_smh":{"seduta_successiva":null,"cinque_sedute":null,"venti_sedute":null}},"decisione_ceo":null,"operazioni_eseguite":[],"effetto_fiscale_reale_eur":null,"confronto_non_fare_nulla_eur":null,"scostamento_da_scenari":null,"lezione":null}}
 ```
+
+
+## v558 — non-decisioni ed esiti append-only
+
+La scheda prima non si riscrive: ogni misura è una nuova riga `esito_finestra` con `ref`, finestra 1/5/20 sedute, titolo/QQQ/SMH/cambio sulla stessa seduta, controfattuale euro solo se qty/prezzo furono dichiarati prima, costi/imposta reali o `null`. Una `non_decisione` si scrive lo stesso giorno solo a trigger esplicito (conti, alert, opzioni presentate, ordine non inserito/scaduto, media/vendita rimandata), con alternativa scartata, qty ipotetica, tesi/KPI/invalidazione, fonti capitale e costo fiscale condizionale. Misura: `node scripts/backtest_diary.mjs`; benchmark mancante = non misurabile, mai congelato.
+
+Attribuzione mensile: `python3 scripts/attribuzione_mensile.py AAAA-MM` da snapshot registro performance (ora con SMH accanto a QQQ nelle nuove righe); contributi posizione/valuta/BTP/cash, benchmark QQQ/SMH/non-fare-nulla, residuo dichiarato. Primo snapshot esatto utile: fine mese.
+
+Lotti fiscali: checklist in `config/lotti_fiscali.json` per ANT +30, CRWV +70, MRVL +20, MSTR +90. Finché mancano note broker, carico EUR incremento e imposta sono condizionali; nessun valore ricostruito dal delta PMC.

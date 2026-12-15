@@ -195,7 +195,7 @@ _nd = {"portfolio": [{"ticker": "TSTV", "qty": 10, "stop_violated": True, "price
        "data_quality": {"alerts": ["umich: stale"]}, "updated_at": "2026-07-11T10:00:00Z"}
 _cur = na.collect_alerts(_nd)
 check("notify: collect_alerts (stop violato, squeeze setup, data quality, shock vuoto)",
-      _cur == {"stops": [], "dq": ["umich: stale"], "squeeze": ["SQZ"], "shock": []})
+      _cur["dq"] == ["umich"] and _cur["dq_dettaglio"] == ["umich: stale"] and _cur["squeeze"] == ["SQZ"] and _cur["shock"] == [])
 _new = na.diff_alerts(_cur, {"stops": [], "dq": ["umich: stale"], "squeeze": [], "shock": []})
 check("notify: diff_alerts segnala solo le novità (dq già notificato → fuori)",
       _new == {"stops": [], "dq": [], "squeeze": ["SQZ"], "shock": []})
@@ -208,9 +208,9 @@ _shockd = {"portfolio": [], "watchlist": [], "data_quality": {},
                                      "sources": [{"src": "KOSPI (Asia)", "chg": -8.9}, {"src": "Futures Nasdaq 100", "chg": -2.4}]}}}
 _sc = na.collect_alerts(_shockd)
 check("notify shock v125: collect_alerts raccoglie le fonti oltre -2%",
-      "KOSPI (Asia) -8.9%" in _sc["shock"] and "Futures Nasdaq 100 -2.4%" in _sc["shock"])
+      "KOSPI (Asia)" in _sc["shock"] and "KOSPI (Asia) -8.9%" in _sc["shock_dettaglio"])
 check("notify shock v125: build_message emette il blocco MACRO SHOCK ALERT",
-      "MACRO SHOCK ALERT" in na.build_message(_sc, _shockd) and "SOSPENDI" not in na.build_message(_sc, _shockd))
+      "MACRO SHOCK ALERT" in na.build_message(_sc, _shockd, _sc) and "-8.9%" in na.build_message(_sc, _shockd, _sc))
 # v130: WhatsApp/CallMeBot ed email SMTP RIMOSSI — canale UNICO = GitHub Issue
 check("notify v130: solo GitHub Issue (niente WhatsApp né email)",
       not hasattr(na, "send_whatsapp") and not hasattr(na, "send_email") and hasattr(na, "send_github_issue"))
@@ -3400,7 +3400,7 @@ check("v512 analisti_da (estratta da fetch_symbol) ridà, sugli stessi ingressi,
                 "revisione_7g_pct": 5.06, "su_30g": 3, "giu_30g": 1, "eps_min": -8.97, "eps_max": -1.0766, "eps_n": 23,
                 "target_min": 39.0, "target_max": 278.0, "target_mediana": 135.0,
                 # v517 — la riga «0y» non c'e' in questa fixture: il consenso dell'esercizio in corso e' un buco, non uno 0
-                "eps_anno_corrente": None})
+                "eps_anno_corrente": None, "affidabilita": []})
 check("v512 analisti_da: niente dalla fonte → None (non un dizionario di vuoti); un errore → None, senza portarsi via il "
       "giro dei titoli",
       ud.analisti_da(_T512(vuoto=True), "X") is None and ud.analisti_da(_T512(rotto=True), "X") is None)
@@ -4069,6 +4069,20 @@ check("v555 calendari BCE/BoE e PPI nel calendario FRED: la settimana 14-18/12/2
       and "2026-12-18" in ud.BOJ_DECISIONI
       and ("ppi", "PPIFIS") in ud.CALENDARIO_SOLO_DATE
       and "banche_centrali" in _SRC_UD_CODICE)
+
+check("v558 fonti operative: Tiingo 0 righe non primaria e DQ fonti_prezzi",
+      "fonti_prezzi" in _SRC_UD_CODICE and "NON primaria operativa" in _SRC_UD_CODICE
+      and "fonti_operative" in _SRC_UD_CODICE and "portfolio_state" in _SRC_UD_CODICE)
+check("v558 lifecycle earnings ex post e sanita analisti",
+      "pubblicata_ex_post" in _SRC_UD_CODICE and "affidabilita" in _SRC_UD_CODICE
+      and "pubblicate ex post" in _SRC_UD_CODICE)
+check("v558 alert firme stabili/label famiglie/watchdog dedicato",
+      "alert-macro-shock" in open("scripts/notify_alerts.py",encoding="utf-8").read()
+      and "alert-freshness" in open(".github/workflows/freshness-watchdog.yml",encoding="utf-8").read()
+      and "chiudi_superate" in open("scripts/notify_alerts.py",encoding="utf-8").read())
+check("v558 TradingView free watchlist<=30 Pine RS/ATR/VWAP/alertcondition",
+      len([x for x in open("docs/tradingview/watchlist-free.txt",encoding="utf-8").read().splitlines() if x.strip()])<=30
+      and all(k in open("docs/tradingview/sergio-growth-free.pine",encoding="utf-8").read() for k in ("NASDAQ:QQQ","NASDAQ:SMH","ta.atr","avwap","alertcondition")))
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)

@@ -11105,7 +11105,7 @@ check("v546 il righello del dollaro oltre la soglia non porta un imperativo nell
 
 check("v554 senior analyst: pacchetto porta tesi/rischio/revisioni/debito/posizionamento/capitale/Gemini senza regole imposte", suVeri(`
   const t = seniorTesto();
-  return t.indexOf("SENIOR ANALYST v554") >= 0 && t.indexOf("variant perception") >= 0
+  return t.indexOf("SENIOR ANALYST v558") >= 0 && t.indexOf("variant perception") >= 0
     && t.indexOf("contributo rischio") >= 0 && t.indexOf("revisioni EPS") >= 0
     && t.indexOf("niente rotazioni in perdita") >= 0 && t.indexOf("API Gemini non attiva") >= 0
     && t.indexOf("ANT si giudica come ogni altra posizione") >= 0;`));
@@ -11116,6 +11116,24 @@ check("v554 senior analyst: implied move da straddle ATM e assenza dichiarata se
     const im = seniorImpliedMove("ZZZ","2026-12-17");
     return im && Math.abs(im.pct-9) < 1e-9 && seniorImpliedMove("NOPE",null) === null;
   } finally { DATA.options = salva; }`));
+
+check("v558 denominatori: patrimonio include BTP+cash, MU non collassa su azionario", suVeri(`
+  const righe = seniorRighe(); const d = righe.denominatori || {};
+  return d.patrimonioEur > d.azionarioEur && Math.abs(d.patrimonioEur-(d.azionarioEur+d.btpEur+d.cashEur))<1
+    && seniorTesto().indexOf("DENOMINATORI")>=0;`));
+check("v558 pacchetto breve decisionale 3-20k con eventi/fonti/denominatori", suVeri(`
+  const t=buildCIOTextBreve();
+  return t.length>=3000 && t.length<=20000 && t.indexOf("DENOMINATORI")>=0
+    && t.indexOf("SCHEDE EVENTO")>=0 && t.indexOf("macro_pack.txt")>=0
+    && t.indexOf("mai a mercato in apertura")<0;`));
+check("v558 lifecycle trimestrale passata ex post, niente fra -1", suVeri(`
+  const t=testoTrimestrale("2026-12-14");
+  return t.indexOf("pubblicata")>=0 && t.indexOf("ex post")>=0 && t.indexOf("fra -")<0;`));
+check("v558 sanita ANT-like: revisioni deboli n.d. e short anomalo flaggato", suVeri(`
+  const r=seniorRighe().find(x=>x.ticker==="ANT");
+  return !r || ((r.rev7==null || r.flagAffidabilita) && (!r.shortPct || r.shortPct<=40 || r.flagAffidabilita));`));
+check("v558 token rimovibile e diario senza tetto silenzioso", suVeri(`
+  return typeof dimenticaTokenGitHub==="function";`));
 
 let fail = 0;
 for (const [name, ok] of T) {

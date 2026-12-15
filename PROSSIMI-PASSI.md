@@ -1,3 +1,16 @@
+# PROSSIMI PASSI — v558 (15/12/2026)
+
+> Stato operativo corrente. Il vecchio handoff v210 sotto è **storico/non operativo**: non seguire gate, motore predittivo o numeri di quella sezione.
+
+- Denominatori: patrimonio=azionario+BTP a mercato+liquidità dichiarata; azionario separato; sottoinsieme rischio con esclusi dichiarati.
+- Fonti: Tiingo primaria solo se snapshot righe>0; altrimenti Yahoo effettiva/fallback + DQ alert. Investing/TradingView solo free (`docs/tradingview/`).
+- Pacchetti: breve `data/macro_pack_breve.txt`, completo appendice `data/macro_pack.txt`, generati in CI.
+- Alert famiglie separate e auto-chiusura superate; watchdog solo `alert-freshness`.
+- Apprendimento: registro decisioni/non-decisioni/esiti 1-5-20, attribuzione mensile, lotti fiscali checklist.
+- Gate Sergio: note broker lotti ANT/CRWV/MRVL/MSTR; simbolo TradingView ANT/SKHY da verificare; approvazioni GitHub se richieste.
+
+---
+
 # Da dove ripartire — handoff del 02/08/2026 (dopo v210)
 
 > Leggi anche `CLAUDE.md`, che contiene le regole d'ingaggio e i difetti già vissuti.

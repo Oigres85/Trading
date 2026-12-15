@@ -841,6 +841,8 @@ def _risk_reward_str(limite, target, atr):
 
 _TIINGO_CACHE = {}
 _TIINGO_CALLS = [0]
+_TIINGO_OK = [0]
+_TIINGO_FAIL = [0]
 TIINGO_MAX_CALLS_RUN = 45  # free tier 50/ora, 1000/giorno: margine dichiarato
 
 def tiingo_daily(ticker):
@@ -866,7 +868,9 @@ def tiingo_daily(ticker):
                 need = {"Open", "High", "Low", "Close", "Volume"}
                 if need.issubset(df.columns):
                     out = (df.tail(260)[list(need)].dropna(subset=["Close"]), "tiingo")
+                    _TIINGO_OK[0] += 1
         except Exception as e:  # noqa: BLE001
+            _TIINGO_FAIL[0] += 1
             print(f"!! tiingo {ticker}: {e}", file=sys.stderr)
     _TIINGO_CACHE[tk] = out
     return out
@@ -2961,7 +2965,22 @@ def analisti_da(t, ticker=""):
             "target_max": round(_n(pt.get("high")), 2) if _n(pt.get("high")) else None,
             "target_mediana": round(_n(pt.get("median")), 2) if _n(pt.get("median")) else None,
         }
-        if not any(v is not None for v in analisti.values()):
+        # v558 sanita': revisioni senza movimenti/analisti o con base che cambia segno
+        # non sono misure utilizzabili; target resta opinion con flag se base debole.
+        _mov = (analisti.get("su_30g") or 0) + (analisti.get("giu_30g") or 0)
+        _flag = []
+        if ((analisti.get("revisione_7g_pct") is not None or analisti.get("revisione_90g_pct") is not None)
+                and (_mov == 0 or (analisti.get("eps_n") is not None and analisti["eps_n"] < 3)
+                     or abs(analisti.get("revisione_7g_pct") or 0) > 50
+                     or abs(analisti.get("revisione_90g_pct") or 0) > 100
+                     or (ora is not None and ((g7 is not None and ora * g7 < 0) or (g90 is not None and ora * g90 < 0))))):
+            analisti["revisione_7g_pct"] = None
+            analisti["revisione_90g_pct"] = None
+            _flag.append("revisioni EPS n.d.: base analisti/movimenti insufficiente, cambio segno o variazione anomala")
+        if analisti.get("target_mediana") is not None and analisti.get("eps_n") is not None and analisti["eps_n"] < 5:
+            _flag.append(f"target mediana con base debole ({analisti['eps_n']} analisti): verificare su Investing free")
+        analisti["affidabilita"] = _flag
+        if not any(v is not None for k, v in analisti.items() if k != "affidabilita"):
             analisti = None
     except Exception as e:  # noqa: BLE001
         print(f"!! analisti {ticker}: {e}", file=sys.stderr)
@@ -3146,6 +3165,10 @@ def fetch_symbol(ticker, name=None, currency="USD"):
             earnings_src = f"stimata non confermata IR: {_tc.get('fonte')}"
         elif _tc.get("stato") == "assente_dichiarata":
             earnings_src = f"assenza dichiarata: {_tc.get('fonte')}"
+    _oggi = datetime.now(timezone.utc).date().isoformat()
+    earnings_stato = ("assenza_dichiarata" if _tc and _tc.get("stato") == "assente_dichiarata" and not earnings_date
+                      else "pubblicata_ex_post" if earnings_date and earnings_date < _oggi
+                      else "attesa" if earnings_date else "n.d.")
     # rating analisti e target price
     rating = None
     key = info.get("recommendationKey")
@@ -3449,6 +3472,7 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         "sparks": sparks,
         "earnings_date": earnings_date,
         "earnings_src": earnings_src,
+        "earnings_stato": earnings_stato,
         "rating": rating,
         "analisti": analisti,   # v361 — revisioni, dispersione degli utili e dei target
         "eps": round(float(eps), 2) if eps is not None else None,
@@ -5959,8 +5983,7 @@ def compute_shock_alert(macro, watchlist, now_utc=None):
         return None
     worst = min(s["chg"] for s in sources)
     return {"active": True, "threshold": THR, "sources": sources, "worst_chg": worst,
-            "note": "Asia/futures Nasdaq oltre -2% con Wall Street chiusa: sospendere gli acquisti "
-                    "aggressivi, attendere l'assestamento della prima ora di scambi USA."}
+            "note": "Asia/futures Nasdaq oltre -2% con Wall Street chiusa: evidenza macro da valutare, nessuna azione imposta."}
 
 
 def _margin_vs_gdp(md_millions):
@@ -7693,14 +7716,28 @@ def validate_macro(macro, righe=None):
                   if not r.get("earnings_date") and r.get("ticker") not in _dichiarati]
         _senza_dich = [r.get("ticker") for r in _pos
                        if not r.get("earnings_date") and r.get("ticker") in _dichiarati]
+        _passate_conf = [r.get("ticker") for r in _pos
+                         if r.get("earnings_date") and str(r["earnings_date"])[:10] < today.isoformat()
+                         and str(r.get("earnings_src") or "").startswith("confermata IR")]
         _passate = [r.get("ticker") for r in _pos
-                    if r.get("earnings_date") and str(r["earnings_date"])[:10] < today.isoformat()]
+                    if r.get("earnings_date") and str(r["earnings_date"])[:10] < today.isoformat()
+                    and r.get("ticker") not in _passate_conf]
         add("trimestrali_posizioni", today.isoformat(), None,
             "stale" if (_senza or _passate) else "ok",
             (f"senza data attesa: {', '.join(map(str, _senza))}; " if _senza else "")
             + (f"senza data attesa, assenza dichiarata (emittente senza 8-K): {', '.join(map(str, _senza_dich))}; " if _senza_dich else "")
-            + (f"data attesa gia' passata: {', '.join(map(str, _passate))}; " if _passate else "")
-            + "fonte: yahoo-calendar, data attesa non confermata; incrocio Investing/SEC 8-K passato")
+            + (f"pubblicate ex post (evento chiuso, prossima data n.d.): {', '.join(map(str, _passate_conf))}; " if _passate_conf else "")
+            + (f"data attesa non confermata gia' passata: {', '.join(map(str, _passate))}; " if _passate else "")
+            + "fonte: config IR/Yahoo-calendar dichiarata per riga; incrocio Investing free/SEC 8-K")
+        _fo = macro.get("fonti_operative") or {}
+        _tiingo_righe = _fonti.get("tiingo", 0)
+        add("fonti_prezzi", today.isoformat(), None,
+            "ok" if _tiingo_righe else "stale",
+            f"Tiingo righe operative {_tiingo_righe}; configurata={bool(_fo.get('tiingo_configurata'))}; "
+            f"chiamate={_fo.get('tiingo_chiamate', 'n.d.')}; successi={_fo.get('tiingo_successi', 'n.d.')}; "
+            f"fallimenti={_fo.get('tiingo_fallimenti', 'n.d.')}; "
+            + ("Tiingo primaria operativa" if _tiingo_righe else
+               "Tiingo NON primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"))
 
     # v553 — blocchi options/predictions/futures sorvegliati: timestamp reale di lettura,
     # assenza dichiarata (mai silenzio). macro["blocchi_freschezza"] e' scritto da main.
@@ -8716,6 +8753,12 @@ def main():
 
     _predictions = fetch_predictions()
     _ora_run = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    macro["fonti_operative"] = {
+        "tiingo_configurata": bool(os.environ.get("TIINGO_API_KEY")),
+        "tiingo_chiamate": _TIINGO_CALLS[0], "tiingo_successi": _TIINGO_OK[0],
+        "tiingo_fallimenti": _TIINGO_FAIL[0],
+        "nota": "primaria solo se righe price_src=tiingo > 0; altrimenti Yahoo effettiva/fallback dichiarato",
+    }
     macro["blocchi_freschezza"] = {
         "options": {"presente": bool(options), "conteggio": len(options or {}), "letto_il": _ora_run},
         "predictions": {"presente": bool(_predictions), "conteggio": len(_predictions or []), "letto_il": _ora_run},
@@ -8726,7 +8769,14 @@ def main():
     metrics_history.append(point)
     metrics_history = metrics_history[-180:]   # ~6 mesi di storico giornaliero
 
+    try:
+        _ps = json.loads((ROOT / "config" / "portfolio_state.json").read_text(encoding="utf-8"))
+        _portfolio_state = {"cash": _ps.get("cash"), "btp": _ps.get("btp")}
+    except Exception:
+        _portfolio_state = None
+    _cash_eur = ((_portfolio_state or {}).get("cash") or {}).get("v")
     data = {
+        "portfolio_state": _portfolio_state,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "eurusd": round(eurusd, 4),
         "totals": {
@@ -8743,6 +8793,13 @@ def main():
             # None — che la pagina disegna come trattino invece che come "0,00%".
             "usd_gain_pct": round((usd_value / usd_cost - 1) * 100, 2) if usd_cost else None,
             "eur_value": round(total_eur, 2),
+            "denominatori": {
+                "azionario_eur": round(usd_value / eurusd, 2),
+                "btp_eur": round(btp["value"], 2),
+                "liquidita_eur": _cash_eur,
+                "patrimonio_eur": round(total_eur + _cash_eur, 2) if isinstance(_cash_eur, (int, float)) else None,
+                "definizione": "patrimonio = azionario + BTP a mercato + liquidita' dichiarata; eur_value = azionario+BTP (cash esclusa)",
+            },
             "eur_gain": round(eur_gain, 2),
             "eur_gain_pct": round((total_eur / cost_eur - 1) * 100, 2) if cost_eur else None,
             "tax_est": round(tax, 2),

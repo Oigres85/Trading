@@ -410,10 +410,23 @@ def revisioni(data, tickers, config=None):
         analisti = _dict(voce.get("analisti"))
         prezzo = _num(voce.get("price"))
         target = _num(analisti.get("target_mediana"))
+        rev7 = _num(analisti.get("revisione_7g_pct"))
+        rev90 = _num(analisti.get("revisione_90g_pct"))
+        movimenti = (analisti.get("su_30g") or 0) + (analisti.get("giu_30g") or 0)
+        flag = list(analisti.get("affidabilita") or [])
+        if (rev7 is not None or rev90 is not None) and (
+                movimenti == 0 or (analisti.get("eps_n") is not None and analisti["eps_n"] < 3)
+                or abs(rev7 or 0) > 50 or abs(rev90 or 0) > 100):
+            rev7 = rev90 = None
+            if not any("revisioni EPS" in x for x in flag):
+                flag.append("revisioni EPS n.d.: base analisti/movimenti insufficiente o variazione anomala")
+        if target is not None and prezzo not in (None, 0) and (target / prezzo > 3 or target / prezzo < 1 / 3):
+            flag.append("target mediana anomala rispetto al prezzo: opinion da verificare su Investing free")
         righe.append({
             "ticker": ticker,
-            "revisione_7g_pct": _num(analisti.get("revisione_7g_pct")),
-            "revisione_90g_pct": _num(analisti.get("revisione_90g_pct")),
+            "revisione_7g_pct": rev7,
+            "revisione_90g_pct": rev90,
+            "affidabilita": flag,
             "su_30g": analisti.get("su_30g"),
             "giu_30g": analisti.get("giu_30g"),
             "eps_n": analisti.get("eps_n"),
@@ -1007,6 +1020,7 @@ def formatta_testo(report):
             f"{_fmt(r['target_mediana']):>11}{_fmt(r['prezzo']):>10}"
             f"{_fmt(r['target_vs_prezzo_pct'], 1):>18}  "
             f"{r['guidance_bridge']['stato']} (campi null se assenti)"
+            f"{' · ' + '; '.join(r.get('affidabilita') or []) if r.get('affidabilita') else ''}"
         )
 
     righe.append("")

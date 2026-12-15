@@ -3012,7 +3012,7 @@ def nuova_riga(seduta, az, obb, barre, cassa_eur, pat, colore, precedente=None, 
             "obbligazioni": dict(obb),
             "prezzi_obbligazioni": {tk: {"prezzo": (prezzi_eur.get(tk) or (None, None))[0],
                                          "fonte": (prezzi_eur.get(tk) or (None, "n.d."))[1]} for tk in nomi_obb},
-            "qqq": chiusura("QQQ"), "eurusd": fx, "fonte_cambio": fonte_fx, "cassa_eur": cassa_eur,
+            "qqq": chiusura("QQQ"), "smh": chiusura("SMH"), "eurusd": fx, "fonte_cambio": fonte_fx, "cassa_eur": cassa_eur,
             "semaforo": colore, "versione": 485}
 
 
@@ -3065,7 +3065,7 @@ def intervallo(a, b):
         return None, ("manca il prezzo di " + ", ".join(manca)) if manca else "nessuna posizione all'inizio"
     v0 = sum(q * a["prezzi"][tk] for tk, q in pos.items())
     v1 = sum(q * b["prezzi"][tk] for tk, q in pos.items())
-    r = {"libro": v1 / v0 - 1, "qqq": b["qqq"] / a["qqq"] - 1, "patrimonio": None, "qqq_eur": None}
+    r = {"libro": v1 / v0 - 1, "qqq": b["qqq"] / a["qqq"] - 1, "smh": (b["smh"] / a["smh"] - 1) if a.get("smh") and b.get("smh") else None, "patrimonio": None, "qqq_eur": None, "smh_eur": None}
     obb = a.get("obbligazioni") or {}
     pa = {tk: (a.get("prezzi_obbligazioni") or {}).get(tk, {}).get("prezzo") for tk in obb}
     pb = {tk: (b.get("prezzi_obbligazioni") or {}).get(tk, {}).get("prezzo") for tk in obb}
@@ -3074,13 +3074,16 @@ def intervallo(a, b):
         p1 = patrimonio_eur(v1, b["eurusd"], a.get("cassa_eur"), [(obb[t], pb[t]) for t in obb])["totale"]
         r["patrimonio"] = p1 / p0 - 1
         r["qqq_eur"] = (b["qqq"] / b["eurusd"]) / (a["qqq"] / a["eurusd"]) - 1
+        if a.get("smh") and b.get("smh"):
+            r["smh_eur"] = (b["smh"] / b["eurusd"]) / (a["smh"] / a["eurusd"]) - 1
     return r, None
 
 
 def twr(righe):
     """Rendimento ponderato per il tempo, catenato riga per riga, del libro e di QQQ sugli STESSI
     intervalli; idem patrimonio e QQQ in euro. Gli intervalli saltati si NOMINANO."""
-    cat = {"libro": 1.0, "qqq": 1.0, "patrimonio": 1.0, "qqq_eur": 1.0}
+    cat = {"libro": 1.0, "qqq": 1.0, "smh": 1.0, "patrimonio": 1.0, "qqq_eur": 1.0, "smh_eur": 1.0}
+    n_smh = 0
     n_l = n_p = 0
     saltati, ultimo = [], None
     for a, b in zip(righe, righe[1:]):
@@ -3088,11 +3091,15 @@ def twr(righe):
         if r is None:
             saltati.append(f"{a['seduta']}→{b['seduta']}: {perche}"); continue
         cat["libro"] *= 1 + r["libro"]; cat["qqq"] *= 1 + r["qqq"]; n_l += 1
+        if r.get("smh") is not None:
+            cat["smh"] *= 1 + r["smh"]; n_smh += 1
+            if r.get("smh_eur") is not None:
+                cat["smh_eur"] *= 1 + r["smh_eur"]
         if r["patrimonio"] is not None:
             cat["patrimonio"] *= 1 + r["patrimonio"]; cat["qqq_eur"] *= 1 + r["qqq_eur"]; n_p += 1
         ultimo = {**r, "da": a["seduta"], "a": b["seduta"]}
     return {"righe": len(righe), "dal": righe[0]["seduta"] if righe else None, "al": righe[-1]["seduta"] if righe else None,
-            "libro": cat["libro"] - 1 if n_l else None, "qqq": cat["qqq"] - 1 if n_l else None, "intervalli": n_l,
+            "libro": cat["libro"] - 1 if n_l else None, "qqq": cat["qqq"] - 1 if n_l else None, "smh": cat["smh"] - 1 if n_smh else None, "smh_eur": cat["smh_eur"] - 1 if n_smh else None, "intervalli": n_l, "intervalli_smh": n_smh,
             "patrimonio": cat["patrimonio"] - 1 if n_p else None, "qqq_eur": cat["qqq_eur"] - 1 if n_p else None,
             "intervalli_patrimonio": n_p, "saltati": saltati, "ultimo": ultimo}
 

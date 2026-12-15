@@ -18,6 +18,7 @@ al run successivo."""
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,7 +33,10 @@ def collect_alerts(data):
     La condizione squeeze DUPLICA volutamente squeezeSetup() di app.js (stessa coppia
     pipeline/JS di validate_macro/validateMacroData): short ≥20% + RVol >2 + sopra SMA50."""
     stops = []  # v551: stop ratchet rimosso
-    dq = sorted(data.get("data_quality", {}).get("alerts") or [])
+    dq_raw = sorted(data.get("data_quality", {}).get("alerts") or [])
+    # v558 firma stabile per famiglia/chiave: il dettaglio (percentuali, date) puo'
+    # cambiare a ogni run senza creare una nuova issue per lo stesso evento.
+    dq = sorted({str(x).split(":")[0].strip() for x in dq_raw})
     squeeze = sorted(
         r["ticker"] for r in data.get("watchlist", [])
         if ((r.get("stats") or {}).get("short_float") or 0) >= 0.20
@@ -41,30 +45,101 @@ def collect_alerts(data):
     )
     # MACRO SHOCK ALERT v125: firma = elenco fonti oltre -2% (dedup: se non cambia, niente doppio invio)
     sh = (data.get("macro", {}) or {}).get("shock_alert") or {}
-    shock = sorted(f"{s['src']} {s['chg']}%" for s in sh.get("sources", [])) if sh.get("active") else []
-    return {"stops": stops, "dq": dq, "squeeze": squeeze, "shock": shock}
+    shock = sorted(str(s.get("src")) for s in sh.get("sources", [])) if sh.get("active") else []
+    shock_dettaglio = sorted(f"{s['src']} {s['chg']}%" for s in sh.get("sources", [])) if sh.get("active") else []
+    return {"stops": stops, "dq": dq, "dq_dettaglio": dq_raw, "squeeze": squeeze,
+            "shock": shock, "shock_dettaglio": shock_dettaglio}
 
 
 def diff_alerts(current, previous):
     """Solo le NOVITÀ (presenti ora, assenti nell'ultimo alert inviato)."""
     prev = previous or {}
-    return {k: sorted(set(current.get(k, [])) - set(prev.get(k, []))) for k in current}
+    # compatibilita' stato pre-v558: shock/dq contenevano dettaglio variabile.
+    prev_norm = dict(prev)
+    if prev.get("shock"):
+        prev_norm["shock"] = sorted({str(x).rsplit(" ", 1)[0] if str(x).endswith("%") else str(x) for x in prev["shock"]})
+    if prev.get("dq"):
+        prev_norm["dq"] = sorted({str(x).split(":")[0].strip() for x in prev["dq"]})
+    return {k: sorted(set(current.get(k, [])) - set(prev_norm.get(k, [])))
+            for k in ("stops", "dq", "squeeze", "shock")}
 
 
-def build_message(new, data):
+FAMIGLIE = {
+    "shock": "alert-macro-shock",
+    "dq": "alert-data-quality",
+    "squeeze": "alert-squeeze",
+    "custom": "alert-pipeline",
+}
+
+def famiglia_alert(new):
+    for k in ("shock", "dq", "squeeze"):
+        if new.get(k):
+            return FAMIGLIE[k]
+    return "alert-data-quality"
+
+def build_message(new, data, current=None):
     parts = []
+    current = current or {}
     if new.get("shock"):
-        parts.append("🚨 MACRO SHOCK ALERT: " + " · ".join(new["shock"])
+        dettaglio = current.get("shock_dettaglio") or new["shock"]
+        parts.append("🚨 MACRO SHOCK ALERT: " + " · ".join(dettaglio)
                      + " (Asia/futures oltre -2% con Wall Street chiusa) → evidenza macro da valutare, nessuna azione imposta.")
     if new["squeeze"]:
         parts.append("⚡ TURNAROUND SQUEEZE setup: " + ", ".join(new["squeeze"])
                      + " (short≥20% + volumi anomali + sopra SMA50) — evidenza descrittiva, nessuna azione imposta.")
     if new["dq"]:
-        parts.append("🟡 Data quality: " + ", ".join(new["dq"]))
+        dettaglio = current.get("dq_dettaglio") or new["dq"]
+        parts.append("🟡 Data quality: " + ", ".join(dettaglio))
     if not parts:
         return None
     return "Trading Dashboard — alert " + data.get("updated_at", "") + "\n" + "\n".join(parts) \
         + "\nhttps://oigres85.github.io/Trading/"
+
+
+def _api(path, method="GET", payload=None):
+    token = os.environ.get("GITHUB_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not (token and repo):
+        return None
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}{path}",
+        data=json.dumps(payload).encode() if payload is not None else None,
+        method=method,
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        raw = r.read()
+        return json.loads(raw) if raw else {}
+
+def assicura_label(label):
+    try:
+        _api("/labels", "POST", {"name": label, "color": "B60205",
+                                 "description": f"Trading {label}"})
+    except Exception:
+        pass  # esiste gia' o best-effort: la creazione issue resta il segnale
+
+def chiudi_superate(label, conserva_numero=None):
+    """Chiude best-effort le issue alert vecchie della stessa famiglia e le storiche
+    con label generica alert. Mai chiude freshness/pipeline dedicate."""
+    try:
+        labels = [label] if label != "alert" else []
+        if label.startswith("alert-"):
+            labels.append("alert")
+        visti = set()
+        for lab in labels:
+            q = urllib.parse.quote(lab)
+            for page in range(1, 6):
+                issues = _api(f"/issues?state=open&labels={q}&per_page=100&page={page}") or []
+                if not issues:
+                    break
+                for issue in issues:
+                    n = issue.get("number")
+                    if not n or n in visti or n == conserva_numero or issue.get("pull_request"):
+                        continue
+                    visti.add(n)
+                    _api(f"/issues/{n}", "PATCH", {"state": "closed", "state_reason": "not_planned"})
+    except Exception as e:  # noqa: BLE001
+        print(f"!! notify chiusura superate: {e}", file=sys.stderr)
 
 
 def send_test():
@@ -84,13 +159,14 @@ def send_test():
     return ok
 
 
-def send_github_issue(msg):
+def send_github_issue(msg, label="alert-data-quality"):
     token = os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY")
     if not (token and repo):
         return False
-    body = json.dumps({"title": "⚠ Alert dashboard — " + msg.splitlines()[0][-25:],
-                       "body": msg, "labels": ["alert"]}).encode()
+    assicura_label(label)
+    titolo = "⚠ Alert dashboard — " + str(msg.splitlines()[0]).replace("Trading Dashboard — alert ", "")[:80]
+    body = json.dumps({"title": titolo, "body": msg, "labels": [label]}).encode()
     req = urllib.request.Request(
         f"https://api.github.com/repos/{repo}/issues", data=body, method="POST",
         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
@@ -121,7 +197,8 @@ def send_custom(text):
         return
     msg = "⚠ TRADING DASHBOARD — RED TEAM\n" + text
     try:
-        if send_github_issue(msg):
+        if send_github_issue(msg, "alert-pipeline"):
+            chiudi_superate("alert-pipeline")
             state["last_custom"] = sig
             STATE.write_text(json.dumps(state, indent=1))
             return
@@ -141,17 +218,23 @@ def main():
     state = _load_state()
     current = collect_alerts(data)
     new = diff_alerts(current, state.get("last_alerted"))
-    msg = build_message(new, data)
+    msg = build_message(new, data, current)
     if not msg:
-        # niente novità: aggiorna comunque lo stato (gli alert RIENTRATI escono dalla firma,
-        # così una futura ricomparsa notifica di nuovo) — nessun invio, nessun file da creare
+        # niente novità: aggiorna stato; se una famiglia e' rientrata, chiudi le sue
+        # issue superate. Le storiche label=alert vengono ripulite alla prima famiglia attiva/rientrata.
         STATE.write_text(json.dumps({"last_alerted": current,
                                      "updated": data.get("updated_at")}, indent=1))
+        for chiave, label in FAMIGLIE.items():
+            if chiave in current and not current.get(chiave):
+                chiudi_superate(label)
         print("notify: nessuna novità")
         return
     sent = False
     try:
-        sent = bool(send_github_issue(msg))
+        label = famiglia_alert(new)
+        sent = bool(send_github_issue(msg, label))
+        if sent:
+            chiudi_superate(label)
     except Exception as e:  # noqa: BLE001
         print(f"!! notify: {e}", file=sys.stderr)
     if sent:

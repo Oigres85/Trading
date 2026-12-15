@@ -10208,3 +10208,8 @@ Estensione 13/12/2026: eliminata sezione politica archiviata §1vicies e riferim
 
 ## v557 — misure legacy senza prescrizioni (13/12/2026)
 Decisione delegata dal CEO: motori semaforo/tenuta/luci non rimossi come misure, perché alimentano analisi e test; rimossa semantica prescrittiva archiviata. Output rinominati SEGNALI MACRO, BILANCIO EVIDENZA POSIZIONI, MISURE DI REGIME; esiti EVIDENZA CONTRARIA FORTE / EVIDENZA NON CONTRARIA; nessuna reazione a gradini stampata. Dashboard invariata, posizioni/liquidità/fisco intatti.
+
+
+## v558 — denominatori veri, fonti operative, alert, pacchetto breve, free tools (15/12/2026)
+Fix denominatore patrimonio in UI/pacchetto/senior (cash+BTP da portfolio_state anche fuori browser; peso patrimonio n.d. se denominatore assente); schede evento con implied move opzioni o n.d.+ATR, lifecycle ex post; sanita revisioni/target/short; Tiingo stato operativo e DQ fonti_prezzi; alert firme stabili/label famiglie/watchdog dedicato/auto-chiusura superate; pacchetto breve data/macro_pack_breve.txt + completo appendice; registro non-decisioni/esiti 1-5-20, attribuzione mensile, lotti fiscali checklist; TradingView free docs/watchlist/Pine; README/PROSSIMI-PASSI/FONTI allineati; token localStorage avviso/rimozione. Nessun piano a pagamento, posizioni/liquidita intatte.
+- File serviti al browser: versione 558.

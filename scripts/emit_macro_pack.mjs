@@ -26,6 +26,8 @@ import vm from "node:vm";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(join(ROOT, "assets", "app.js"), "utf8");
 const testata = readFileSync(join(ROOT, "config", "prompt_header_macro.txt"), "utf8");
+const statoPtf = readFileSync(join(ROOT, "config", "portfolio_state.json"), "utf8");
+const seniorCfg = readFileSync(join(ROOT, "config", "senior_analyst.json"), "utf8");
 
 /* il minimo indispensabile perche' app.js si carichi fuori dal browser */
 const el = () => ({
@@ -52,9 +54,10 @@ vm.runInContext(src, ctx, { filename: "app.js" });
 
 /* ⚠ i NaN che la pipeline puo' lasciare nel JSON non sono JSON valido per JSON.parse */
 const dati = readFileSync(join(ROOT, "data", "data.json"), "utf8").replace(/\bNaN\b/g, "null");
-vm.runInContext(`DATA = ${dati};`, ctx);
+vm.runInContext(`DATA = ${dati}; if (!DATA.portfolio_state) DATA.portfolio_state = ${statoPtf}; STATO_PTF = DATA.portfolio_state; SENIOR_CFG = ${seniorCfg};`, ctx);
 
 const pacchetto = vm.runInContext("buildCIOText()", ctx);
+const pacchettoBreve = vm.runInContext("buildCIOTextBreve()", ctx);
 
 /* ── le tre guardie: un file vuoto o mutilato e' peggio di nessun file, perche' chi lo legge
       non ha modo di accorgersene ── */
@@ -74,5 +77,14 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
   }
 }
 
+if (typeof pacchettoBreve !== "string" || pacchettoBreve.length < 3000 || pacchettoBreve.length > 20000) {
+  console.error(`✗ pacchetto breve fuori misura (${(pacchettoBreve || "").length} caratteri): non lo scrivo`);
+  process.exit(1);
+}
+for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico", "PMC"]) {
+  if (pacchettoBreve.includes(spia)) { console.error(`✗ pacchetto breve contiene "${spia}"`); process.exit(1); }
+}
 writeFileSync(join(ROOT, "data", "macro_pack.txt"), pacchetto);
+writeFileSync(join(ROOT, "data", "macro_pack_breve.txt"), pacchettoBreve);
 console.log(`✓ data/macro_pack.txt — ${pacchetto.length.toLocaleString("it")} caratteri, ${pacchetto.split("\n").length} righe`);
+console.log(`✓ data/macro_pack_breve.txt — ${pacchettoBreve.length.toLocaleString("it")} caratteri, ${pacchettoBreve.split("\n").length} righe`);
