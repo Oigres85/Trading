@@ -1,6 +1,6 @@
 # Trading Dashboard
 
-Dashboard del portafoglio con dati tecnici, indicatori macro e news, pubblicata su GitHub Pages.
+Dashboard di sola lettura del portafoglio (v558): dati datati/provenienziati, denominatori espliciti, nessuna regola imposta dal sistema. Pubblicata su GitHub Pages.
 
 **Live:** https://oigres85.github.io/Trading/
 
@@ -14,21 +14,24 @@ Dashboard del portafoglio con dati tecnici, indicatori macro e news, pubblicata 
 
 | Dato | Fonte |
 |---|---|
-| Quotazioni, storico, P/E, volumi, rating analisti, trimestrali, opzioni put/call, VIX, Treasury 10A, FX, BTC, WTI, KOSPI, Nasdaq, futures Fed Funds | Yahoo Finance (yfinance) |
+| Quotazioni USA | Tiingo primaria SOLO se lo snapshot prova righe `price_src=tiingo>0`; altrimenti Yahoo Finance è fonte effettiva/fallback dichiarato e scatta data-quality `fonti_prezzi` |
+| Storico, P/E, volumi, rating analisti, trimestrali, opzioni, VIX, Treasury, FX, BTC, WTI, KOSPI, Nasdaq | Yahoo Finance (yfinance), con flag affidabilità se base debole |
+| Calendari/consenso/news controllo | Investing.com FREE |
+| Grafici/RS/alert prezzo | TradingView FREE: vedi `docs/tradingview/` (1 watchlist ≤30, 2 indicatori, 3 alert) |
 | Fear & Greed Index | CNN |
 | CPI, PCE, PIL, vendite al dettaglio, NFP, disoccupazione, fiducia consumatori, tassi Fed | FRED (csv pubblico), con fallback BLS API / DBnomics (BEA) / NY Fed |
 | Rendimento JGB 10 anni (carry USA-Giappone) | MOF Giappone (csv ufficiale) |
 | Prezzo BTP Valore Ott 2028 (IT0005565400) | Borsa Italiana |
 | News (solo titoli in portafoglio) | RSS: CNBC, Bloomberg, Yahoo Finance, Investing.com, Google News |
 
-Sezioni (riordinabili, con indice in cima): analisi di un titolo, grafico TradingView, portafoglio, prossime due settimane (uscite macro confermate da calendario ufficiale, trimestrali come stime dell'emittente), rischio del libro, debito del libro, tutti gli indicatori in una classifica, disciplina di rischio, strumenti (calcolatore PMC e calcolo vendite con stima fiscale). Ogni dato porta fonte e data di rilevazione; i denominatori delle sezioni sono riconciliati nella nota del portafoglio.
+Sezioni (riordinabili, con indice in cima): analisi di un titolo, grafico TradingView, portafoglio, prossime due settimane (uscite macro confermate da calendario ufficiale, trimestrali come stime dell'emittente), rischio del libro, debito del libro, tutti gli indicatori in una classifica, misure di rischio senza prescrizioni, strumenti (calcolatore PMC e calcolo vendite con stima fiscale). Ogni dato porta fonte e data di rilevazione; i denominatori delle sezioni sono riconciliati nella nota del portafoglio.
 
 ## Funzioni della pagina
 
-- **📋 Macro + portafoglio** — genera e copia il pacchetto testuale (quadro macro + tutte le posizioni) da incollare in un LLM per l'analisi
+- **📋 Macro + portafoglio** — pacchetto completo `data/macro_pack.txt` (appendice) e breve decisionale `data/macro_pack_breve.txt` (~8-15k caratteri): denominatori patrimonio=azionario+BTP+cash, azionario, sottoinsieme rischio con esclusi; schede evento; fonti operative
 - **🔎 Analisi di un titolo** — stesso pacchetto, centrato sul ticker scritto nel box
 - **📔 Diario** — le operazioni eseguite, che finiscono nel pacchetto
-- **↻ Rigenera** — lancia il workflow GitHub e ricarica la pagina appena i nuovi dati sono pubblicati. Alla prima pressione chiede un token GitHub (fine-grained, solo questo repo), salvato solo nel browser; senza token ricarica gli ultimi dati pubblicati. Lo stesso token serve a salvare posizioni, diario e ordine delle sezioni nel repo dalla pagina.
+- **↻ Rigenera** — lancia il workflow GitHub e ricarica la pagina appena i nuovi dati sono pubblicati. Alla prima pressione chiede un token GitHub (fine-grained, solo questo repo), salvato in `localStorage` di quel browser: usare fine-grained solo questo repo, scadenza breve, permessi minimi; chi accede a quel profilo browser può leggere/usarlo. Rimozione: `dimenticaTokenGitHub()` in console o cancellare dati sito. Senza token ricarica gli ultimi dati pubblicati e diario/posizioni restano solo su quel browser. Lo stesso token serve a salvare posizioni, diario e ordine delle sezioni nel repo dalla pagina.
 
 ## FRED API key (consigliato)
 
@@ -47,3 +50,11 @@ python -m http.server 8000   # poi aprire http://localhost:8000
 ```
 
 *Solo a scopo informativo — non è consulenza finanziaria.*
+
+
+## Alert, apprendimento, fisco
+
+- Alert GitHub per famiglia: `alert-freshness`, `alert-data-quality`, `alert-macro-shock`, `alert-pipeline`; firme stabili per evento, chiusura best-effort delle superate/storiche generiche.
+- Decisioni/non-decisioni/esiti 1-5-20 sedute: `memoria/REGISTRO_DECISIONI.md`, `node scripts/backtest_diary.mjs`.
+- Attribuzione mensile: `python3 scripts/attribuzione_mensile.py AAAA-MM` (residuo dichiarato).
+- Lotti fiscali incompleti ANT/CRWV/MRVL/MSTR: `config/lotti_fiscali.json`; regime amministrato, minus assenti dichiarati, nessun valore inventato.

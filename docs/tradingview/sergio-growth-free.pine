@@ -1,0 +1,55 @@
+//@version=6
+// Trading v558 FREE: un solo indicatore. Misura, non segnale: nessuna soglia impone acquisti/vendite.
+indicator("Libro: RS vs QQQ/SMH + distanze ATR + AVWAP", overlay=false, max_labels_count=500)
+lenRS    = input.int(20, "Finestra RS (sedute)", minval=2)
+atrLen   = input.int(14, "ATR", minval=2)
+ancora   = input.time(timestamp("2026-12-01T00:00:00"), "Ancora AVWAP (es. giorno dopo i conti)")
+symQQQ   = input.symbol("NASDAQ:QQQ", "Benchmark 1")
+symSMH   = input.symbol("NASDAQ:SMH", "Benchmark 2")
+sogliaRS = input.float(0.0, "Soglia alert excess RS (pp)")
+cQQQ = request.security(symQQQ, timeframe.period, close, lookahead=barmerge.lookahead_off)
+cSMH = request.security(symSMH, timeframe.period, close, lookahead=barmerge.lookahead_off)
+f_excess(src, bench, n) => ((src / src[n]) / (bench / bench[n]) - 1.0) * 100.0
+rsQQQ = f_excess(close, cQQQ, lenRS)
+rsSMH = f_excess(close, cSMH, lenRS)
+sma20  = ta.sma(close, 20)
+sma50  = ta.sma(close, 50)
+sma200 = ta.sma(close, 200)
+atr    = ta.atr(atrLen)
+d50    = (close - sma50) / atr
+d200   = (close - sma200) / atr
+var float cumPV = 0.0
+var float cumV  = 0.0
+var bool  avviato = false
+if not avviato and time >= ancora
+    cumPV := 0.0
+    cumV  := 0.0
+    avviato := true
+if avviato and not na(volume)
+    cumPV += hlc3 * volume
+    cumV  += volume
+avwap = cumV > 0 ? cumPV / cumV : na
+dVWAP = (close - avwap) / atr
+plot(rsQQQ, "Excess vs QQQ (pp)", color=color.new(color.teal, 0), linewidth=2)
+plot(rsSMH, "Excess vs SMH (pp)", color=color.new(color.orange, 0), linewidth=2)
+plot(d50,   "Dist SMA50 (ATR)",  color=color.new(color.blue, 30))
+plot(d200,  "Dist SMA200 (ATR)", color=color.new(color.purple, 30))
+plot(dVWAP, "Dist AVWAP (ATR)",  color=color.new(color.red, 0), style=plot.style_circles)
+hline(0, "Zero", color=color.new(color.gray, 40))
+var table tb = table.new(position.top_right, 2, 6, bgcolor=color.new(color.black, 80))
+if barstate.islast
+    table.cell(tb, 0, 0, "AVWAP")
+    table.cell(tb, 1, 0, na(avwap) ? "n.d. (volume/ancora)" : str.tostring(avwap, format.mintick))
+    table.cell(tb, 0, 1, "SMA20")
+    table.cell(tb, 1, 1, str.tostring(sma20, format.mintick))
+    table.cell(tb, 0, 2, "SMA50")
+    table.cell(tb, 1, 2, str.tostring(sma50, format.mintick))
+    table.cell(tb, 0, 3, "SMA200")
+    table.cell(tb, 1, 3, str.tostring(sma200, format.mintick))
+    table.cell(tb, 0, 4, "ATR")
+    table.cell(tb, 1, 4, str.tostring(atr, format.mintick))
+    table.cell(tb, 0, 5, "Dist AVWAP %")
+    table.cell(tb, 1, 5, na(avwap) ? "n.d." : str.tostring((close / avwap - 1) * 100, "#.##") + "%")
+alertcondition(ta.cross(rsQQQ, sogliaRS), "RS vs QQQ attraversa soglia", "{{ticker}}: excess {{interval}} vs QQQ ha attraversato la soglia impostata")
+alertcondition(ta.cross(close, avwap), "Prezzo attraversa AVWAP", "{{ticker}}: chiusura ha attraversato l'anchored VWAP")
+alertcondition(ta.cross(d50, 0), "Prezzo attraversa SMA50", "{{ticker}}: chiusura ha attraversato la SMA50 (distanza ATR cambia segno)")

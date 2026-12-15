@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "556";
+const BUILD_VERSION = "558";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -311,12 +311,19 @@ function getToken() {
     token = window.prompt(
       "Una sola volta: incolla un token GitHub del repo " + REPO +
       " (fine-grained, permessi Actions e Contents: read & write).\n" +
-      "Resta salvato solo in questo browser, non te lo chiederà più.");
+      "Resta salvato solo in questo browser (localStorage): usa un token fine-grained limitato a questo repo, con scadenza breve. " +
+      "Chiunque possa eseguire script in questa pagina potrebbe leggerlo: rimuovilo con dimenticaTokenGitHub() o dai dati del sito quando non serve.");
     if (token) { token = token.trim(); localStorage.setItem("gh_token", token); }
   }
   return token;
 }
 
+function dimenticaTokenGitHub() {
+  localStorage.removeItem("gh_token");
+  if (typeof toast === "function") toast("Token GitHub rimosso da questo browser");
+  return true;
+}
+if (typeof window !== "undefined") window.dimenticaTokenGitHub = dimenticaTokenGitHub;
 function ghHeaders(token) {
   return { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" };
 }
@@ -542,8 +549,15 @@ let STATO_PTF = null;
    esisteva nel repo e nella pipeline ma i totali in pagina dicevano che mancava.
    Ora la lettura e' una sola: vince la dichiarazione nel repo (con la sua data),
    il locale resta ripiego dichiarato per quando il file non risponde. */
+function statoPtfCorrente() {
+  /* v558: la pipeline incorpora config/portfolio_state.json in data.json. Cosi' anche il
+     pacchetto generato fuori browser (emit_macro_pack) ha cash+BTP e il patrimonio non
+     collassa sul solo azionario. Il fetch cloud resta aggiornamento successivo. */
+  if (!STATO_PTF && typeof DATA !== "undefined" && DATA && DATA.portfolio_state) STATO_PTF = DATA.portfolio_state;
+  return STATO_PTF;
+}
 function liquiditaDichiarata() {
-  const st = STATO_PTF;
+  const st = statoPtfCorrente();
   const cloud = st ? numero((st.cash || {}).v) : null;
   if (Number.isFinite(cloud) && cloud >= 0)
     return { eur: cloud, al: (st.cash || {}).at || null, fonte: "config/portfolio_state.json" };
@@ -551,7 +565,7 @@ function liquiditaDichiarata() {
   return { eur: locale, al: null, fonte: locale > 0 ? "questo browser (localStorage)" : null };
 }
 function fuoriAzionarioEur() {
-  const st = STATO_PTF;
+  const st = statoPtfCorrente();
   /* il denominatore del pacchetto vuole la dichiarazione nel repo: il ripiego locale
      dei totali non basta a dichiarare un patrimonio (v371/v421) */
   if (!st) return null;
@@ -1313,7 +1327,7 @@ function sessionContextLine() {
     : s.phase === "weekend"
     ? `WEEKEND, MERCATI CHIUSI (apertura tra ~${hrs}h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA.${_np == null ? " Se dopo la campana siano usciti titoli macro, il sistema non sa dirlo (nessuna raccolta o chiusura non determinabile):" : nUnp ? ` Il segnale fresco di questo run ${nUnp === 1 ? "e' il titolo macro pubblicato" : `sono i ${nUnp} titoli macro pubblicati`} dopo la campana, che il prezzo non ha ancora votato:` : " Nessun titolo macro pubblicato dopo la campana fra quelli raccolti:"} il prossimo prezzo che esiste e' quello dell'apertura di lunedi'`
     : beforeBell
-    ? `SEI PRIMA DELLA CAMPANA (apertura tra ~${hrs}h): KOSPI/Asia, futures USA e prezzi estesi (pre/after, "→ agg.") sono il dato più fresco — pesali come ANTICIPATORI nell'analisi; ogni ordine proposto vale per l'APERTURA della prossima seduta USA, limite sul "→ agg." quando presente, mai a mercato in apertura`
+    ? `SEI PRIMA DELLA CAMPANA (apertura tra ~${hrs}h): KOSPI/Asia, futures USA e prezzi estesi (pre/after, "→ agg.") sono il dato più fresco — pesali come ANTICIPATORI nell'analisi; le conseguenze di un ordine vanno valutate sull'APERTURA della prossima seduta USA: limite, mercato e attesa sono opzioni con rischi diversi (gap, liquidita', slippage), nessuna imposta dal sistema`
     : s.phase === "regular"
       ? `SESSIONE USA APERTA: i prezzi live hanno priorità; gli ordini limite sono eseguibili oggi`
       : `USA in AFTER-HOURS: gli ordini valgono per la prossima apertura (~${hrs}h); il "→ agg." incorpora già il gap after`;
@@ -1466,8 +1480,7 @@ function computeShockClient() {
   const sources = shockSourcesLive();
   if (!sources.length || usRegularSessionOpen()) return null;
   return { active: true, threshold: -2, sources, worst_chg: Math.min(...sources.map(s => s.chg)),
-           note: "Asia/futures Nasdaq oltre -2% con Wall Street chiusa: sospendere gli acquisti "
-               + "aggressivi, attendere l'assestamento della prima ora di scambi USA.", client: true };
+           note: "Asia/futures Nasdaq oltre -2% con Wall Street chiusa: evidenza macro da valutare, nessuna azione imposta.", client: true };
 }
 function refreshShockClient() {
   // sovrascrive lo shock_alert (KOSPI live-autoritativo + futures di pipeline). Non tocca nient'altro.
@@ -1542,7 +1555,7 @@ async function loadDiarioCloud() {
        nel repo non devono sparire quando arriva la copia remota. */
     const perData = {};
     [...v, ...loadDiary()].forEach(e => { if (e && e.date) perData[e.date] = e; });
-    DIARIO_VOCI = ordinaDiario(Object.values(perData)).slice(0, 100);
+    DIARIO_VOCI = ordinaDiario(Object.values(perData)); // v558 append-only: nessun tetto silenzioso
     localStorage.setItem("action_diary", JSON.stringify(DIARIO_VOCI));
     renderDiario();
   } catch { /* senza rete il diario resta vuoto e il pacchetto lo omette, senza rumore */ }
@@ -1564,7 +1577,7 @@ function ordinaDiario(arr) {
   return arr.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 }
 function setDiary(arr) {
-  DIARIO_VOCI = ordinaDiario(arr).slice(0, 100);
+  DIARIO_VOCI = ordinaDiario(arr); // v558 append-only: nessun tetto silenzioso
   localStorage.setItem("action_diary", JSON.stringify(DIARIO_VOCI));
   return pushDiarioCloud(DIARIO_VOCI);   // il chiamante deve poter dire com'e' andata
 }
@@ -5998,18 +6011,40 @@ function seniorRighe(){
   const az=uniche.filter(r=>!/^BTP|^BOT|^CCT|^IT000/i.test(String(r.ticker)));
   const totAz=az.reduce((a,r)=>a+valEur(r),0);
   const fuori=(typeof fuoriAzionarioEur==="function")?fuoriAzionarioEur():null;
-  const totPatr=totAz+((fuori&&numero(fuori.totale))||0);
-  return uniche.map(r=>{
+  const btpRow=uniche.find(r=>/^BTP|^BOT|^CCT|^IT000/i.test(String(r.ticker)));
+  const btpEur=btpRow?valEur(btpRow):null;
+  const liq=(typeof liquiditaDichiarata==="function")?liquiditaDichiarata():{eur:null};
+  const cashEur=Number.isFinite(numero(liq.eur))?numero(liq.eur):null;
+  /* v558: se cash/BTP non sono noti, patrimonio = n.d.; mai sostituirlo con azionario. */
+  const totPatr=(fuori&&Number.isFinite(numero(fuori.totale)))?totAz+numero(fuori.totale):null;
+  const out=uniche.map(r=>{
     const v=valEur(r), an=r.analisti||{}, cr=r.credito||{}, cds=r.cds||{}, si=r.short_interest||{};
+    const epsN=numero(an.eps_n), su=numero(an.su_30g), giu=numero(an.giu_30g);
+    const movimenti=(Number.isFinite(su)?su:0)+(Number.isFinite(giu)?giu:0);
+    let rev90=numero(an.revisione_90g_pct), rev7=numero(an.revisione_7g_pct);
+    const flag=[];
+    if ((Number.isFinite(rev90)||Number.isFinite(rev7)) && (movimenti===0 || (Number.isFinite(epsN)&&epsN<3) || Math.abs(rev7||0)>50 || Math.abs(rev90||0)>100)) {
+      flag.push("revisioni EPS non affidabili (base analisti/movimenti insufficiente o variazione anomala): n.d.");
+      rev90=null; rev7=null;
+    }
+    let target=numero(an.target_mediana); const prezzo=numero(r.price);
+    if (Number.isFinite(target)&&Number.isFinite(prezzo)&&prezzo>0 && ((Number.isFinite(epsN)&&epsN<5)||target/prezzo>3||target/prezzo<1/3))
+      flag.push(`target mediana con base debole/anomala (${Number.isFinite(epsN)?epsN:"n.d."} analisti): opinion da verificare su Investing free`);
+    const shortPct=numero(si.pct_flottante);
+    if (Number.isFinite(shortPct)&&(shortPct>40||(Number.isFinite(numero(si.regolamenti))&&numero(si.regolamenti)<=2)))
+      flag.push("short interest anomalo/storia corta: verificare flottante e data FINRA prima dell'uso");
     return {tk:r.ticker,v,pesoPatr:totPatr?v/totPatr*100:null,pesoAz:totAz&&az.includes(r)?v/totAz*100:null,
       rischio:numero(r.risk_contrib_pct),beta:numero(r.beta_ndx),corr:numero(r.avg_corr),
-      imp10:v*0.10,imp20:v*0.20,rev90:numero(an.revisione_90g_pct),rev7:numero(an.revisione_7g_pct),
-      su:an.su_30g,giu:an.giu_30g,target:numero(an.target_mediana),prezzo:numero(r.price),
+      imp10:v*0.10,imp20:v*0.20,rev90,rev7,epsN,flagAffidabilita:flag,
+      su:an.su_30g,giu:an.giu_30g,target,prezzo,atrPct:numero(r.atr_pct),
       cdsPb:cds.stato==="quotato"?numero(cds.pb):null,copertura:numero(cr.copertura),
       debitoLungo:numero(cr.debito_lungo),contoAl:cr.conto_al||null,
-      shortPct:numero(si.pct_flottante),shortGiorni:numero(si.giorni),shortData:si.data||null,
-      earnings:r.earnings_date||null,implied:seniorImpliedMove(r.ticker,r.earnings_date)};
+      shortPct,shortGiorni:numero(si.giorni),shortData:si.data||null,
+      earnings:r.earnings_date||null,earningsSrc:r.earnings_src||null,implied:seniorImpliedMove(r.ticker,r.earnings_date)};
   }).sort((a,b)=>b.v-a.v);
+  out.denominatori={azionarioEur:totAz,btpEur,cashEur,patrimonioEur:totPatr,
+    definizione:"patrimonio = azionario + BTP a mercato + liquidita' dichiarata; azionario = sole azioni/ETF posseduti; contributo rischio = sottoinsieme con storia sufficiente, esclusi dichiarati nella pipeline"};
+  return out;
 }
 function seniorImpliedMove(tk,earnings){
   const o=DATA&&DATA.options&&DATA.options[tk]; if(!o||!Array.isArray(o.expiries)||!o.expiries.length) return null;
@@ -6021,6 +6056,33 @@ function seniorImpliedMove(tk,earnings){
   const c=atm(exp.calls),p=atm(exp.puts); if(!c||!p) return null;
   const straddle=mid(c)+mid(p); if(!(straddle>0)) return null;
   return {pct:straddle/spot*100,scadenza:exp.date,strike:c.strike};
+}
+function testoTrimestrale(iso) {
+  if (!iso) return "data trimestrale n.d. (assenza dichiarata, nessuna fonte)";
+  const gg=(typeof giorniAllaTrimestrale==="function")?giorniAllaTrimestrale(iso):null;
+  if (gg==null) return `trimestrale ${iso} (distanza non calcolabile)`;
+  if (gg<0) return `trimestrale pubblicata il ${iso} (${Math.abs(gg)} ${Math.abs(gg)===1?"giorno":"giorni"} fa): evento chiuso, da leggere ex post; prossima data n.d. finche' una fonte non la dichiara`;
+  if (gg===0) return `trimestrale OGGI ${iso}`;
+  if (gg===1) return `trimestrale domani ${iso}`;
+  return `trimestrale fra ${gg} giorni (${iso})`;
+}
+function schedeEventoTesto(righe) {
+  const eventi=(righe||[]).filter(r=>{
+    const gg=(typeof giorniAllaTrimestrale==="function")?giorniAllaTrimestrale(r.earnings):null;
+    return gg!=null && gg>=-7 && gg<=21;
+  });
+  if (!eventi.length) return "";
+  const tesi={}; if (typeof SENIOR_CFG!=="undefined"&&SENIOR_CFG&&Array.isArray(SENIOR_CFG.titoli)) for(const x of SENIOR_CFG.titoli) tesi[x.ticker]=x;
+  const L=["SCHEDE EVENTO (misure e opzioni, nessuna prescrizione):"];
+  for (const r of eventi) {
+    const t=tesi[r.tk]||{}; const kpi=Array.isArray(t.kpi)?t.kpi.join("; "):"n.d. in config";
+    const move=r.implied?`implied move opzioni ${seniorFmt(r.implied.pct,"%")} (scadenza ${r.implied.scadenza}, strike ${seniorFmt(r.implied.strike)}, straddle ATM/spot)`
+      :`implied move n.d. (chain gratuita assente/incompleta); proxy separato ATR giornaliero ${seniorFmt(r.atrPct,"%")} — non e' implied move`;
+    const shock=r.implied?r.implied.pct:(Number.isFinite(r.atrPct)?r.atrPct:null);
+    const imp=shock==null?"impatto evento n.d.":`un movimento ±${seniorFmt(shock,"%")} vale circa ±€${fmtNum.format(Math.round(r.v*shock/100))} sulla posizione`;
+    L.push(`- ${r.tk}: ${testoTrimestrale(r.earnings)}${r.earningsSrc?` [${r.earningsSrc}]`:""}; esposizione €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}; ${move}; ${imp}; ±10% ≈ ±€${fmtNum.format(Math.round(r.imp10))}, ±20% ≈ ±€${fmtNum.format(Math.round(r.imp20))}. KPI tesi: ${kpi}. Capitale alternativo: liquidita' dichiarata, nuovo capitale, BTP, alleggerimenti in guadagno decisi dal CEO; costo fiscale condizionale finche' i lotti incompleti non sono documentati. Alternative da confrontare: QQQ, SMH, BTP, liquidita', non fare nulla.`);
+  }
+  return L.join("\n");
 }
 function seniorFmt(v,suff=""){return Number.isFinite(v)?`${fmtNum.format(Math.round(v*10)/10)}${suff}`:"n.d.";}
 function renderSeniorAnalyst(){
@@ -6034,7 +6096,7 @@ function renderSeniorAnalyst(){
       +`<div class="disc-riga"><span class="disc-et">dimensione</span><span class="disc-mis">€${fmtNum.format(Math.round(r.v))} · ${seniorFmt(r.pesoPatr,"% patrimonio")} · ${seniorFmt(r.pesoAz,"% azionario")} · contributo rischio ${seniorFmt(r.rischio,"%")} · beta NDX ${seniorFmt(r.beta)} · corr. media ${seniorFmt(r.corr)} · ±10% ≈ ±€${fmtNum.format(Math.round(r.imp10))} · ±20% ≈ ±€${fmtNum.format(Math.round(r.imp20))}</span></div>`
       +`<div class="disc-spiega">Revisioni EPS consenso (opinion terzi): 90g ${seniorFmt(r.rev90,"%")}, 7g ${seniorFmt(r.rev7,"%")}, su/giù 30g ${r.su??"n.d."}/${r.giu??"n.d."}; target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)}. `
       +`Debito/credito: CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?` (conto al ${esc(r.contoAl)})`:""}; scadenze/covenant/FCF dopo capex da filing EDGAR, n.d. in questo blocco se non presenti. `
-      +`Posizionamento: short ${seniorFmt(r.shortPct,"% flottante")}, ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?` al ${esc(r.shortData)}`:""}; implied move opzioni ${r.implied?`${seniorFmt(r.implied.pct,"%")} (scadenza ${esc(r.implied.scadenza)}, strike ${seniorFmt(r.implied.strike)})`:"n.d."}; insider/flussi ETF n.d. senza fonte affidabile in snapshot. `
+      +`Posizionamento: short ${seniorFmt(r.shortPct,"% flottante")}, ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?` al ${esc(r.shortData)}`:""}; implied move opzioni ${r.implied?`${seniorFmt(r.implied.pct,"%")} (scadenza ${esc(r.implied.scadenza)}, strike ${seniorFmt(r.implied.strike)})`:"n.d."}; ${esc(testoTrimestrale(r.earnings))}; insider/flussi ETF n.d. senza fonte affidabile in snapshot. ${(r.flagAffidabilita||[]).map(esc).join(" ")} `
       +`${kpi?`KPI tesi: ${esc(kpi)}. `:""}${t.tesi?`Tesi falsificabile: ${esc(t.tesi)}`:""}</div></div>`;
   }).join("");
   box.innerHTML=`<div class="disc-sommario"><b>Senior analyst, misure nude.</b> Tesi falsificabili e KPI in <code>config/senior_analyst.json</code>, processo in <code>memoria/SENIOR_ANALYST.md</code>. Variant perception e probabilità scenari restano da dichiarare in analisi: nessun valore atteso inventato. Capitale: liquidità, nuovo capitale, BTP o guadagni decisi dal CEO; per ora niente rotazioni in perdita. Gemini avversario pronto come workflow, API non attiva senza chiave sicura a Muse. Alert solo materiali: guidance, revisioni, debito/CDS, KPI tesi, macro. Attribuzione mensile vs QQQ/SMH/non fare nulla e revisione capitale trimestrale nei registri memoria.</div>`+righeHtml;
@@ -6044,14 +6106,17 @@ function renderSeniorAnalyst(){
 function seniorTesto(){
   if(!DATA) return "";
   const righe=seniorRighe(); if(!righe.length) return "";
-  const L=["=== SENIOR ANALYST v554: TESI, RISCHIO, REVISIONI, DEBITO, POSIZIONAMENTO, CAPITALE ===",
+  const L=["=== SENIOR ANALYST v558: TESI, RISCHIO, REVISIONI, DEBITO, POSIZIONAMENTO, CAPITALE ===",
     "Misure nude, nessuna regola imposta. Tesi falsificabili e KPI per posizione in config/senior_analyst.json; variant perception come confronto consenso/prezzo con differenza dichiarata o assenza di differenza dichiarata; scenari bear/base/bull con probabilita' esplicite dichiarate da analista/CEO (mai presentate come misure) e valore atteso solo se probabilita' sommano a 1; catalizzatore, pre-mortem, conseguenza in euro/punti patrimonio.",
     "Capitale scarso: fonti liquidita' dichiarata, nuovo capitale, BTP, alleggerimenti in guadagno decisi dal CEO. Indicazione CEO 12/12/2026: per ora niente rotazioni in perdita come piano operativo. Costo fiscale/opportunita' dichiarato, minus assente, incrementi ANT/CRWV/MRVL/MSTR senza dati fiscali completi.",
     "Attribuzione mensile vs QQQ, SMH e non fare nulla; revisioni stime/guidance bridge con buchi dichiarati; debito vero da EDGAR (scadenze, tassi, covenant, liquidita', FCF dopo capex) oltre CDS parziale; opzioni implied move/skew, short interest, insider/flussi ETF solo con fonte, altrimenti n.d.",
     "Secondo analista Gemini avversario: stesso pacchetto e prompt, obbligo citare dati e invalidazioni, confronto divergenze Muse vs Gemini nel registro; API Gemini non attiva finche' CEO non fornisce chiave Google AI Studio a Muse tramite scheda sicura. Alert solo materiali: cambio guidance, revisioni, debito/CDS, KPI tesi, macro. Revisione capitale trimestrale: nuovo capitale, esposizione fattore desiderata dal CEO, tesi che guadagnano/perdono diritto a capitale.",
     "ANT si giudica come ogni altra posizione: conflitto dichiarato, tesi falsificabile, KPI, scenari e invalidazione."];
+  const den=righe.denominatori||{};
+  L.push(`DENOMINATORI: azionario €${fmtNum.format(Math.round(den.azionarioEur||0))}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(Math.round(den.btpEur))}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(Math.round(den.cashEur))}; patrimonio €${den.patrimonioEur==null?"n.d. (cash/BTP non noti: pesi patrimonio n.d.)":fmtNum.format(Math.round(den.patrimonioEur))}. ${den.definizione||""}`);
+  const schede=schedeEventoTesto(righe); if(schede) L.push(schede);
   for(const r of righe){
-    L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; trimestrale attesa ${r.earnings||"n.d."}.`);
+    L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" AFFIDABILITA': "+r.flagAffidabilita.join(" "):""}`);
   }
   return L.join("\n");
 }
@@ -12047,7 +12112,7 @@ function contestoPortafoglio(tkCorrente) {
     const rg = numero(s.revenue_growth);
     if (Number.isFinite(rg)) p.push(`ricavi ${signTxt(rg * 100)} a/a`);
     const gg = (typeof giorniAllaTrimestrale === "function") ? giorniAllaTrimestrale(r.earnings_date) : null;
-    if (Number.isFinite(gg)) p.push(gg === 0 ? "trimestrale OGGI" : `trimestrale fra ${gg} giorni`);
+    if (Number.isFinite(gg)) p.push(testoTrimestrale(r.earnings_date));
     return p.length ? `- ${r.ticker}: ${p.join(" · ")}` : null;
   }).filter(Boolean);
   if (righeTec.length) {
@@ -12107,7 +12172,7 @@ function contestoPortafoglio(tkCorrente) {
     const perche = [];
     const gg = (typeof giorniAllaTrimestrale === "function") ? giorniAllaTrimestrale(r.earnings_date) : null;
     if (Number.isFinite(gg) && gg >= 0 && gg <= 30) {
-      perche.push(gg === 0 ? "trimestrale OGGI" : `trimestrale fra ${gg} giorni`);
+      perche.push(testoTrimestrale(r.earnings_date));
     }
     const bat = numero(t.medie_battute), tot = numero(t.medie_totali);
     if (Number.isFinite(bat) && Number.isFinite(tot) && tot > 0 && bat === 0) {
@@ -13607,6 +13672,29 @@ function nomeSimbolo(T) {
    ⚠ Restano FATTI, non istruzioni (regola C9): qui si dichiara cosa sappiamo, con la data e
    con il metodo di calcolo, e si dice all'LLM cosa fare se cio' che trova fuori non torna. */
 
+function buildCIOTextBreve() {
+  if (!DATA) return "";
+  const righe=seniorRighe(); const den=righe.denominatori||{};
+  const dq=(DATA.data_quality||{}); const alerts=dq.alerts||[];
+  const fonti={}; for(const r of [...(DATA.watchlist||[]),...(DATA.portfolio||[])]) fonti[r.price_src||"n.d."]=(fonti[r.price_src||"n.d."]||0)+1;
+  const shock=((DATA.macro||{}).shock_alert||{});
+  const L=[`PACCHETTO BREVE DECISIONALE v558 — snapshot ${DATA.updated_at||"n.d."}; appendice completa: data/macro_pack.txt`,
+    "Uso: sintesi per decidere cosa approfondire; fatti/misure/opinioni separati, nessuna regola imposta, ANT come le altre posizioni, per ora niente rotazioni in perdita come piano operativo, fisco amministrato e minus assenti dichiarati.",
+    `DENOMINATORI: azionario €${fmtNum.format(Math.round(den.azionarioEur||0))}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(Math.round(den.btpEur))}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(Math.round(den.cashEur))}; patrimonio €${den.patrimonioEur==null?"n.d.":fmtNum.format(Math.round(den.patrimonioEur))} (azionario+BTP+cash). Contributo rischio: sottoinsieme storia sufficiente, esclusi nella pipeline.`,
+    `FONTI PREZZI operative nello snapshot: ${Object.entries(fonti).map(([k,v])=>`${k} ${v}`).join(" · ")||"n.d."}. Se Tiingo e' 0, non e' primaria operativa: Yahoo resta fallback dichiarato; Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.`,
+    shock.active?`SHOCK MACRO attivo: ${JSON.stringify(shock.sources||[])} — evidenza da confermare, nessuna azione imposta.`:"SHOCK MACRO: nessun alert attivo nello snapshot.",
+    alerts.length?`DATA QUALITY ALERT: ${alerts.join(" | ")}`:"DATA QUALITY: nessun alert bloccante dichiarato nello snapshot (controlli completi in appendice).",
+    "POSIZIONI (peso patrimonio / peso azionario / contributo rischio sottoinsieme):"];
+  for(const r of righe) L.push(`- ${r.tk}: €${fmtNum.format(Math.round(r.v))}; ${seniorFmt(r.pesoPatr,"% patr.")}; ${seniorFmt(r.pesoAz,"% az.")}; rischio ${seniorFmt(r.rischio,"%")}; beta NDX ${seniorFmt(r.beta)}; corr ${seniorFmt(r.corr)}; ±10% ±€${fmtNum.format(Math.round(r.imp10))}; rev EPS 90g/7g ${seniorFmt(r.rev90,"%")}/${seniorFmt(r.rev7,"%")} (${Number.isFinite(r.epsN)?r.epsN:"n.d."} analisti); target ${seniorFmt(r.target)} vs ${seniorFmt(r.prezzo)}; short ${seniorFmt(r.shortPct,"%")} al ${r.shortData||"n.d."}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" FLAG: "+r.flagAffidabilita.join(" "):""}`);
+  const macro=DATA.macro||{};
+  L.push(`MACRO snapshot: regime/indicatori completi in appendice; shock=${shock.active?"attivo":"non attivo"}; banche centrali/calendario=${JSON.stringify(macro.banche_centrali||macro.calendar||"n.d. in breve, appendice")}. Lettura richiesta: incrociare macro, tecnica e fattore comune prima di giudicare il singolo nome; correlazioni/beta sopra sono misure storiche, non previsioni.`);
+  const topRischio=[...righe].filter(r=>Number.isFinite(r.rischio)).sort((a,b)=>b.rischio-a.rischio).slice(0,5);
+  if(topRischio.length) L.push(`CONCENTRAZIONE RISCHIO sottoinsieme: ${topRischio.map(r=>`${r.tk} ${seniorFmt(r.rischio,"%")}`).join(" · ")}. Esclusi dal sottoinsieme: nomi senza storia sufficiente dichiarati in pipeline/libro; non sommare contributo rischio e peso patrimonio (denominatori diversi).`);
+  L.push("DOMANDE DECISIONALI aperte: quale tesi/KPI cambia con il prossimo evento? quale alternativa (QQQ/SMH/BTP/cash/non fare nulla) domina per euro a rischio e costo fiscale? cosa invalida la tesi in fatti osservabili? Registrare anche la non-decisione.");
+  const schede=schedeEventoTesto(righe); if(schede) L.push(schede);
+  L.push("DECISIONE/APPRENDIMENTO: registrare decisione o non-decisione con tesi/KPI/invalidazione, alternative QQQ/SMH/BTP/cash/non fare nulla, costo fiscale/opportunita'; verifica ex post 1/5/20 sedute. Lotti fiscali ANT/CRWV/MRVL/MSTR incompleti: conseguenze fiscali condizionali finche' data/prezzo/commissioni/cambio non sono documentati.");
+  return L.join("\n");
+}
 function buildCIOText() {
   /* v256 — IL PACCHETTO È MACRO. Prima era: timbro + brief sul NAV + testata + correlazioni
      news↔posizioni + payload + digest. Brief e correlazioni sono usciti con il portafoglio;
@@ -15504,7 +15592,7 @@ async function copyCIOText(quale) {
   }
 
   /* ── TASTO 1: macro + tutto il libro ── */
-  await consegnaPacchetto(buildCIOText(), "Macro + portafoglio", esito);
+  await consegnaPacchetto(buildCIOTextBreve() + "\n\n--- APPENDICE COMPLETA ---\n" + buildCIOText(), "Macro + portafoglio (breve + appendice)", esito);
 }
 
 

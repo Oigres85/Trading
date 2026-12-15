@@ -2,7 +2,7 @@
 Dashboard solo lettura dati datati/provenienziati; Investing controllo manuale datato, niente scraping.
 | blocco | fonte | stato | ritardo | licenza/note |
 |---|---|---|---|---|
-| prezzi USA | Tiingo secret CI | primaria | EOD | free 50/ora 1000/giorno, cache per-run max 45 |
+| prezzi USA | Tiingo secret CI | primaria SOLO se snapshot righe tiingo>0, altrimenti Yahoo effettiva/fallback + DQ fonti_prezzi | EOD | free 50/ora 1000/giorno, cache per-run max 45 |
 | prezzi USA | Yahoo/yfinance | cross-check/fallback | variabile | API non ufficiale |
 | debito/fondamentali/eventi | SEC EDGAR 8-K 2.02 + XBRL | primaria | deposito | pubblica, UA dichiarata, throttle |
 | macro | FRED secret CI | aggregatore | cadenza | API gratuita |
@@ -12,3 +12,6 @@ Dashboard solo lettura dati datati/provenienziati; Investing controllo manuale d
 | consenso/CDS | Investing manuale | non disponibile gratuito affidabile | manuale | niente scraping |
 | respinte | Investing scraping, Nasdaq API non documentata, Stooq, proxy critici, Borsa Italiana scraping | respinte | - | ToS/stabilita' |
 Scheduler: cron-job.org spento dal 15/09/2026; riaccensione con token NUOVO fine-grained solo Actions inserito da Sergio in cron-job.org, mai in chat/repo. Slot aggiungere 23:15 Europe/Rome post-chiusura USA + notifica fallimento.
+
+
+v558: Investing.com FREE per calendari/consenso/news; TradingView FREE per grafici/RS/3 alert (`docs/tradingview/`). Nessun piano a pagamento, nessuna fonte dichiarata primaria se non operativa nello snapshot.

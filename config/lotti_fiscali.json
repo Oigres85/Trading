@@ -1,0 +1,11 @@
+{
+  "regime": "amministrato",
+  "zainetto_minus": "assente dichiarato da Sergio 2026-12-11",
+  "nota": "Valori mancanti espliciti: mai inventare data/prezzo/commissione/cambio. Una riga per tranche da nota broker.",
+  "incrementi_da_documentare": [
+    {"ticker":"ANT","qty_incremento":30,"qty_totale":150,"pmc_usd_totale":100.4,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]},
+    {"ticker":"CRWV","qty_incremento":70,"qty_totale":325,"pmc_usd_totale":68.808923,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]},
+    {"ticker":"MRVL","qty_incremento":20,"qty_totale":62,"pmc_usd_totale":187.602581,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]},
+    {"ticker":"MSTR","qty_incremento":90,"qty_totale":263,"pmc_usd_totale":138.72308,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]}
+  ]
+}

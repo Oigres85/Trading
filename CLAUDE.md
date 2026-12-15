@@ -1,4 +1,4 @@
-# CLAUDE.md — regole d'ingaggio del progetto Trading (v556)
+# CLAUDE.md — regole d'ingaggio del progetto Trading (v558)
 
 > Leggi questo file PRIMA di modificare qualsiasi cosa. Contiene solo le **regole vive**. La storia completa — perché
 > esiste ogni regola, gate e trappola, versione per versione (v101 → v526) — è in **`docs/STORIA_VERSIONI.md`**: si
@@ -162,3 +162,11 @@ che servono, mai output interi), niente giri lunghi di iniezioni senza necessit�
   possono mancare: sempre `?.`.
 - I ripieghi dei dati sono RUMOROSI (dichiarati), mai etichette silenziose. FINRA e multpl rispondono a un UA generico
   senza `Accept`, e dagli IP del CI sono spesso bloccati: catena con carry-forward dichiarato.
+
+
+## v558 — denominatori, fonti operative, pacchetto breve, alert
+- Patrimonio = azionario + BTP a mercato + liquidità dichiarata; azionario e sottoinsieme rischio separati, esclusi nominati. Se BTP/cash assenti, peso patrimonio n.d., mai uguale all azionario.
+- Tiingo primaria solo con righe tiingo>0 nello snapshot; altrimenti Yahoo effettiva/fallback e DQ fonti_prezzi.
+- Pacchetto breve decisionale + completo appendice; eventi passati confermati = ex post, niente fra -1/stale.
+- Alert famiglie alert-freshness/data-quality/macro-shock/pipeline, firme stabili, chiusura superate best-effort.
+- TradingView/Investing solo free; registro non-decisioni/esiti 1-5-20; lotti fiscali senza valori inventati.
