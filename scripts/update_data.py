@@ -875,9 +875,70 @@ def tiingo_daily(ticker):
     _TIINGO_CACHE[tk] = out
     return out
 
-def backup_daily(ticker):
-    """Riserva prezzi v553: solo Tiingo. Stooq respinto (challenge anti-bot/licenza)."""
+_TD_CACHE = {}
+_TD_CALLS = [0]
+_TD_OK = [0]
+_TD_FAIL = [0]
+_TD_TIMES = []
+TD_MAX_CALLS_RUN = 60  # free Basic: 8 crediti/min, 800/giorno; 1 credito/simbolo
+
+def twelvedata_daily(ticker):
+    """v560 — Twelve Data free, alternativa a Tiingo (login bloccato da Cloudflare).
+    Ritorna (df, "twelvedata") o None. Senza chiave: zero chiamate. Pacing 8/min."""
+    tk = ticker.upper()
+    if tk in _TD_CACHE:
+        return _TD_CACHE[tk]
+    key = os.environ.get("TWELVE_DATA_API_KEY")
+    out = None
+    if key and _TD_CALLS[0] < TD_MAX_CALLS_RUN:
+        now = time.monotonic()
+        _TD_TIMES[:] = [t for t in _TD_TIMES if now - t < 61]
+        if len(_TD_TIMES) >= 8:
+            time.sleep(max(0.0, 61 - (now - _TD_TIMES[0])))
+            now = time.monotonic()
+            _TD_TIMES[:] = [t for t in _TD_TIMES if now - t < 61]
+        _TD_TIMES.append(time.monotonic())
+        _TD_CALLS[0] += 1
+        try:
+            js = http_get(
+                "https://api.twelvedata.com/time_series"
+                f"?symbol={urllib.parse.quote(tk)}&interval=1day&outputsize=300"
+                f"&adjust=all&order=ASC&apikey={key}",
+                tries=2, timeout=20).json()
+            vals = js.get("values") if isinstance(js, dict) else None
+            if isinstance(vals, list) and len(vals) >= 30:
+                df = pd.DataFrame(vals)
+                df["Date"] = pd.to_datetime(df["datetime"]).dt.tz_localize(None)
+                df = df.set_index("Date").rename(columns={
+                    "open": "Open", "high": "High", "low": "Low",
+                    "close": "Close", "volume": "Volume"})
+                for c in ("Open", "High", "Low", "Close", "Volume"):
+                    df[c] = pd.to_numeric(df[c], errors="coerce")
+                need = {"Open", "High", "Low", "Close", "Volume"}
+                if need.issubset(df.columns):
+                    out = (df.sort_index().tail(260)[list(need)].dropna(subset=["Close"]),
+                           "twelvedata")
+                    _TD_OK[0] += 1
+            elif isinstance(js, dict) and js.get("status") == "error":
+                _TD_FAIL[0] += 1
+                print(f"!! twelvedata {ticker}: {js.get('message')}", file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            _TD_FAIL[0] += 1
+            print(f"!! twelvedata {ticker}: {e}", file=sys.stderr)
+    _TD_CACHE[tk] = out
+    return out
+
+def primaria_daily(ticker):
+    """v560: Twelve Data se configurata, altrimenti Tiingo; Yahoo resta fallback."""
+    if os.environ.get("TWELVE_DATA_API_KEY"):
+        out = twelvedata_daily(ticker)
+        if out is not None:
+            return out
     return tiingo_daily(ticker)
+
+def backup_daily(ticker):
+    """Riserva prezzi: Twelve Data/Tiingo. Stooq respinto (challenge anti-bot/licenza)."""
+    return primaria_daily(ticker)
 
 def trimestrale_config(ticker, percorso=None):
     """v553 — config trimestrali confermate/stimate/assenti. Ritorna dict o None."""
@@ -2994,8 +3055,9 @@ def fetch_symbol(ticker, name=None, currency="USD"):
     price_src = "yahoo"
     riserva_possibile = currency == "USD" and not re.search(r"[\^=]|-", ticker)
     hist = None
-    if riserva_possibile and os.environ.get("TIINGO_API_KEY"):
-        bk = tiingo_daily(ticker)  # v553 primaria; Yahoo cross-check/fallback sotto
+    if riserva_possibile and (os.environ.get("TWELVE_DATA_API_KEY")
+                              or os.environ.get("TIINGO_API_KEY")):
+        bk = primaria_daily(ticker)  # v560 primaria; Yahoo cross-check/fallback sotto
         if bk is not None and len(bk[0]) >= 30:
             hist, price_src = drop_void_bars(bk[0]), bk[1]
     if hist is None or hist.empty:
@@ -7730,14 +7792,15 @@ def validate_macro(macro, righe=None):
             + (f"data attesa non confermata gia' passata: {', '.join(map(str, _passate))}; " if _passate else "")
             + "fonte: config IR/Yahoo-calendar dichiarata per riga; incrocio Investing free/SEC 8-K")
         _fo = macro.get("fonti_operative") or {}
-        _tiingo_righe = _fonti.get("tiingo", 0)
+        _prim_righe = _fonti.get("twelvedata", 0) + _fonti.get("tiingo", 0)
         add("fonti_prezzi", today.isoformat(), None,
-            "ok" if _tiingo_righe else "stale",
-            f"Tiingo righe operative {_tiingo_righe}; configurata={bool(_fo.get('tiingo_configurata'))}; "
-            f"chiamate={_fo.get('tiingo_chiamate', 'n.d.')}; successi={_fo.get('tiingo_successi', 'n.d.')}; "
-            f"fallimenti={_fo.get('tiingo_fallimenti', 'n.d.')}; "
-            + ("Tiingo primaria operativa" if _tiingo_righe else
-               "Tiingo NON primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"))
+            "ok" if _prim_righe else "stale",
+            f"Twelve Data righe {_fonti.get('twelvedata', 0)} configurata={bool(_fo.get('twelvedata_configurata'))} "
+            f"chiamate={_fo.get('twelvedata_chiamate', 'n.d.')} successi={_fo.get('twelvedata_successi', 'n.d.')} "
+            f"fallimenti={_fo.get('twelvedata_fallimenti', 'n.d.')}; "
+            f"Tiingo righe {_fonti.get('tiingo', 0)} configurata={bool(_fo.get('tiingo_configurata'))}; "
+            + ("fonte primaria operativa" if _prim_righe else
+               "nessuna primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"))
 
     # v553 — blocchi options/predictions/futures sorvegliati: timestamp reale di lettura,
     # assenza dichiarata (mai silenzio). macro["blocchi_freschezza"] e' scritto da main.
@@ -8754,10 +8817,13 @@ def main():
     _predictions = fetch_predictions()
     _ora_run = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     macro["fonti_operative"] = {
+        "twelvedata_configurata": bool(os.environ.get("TWELVE_DATA_API_KEY")),
+        "twelvedata_chiamate": _TD_CALLS[0], "twelvedata_successi": _TD_OK[0],
+        "twelvedata_fallimenti": _TD_FAIL[0],
         "tiingo_configurata": bool(os.environ.get("TIINGO_API_KEY")),
         "tiingo_chiamate": _TIINGO_CALLS[0], "tiingo_successi": _TIINGO_OK[0],
         "tiingo_fallimenti": _TIINGO_FAIL[0],
-        "nota": "primaria solo se righe price_src=tiingo > 0; altrimenti Yahoo effettiva/fallback dichiarato",
+        "nota": "primaria solo se righe price_src twelvedata/tiingo > 0; altrimenti Yahoo effettiva/fallback dichiarato",
     }
     macro["blocchi_freschezza"] = {
         "options": {"presente": bool(options), "conteggio": len(options or {}), "letto_il": _ora_run},
