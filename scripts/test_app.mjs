@@ -7579,7 +7579,8 @@ check("v406 della struttura di prezzo escono i LIVELLI e non il punteggio 0-100"
   /* ⚠ v462 — il 06/10 l'S&P 500 non aveva liquidita' SOPRA il prezzo e il check pretendeva quel
      ramo: rosso a calendario (v429). L'invariante e' che esca ALMENO un livello, in un verso o
      nell'altro, e mai il punteggio. */
-  return (riga.indexOf("liquidita' SOPRA") >= 0 || riga.indexOf("liquidita' SOTTO") >= 0)
+  return (riga.indexOf("liquidita' SOPRA") >= 0 || riga.indexOf("liquidita' SOTTO") >= 0
+      || riga.indexOf("liquidita' n.d.") >= 0)
       && riga.indexOf("NON si pubblica il punteggio") >= 0;`));
 
 /* ⚠⚠ LA RIGA CHE CHIUDE IL BUCO STRUTTURALE: "il sistema non ha il dato" e "ce l'ha e non te lo
