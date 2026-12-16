@@ -1541,6 +1541,12 @@ def sensibilita_macro(closes, serie_bench):
         if s is None or len(s) < 60:
             continue
         rb = s.pct_change().dropna() * 100
+        # v561: normalizza tz prima dell'align (canali macro Yahoo tz-aware, prezzi
+        # Twelve Data/Tiingo tz-naive): la chiave e' la data di seduta.
+        if getattr(ret.index, "tz", None) is not None:
+            ret = ret.copy(); ret.index = ret.index.tz_localize(None)
+        if getattr(rb.index, "tz", None) is not None:
+            rb = rb.copy(); rb.index = rb.index.tz_localize(None)
         a, b = ret.align(rb, join="inner")     # finestra COMUNE per date, mai per posizione
         if len(a) < 60:
             continue
@@ -3075,6 +3081,11 @@ def fetch_symbol(ticker, name=None, currency="USD"):
     if hist.empty:
         print(f"!! nessuno storico per {ticker}", file=sys.stderr)
         return None
+    # v561: indice SEMPRE tz-naive per data di seduta. Twelve Data/Tiingo sono naive,
+    # Yahoo e' tz-aware: mescolarli faceva cadere sensibilita_macro (align naive/aware).
+    if getattr(hist.index, "tz", None) is not None:
+        hist = hist.copy()
+        hist.index = hist.index.tz_localize(None)
     closes = hist["Close"]
     # ISOLAMENTO SESSIONI: price = ULTIMA CHIUSURA REGOLARE (Adj Close, auto_adjust=True).
     # I prezzi extended-hours (preMarketPrice/postMarketPrice) vivono SOLO in "prepost" e in

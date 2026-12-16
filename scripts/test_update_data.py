@@ -4083,6 +4083,8 @@ check("v558 alert firme stabili/label famiglie/watchdog dedicato",
 check("v559 chiusura issue senza salto pagina e nuova conservata",
       "per_page=100&page=1" in open("scripts/notify_alerts.py",encoding="utf-8").read()
       and "conserva_numero=numero" in open("scripts/notify_alerts.py",encoding="utf-8").read())
+check("v561 indice tz-naive normalizzato (align naive/aware non cade)",
+      _SRC_UD_CODICE.count("tz_localize(None)") >= 4)
 check("v560 Twelve Data alternativa free con pacing e primaria dichiarata",
       "twelvedata_daily" in _SRC_UD_CODICE and "TWELVE_DATA_API_KEY" in _SRC_UD_CODICE
       and "primaria_daily" in _SRC_UD_CODICE and "api.twelvedata.com/time_series" in _SRC_UD_CODICE)

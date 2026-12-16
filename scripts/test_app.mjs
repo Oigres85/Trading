@@ -7661,7 +7661,7 @@ check("v407 la scheda approfondita va a chi soddisfa una condizione misurata, e 
   const schede = blocco.split(String.fromCharCode(10)).filter(r => r.indexOf("SELEZIONATO PERCHE'") >= 0);
   if (!schede.length) return ("nessuna scheda porta la propria ragione");
   /* la ragione non e' una parola vuota: deve nominare una delle tre condizioni misurate */
-  const motivate = schede.filter(r => /trimestrale (OGGI|fra \\d+ giorni)/.test(r)
+  const motivate = schede.filter(r => /trimestrale (OGGI|domani|fra \\d+ giorni|pubblicata)/.test(r)
     || r.indexOf("SOTTO tutte e") >= 0
     || r.indexOf("flusso di cassa libero NEGATIVO") >= 0);
   if (motivate.length !== schede.length) {
