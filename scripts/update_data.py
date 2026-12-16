@@ -2887,6 +2887,13 @@ def recupera_seduta_persa(ticker, hist, price_src):
         return hist, price_src                       # niente da recuperare: la strada normale
     def _retry_yahoo():
         # v562: barra persa spesso transitoria/rate-limit; solo storico completo.
+        # solo sedute recenti: un attesa vecchia non e' una barra persa di questo run
+        try:
+            _att = datetime.strptime(attesa, "%Y-%m-%d").date()
+            if abs((datetime.now(timezone.utc).date() - _att).days) > 7:
+                return hist, price_src
+        except Exception:
+            return hist, price_src
         try:
             retry = drop_void_bars(yf.Ticker(ticker).history(period="1y", interval="1d",
                                                              auto_adjust=True))
