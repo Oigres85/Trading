@@ -2885,32 +2885,33 @@ def recupera_seduta_persa(ticker, hist, price_src):
     adesso = ultima_seduta(hist)
     if not (attesa and adesso and attesa > adesso):
         return hist, price_src                       # niente da recuperare: la strada normale
-    # v562: prima un retry Yahoo intero (barra persa spesso transitoria/rate-limit);
-    # si sostituisce solo con storico completo e seduta recuperata, mai rattoppi.
-    try:
-        retry = drop_void_bars(yf.Ticker(ticker).history(period="1y", interval="1d",
-                                                         auto_adjust=True))
-        if len(retry) >= MIN_STORIA_RISERVA and (ultima_seduta(retry) or "") >= attesa:
-            print(f"·· {ticker}: seduta {attesa} recuperata con retry Yahoo", file=sys.stderr)
-            return retry, "yahoo"
-    except Exception as e:  # noqa: BLE001
-        print(f"·· {ticker}: retry Yahoo fallito ({e})", file=sys.stderr)
+    def _retry_yahoo():
+        # v562: barra persa spesso transitoria/rate-limit; solo storico completo.
+        try:
+            retry = drop_void_bars(yf.Ticker(ticker).history(period="1y", interval="1d",
+                                                             auto_adjust=True))
+            if len(retry) >= MIN_STORIA_RISERVA and (ultima_seduta(retry) or "") >= attesa:
+                print(f"·· {ticker}: seduta {attesa} recuperata con retry Yahoo", file=sys.stderr)
+                return retry, "yahoo"
+        except Exception as e:  # noqa: BLE001
+            print(f"·· {ticker}: retry Yahoo fallito ({e})", file=sys.stderr)
+        return hist, price_src
     bk = backup_daily(ticker)
     if bk is None:
         print(f"·· {ticker}: seduta {attesa} persa da Yahoo, la fonte di riserva non risponde",
               file=sys.stderr)
-        return hist, price_src
+        return _retry_yahoo()
     alt = drop_void_bars(bk[0])
     alt_seduta = ultima_seduta(alt)
     if len(alt) < MIN_STORIA_RISERVA:
         print(f"·· {ticker}: {bk[1]} avrebbe la seduta ma solo {len(alt)} barre "
               f"(<{MIN_STORIA_RISERVA}): tengo Yahoo, non baratto SMA200 per un giorno",
               file=sys.stderr)
-        return hist, price_src
+        return _retry_yahoo()
     if not (alt_seduta and alt_seduta > adesso):
         print(f"·· {ticker}: anche {bk[1]} si ferma a {alt_seduta}: la seduta {attesa} non e' "
               f"recuperabile in questo run", file=sys.stderr)
-        return hist, price_src
+        return _retry_yahoo()
     print(f"·· {ticker}: Yahoo fermo a {adesso} contro {attesa} gia' pubblicata → SEDUTA "
           f"RECUPERATA da {bk[1]} ({alt_seduta}, {len(alt)} barre)", file=sys.stderr)
     return alt, bk[1]
