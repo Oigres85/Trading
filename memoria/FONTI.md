@@ -2,7 +2,8 @@
 Dashboard solo lettura dati datati/provenienziati; Investing controllo manuale datato, niente scraping.
 | blocco | fonte | stato | ritardo | licenza/note |
 |---|---|---|---|---|
-| prezzi USA | Tiingo secret CI | primaria SOLO se snapshot righe tiingo>0, altrimenti Yahoo effettiva/fallback + DQ fonti_prezzi | EOD | free 50/ora 1000/giorno, cache per-run max 45 |
+| prezzi USA | Twelve Data secret CI | primaria SOLO se snapshot righe twelvedata>0, altrimenti Yahoo effettiva/fallback + DQ fonti_prezzi | EOD | free Basic 8 crediti/min 800/giorno, pacing in pipeline, uso personale |
+| prezzi USA | Tiingo secret CI | riserva se configurata (login bloccato Cloudflare 15/12/2026) | EOD | free 50/ora 1000/giorno, cache per-run max 45 |
 | prezzi USA | Yahoo/yfinance | cross-check/fallback | variabile | API non ufficiale |
 | debito/fondamentali/eventi | SEC EDGAR 8-K 2.02 + XBRL | primaria | deposito | pubblica, UA dichiarata, throttle |
 | macro | FRED secret CI | aggregatore | cadenza | API gratuita |

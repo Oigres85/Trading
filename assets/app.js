@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "558";
+const BUILD_VERSION = "560";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -13681,7 +13681,7 @@ function buildCIOTextBreve() {
   const L=[`PACCHETTO BREVE DECISIONALE v558 — snapshot ${DATA.updated_at||"n.d."}; appendice completa: data/macro_pack.txt`,
     "Uso: sintesi per decidere cosa approfondire; fatti/misure/opinioni separati, nessuna regola imposta, ANT come le altre posizioni, per ora niente rotazioni in perdita come piano operativo, fisco amministrato e minus assenti dichiarati.",
     `DENOMINATORI: azionario €${fmtNum.format(Math.round(den.azionarioEur||0))}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(Math.round(den.btpEur))}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(Math.round(den.cashEur))}; patrimonio €${den.patrimonioEur==null?"n.d.":fmtNum.format(Math.round(den.patrimonioEur))} (azionario+BTP+cash). Contributo rischio: sottoinsieme storia sufficiente, esclusi nella pipeline.`,
-    `FONTI PREZZI operative nello snapshot: ${Object.entries(fonti).map(([k,v])=>`${k} ${v}`).join(" · ")||"n.d."}. Se Tiingo e' 0, non e' primaria operativa: Yahoo resta fallback dichiarato; Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.`,
+    `FONTI PREZZI operative nello snapshot: ${Object.entries(fonti).map(([k,v])=>`${k} ${v}`).join(" · ")||"n.d."}. Se Twelve Data/Tiingo sono 0, nessuna primaria e' operativa: Yahoo resta fallback dichiarato; Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.`,
     shock.active?`SHOCK MACRO attivo: ${JSON.stringify(shock.sources||[])} — evidenza da confermare, nessuna azione imposta.`:"SHOCK MACRO: nessun alert attivo nello snapshot.",
     alerts.length?`DATA QUALITY ALERT: ${alerts.join(" | ")}`:"DATA QUALITY: nessun alert bloccante dichiarato nello snapshot (controlli completi in appendice).",
     "POSIZIONI (peso patrimonio / peso azionario / contributo rischio sottoinsieme):"];

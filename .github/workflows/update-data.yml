@@ -80,6 +80,7 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           # primaria solo se righe tiingo>0; altrimenti Yahoo effettiva/fallback + DQ fonti_prezzi (registrazione gratuita su tiingo.com)
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
 
       # gate di qualità: violazioni matematiche hard (P/E con EPS<0, MCR rotto, stop
       # incoerenti) bloccano il commit dei dati; i degradi di mercato sono solo warning

@@ -4071,7 +4071,7 @@ check("v555 calendari BCE/BoE e PPI nel calendario FRED: la settimana 14-18/12/2
       and "banche_centrali" in _SRC_UD_CODICE)
 
 check("v558 fonti operative: Tiingo 0 righe non primaria e DQ fonti_prezzi",
-      "fonti_prezzi" in _SRC_UD_CODICE and "NON primaria operativa" in _SRC_UD_CODICE
+      "fonti_prezzi" in _SRC_UD_CODICE and "nessuna primaria operativa" in _SRC_UD_CODICE
       and "fonti_operative" in _SRC_UD_CODICE and "portfolio_state" in _SRC_UD_CODICE)
 check("v558 lifecycle earnings ex post e sanita analisti",
       "pubblicata_ex_post" in _SRC_UD_CODICE and "affidabilita" in _SRC_UD_CODICE
@@ -4083,6 +4083,9 @@ check("v558 alert firme stabili/label famiglie/watchdog dedicato",
 check("v559 chiusura issue senza salto pagina e nuova conservata",
       "per_page=100&page=1" in open("scripts/notify_alerts.py",encoding="utf-8").read()
       and "conserva_numero=numero" in open("scripts/notify_alerts.py",encoding="utf-8").read())
+check("v560 Twelve Data alternativa free con pacing e primaria dichiarata",
+      "twelvedata_daily" in _SRC_UD_CODICE and "TWELVE_DATA_API_KEY" in _SRC_UD_CODICE
+      and "primaria_daily" in _SRC_UD_CODICE and "api.twelvedata.com/time_series" in _SRC_UD_CODICE)
 check("v558 TradingView free watchlist<=30 Pine RS/ATR/VWAP/alertcondition",
       len([x for x in open("docs/tradingview/watchlist-free.txt",encoding="utf-8").read().splitlines() if x.strip()])<=30
       and all(k in open("docs/tradingview/sergio-growth-free.pine",encoding="utf-8").read() for k in ("NASDAQ:QQQ","NASDAQ:SMH","ta.atr","avwap","alertcondition")))
