@@ -1,11 +1,15 @@
 {
  "last_alerted": {
   "stops": [],
-  "dq": [],
-  "dq_dettaglio": [],
+  "dq": [
+   "fonti_prezzi"
+  ],
+  "dq_dettaglio": [
+   "fonti_prezzi: stale \u2014 Twelve Data righe 0 configurata=True chiamate=64 successi=0 fallimenti=64; Tiingo righe 0 configurata=False; nessuna primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"
+  ],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-16T22:37:51Z"
+ "updated": "2026-12-16T23:05:35Z"
 }
