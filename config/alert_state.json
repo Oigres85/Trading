@@ -2,16 +2,14 @@
  "last_alerted": {
   "stops": [],
   "dq": [
-   "fonti_prezzi",
    "prezzi_seduta"
   ],
   "dq_dettaglio": [
-   "fonti_prezzi: stale \u2014 Tiingo righe operative 0; configurata=False; chiamate=0; successi=0; fallimenti=0; Tiingo NON primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato",
-   "prezzi_seduta: stale \u2014 seduta di maggioranza 64/73 righe; fonti: yahoo 73; seduta arretrata: MU, AMD, NVDA, PLTR, MRVL, RGTI, BE, SKHY, MSTR, CRWV, SMCI, OKLO, AMZN, STX, GOOGL, WDC, TSM, CBRS, INTC, SPCX, TSLA, CEG, NFLX, MSFT, AAPL, META, CRM, NOW, AVGO, ASML, NKE, ORCL, MCD, CCJ, TTWO, ANET, CRWD, PANW, NET, DDOG, XOM, CVX, COP, ABBV, MRK, GILD, AMGN, V, MA, PM, DE, DIS, PFE, GS, JPM, BLK, LLY, DELL, LITE, VRT, NVO, NEE, MRNA, ANT"
+   "prezzi_seduta: stale \u2014 seduta di maggioranza 60/73 righe; fonti: twelvedata 60, yahoo 13; seduta arretrata: ^SOX, ^RUT, NVO, NEE, MRNA, ANT"
   ],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-16T04:04:54Z"
+ "updated": "2026-12-16T09:02:20Z"
 }
