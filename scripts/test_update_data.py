@@ -4083,6 +4083,8 @@ check("v558 alert firme stabili/label famiglie/watchdog dedicato",
 check("v559 chiusura issue senza salto pagina e nuova conservata",
       "per_page=100&page=1" in open("scripts/notify_alerts.py",encoding="utf-8").read()
       and "conserva_numero=numero" in open("scripts/notify_alerts.py",encoding="utf-8").read())
+check("v562 cap Twelve oltre i 73 simboli e retry Yahoo seduta persa",
+      "TD_MAX_CALLS_RUN = 90" in _SRC_UD_CODICE and "retry Yahoo" in _SRC_UD_CODICE)
 check("v561 indice tz-naive normalizzato (align naive/aware non cade)",
       _SRC_UD_CODICE.count("tz_localize(None)") >= 4)
 check("v560 Twelve Data alternativa free con pacing e primaria dichiarata",

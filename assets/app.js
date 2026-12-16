@@ -10329,6 +10329,11 @@ function buildPrompt(opz) {
       + `${Number.isFinite(numero(x.liq_above)) ? ` · liquidita' SOPRA il prezzo a ${fmtNum.format(numero(x.liq_above))}` : ""}`
       + `${Number.isFinite(numero(x.liq_below)) ? ` · liquidita' SOTTO a ${fmtNum.format(numero(x.liq_below))}` : ""}`
       + `${x.order_block && Number.isFinite(numero(x.order_block.lo)) ? ` · ultimo order block ${x.order_block.dir || ""} ${fmtNum.format(numero(x.order_block.lo))}-${fmtNum.format(numero(x.order_block.hi))}` : ""}`);
+  if (!_smcRighe.length && Object.keys(_smc).length) {
+    lines.push(`- STRUTTURA DEL PREZZO SUGLI INDICI: ` + Object.values(_smc).map(x =>
+      `${x.label_idx || "indice"}: struttura ${x.structure || "n.d."} · liquidita' n.d. in questo snapshot (nessun livello calcolato, assenza dichiarata)`).join(" | ")
+      + `. ⚠ NON si pubblica il punteggio 0-100 che il sistema calcola accanto.`);
+  }
   if (_smcRighe.length) {
     lines.push(`- STRUTTURA DEL PREZZO SUGLI INDICI (la pagina la mostra, e qui mancava): `
       + _smcRighe.join(" | ") + `. ⚠ Sono LIVELLI calcolati sulle barre, non previsioni: la `
