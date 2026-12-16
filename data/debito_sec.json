@@ -178,35 +178,34 @@
    "versione": 502
   },
   "AVGO": {
-   "carta_commerciale": {
-    "al": "2025-08-03",
-    "valore": 496000000.0,
-    "valuta": "USD"
-   },
    "cik": 1730168,
    "deposito": {
-    "accn": "0001730168-26-000080",
-    "data": "2026-09-10",
-    "forma": "10-Q",
-    "periodo": "2026-08-02"
+    "accn": "0001730168-26-000094",
+    "data": "2026-12-16",
+    "forma": "10-K",
+    "periodo": "2026-11-01"
    },
    "derivati_tassi": {
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-10-18",
+   "letto_il": "2026-12-16",
    "scadenze": {
-    "al": "2026-08-02",
-    "depositato": "2026-09-10",
-    "forma": "10-Q",
+    "al": "2026-11-01",
+    "depositato": "2026-12-16",
+    "forma": "10-K",
     "valuta": "USD",
     "voci": {
      "anno_2": 5127000000.0,
      "anno_3": 2405000000.0,
      "anno_4": 6406000000.0,
+     "anno_5": 6856000000.0,
      "entro_12_mesi": 0.0,
-     "resto_esercizio": 2252000000.0
+     "oltre_5": 38033000000.0
     }
+   },
+   "stantii": {
+    "carta_commerciale": "2025-09-10"
    },
    "versione": 502
   },
