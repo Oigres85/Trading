@@ -880,7 +880,7 @@ _TD_CALLS = [0]
 _TD_OK = [0]
 _TD_FAIL = [0]
 _TD_TIMES = []
-TD_MAX_CALLS_RUN = 60  # free Basic: 8 crediti/min, 800/giorno; 1 credito/simbolo
+TD_MAX_CALLS_RUN = 90  # free Basic: 8 crediti/min, 800/giorno; 73 simboli/run, margine run multipli
 
 def twelvedata_daily(ticker):
     """v560 — Twelve Data free, alternativa a Tiingo (login bloccato da Cloudflare).
@@ -2885,6 +2885,16 @@ def recupera_seduta_persa(ticker, hist, price_src):
     adesso = ultima_seduta(hist)
     if not (attesa and adesso and attesa > adesso):
         return hist, price_src                       # niente da recuperare: la strada normale
+    # v562: prima un retry Yahoo intero (barra persa spesso transitoria/rate-limit);
+    # si sostituisce solo con storico completo e seduta recuperata, mai rattoppi.
+    try:
+        retry = drop_void_bars(yf.Ticker(ticker).history(period="1y", interval="1d",
+                                                         auto_adjust=True))
+        if len(retry) >= MIN_STORIA_RISERVA and (ultima_seduta(retry) or "") >= attesa:
+            print(f"·· {ticker}: seduta {attesa} recuperata con retry Yahoo", file=sys.stderr)
+            return retry, "yahoo"
+    except Exception as e:  # noqa: BLE001
+        print(f"·· {ticker}: retry Yahoo fallito ({e})", file=sys.stderr)
     bk = backup_daily(ticker)
     if bk is None:
         print(f"·· {ticker}: seduta {attesa} persa da Yahoo, la fonte di riserva non risponde",
