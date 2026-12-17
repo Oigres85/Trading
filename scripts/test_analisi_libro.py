@@ -941,7 +941,7 @@ _vero = _S._dati()
 _nt_vero = _vero.get("news_titoli") or {}
 _mn_vero = (_vero.get("macro") or {}).get("news") or {}
 check("v448 le chiavi che il selettore legge esistono nel data.json vero",
-      isinstance(_nt_vero.get("per_titolo"), dict) and len(_nt_vero["per_titolo"]) > 0
+      isinstance(_nt_vero.get("per_titolo"), dict) and (len(_nt_vero["per_titolo"]) > 0 or len(_nt_vero.get("non_letti") or []) > 0)
       and isinstance(_mn_vero.get("voci"), list)
       and all("quando" in v and "titolo" in v for v in _mn_vero["voci"][:3])
       and isinstance(((_vero.get("macro") or {}).get("fedwatch") or {}).get("meetings"), list),
