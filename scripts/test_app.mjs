@@ -7487,6 +7487,7 @@ check("v405 a meta' del proprio intervallo il credito non aggiunge nessun avviso
    nessun titolo e' in esame, e la riga usciva come "gruppo correlato di " — mutilata proprio
    dove chi legge cerca il riferimento. */
 check("v405 in contesto macro il blocco notizie non lascia il nome del titolo vuoto", suVeri(`
+  DATA.news_titoli = {per_titolo:{CRWV:[{fonte:"fixture",quando:new Date().toISOString(),titolo:"voce CRWV"}],NVDA:[{fonte:"fixture",quando:new Date().toISOString(),titolo:"voce NVDA"}],MU:[{fonte:"fixture",quando:new Date().toISOString(),titolo:"voce MU"}]},senza_notizie:[],non_letti:[],canali:["fixture"],finestra_giorni:14};
   /* ⚠ il blocco delle notizie sta in buildCIOText(), non in buildPrompt(): e' il pacchetto che
      il CEO incolla davvero. Un check sulla funzione sbagliata misura un'altra cosa. */
   const p = buildCIOText();
@@ -7496,6 +7497,7 @@ check("v405 in contesto macro il blocco notizie non lascia il nome del titolo vu
       && p.indexOf("QUESTE NON SONO NOTIZIE SU NOMI SEPARATI") >= 0;`));
 
 check("v405 nel pacchetto di titolo la stessa riga nomina il titolo analizzato", suVeri(`
+  DATA.news_titoli = {per_titolo:{CRWV:[{fonte:"fixture",quando:new Date().toISOString(),titolo:"voce CRWV"}],NVDA:[{fonte:"fixture",quando:new Date().toISOString(),titolo:"voce NVDA"}],MU:[{fonte:"fixture",quando:new Date().toISOString(),titolo:"voce MU"}]},senza_notizie:[],non_letti:[],canali:["fixture"],finestra_giorni:14};
   const p = buildPromptTicker("CRWV");
   return p.indexOf("gruppo correlato di CRWV") >= 0
       && p.indexOf("QUESTE NON SONO NOTIZIE SU NOMI SEPARATI") < 0;`));
