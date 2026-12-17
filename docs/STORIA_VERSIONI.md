@@ -10227,3 +10227,4 @@ a Yahoo vuoto accetta lo storico corto vero, nota `prezzi_seduta` con simbolo e 
 del residuo. Nessun prezzo inventato, flag non nascosto: se la fonte non ha la barra
 il residuo resta dichiarato. Posizioni/liquidità/fisco/workflow intatti, nessuna
 regola imposta, nessun piano a pagamento.
+- File serviti al browser: versione 563 (fix wording pacchetto trimestrale OGGI, gate coerenza C9).
