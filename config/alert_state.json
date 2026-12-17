@@ -1,11 +1,15 @@
 {
  "last_alerted": {
   "stops": [],
-  "dq": [],
-  "dq_dettaglio": [],
+  "dq": [
+   "news_titoli"
+  ],
+  "dq_dettaglio": [
+   "news_titoli: stale \u2014 13 titoli su 13 NON letti (HTTP 429): per loro l'assenza di notizie nel pacchetto non e' un'informazione"
+  ],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-17T15:04:32Z"
+ "updated": "2026-12-17T15:41:24Z"
 }

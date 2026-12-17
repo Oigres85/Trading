@@ -1,72 +1,72 @@
 {
  "al": "2026-12-17",
  "sedute": 112,
- "generato": "2026-12-17T15:04:43+00:00",
- "quota_azionaria": 0.8423,
+ "generato": "2026-12-17T15:41:34+00:00",
+ "quota_azionaria": 0.8422,
  "posizioni_al": "2026-12-11",
  "posizioni_giorni": 6,
  "sedute_scartate": {},
  "esclusi": {
-  "ANT": 0.0758
+  "ANT": 0.0752
  },
  "perche_esclusi": {
   "ANT": "storia corta"
  },
- "volatilita": 0.7032,
- "drawdown_max": -0.4268,
- "drawdown_oggi": -0.29,
+ "volatilita": 0.7037,
+ "drawdown_max": -0.4267,
+ "drawdown_oggi": -0.2898,
  "scommesse_effettive": 1.58,
  "correlazione_media": 0.571,
  "scommesse_effettive_ribassi": 1.68,
  "correlazione_ribassi": 0.528,
  "sedute_ribassi": 36,
  "pesi": {
-  "MU": 0.238,
-  "AMD": 0.201,
-  "NVDA": 0.1491,
-  "PLTR": 0.0784,
-  "MRVL": 0.0433,
-  "RGTI": 0.0307,
-  "BE": 0.0353,
-  "SKHY": 0.0247,
-  "MSTR": 0.0636,
+  "MU": 0.2388,
+  "AMD": 0.2014,
+  "NVDA": 0.149,
+  "PLTR": 0.0783,
+  "MRVL": 0.0437,
+  "RGTI": 0.0304,
+  "BE": 0.0352,
+  "SKHY": 0.0248,
+  "MSTR": 0.0628,
   "CRWV": 0.0693,
-  "WDC": 0.037,
-  "ORCL": 0.0296
+  "WDC": 0.0371,
+  "ORCL": 0.0291
  },
  "contributo_rischio": {
-  "MU": 0.2838,
-  "AMD": 0.21,
-  "NVDA": 0.1102,
-  "PLTR": 0.041,
-  "MRVL": 0.051,
-  "RGTI": 0.0297,
-  "BE": 0.0478,
-  "SKHY": 0.0306,
-  "MSTR": 0.0416,
-  "CRWV": 0.0964,
-  "WDC": 0.0375,
-  "ORCL": 0.0204
+  "MU": 0.2849,
+  "AMD": 0.2104,
+  "NVDA": 0.11,
+  "PLTR": 0.0409,
+  "MRVL": 0.0515,
+  "RGTI": 0.0293,
+  "BE": 0.0476,
+  "SKHY": 0.0308,
+  "MSTR": 0.0407,
+  "CRWV": 0.0963,
+  "WDC": 0.0377,
+  "ORCL": 0.0199
  },
  "volatilita_nome": {
   "MU": 0.895,
   "AMD": 0.834,
   "NVDA": 0.696,
   "PLTR": 0.691,
-  "MRVL": 0.921,
-  "RGTI": 0.95,
-  "BE": 1.164,
+  "MRVL": 0.923,
+  "RGTI": 0.948,
+  "BE": 1.163,
   "SKHY": 1.042,
-  "MSTR": 0.884,
+  "MSTR": 0.881,
   "CRWV": 1.168,
   "WDC": 0.889,
-  "ORCL": 0.669
+  "ORCL": 0.665
  },
  "correlazioni": {
   "MU": {
    "MU": 1.0,
    "AMD": 0.79,
-   "NVDA": 0.64,
+   "NVDA": 0.65,
    "PLTR": 0.4,
    "MRVL": 0.84,
    "RGTI": 0.6,
@@ -92,10 +92,10 @@
    "ORCL": 0.58
   },
   "NVDA": {
-   "MU": 0.64,
+   "MU": 0.65,
    "AMD": 0.51,
    "NVDA": 1.0,
-   "PLTR": 0.39,
+   "PLTR": 0.38,
    "MRVL": 0.62,
    "RGTI": 0.47,
    "BE": 0.55,
@@ -103,12 +103,12 @@
    "MSTR": 0.46,
    "CRWV": 0.59,
    "WDC": 0.51,
-   "ORCL": 0.55
+   "ORCL": 0.54
   },
   "PLTR": {
    "MU": 0.4,
    "AMD": 0.41,
-   "NVDA": 0.39,
+   "NVDA": 0.38,
    "PLTR": 1.0,
    "MRVL": 0.5,
    "RGTI": 0.49,
@@ -117,7 +117,7 @@
    "MSTR": 0.45,
    "CRWV": 0.35,
    "WDC": 0.32,
-   "ORCL": 0.37
+   "ORCL": 0.36
   },
   "MRVL": {
    "MU": 0.84,
@@ -142,10 +142,10 @@
    "RGTI": 1.0,
    "BE": 0.58,
    "SKHY": 0.53,
-   "MSTR": 0.43,
+   "MSTR": 0.42,
    "CRWV": 0.59,
    "WDC": 0.48,
-   "ORCL": 0.55
+   "ORCL": 0.54
   },
   "BE": {
    "MU": 0.75,
@@ -181,13 +181,13 @@
    "NVDA": 0.46,
    "PLTR": 0.45,
    "MRVL": 0.42,
-   "RGTI": 0.43,
+   "RGTI": 0.42,
    "BE": 0.36,
    "SKHY": 0.36,
    "MSTR": 1.0,
    "CRWV": 0.37,
    "WDC": 0.28,
-   "ORCL": 0.41
+   "ORCL": 0.4
   },
   "CRWV": {
    "MU": 0.75,
@@ -220,32 +220,32 @@
   "ORCL": {
    "MU": 0.62,
    "AMD": 0.58,
-   "NVDA": 0.55,
-   "PLTR": 0.37,
+   "NVDA": 0.54,
+   "PLTR": 0.36,
    "MRVL": 0.65,
-   "RGTI": 0.55,
+   "RGTI": 0.54,
    "BE": 0.67,
    "SKHY": 0.54,
-   "MSTR": 0.41,
+   "MSTR": 0.4,
    "CRWV": 0.75,
    "WDC": 0.54,
    "ORCL": 1.0
   }
  },
  "prezzi": {
-  "MU": 822.33,
-  "AMD": 486.27,
-  "NVDA": 133.6,
-  "PLTR": 189.56,
-  "MRVL": 169.12,
-  "RGTI": 11.21,
-  "BE": 213.25,
-  "SKHY": 132.73,
-  "MSTR": 58.49,
-  "CRWV": 51.57,
-  "WDC": 372.7,
-  "ORCL": 119.52,
-  "ANT": 132.35
+  "MU": 825.16,
+  "AMD": 487.19,
+  "NVDA": 133.51,
+  "PLTR": 189.51,
+  "MRVL": 170.59,
+  "RGTI": 11.09,
+  "BE": 212.68,
+  "SKHY": 133.17,
+  "MSTR": 57.78,
+  "CRWV": 51.56,
+  "WDC": 374.13,
+  "ORCL": 117.44,
+  "ANT": 131.21
  },
  "carico": {
   "MU": 87.63,
