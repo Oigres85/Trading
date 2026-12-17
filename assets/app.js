@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "560";
+const BUILD_VERSION = "563";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -14919,7 +14919,7 @@ function datiNostriDelTitolo(tk) {
            perche' li' il sistema lo nascondeva. Il blocco del libro dice "trimestrale OGGI", e due
            formulazioni per lo stesso evento sono la classe che questo pacchetto vieta. */
         : `- Prossima trimestrale ${mancano === 0 ? "OGGI" : "attesa"}: ${t.trimestrale}`
-          + (mancano == null ? "" : mancano === 0 ? " — riporta OGGI: l'analisi che scrivi e' l'attesa di un evento che si risolve entro la giornata"
+          + (mancano == null ? "" : mancano === 0 ? " — pubblicazione OGGI: l'analisi che scrivi e' l'attesa di un evento che si risolve entro la giornata"
              : ` (fra ${mancano} ${mancano === 1 ? "giorno" : "giorni"})`)
           + ` [STIMA di yfinance, non una data confermata dalla societa']`);
     }

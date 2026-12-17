@@ -4093,6 +4093,48 @@ check("v560 Twelve Data alternativa free con pacing e primaria dichiarata",
 check("v558 TradingView free watchlist<=30 Pine RS/ATR/VWAP/alertcondition",
       len([x for x in open("docs/tradingview/watchlist-free.txt",encoding="utf-8").read().splitlines() if x.strip()])<=30
       and all(k in open("docs/tradingview/sergio-growth-free.pine",encoding="utf-8").read() for k in ("NASDAQ:QQQ","NASDAQ:SMH","ta.atr","avwap","alertcondition")))
+
+# ---------- v563: recupero seduta per storici corti (ANT 19 barre) ----------
+def _hist563(end, n):
+    return pd.DataFrame({"Close": range(n)}, index=pd.bdate_range(end=end, periods=n))
+_prev563, _bk563, _yf563 = ud.PREV_DATA, ud.backup_daily, ud.yf.Ticker
+try:
+    ud.PREV_DATA = {"portfolio": [{"ticker": "ANT", "price_asof": "2026-12-16"}], "watchlist": []}
+    ud.backup_daily = lambda tk: None
+    class _Fake563:
+        def __init__(self, tk): pass
+        def history(self, **k): return _hist563("2026-12-16", 19)
+    ud.yf.Ticker = _Fake563
+    _out563, _src563 = ud.recupera_seduta_persa("ANT", _hist563("2026-12-15", 18), "yahoo")
+    check("v563 storico corto: retry Yahoo con 19 barre recupera la seduta 16/12 (prima bloccato da MIN_STORIA=200)",
+          ud.ultima_seduta(_out563) == "2026-12-16" and len(_out563) >= 18)
+    # storia lunga: la riserva corta resta rifiutata (non si baratta SMA200 per un giorno)
+    ud.PREV_DATA = {"portfolio": [{"ticker": "MU", "price_asof": "2026-12-16"}], "watchlist": []}
+    ud.backup_daily = lambda tk: (_hist563("2026-12-16", 50), "twelvedata")
+    class _Fake563b:
+        def __init__(self, tk): pass
+        def history(self, **k): return _hist563("2026-12-15", 250)
+    ud.yf.Ticker = _Fake563b
+    _out563b, _ = ud.recupera_seduta_persa("MU", _hist563("2026-12-15", 250), "yahoo")
+    check("v563 storico lungo: riserva da 50 barre rifiutata, seduta resta dichiarata arretrata",
+          ud.ultima_seduta(_out563b) == "2026-12-15" and len(_out563b) == 250)
+finally:
+    ud.PREV_DATA, ud.backup_daily, ud.yf.Ticker = _prev563, _bk563, _yf563
+check("v563 fonti primarie accettano storici corti (soglia nel caller, non nella fonte)",
+      "isinstance(vals, list) and len(vals) >= 2" in _SRC_UD_CODICE and "isinstance(js, list) and len(js) >= 2" in _SRC_UD_CODICE)
+from datetime import datetime as _dt563, timezone as _tz563, timedelta as _td563
+_oggi563 = _dt563.now(_tz563.utc).date()
+_righe563 = [{"ticker": "MU", "price_asof": str(_oggi563 - _td563(days=1)), "price_src": "twelvedata"},
+             {"ticker": "ANT", "price_asof": str(_oggi563 - _td563(days=2)), "price_src": "yahoo",
+              "price_asof_arretrata_da": str(_oggi563 - _td563(days=1))}]
+_dq563 = {c["key"]: c for c in ud.validate_macro({}, righe=_righe563)["checks"]}
+check("v563 prezzi_seduta: maggioranza ieri ok, residuo reale con simbolo e date in nota",
+      _dq563["prezzi_seduta"]["status"] == "stale"
+      and f"ANT ({_oggi563 - _td563(days=2)}, attesa {_oggi563 - _td563(days=1)})" in _dq563["prezzi_seduta"]["note"])
+_dq563b = {c["key"]: c for c in ud.validate_macro({}, righe=_righe563[:1])["checks"]}
+check("v563 prezzi_seduta: seduta di ieri senza arretrati = ok (niente falso positivo pre-apertura)",
+      _dq563b["prezzi_seduta"]["status"] == "ok")
+
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)

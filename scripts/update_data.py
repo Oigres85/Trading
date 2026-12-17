@@ -859,7 +859,7 @@ def tiingo_daily(ticker):
             start = (datetime.now(timezone.utc) - timedelta(days=380)).strftime("%Y-%m-%d")
             js = http_get(f"https://api.tiingo.com/tiingo/daily/{tk.lower()}/prices?startDate={start}&token={key}",
                           tries=2, timeout=20).json()
-            if isinstance(js, list) and len(js) >= 30:
+            if isinstance(js, list) and len(js) >= 2:  # v563: storici corti ammessi, decide il caller
                 df = pd.DataFrame(js)
                 df["Date"] = pd.to_datetime(df["date"]).dt.tz_localize(None)
                 df = df.set_index("Date").rename(columns={
@@ -906,7 +906,7 @@ def twelvedata_daily(ticker):
                 f"&adjust=all&order=ASC&apikey={key}",
                 tries=2, timeout=20).json()
             vals = js.get("values") if isinstance(js, dict) else None
-            if isinstance(vals, list) and len(vals) >= 30:
+            if isinstance(vals, list) and len(vals) >= 2:  # v563: storici corti ammessi, decide il caller
                 df = pd.DataFrame(vals)
                 df["Date"] = pd.to_datetime(df["datetime"]).dt.tz_localize(None)
                 df = df.set_index("Date").rename(columns={
@@ -2883,6 +2883,12 @@ def recupera_seduta_persa(ticker, hist, price_src):
     accettabile, non un fallimento silenzioso."""
     attesa = seduta_gia_pubblicata(ticker)
     adesso = ultima_seduta(hist)
+    # v563 — la storia minima e' RELATIVA: per una nuova quotazione (ANT: 19 barre in
+    # tutto il 17/12/2026) pretendere 200 barre dalla riserva/retry rendeva il recupero
+    # impossibile per costruzione e il flag prezzi_seduta restava acceso anche con la
+    # barra disponibile alla fonte. Il divieto di barattare la storia vale rispetto alla
+    # storia CHE C'E': sotto MIN_STORIA_RISERVA si chiede almeno quanto gia' pubblicato.
+    storia_minima = min(MIN_STORIA_RISERVA, len(hist))
     if not (attesa and adesso and attesa > adesso):
         return hist, price_src                       # niente da recuperare: la strada normale
     def _retry_yahoo():
@@ -2897,7 +2903,7 @@ def recupera_seduta_persa(ticker, hist, price_src):
         try:
             retry = drop_void_bars(yf.Ticker(ticker).history(period="1y", interval="1d",
                                                              auto_adjust=True))
-            if len(retry) >= MIN_STORIA_RISERVA and (ultima_seduta(retry) or "") >= attesa:
+            if len(retry) >= storia_minima and (ultima_seduta(retry) or "") >= attesa:
                 print(f"·· {ticker}: seduta {attesa} recuperata con retry Yahoo", file=sys.stderr)
                 return retry, "yahoo"
         except Exception as e:  # noqa: BLE001
@@ -2910,9 +2916,9 @@ def recupera_seduta_persa(ticker, hist, price_src):
         return _retry_yahoo()
     alt = drop_void_bars(bk[0])
     alt_seduta = ultima_seduta(alt)
-    if len(alt) < MIN_STORIA_RISERVA:
+    if len(alt) < storia_minima:
         print(f"·· {ticker}: {bk[1]} avrebbe la seduta ma solo {len(alt)} barre "
-              f"(<{MIN_STORIA_RISERVA}): tengo Yahoo, non baratto SMA200 per un giorno",
+              f"(<{storia_minima}): tengo Yahoo, non baratto la storia per un giorno",
               file=sys.stderr)
         return _retry_yahoo()
     if not (alt_seduta and alt_seduta > adesso):
@@ -3089,7 +3095,7 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         price_src = "yahoo"
     if hist.empty and riserva_possibile:
         bk = backup_daily(ticker)
-        if bk is not None and len(bk[0]) >= 30:
+        if bk is not None and len(bk[0]) >= 2:  # v563: meglio 19 barre vere che nessuna riga
             hist, price_src = drop_void_bars(bk[0]), bk[1]
             print(f"·· prezzi {ticker} da {price_src} (fallback: Yahoo senza storico)", file=sys.stderr)
     elif riserva_possibile and price_src == "yahoo":
@@ -7795,7 +7801,9 @@ def validate_macro(macro, righe=None):
             _mag, _n = _sedute.most_common(1)[0]
             _a = age_of(_mag)
             _fonti = _Counter(str(r.get("price_src") or "n.d.") for r in righe)
-            _arr = [r.get("ticker") for r in righe if r.get("price_asof_arretrata_da")]
+            _arr = [f"{r.get('ticker')} ({str(r.get('price_asof'))[:10]}, "
+                    f"attesa {str(r.get('price_asof_arretrata_da'))[:10]})"
+                    for r in righe if r.get("price_asof_arretrata_da")]
             add("prezzi_seduta", _mag, 4,
                 "ok" if (_a is not None and _a <= 4 and not _arr) else "stale",
                 f"seduta di maggioranza {_n}/{sum(_sedute.values())} righe; fonti: "

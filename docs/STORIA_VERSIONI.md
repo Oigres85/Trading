@@ -10213,3 +10213,18 @@ Decisione delegata dal CEO: motori semaforo/tenuta/luci non rimossi come misure,
 ## v558 — denominatori veri, fonti operative, alert, pacchetto breve, free tools (15/12/2026)
 Fix denominatore patrimonio in UI/pacchetto/senior (cash+BTP da portfolio_state anche fuori browser; peso patrimonio n.d. se denominatore assente); schede evento con implied move opzioni o n.d.+ATR, lifecycle ex post; sanita revisioni/target/short; Tiingo stato operativo e DQ fonti_prezzi; alert firme stabili/label famiglie/watchdog dedicato/auto-chiusura superate; pacchetto breve data/macro_pack_breve.txt + completo appendice; registro non-decisioni/esiti 1-5-20, attribuzione mensile, lotti fiscali checklist; TradingView free docs/watchlist/Pine; README/PROSSIMI-PASSI/FONTI allineati; token localStorage avviso/rimozione. Nessun piano a pagamento, posizioni/liquidita intatte.
 - File serviti al browser: versione 558.
+
+## v563 — recupero seduta per storici corti, flag prezzi_seduta (17/12/2026)
+Banner «QUALITÀ DATI MACRO — prezzi_seduta» con maggioranza 69/73 alla seduta 16/12 e
+unico arretrato ANT (15/12, attesa 16/12, prezzo snapshot 129,22 contro 131,40 alla
+fonte). Causa: soglie di storia minima assolute — Twelve Data/Tiingo scartavano serie
+sotto 30 barre e `recupera_seduta_persa` esigeva 200 barre da riserva/retry Yahoo —
+mentre ANT ha 19 barre in tutto: recupero impossibile per costruzione, flag acceso
+anche con la barra disponibile. Fix: storia minima relativa
+(`min(MIN_STORIA_RISERVA, len(hist))`, per storici lunghi il divieto di barattare
+SMA200 resta), fonti primarie accettano serie corte con soglia nel caller, fallback
+a Yahoo vuoto accetta lo storico corto vero, nota `prezzi_seduta` con simbolo e date
+del residuo. Nessun prezzo inventato, flag non nascosto: se la fonte non ha la barra
+il residuo resta dichiarato. Posizioni/liquidità/fisco/workflow intatti, nessuna
+regola imposta, nessun piano a pagamento.
+- File serviti al browser: versione 563 (fix wording pacchetto trimestrale OGGI, gate coerenza C9).
