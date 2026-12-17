@@ -1,11 +1,15 @@
 {
  "last_alerted": {
   "stops": [],
-  "dq": [],
-  "dq_dettaglio": [],
+  "dq": [
+   "prezzi_seduta"
+  ],
+  "dq_dettaglio": [
+   "prezzi_seduta: stale \u2014 seduta di maggioranza 69/73 righe; fonti: twelvedata 63, yahoo 10; seduta arretrata: ANT"
+  ],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-17T00:51:01Z"
+ "updated": "2026-12-17T01:27:22Z"
 }
