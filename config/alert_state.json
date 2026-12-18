@@ -1,17 +1,11 @@
 {
  "last_alerted": {
   "stops": [],
-  "dq": [
-   "news_titoli",
-   "prezzi_seduta"
-  ],
-  "dq_dettaglio": [
-   "news_titoli: stale \u2014 13 titoli su 13 NON letti (HTTP 429): per loro l'assenza di notizie nel pacchetto non e' un'informazione",
-   "prezzi_seduta: stale \u2014 seduta di maggioranza 66/73 righe; fonti: twelvedata 64, yahoo 9; seduta arretrata: ^VIX (2026-12-16, attesa 2026-12-17)"
-  ],
+  "dq": [],
+  "dq_dettaglio": [],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-18T05:45:00Z"
+ "updated": "2026-12-18T06:59:53Z"
 }
