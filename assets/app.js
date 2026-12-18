@@ -4415,8 +4415,9 @@ function _valoreRegistro(v) {
   if (v == null) return null;
   if (typeof v === "number" || typeof v === "string" || typeof v === "boolean") return v;
   if (Array.isArray(v)) return `${v.length} voci`;
-  const campi = ["value", "score", "ratio", "spread_hy", "spread", "valore", "tasso_rifinanziamento",
-                 "retail_mmf_bln", "pct_of_peak", "active", "current", "divergence_pp"];
+  /* il VALORE vero prima del punteggio di lettura: Buffett e' il rapporto, non lo score 5 */
+  const campi = ["spread_hy", "hy_oas", "ratio", "value", "spread", "valore", "tasso_rifinanziamento",
+                 "retail_mmf_bln", "active", "current", "divergence_pp", "days", "score"];
   for (const c of campi) if (v[c] != null) return v[c];
   return v.label || v.status || v.rating || null;
 }
@@ -4431,7 +4432,12 @@ function registroIndicatori() {
     const c = REGISTRO_BLOCCHI[k];
     return {
       chiave: k, nome: c ? c[2] : k, famiglia: c ? c[0] : "Da classificare",
-      stato: c ? c[1] : "da classificare", valore: _valoreRegistro(m[k]),
+      stato: c ? c[1] : "da classificare",
+      valore: k === "margin_debt" && m[k] && m[k].value != null
+        ? `${Math.round(m[k].value / 1000)} mld $ (${m[k].pct_of_peak}% del massimo)`
+        : k === "credito_banche" && m[k]
+          ? `SLOOS ${m[k].sloos?.valore ?? "n.d."}% · NFCI ${m[k].nfci?.valore ?? "n.d."}`
+          : _valoreRegistro(m[k]),
     };
   });
   const sotto = [];

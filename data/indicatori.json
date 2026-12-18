@@ -340,7 +340,7 @@
    "nome": "Capitalizzazione/PIL (Buffett)",
    "famiglia": "Valutazione",
    "stato": "pacchetto",
-   "valore": 5
+   "valore": 217.6
   },
   {
    "chiave": "signposts",
@@ -361,7 +361,7 @@
    "nome": "Prossima scadenza tecnica (witching)",
    "famiglia": "Contesto",
    "stato": "pacchetto",
-   "valore": null
+   "valore": 90
   },
   {
    "chiave": "banche_centrali",
@@ -375,7 +375,7 @@
    "nome": "Spread HY OAS (scheda Stress del credito)",
    "famiglia": "Credito e debito",
    "stato": "fusa",
-   "valore": 73
+   "valore": 3.89
   },
   {
    "chiave": "credit_ccc",
@@ -389,7 +389,7 @@
    "nome": "Standard di credito SLOOS e condizioni NFCI",
    "famiglia": "Credito e debito",
    "stato": "pacchetto",
-   "valore": null
+   "valore": "SLOOS 1.7% · NFCI -0.43"
   },
   {
    "chiave": "bce",
@@ -403,7 +403,7 @@
    "nome": "Rischio sistemico credito (fuso in Stress del credito)",
    "famiglia": "Credito e debito",
    "stato": "fusa",
-   "valore": 63
+   "valore": 3.89
   },
   {
    "chiave": "decouple",
@@ -494,14 +494,14 @@
    "nome": "Leva operatori (debito a margine FINRA)",
    "famiglia": "Liquidita' e leva",
    "stato": "pacchetto",
-   "valore": 1360714
+   "valore": "1361 mld $ (90.6% del massimo)"
   },
   {
    "chiave": "sp500_pe",
    "nome": "Valutazione S&P trailing/forward",
    "famiglia": "Valutazione",
    "stato": "scheda",
-   "valore": 72
+   "valore": 21.1
   },
   {
    "chiave": "forward_pe",
