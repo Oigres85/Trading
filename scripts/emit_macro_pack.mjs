@@ -84,6 +84,27 @@ if (typeof pacchettoBreve !== "string" || pacchettoBreve.length < 3000 || pacche
 for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico", "PMC"]) {
   if (pacchettoBreve.includes(spia)) { console.error(`✗ pacchetto breve contiene "${spia}"`); process.exit(1); }
 }
+/* v565 — registro unico degli indicatori: stessa derivazione della pagina
+   (registroIndicatori in app.js), scritto come file pubblico senza posizioni.
+   Superfici esterne lo leggono invece di ricostruire conteggi a mano. */
+const registro = vm.runInContext("JSON.stringify(registroIndicatori(), null, 1)", ctx);
+const registroObj = JSON.parse(registro);
+if (!registroObj.denominatori || registroObj.denominatori.schede_visibili < 3
+    || registroObj.denominatori.blocchi_macro < 10) {
+  console.error("✗ registro indicatori mutilo: non lo scrivo");
+  process.exit(1);
+}
+for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico", "PMC"]) {
+  if (registro.includes(spia)) {
+    console.error(`✗ il registro contiene "${spia}": e' un dato di portafoglio e questo file e' PUBBLICO`);
+    process.exit(1);
+  }
+}
+writeFileSync(join(ROOT, "data", "indicatori.json"), registro + "\n");
+console.log(`✓ data/indicatori.json — ${registroObj.denominatori.schede_visibili} schede visibili, `
+  + `${registroObj.denominatori.blocchi_macro} blocchi macro, `
+  + `${registroObj.denominatori.sotto_indicatori} sotto-indicatori, `
+  + `${registroObj.denominatori.da_classificare} da classificare`);
 writeFileSync(join(ROOT, "data", "macro_pack.txt"), pacchetto);
 writeFileSync(join(ROOT, "data", "macro_pack_breve.txt"), pacchettoBreve);
 console.log(`✓ data/macro_pack.txt — ${pacchetto.length.toLocaleString("it")} caratteri, ${pacchetto.split("\n").length} righe`);

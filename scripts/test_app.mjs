@@ -11138,6 +11138,35 @@ check("v558 sanita ANT-like: revisioni deboli n.d. e short anomalo flaggato", su
 check("v558 token rimovibile e diario senza tetto silenzioso", suVeri(`
   return typeof dimenticaTokenGitHub==="function";`));
 
+
+/* v565 — registro unico indicatori: denominatori dichiarati, nessun blocco macro
+   senza classificazione, schede = indicatoriClassifica(), sotto-indicatori presenti.
+   Nasce dai conteggi che non tornavano (21 schede visibili, intestazione ferma a 30,
+   51 blocchi macro senza inventario). */
+check("v565 registro indicatori: denominatori coerenti e zero blocchi da classificare", suVeri(`
+  const r = registroIndicatori();
+  return r.denominatori.schede_visibili === indicatoriClassifica().length
+    && r.denominatori.blocchi_macro === Object.keys(DATA.macro || {}).length
+    && r.denominatori.da_classificare === 0
+    && r.denominatori.voci_registro === r.denominatori.schede_visibili
+       + r.denominatori.blocchi_macro + r.denominatori.sotto_indicatori
+    && r.sotto_indicatori.length >= 50
+    && r.blocchi_macro.some(b => b.chiave === "margin_debt" && b.stato === "pacchetto")
+    && r.blocchi_macro.some(b => b.chiave === "buffett" && b.stato === "pacchetto")
+    && r.schede_visibili.some(x => x.chiave === "putcall");`));
+check("v565 registro: blocco macro nuovo esce da classificare, non sparisce", suVeri(`
+  const m = DATA.macro; const salva = m.blocco_nuovo_v565;
+  try {
+    m.blocco_nuovo_v565 = { value: 1 };
+    const r = registroIndicatori();
+    return r.da_classificare.includes("blocco_nuovo_v565")
+      && r.blocchi_macro.some(b => b.chiave === "blocco_nuovo_v565" && b.stato === "da classificare");
+  } finally { if (salva === undefined) delete m.blocco_nuovo_v565; else m.blocco_nuovo_v565 = salva; }`));
+check("v565 intestazione indicatori senza conteggio copiato a mano (niente 'tutti e 30')", (() => {
+  const html = readFileSync(join(ROOT, "index.html"), "utf8");
+  return !/tutti e 30/.test(html) && html.includes("data/indicatori.json");
+})());
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;

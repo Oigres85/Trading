@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "563";
+const BUILD_VERSION = "565";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -4343,6 +4343,149 @@ function indicatoriClassifica() {
       return String(a.nome).localeCompare(String(b.nome));
     });
 }
+
+/* ═══ v565 — REGISTRO UNICO DEGLI INDICATORI ═══════════════════════════════════════════
+   Richiesta CEO 18/12/2026: vedere TUTTI gli indicatori del sistema, anche fuori dalla
+   pagina, e correggere i conteggi che non tornavano (schede visibili 21, intestazione
+   ferma a "30", blocchi macro 51 in data.json, voci solo-pacchetto senza inventario).
+   La causa era la solita: tre denominatori diversi senza nome. Qui il denominatore si
+   dichiara e il registro si DERIVA dai dati a ogni run, mai copiato a mano:
+   - schede_visibili: indicatoriClassifica(), le tessere della pagina;
+   - blocchi_macro: ogni chiave di macro in data.json, classificata una per una;
+   - sotto_indicatori: le voci dentro i blocchi (serie ufficiali, mercati, materie,
+     ETF di rotazione, componenti Fear & Greed, campanelli BofA, scadenze della curva).
+   Un blocco macro nuovo senza classificazione esce come "da classificare": visibile,
+   non silenzioso. Il file data/indicatori.json lo scrive emit_macro_pack.mjs a ogni
+   run della pipeline, cosi' superfici esterne (spazio Analisi Trading) leggono lo
+   stesso registro invece di ricostruirlo. */
+const REGISTRO_BLOCCHI = {
+  fear_greed: ["Sentiment", "scheda", "Fear & Greed (CNN)"],
+  vix: ["Volatilita' e opzioni", "scheda", "Volatilita' (VIX)"],
+  fedwatch: ["Tassi e banche centrali", "scheda", "Attese sui tassi (FedWatch)"],
+  proiezioni_fomc: ["Tassi e banche centrali", "pacchetto", "Proiezioni FOMC (dot plot)"],
+  curve_history: ["Tassi e banche centrali", "serie", "Storia curva 10A-2A (serie della scheda curva)"],
+  yield_recession: ["Tassi e banche centrali", "fusa", "Curva vs recessione (fusa nella scheda curva)"],
+  benchmarks: ["Contesto", "contesto", "Benchmark di seduta (S&P/NDX/SOX)"],
+  indicators: ["Macro reale e tassi", "sotto-indicatori", "Serie ufficiali (CPI, PCE, PIL, lavoro, curva, tassi)"],
+  markets: ["Mercati", "sotto-indicatori", "Mercati (Treasury 10A, EUR/USD, EUR/JPY)"],
+  materie: ["Materie e semiconduttori", "sotto-indicatori", "Materie prime e SOX"],
+  news: ["Contesto", "non indicatore", "Titoli macro (notizie, non indicatori)"],
+  sec_calendario: ["Contesto", "contesto", "Calendario depositi SEC"],
+  debito_sec: ["Credito e debito", "posizioni", "Debito da bilanci SEC (per titolo)"],
+  calendario_uscite: ["Contesto", "contesto", "Calendario uscite dati ufficiali"],
+  stagionalita_ndx: ["Stagionalita'", "scheda", "Stagionalita' Nasdaq 100"],
+  tassi: ["Tassi e banche centrali", "scheda+sotto", "Curva dei tassi USA (scadenze)"],
+  carry: ["Tassi e banche centrali", "scheda", "Carry USA-Giappone"],
+  putcall: ["Volatilita' e opzioni", "scheda", "Put/Call SPY"],
+  risk_sentiment: ["Compositi", "escluso", "Sentiment globale (composito: componenti gia' in scheda)"],
+  buffett: ["Valutazione", "pacchetto", "Capitalizzazione/PIL (Buffett)"],
+  signposts: ["Sentiment", "pacchetto+sotto", "BofA Bear-Market Signposts"],
+  tilt: ["Rotazione", "scheda+sotto", "Rotazione settoriale/tematica (ETF)"],
+  witching: ["Contesto", "pacchetto", "Prossima scadenza tecnica (witching)"],
+  banche_centrali: ["Tassi e banche centrali", "contesto", "Calendari BCE/BoE/BoJ"],
+  credit: ["Credito e debito", "fusa", "Spread HY OAS (scheda Stress del credito)"],
+  credit_ccc: ["Credito e debito", "pacchetto", "Spread CCC (debito peggiore)"],
+  credito_banche: ["Credito e debito", "pacchetto", "Standard di credito SLOOS e condizioni NFCI"],
+  bce: ["Tassi e banche centrali", "pacchetto", "Tasso BCE di rifinanziamento"],
+  systemic_risk: ["Credito e debito", "fusa", "Rischio sistemico credito (fuso in Stress del credito)"],
+  decouple: ["Valutazione", "fusa", "Borsa vs PIL (fuso in Borsa vs economia reale)"],
+  corp_profit: ["Valutazione", "scheda", "Borsa vs profitti/economia reale"],
+  fed_market: ["Tassi e banche centrali", "scheda", "Tasso Fed Funds (EFFR)"],
+  smart_money: ["Compositi", "escluso", "Istituzionali vs retail (composito: componenti gia' in scheda)"],
+  macroquant: ["Compositi", "pacchetto", "Quadro macro sintetico (composito, blocco del disaccordo)"],
+  seasonality: ["Stagionalita'", "escluso", "Stagionalita' del mese (doppione della scheda Nasdaq)"],
+  liquidity_split: ["Liquidita' e leva", "scheda", "Liquidita' in attesa (dry powder)"],
+  dollar_ruler: ["Valute", "pacchetto", "Righello dollaro (DXY)"],
+  momentum: ["Ampiezza e momentum", "scheda", "S&P vs media 125 sedute"],
+  futures: ["Contesto", "contesto", "Futures USA (contesto di sessione)"],
+  froth: ["Liquidita' e leva", "scheda", "Schiuma ETF a leva 3x"],
+  breadth: ["Ampiezza e momentum", "scheda", "Ampiezza SPY vs RSP"],
+  margin_debt: ["Liquidita' e leva", "pacchetto", "Leva operatori (debito a margine FINRA)"],
+  sp500_pe: ["Valutazione", "scheda", "Valutazione S&P trailing/forward"],
+  forward_pe: ["Valutazione", "fusa", "P/E forward S&P (fuso nella scheda valutazione)"],
+  backup_primarie: ["Fonti", "non indicatore", "Registro fonti primarie/backup"],
+  posizioni: ["Contesto", "non indicatore", "Provenienza posizioni del libro"],
+  cds: ["Credito e debito", "pacchetto", "CDS 5 anni ICE (indici e singoli nomi)"],
+  short_interest: ["Posizionamento", "posizioni", "Short interest FINRA (per titolo)"],
+  _news_titoli: ["Contesto", "non indicatore", "News per titolo (grezzo pipeline)"],
+  fonti_operative: ["Fonti", "non indicatore", "Fonti prezzi operative (Twelve Data/Yahoo)"],
+  blocchi_freschezza: ["Fonti", "non indicatore", "Freschezza blocchi dati"],
+};
+function _valoreRegistro(v) {
+  if (v == null) return null;
+  if (typeof v === "number" || typeof v === "string" || typeof v === "boolean") return v;
+  if (Array.isArray(v)) return `${v.length} voci`;
+  /* il VALORE vero prima del punteggio di lettura: Buffett e' il rapporto, non lo score 5 */
+  const campi = ["spread_hy", "hy_oas", "ratio", "value", "spread", "valore", "tasso_rifinanziamento",
+                 "retail_mmf_bln", "active", "current", "divergence_pp", "days", "score"];
+  for (const c of campi) if (v[c] != null) return v[c];
+  return v.label || v.status || v.rating || null;
+}
+function registroIndicatori() {
+  const m = (DATA && DATA.macro) || {};
+  const schede = indicatoriClassifica().map(x => ({
+    chiave: x.k, nome: x.nome, valore: x.sub || null,
+    punteggio_lettura: x.score ?? null, mossa_relativa: x.mossa ?? null,
+    cadenza: x.cadenza || null, stato: "scheda visibile",
+  }));
+  const blocchi = Object.keys(m).map(k => {
+    const c = REGISTRO_BLOCCHI[k];
+    return {
+      chiave: k, nome: c ? c[2] : k, famiglia: c ? c[0] : "Da classificare",
+      stato: c ? c[1] : "da classificare",
+      valore: k === "margin_debt" && m[k] && m[k].value != null
+        ? `${Math.round(m[k].value / 1000)} mld $ (${m[k].pct_of_peak}% del massimo)`
+        : k === "credito_banche" && m[k]
+          ? `SLOOS ${m[k].sloos?.valore ?? "n.d."}% · NFCI ${m[k].nfci?.valore ?? "n.d."}`
+          : _valoreRegistro(m[k]),
+    };
+  });
+  const sotto = [];
+  const aggiungi = (famiglia, chiave, nome, valore, extra) =>
+    sotto.push({ famiglia, chiave, nome, valore: valore ?? null, ...(extra || {}) });
+  (m.indicators || []).forEach(i => aggiungi("Serie ufficiali", "in:" + i.key, i.label, i.value,
+    { data: i.date || null, punteggio_lettura: i.impact ?? null }));
+  (m.markets || []).forEach(i => aggiungi("Mercati", "mk:" + i.key, i.label, i.value,
+    { variazione: i.change_pct ?? null }));
+  Object.entries(m.materie || {}).forEach(([k, d]) => aggiungi("Materie e semiconduttori",
+    "mat:" + k, (d && d.label) || k, d && d.value,
+    { variazione_1a_pct: (d && (d.var_1y ?? d.pct_1y)) ?? null,
+      posizione_range_1a_pct: (d && d.pos_range_1y) ?? null }));
+  (m.tilt || []).forEach(t => aggiungi("Rotazione ETF", "tilt:" + t.ticker,
+    `${t.name} (${t.ticker})`, t.m1 ?? null, { gruppo: t.group || null, variazione_3m_pct: t.m3 ?? null }));
+  ((m.fear_greed || {}).components || []).forEach(c => aggiungi("Componenti Fear & Greed",
+    "fg:" + String(c.label || "").toLowerCase().replace(/[^a-z0-9]+/g, "-"), c.label, c.score ?? null,
+    { etichetta: c.rating || null }));
+  ((m.signposts || {}).items || []).forEach(s => aggiungi("BofA Signposts",
+    "signpost:" + String(s.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-"), s.name,
+    s.status === true ? "acceso" : "spento",
+    { categoria: s.category || null, calcolato_da_fonte: !!s.calcolato, fonte: s.source || null }));
+  ((m.tassi || {}).scadenze || []).forEach(s => aggiungi("Curva tassi USA",
+    "tassi:" + s.key, `Treasury ${s.label}`, s.value ?? null,
+    { data: s.observation_date || null, serie: s.series_id || null }));
+  const daClassificare = blocchi.filter(b => b.stato === "da classificare").map(b => b.chiave);
+  return {
+    versione_registro: 1,
+    build: BUILD_VERSION,
+    snapshot: (DATA && DATA.updated_at) || null,
+    denominatori: {
+      schede_visibili: schede.length,
+      blocchi_macro: blocchi.length,
+      sotto_indicatori: sotto.length,
+      voci_registro: schede.length + blocchi.length + sotto.length,
+      da_classificare: daClassificare.length,
+    },
+    nota: "Tre denominatori diversi, dichiarati: schede visibili in pagina, blocchi macro in data.json, "
+      + "sotto-indicatori dentro i blocchi. Le fusioni e le esclusioni dalla pagina sono deliberate e "
+      + "dichiarate per blocco; il dato resta nel pacchetto. Il punteggio 0-100 e' una convenzione di "
+      + "lettura del sistema, non una misura ne' una regola.",
+    schede_visibili: schede,
+    blocchi_macro: blocchi,
+    sotto_indicatori: sotto,
+    da_classificare: daClassificare,
+  };
+}
+
 /* ═══ v233 — QUELLO CHE IL POPUP AVEVA DENTRO, PORTATO FUORI ════════════════════════════════
    Richiesta CEO: "i grafici riportali all'originaria forma di mini tab e se il rispettivo pop up
    forniva dei grafici o tabelle, riporta direttamente quelli in struttura".
@@ -6461,7 +6604,8 @@ function renderIndicatori() {
   /* v238 — le quattro tessere di testata (media, quanti sotto 40, i tre peggiori, quelli che
      tengono) sono state rimosse su richiesta del CEO: erano un riassunto della griglia che sta
      appena sotto, cioe' gli stessi fatti detti due volte. */
-  if (nota) nota.innerHTML = `Una scheda per indicatore, tutte sulla stessa scala: <b>100 = favorevole al rischio azionario, 0 = sfavorevole</b>. È una convenzione di lettura del sistema, non una misura: dice da che parte tira ogni indicatore, non quanto pesa.
+  const registro = registroIndicatori();
+  if (nota) nota.innerHTML = `<b>${registro.denominatori.schede_visibili} schede visibili</b> su questo snapshot, su ${registro.denominatori.blocchi_macro} blocchi macro e ${registro.denominatori.sotto_indicatori} sotto-indicatori censiti. Il registro completo — schede, blocchi solo-pacchetto, fusioni, esclusioni e sotto-indicatori, coi denominatori dichiarati — e' in <a href="data/indicatori.json" target="_blank" rel="noopener">data/indicatori.json</a>, rigenerato a ogni run. Una scheda per indicatore, tutte sulla stessa scala: <b>100 = favorevole al rischio azionario, 0 = sfavorevole</b>. È una convenzione di lettura del sistema, non una misura: dice da che parte tira ogni indicatore, non quanto pesa.
     <b>L'ordine NON è per punteggio</b>: sono ordinate da <b>chi si è mosso di più rispetto al proprio solito</b>, perché quello che si muove è quello che ha una notizia dentro. Chi non ha una serie storica non ha un movimento misurabile e va in fondo, in ordine alfabetico — che non esprime preferenze.
     Dove esiste una storia il grafico la mostra; dove il pannello di dettaglio portava un grafico o una tabella, quelli sono <b>qui dentro</b> invece che dietro un clic.
     <b>Clicca una scheda</b> per il resto del pannello e le news di quell'indicatore.`;
@@ -12641,8 +12785,8 @@ function historicalDigestText() {
   if (!righe.length) return "";
   L.push("=== ANALISI STORICA DELLE SERIE MACRO (traiettorie: pendenze, percentili nel range, inversioni) ===");
   for (const d of righe) L.push(`\u00b7 ${d.label}: ${d.text}`);
-  L.push("USO METODOLOGICO: sulle serie macro sia i valori ESTREMI (HY OAS ai minimi del range, "
-       + "VIX ai minimi della sua distribuzione) sia le INVERSIONI DI TENDENZA (spread in "
+  L.push("USO METODOLOGICO: sulle serie macro sia i valori ESTREMI (es. HY OAS a un estremo del proprio range, in alto o in basso: lo stato corrente sta nella riga Rischio Credito, non qui), "
+       + "e le INVERSIONI DI TENDENZA (spread in "
        + "allargamento, curva in dis-inversione) sono i due modi in cui questi indicatori hanno "
        + "storicamente anticipato i punti di svolta.");
   return L.join("\n");
