@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "565",
- "snapshot": "2026-12-18T19:34:16Z",
+ "snapshot": "2026-12-18T20:30:20Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 51,
@@ -11,6 +11,15 @@
  },
  "nota": "Tre denominatori diversi, dichiarati: schede visibili in pagina, blocchi macro in data.json, sotto-indicatori dentro i blocchi. Le fusioni e le esclusioni dalla pagina sono deliberate e dichiarate per blocco; il dato resta nel pacchetto. Il punteggio 0-100 e' una convenzione di lettura del sistema, non una misura ne' una regola.",
  "schede_visibili": [
+  {
+   "chiave": "vix",
+   "nome": "Volatilità (VIX)",
+   "valore": "17,42 (-14,52% oggi)",
+   "punteggio_lettura": 65,
+   "mossa_relativa": 0.9,
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "stato": "scheda visibile"
+  },
   {
    "chiave": "in:unemp",
    "nome": "Mercato del lavoro",
@@ -27,15 +36,6 @@
    "punteggio_lettura": 5,
    "mossa_relativa": 0.9,
    "cadenza": "riferito al 16/12/2026 · acquisito il 18/12/2026 · ultima uscita 18/12/2026 (oggi) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero",
-   "stato": "scheda visibile"
-  },
-  {
-   "chiave": "vix",
-   "nome": "Volatilità (VIX)",
-   "valore": "17,8 (-12,66% oggi)",
-   "punteggio_lettura": 64,
-   "mossa_relativa": 0.8,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -68,19 +68,19 @@
   {
    "chiave": "breadth",
    "nome": "Ampiezza del mercato (SPY vs RSP)",
-   "valore": "-0,42 pp a 1 mese",
+   "valore": "-0,45 pp a 1 mese",
    "punteggio_lettura": 52,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
    "chiave": "fedwatch",
    "nome": "Attese sui tassi (prossimo FOMC)",
-   "valore": "rialzo 86% · invariato 14% · taglio 0%",
-   "punteggio_lettura": 7,
+   "valore": "rialzo 84% · invariato 16% · taglio 0%",
+   "punteggio_lettura": 8,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -89,16 +89,16 @@
    "valore": "Tensione moderata (driver: NDX) · e contro il PIL: gap +68 pp su 2,8 anni — cumulato, cresce con la finestra — NON due prove, la stessa su due denominatori",
    "punteggio_lettura": 39,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,28 pp · USD/JPY 161,63",
+   "valore": "spread 2,28 pp · USD/JPY 161,7",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -107,7 +107,7 @@
    "valore": "fear",
    "punteggio_lettura": 40,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -116,16 +116,16 @@
    "valore": "fondi monetari $3046 mld · YoY +4,3%",
    "punteggio_lettura": 79,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
    "chiave": "putcall",
    "nome": "Put/Call ratio (SPY)",
-   "valore": "0,63 — sopra 1 più copertura che scommessa",
-   "punteggio_lettura": 16,
+   "valore": "0,65 — sopra 1 più copertura che scommessa",
+   "punteggio_lettura": 18,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -134,16 +134,16 @@
    "valore": "12 settori su 21 in positivo a 1 mese",
    "punteggio_lettura": 57,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
    "chiave": "momentum",
    "nome": "S&P vs media 125 sedute",
-   "valore": "-3,33%",
+   "valore": "-3,27%",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -152,16 +152,16 @@
    "valore": "volumi normali (RVol max 1,04×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
    "chiave": "mat:sox",
    "nome": "Semiconduttori (SOX)",
-   "valore": "10.165 · +48,1% in 12 mesi",
+   "valore": "10.166 · +48,1% in 12 mesi",
    "punteggio_lettura": 42,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -170,7 +170,7 @@
    "valore": "dic: -1,19% negli anni di midterm (10 casi)",
    "punteggio_lettura": 50,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -179,7 +179,7 @@
    "valore": "4,14% (EFFR del giorno)",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -188,7 +188,7 @@
    "valore": "4,9% · osservazione 2026-12-16",
    "punteggio_lettura": 16,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -197,7 +197,7 @@
    "valore": "Valutazione elevata · forward 18,7× sugli utili attesi a 12 mesi — media storica della stessa fonte non nei dati",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:34 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:30 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   }
  ],
@@ -214,7 +214,7 @@
    "nome": "Volatilita' (VIX)",
    "famiglia": "Volatilita' e opzioni",
    "stato": "scheda",
-   "valore": 17.8
+   "valore": 17.42
   },
   {
    "chiave": "fedwatch",
@@ -326,7 +326,7 @@
    "nome": "Put/Call SPY",
    "famiglia": "Volatilita' e opzioni",
    "stato": "scheda",
-   "valore": 0.63
+   "valore": 0.65
   },
   {
    "chiave": "risk_sentiment",
@@ -459,7 +459,7 @@
    "nome": "Righello dollaro (DXY)",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 106.3
+   "valore": 106.29
   },
   {
    "chiave": "momentum",
@@ -487,7 +487,7 @@
    "nome": "Ampiezza SPY vs RSP",
    "famiglia": "Ampiezza e momentum",
    "stato": "scheda",
-   "valore": -0.42
+   "valore": -0.45
   },
   {
    "chiave": "margin_debt",
@@ -676,21 +676,21 @@
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0687",
-   "variazione": 0.15
+   "valore": "1.0686",
+   "variazione": 0.13
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURJPY=X",
    "nome": "EUR/JPY",
-   "valore": "172.69",
-   "variazione": -0.2
+   "valore": "172.74",
+   "variazione": -0.17
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:sox",
    "nome": "Semiconduttori (SOX)",
-   "valore": 10165,
+   "valore": 10166,
    "variazione_1a_pct": 48.1,
    "posizione_range_1a_pct": 42.5
   },
@@ -698,25 +698,25 @@
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:rame",
    "nome": "Rame",
-   "valore": 5.457,
-   "variazione_1a_pct": 1.7,
-   "posizione_range_1a_pct": 14.9
+   "valore": 5.464,
+   "variazione_1a_pct": 1.8,
+   "posizione_range_1a_pct": 15.3
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:petrolio",
    "nome": "Petrolio WTI",
-   "valore": 80.84,
-   "variazione_1a_pct": 44,
+   "valore": 80.82,
+   "variazione_1a_pct": 43.9,
    "posizione_range_1a_pct": 43.6
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:oro",
    "nome": "Oro",
-   "valore": 3668,
-   "variazione_1a_pct": -16,
-   "posizione_range_1a_pct": 8.5
+   "valore": 3673,
+   "variazione_1a_pct": -15.8,
+   "posizione_range_1a_pct": 8.7
   },
   {
    "famiglia": "Rotazione ETF",
@@ -730,49 +730,49 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLC",
    "nome": "Comunicazioni (XLC)",
-   "valore": 7.8,
+   "valore": 7.9,
    "gruppo": "Settori",
-   "variazione_3m_pct": 1.6
+   "variazione_3m_pct": 1.8
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XBI",
    "nome": "Biotech (XBI)",
-   "valore": 9.2,
+   "valore": 9.1,
    "gruppo": "Tematici",
-   "variazione_3m_pct": 0.1
+   "variazione_3m_pct": 0
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:ITA",
    "nome": "Difesa/Aerospazio (ITA)",
-   "valore": 5,
+   "valore": 5.3,
    "gruppo": "Tematici",
-   "variazione_3m_pct": 2.2
+   "variazione_3m_pct": 2.5
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLRE",
    "nome": "Immobiliare (XLRE)",
-   "valore": 2,
+   "valore": 2.1,
    "gruppo": "Settori",
-   "variazione_3m_pct": 4.5
+   "variazione_3m_pct": 4.6
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:IGV",
    "nome": "Software (IGV)",
-   "valore": 7.4,
+   "valore": 7.6,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -1.6
+   "variazione_3m_pct": -1.4
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:SKYY",
    "nome": "Cloud (SKYY)",
-   "valore": 8.5,
+   "valore": 8.9,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -3.2
+   "variazione_3m_pct": -2.8
   },
   {
    "famiglia": "Rotazione ETF",
@@ -794,25 +794,25 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLV",
    "nome": "Salute (XLV)",
-   "valore": -1.8,
+   "valore": -1.7,
    "gruppo": "Settori",
-   "variazione_3m_pct": 5.8
+   "variazione_3m_pct": 5.9
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLU",
    "nome": "Utilities (XLU)",
-   "valore": -1.5,
+   "valore": -1.3,
    "gruppo": "Settori",
-   "variazione_3m_pct": 3.6
+   "variazione_3m_pct": 3.8
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLI",
    "nome": "Industriali (XLI)",
-   "valore": 0.8,
+   "valore": 0.9,
    "gruppo": "Settori",
-   "variazione_3m_pct": -1.5
+   "variazione_3m_pct": -1.4
   },
   {
    "famiglia": "Rotazione ETF",
@@ -820,15 +820,15 @@
    "nome": "Finanziari (XLF)",
    "valore": -2.6,
    "gruppo": "Settori",
-   "variazione_3m_pct": -1.4
+   "variazione_3m_pct": -1.3
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:ARKK",
    "nome": "Innovazione (ARKK)",
-   "valore": 7.2,
+   "valore": 7.4,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -12.4
+   "variazione_3m_pct": -12.2
   },
   {
    "famiglia": "Rotazione ETF",
@@ -844,7 +844,7 @@
    "nome": "Trasporti (IYT)",
    "valore": -4.9,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -2.4
+   "variazione_3m_pct": -2.5
   },
   {
    "famiglia": "Rotazione ETF",
@@ -858,25 +858,25 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLE",
    "nome": "Energia (XLE)",
-   "valore": -2.5,
+   "valore": -2.2,
    "gruppo": "Settori",
-   "variazione_3m_pct": -6.8
+   "variazione_3m_pct": -6.5
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:SMH",
    "nome": "Semiconduttori (SMH)",
-   "valore": 1.9,
+   "valore": 2,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -16.5
+   "variazione_3m_pct": -16.4
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:TAN",
    "nome": "Solare (TAN)",
-   "valore": 2,
+   "valore": 2.2,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -16.8
+   "variazione_3m_pct": -16.6
   },
   {
    "famiglia": "Rotazione ETF",
