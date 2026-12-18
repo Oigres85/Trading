@@ -36,7 +36,7 @@ calo dal massimo, l'esito della tenuta e le tesi restano MISURE: informano, non 
 | Ticker | Quantità | PMC | Valuta | Note |
 |---|---|---|---|---|
 | NVDA | 270 | **87,166704** | USD | ⚠ confermato dal CEO: `portfolio_state.json` diceva 81,167 ed era sbagliato |
-| MSTR | 263 | 138,72308 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies) |
+| MSTR | 318 | 124,98984 | USD | acquisto 17/12/2026: +55 a 59,32 $ eseguiti (limite 59,33), ISIN US5949724083; PMC ricalcolato da 263 a 138,72308; commissione/cambio/importo EUR da nota broker da verificare. Storia: rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies) |
 | CRWV | 325 | 68,808923 | USD | rettifica dell'11/12/2026 dall'estratto del broker (quantita' e PMC); l'incremento rispetto alla riga precedente non ha data, prezzo, commissione ne' cambio nel registro §1decies: registro da verificare (§1undecies). Storia precedente: media del CEO del 23/10/2026: +50 azioni a ~54,53 $, ricavato dal carico che il broker dichiara (da 81,41 a 76,14); il 20/10/2026: +50 a ~63,86 $ (da 87,07 a 81,41); la prima il 14/10/2026: +50 a ~65,80 $ (da 97,199 a 87,07) |
 | AMD | 100 | 153,916 | USD | |
 | PLTR | 100 | 113,50 | USD | |
@@ -57,8 +57,7 @@ definitivo lo fa il broker in euro, col cambio di carico. Resta fra i sorvegliat
 storico del 31/10/2026): vendita con valuta **20/10/2026**, prezzo netto 32,75 $ (commissioni tolte), plusvalenza
 **+241,58 €**, imposte **62,81 €** — vale questo, non la stima in dollari qui sopra.
 
-**Liquidità: 5.000 €** IN TUTTO, bloccata compresa, **tutta in euro** — dichiarata dal CEO l'11/12/2026
-(testuale: *"Liquidità 5k"*). In §1septies non c'è nessun ordine aperto: per quanto il sistema sa, è tutta libera.
+**Liquidità: 5.000 €** IN TUTTO, bloccata compresa, **tutta in euro** — riportata a 5.000 € dal CEO la sera del 17/12/2026 dopo acquisto MSTR 55×59,32 $=3.262,60 $; commissione/cambio effettivi da nota broker da verificare. In §1septies non c'è nessun ordine aperto: per quanto il sistema sa, è tutta libera.
 **Zainetto minusvalenze: assente/zero — dichiarato dal CEO l'11/12/2026** (testuale: *"non ci sono minus"*). Nessuna minusvalenza pregressa compensa plusvalenze: imposta stimata 26% dell'intera plusvalenza in euro (12,5% BTP), salvo minus realizzate contestualmente o in seguito secondo il regime. Una vendita in perdita da ora crea zainetto. Dichiarazione CEO, non verificata da estratto fiscale; regime (amministrato/dichiarativo) non registrato, conto definitivo broker in euro col cambio di carico.
 
 **Piano liquidita' aritmetico (nessuna regola imposta)**: base snapshot 11/12/2026 patrimonio ~266.300 €, azionario ~220.500 € (82,80%), BTP ~40.800 € (15,32%), cash 5.000 € (1,88%). Impiego in azionario 1.000/2.500/5.000 € lascia cash 4.000/2.500/0 € e porta azionario a 83,18%/83,74%/84,68% del patrimonio; sensibilita' unita' a ±10%: ±100/±250/±500 €. Scala: MU ±10% ≈ ±4.900 €. Vendita in perdita crea zainetto; vendita in plus paga 26% senza copertura pregressa.
