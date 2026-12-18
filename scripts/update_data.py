@@ -885,7 +885,7 @@ TD_MAX_CALLS_RUN = 90  # free Basic: 8 crediti/min, 800/giorno; 73 simboli/run, 
 def twelvedata_daily(ticker):
     """v560 — Twelve Data free, alternativa a Tiingo (login bloccato da Cloudflare).
     Ritorna (df, "twelvedata") o None. Senza chiave: zero chiamate. Pacing 8/min."""
-    tk = ticker.upper()
+    tk = {"^VIX": "VIX"}.get(ticker.upper(), ticker.upper())
     if tk in _TD_CACHE:
         return _TD_CACHE[tk]
     key = os.environ.get("TWELVE_DATA_API_KEY")
@@ -4216,9 +4216,14 @@ def news_titoli(tickers, per_titolo=6, giorni=14):
     """
     from concurrent.futures import ThreadPoolExecutor
     limite = datetime.now(timezone.utc) - timedelta(days=giorni)
+    NOMI = {"MU":"Micron","AMD":"AMD","NVDA":"Nvidia","ANT":"Anthropic","PLTR":"Palantir",
+            "CRWV":"CoreWeave","MSTR":"Strategy Bitcoin","MRVL":"Marvell","WDC":"Western Digital",
+            "BE":"Bloom Energy","RGTI":"Rigetti","ORCL":"Oracle","SKHY":"SK hynix"}
     CANALI = (("Nasdaq", "https://www.nasdaq.com/feed/rssoutbound?symbol={tk}"),
               ("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline"
-                                "?s={tk}&region=US&lang=en-US"))
+                                "?s={tk}&region=US&lang=en-US"),
+              ("Google News", "https://news.google.com/rss/search?q={q}+stock"
+                              "&hl=en-US&gl=US&ceid=US:en"))
 
     def prendi(tk):
         """Ritorna (tk, voci, fonte_che_ha_servito, motivo_se_vuoto)."""
@@ -4228,7 +4233,7 @@ def news_titoli(tickers, per_titolo=6, giorni=14):
                 # ⚠⚠ NON si usa http_get: quello ritenta TRE volte con attesa crescente, cioe'
                 # martella proprio quando la fonte sta dicendo "rallenta". Un 429 non e' un
                 # guasto da ritentare: e' un "non adesso" da dichiarare e da passare oltre.
-                r = requests.get(modello.format(tk=urllib.parse.quote(tk)),
+                r = requests.get(modello.format(tk=urllib.parse.quote(tk), q=urllib.parse.quote(NOMI.get(tk, tk))),
                                  headers=UA, timeout=20)
                 if r.status_code == 429:
                     ultimo = "429"

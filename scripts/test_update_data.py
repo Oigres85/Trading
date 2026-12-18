@@ -1107,6 +1107,7 @@ def _fake_news(url, headers=None, timeout=None):
     # `s=` faceva estrarre il ticker sbagliato dall'URL di Nasdaq — un check che misura un'altra
     # cosa perche' l'indice e' preso dal posto sbagliato (stessa svista del find/rfind di v398).
     tk = (url.split("symbol=")[1].split("&")[0] if "symbol=" in url
+          else url.split("q=")[1].split("+")[0] if "news.google" in url
           else url.split("s=")[1].split("&")[0])
     if tk == "STROZZATO":
         return _RispNews(429)
@@ -1137,7 +1138,7 @@ try:
     _per_canale = {}
     for _u in _CHIAMATE_NEWS:
         if "STROZZATO" in _u:
-            _per_canale.setdefault("nasdaq" if "nasdaq" in _u else "yahoo", []).append(_u)
+            _per_canale.setdefault("nasdaq" if "nasdaq" in _u else "google" if "news.google" in _u else "yahoo", []).append(_u)
     check("v399 nessun canale viene ritentato: un 429 passa alla riserva, non si martella",
           bool(_per_canale) and all(len(v) == 1 for v in _per_canale.values())
           and "http_get(" not in _SRC_UD_CODICE.split("def news_titoli")[1].split(chr(10) + "def ")[0])
