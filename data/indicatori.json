@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "565",
- "snapshot": "2026-12-18T21:35:19Z",
+ "snapshot": "2026-12-18T22:44:01Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 51,
@@ -14,7 +14,7 @@
   {
    "chiave": "in:real10",
    "nome": "Tasso reale e inflazione attesa (10A)",
-   "valore": "reale 2.86% · attesa 2.13% — sommati danno il rendimento nominale a 10 anni · ⚠ i due componenti non concordano (4 e 96): vale il peggiore",
+   "valore": "reale 2.86% · attesa 2.14% — sommati danno il rendimento nominale a 10 anni · ⚠ i due componenti non concordano (4 e 96): vale il peggiore",
    "punteggio_lettura": 4,
    "mossa_relativa": 1.2,
    "cadenza": "riferito al 17/12/2026 · acquisito il 18/12/2026 · ultima uscita 18/12/2026 (oggi) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero",
@@ -26,7 +26,7 @@
    "valore": "17,39 (-14,67% oggi)",
    "punteggio_lettura": 65,
    "mossa_relativa": 0.9,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -41,10 +41,10 @@
   {
    "chiave": "in:curve",
    "nome": "Curva dei tassi (10A-2A e 10A-3M)",
-   "valore": "10A-2A +0.18 · 10A-3M +0.59 — due tratti della STESSA curva, non due segnali",
+   "valore": "10A-2A +0.17 · 10A-3M +0.56 — due tratti della STESSA curva, non due segnali",
    "punteggio_lettura": 57,
    "mossa_relativa": 0.3,
-   "cadenza": "riferito al 17/12/2026 · acquisito il 18/12/2026 · ultima uscita 18/12/2026 (oggi) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
+   "cadenza": "riferito al 18/12/2026 · acquisito il 18/12/2026 · ultima uscita 18/12/2026 (oggi) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
    "stato": "scheda visibile"
   },
   {
@@ -71,7 +71,7 @@
    "valore": "-0,2 pp a 1 mese",
    "punteggio_lettura": 51,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -80,7 +80,7 @@
    "valore": "rialzo 84% · invariato 16% · taglio 0%",
    "punteggio_lettura": 8,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -89,16 +89,16 @@
    "valore": "Tensione moderata (driver: NDX) · e contro il PIL: gap +68 pp su 2,8 anni — cumulato, cresce con la finestra — NON due prove, la stessa su due denominatori",
    "punteggio_lettura": 39,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,28 pp · USD/JPY 161,81",
+   "valore": "spread 2,28 pp · USD/JPY 161,78",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -107,7 +107,7 @@
    "valore": "fear",
    "punteggio_lettura": 40,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -116,7 +116,7 @@
    "valore": "fondi monetari $3046 mld · YoY +4,3%",
    "punteggio_lettura": 79,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -125,7 +125,7 @@
    "valore": "0,69 — sopra 1 più copertura che scommessa",
    "punteggio_lettura": 22,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -134,7 +134,7 @@
    "valore": "12 settori su 21 in positivo a 1 mese",
    "punteggio_lettura": 57,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -143,16 +143,16 @@
    "valore": "-3,23%",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
    "chiave": "froth",
    "nome": "Schiuma sugli ETF a leva",
-   "valore": "volumi normali (RVol max 0,75×)",
+   "valore": "volumi normali (RVol max 0,76×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "10.194 · +44,2% in 12 mesi",
    "punteggio_lettura": 41,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -170,7 +170,7 @@
    "valore": "dic: -1,19% negli anni di midterm (10 casi)",
    "punteggio_lettura": 50,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -179,7 +179,7 @@
    "valore": "4,14% (EFFR del giorno)",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -188,7 +188,7 @@
    "valore": "4,99% · osservazione 2026-12-17",
    "punteggio_lettura": 11,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -197,7 +197,7 @@
    "valore": "Valutazione elevata · forward 18,7× sugli utili attesi a 12 mesi — media storica della stessa fonte non nei dati",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:35 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 22:44 del 18/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   }
  ],
@@ -459,7 +459,7 @@
    "nome": "Righello dollaro (DXY)",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 106.43
+   "valore": 106.44
   },
   {
    "chiave": "momentum",
@@ -621,17 +621,17 @@
    "famiglia": "Serie ufficiali",
    "chiave": "in:curve",
    "nome": "Curva 10A-2A",
-   "valore": "+0.18 pp",
-   "data": "2026-12-17",
+   "valore": "+0.17 pp",
+   "data": "2026-12-18",
    "punteggio_lettura": 57
   },
   {
    "famiglia": "Serie ufficiali",
    "chiave": "in:curve3m",
    "nome": "Curva 10A-3M",
-   "valore": "+0.59 pp",
-   "data": "2026-12-17",
-   "punteggio_lettura": 74
+   "valore": "+0.56 pp",
+   "data": "2026-12-18",
+   "punteggio_lettura": 72
   },
   {
    "famiglia": "Serie ufficiali",
@@ -653,8 +653,8 @@
    "famiglia": "Serie ufficiali",
    "chiave": "in:breakeven",
    "nome": "Inflazione attesa 10A (breakeven)",
-   "valore": "2.13%",
-   "data": "2026-12-17",
+   "valore": "2.14%",
+   "data": "2026-12-18",
    "punteggio_lettura": 96
   },
   {
@@ -676,8 +676,8 @@
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0668",
-   "variazione": -0.04
+   "valore": "1.0671",
+   "variazione": 0
   },
   {
    "famiglia": "Mercati",
@@ -698,25 +698,25 @@
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:rame",
    "nome": "Rame",
-   "valore": 5.452,
-   "variazione_1a_pct": 1.6,
-   "posizione_range_1a_pct": 14.5
+   "valore": 5.466,
+   "variazione_1a_pct": 1.9,
+   "posizione_range_1a_pct": 15.4
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:petrolio",
    "nome": "Petrolio WTI",
-   "valore": 80.96,
-   "variazione_1a_pct": 44.2,
-   "posizione_range_1a_pct": 43.8
+   "valore": 81.05,
+   "variazione_1a_pct": 44.3,
+   "posizione_range_1a_pct": 44
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:oro",
    "nome": "Oro",
-   "valore": 3669,
-   "variazione_1a_pct": -15.9,
-   "posizione_range_1a_pct": 8.5
+   "valore": 3675,
+   "variazione_1a_pct": -15.8,
+   "posizione_range_1a_pct": 8.9
   },
   {
    "famiglia": "Rotazione ETF",
