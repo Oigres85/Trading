@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "565";
+const BUILD_VERSION = "566";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -5967,6 +5967,9 @@ function renderCredito() {
     .map((r) => ({
       tk: r.ticker, nome: r.name || r.ticker, peso: numero(r.controvalore) || 0,
       cop: r.credito.copertura, oneri: r.credito.oneri_ttm,
+      ebitda: r.credito.ebitda_ttm, margEbitda: r.credito.margine_ebitda_pct,
+      copEbitda: r.credito.copertura_ebitda, dnEbitda: r.credito.debito_netto_ebitda,
+      evEbitda: (r.stats || {}).ev_ebitda,
       var4: r.credito.oneri_var_4trim_pct,
       corrente: r.credito.debito_corrente,
       /* v476 — il debito che scade si confronta con la LIQUIDITA' (cassa e titoli a breve),
@@ -6028,6 +6031,8 @@ function renderCredito() {
         <th>quante volte l'EBIT<br><span class="muted">copre gli interessi</span></th>
         <th>oneri finanziari<br><span class="muted">ultimi 12 mesi</span></th>
         <th>come sta cambiando<br><span class="muted">in 4 trimestri</span></th>
+        <th>EBITDA 12 mesi<br><span class="muted">margine · copertura oneri</span></th>
+        <th>debito netto / EBITDA<br><span class="muted">leva · EV/EBITDA</span></th>
         <th>debito entro 12 mesi<br><span class="muted">contro la liquidita'</span></th>
         <th>CDS a 5 anni<br><span class="muted">prezzato dal mercato</span></th>
       </tr></thead><tbody>`
@@ -6036,6 +6041,8 @@ function renderCredito() {
         <td class="${r.cop != null && r.cop < 1 ? "neg" : ""}">${r.cop == null ? "—" : r.cop < 0 ? "non copre" : `${pct1(r.cop)}×`}</td>
         <td>${M(r.oneri)}${r.val && r.val !== "USD" ? ` <span class="neg">${esc(r.val)}</span>` : ""}</td>
         <td class="${r.var4 != null && r.var4 >= 25 && r.conta ? "neg" : ""}">${r.var4 == null || r.var4 <= -100 ? "—" : signTxt(r.var4)}</td>
+        <td class="${r.ebitda != null && r.ebitda <= 0 ? "neg" : ""}">${r.ebitda == null ? "—" : r.ebitda <= 0 ? "negativo" : M(r.ebitda)}${r.margEbitda != null ? `<span class="muted"> · ${pct1(r.margEbitda)}%</span>` : ""}${r.copEbitda != null ? `<span class="muted"> · ${pct1(r.copEbitda)}×</span>` : ""}${r.val && r.val !== "USD" && r.ebitda != null && r.ebitda > 0 ? ` <span class="neg">${esc(r.val)}</span>` : ""}</td>
+        <td class="${r.dnEbitda != null && r.dnEbitda > 4 ? "neg" : ""}">${r.dnEbitda == null ? (r.ebitda != null && r.ebitda <= 0 ? `<span class="muted">n.s.</span>` : "—") : `${pct1(r.dnEbitda)}×`}${r.evEbitda != null && r.evEbitda > 0 ? `<span class="muted"> · EV ${pct1(r.evEbitda)}×</span>` : ""}</td>
         <td class="${r.corrente != null && r.liq && r.liq.v < r.corrente ? "neg" : ""}">${M(r.corrente)}<span class="muted"> vs ${M(r.liq ? r.liq.v : null)}</span>${r.val && r.val !== "USD" ? ` <span class="neg">${esc(r.val)}</span>` : ""}</td>
         <td>${!r.cds ? `<span class="muted">n.d.</span>` : r.cds.stato === "quotato" ? `${pbTxt(r.cds.pb)} pb${r.cds.data && r.cds.data !== ((((DATA && DATA.macro) || {}).cds) || {}).data ? `<span class="muted"> · al ${dataBreveCds(r.cds.data)}</span>` : ""}${(r.cds.var || {})["5"] && r.cds.var["5"].pb != null ? `<span class="muted"> · ${r.cds.var["5"].pb > 0 ? "+" : ""}${pbTxt(r.cds.var["5"].pb)} in 5 giorni</span>` : ""}` : r.cds.stato === "assente" ? `<span class="muted">nessun CDS</span>` : `<span class="muted">${esc(r.cds.stato)}</span>`}</td>
       </tr>`).join("")
@@ -6055,7 +6062,11 @@ function renderCredito() {
     + `CDS porta lo spread a 5 anni che il mercato prezza (ICE Clear Credit, prezzi pubblici di fine giornata; la conversione `
     + `in punti base usa recupero 40% e un tasso piatto), e "nessun CDS" vuol dire che ICE non compensa contratti su quel nome. `
     + `La copertura e' EBIT diviso oneri finanziari: sotto 1 la gestione non basta, `
-    + `sotto 0 non copre nulla. &#9888; Sono fatti sul passato: non dicono se il rifinanziamento avverra' e a che prezzo.`;
+    + `sotto 0 non copre nulla. <b>EBITDA (v566)</b> sta accanto, mai al posto dell'EBIT: margine, copertura EBITDA/oneri, `
+    + `debito netto/EBITDA ed EV/EBITDA misurano leva e valutazione prima degli ammortamenti, ma ignorano CapEx e stock `
+    + `compensation — su nomi che costruiscono o pagano in azioni va letto con FCF e CapEx, e con EBITDA negativo la leva `
+    + `e' non significativa (n.s.), non un numero. `
+    + `&#9888; Sono fatti sul passato: non dicono se il rifinanziamento avverra' e a che prezzo.`;
 }
 
 /* ═══ v389 — LA DISCIPLINA DI RISCHIO IN PAGINA ════════════════════════════════════════════
@@ -6181,6 +6192,9 @@ function seniorRighe(){
       imp10:v*0.10,imp20:v*0.20,rev90,rev7,epsN,flagAffidabilita:flag,
       su:an.su_30g,giu:an.giu_30g,target,prezzo,atrPct:numero(r.atr_pct),
       cdsPb:cds.stato==="quotato"?numero(cds.pb):null,copertura:numero(cr.copertura),
+      ebitda:numero(cr.ebitda_ttm),margEbitda:numero(cr.margine_ebitda_pct),
+      copEbitda:numero(cr.copertura_ebitda),dnEbitda:numero(cr.debito_netto_ebitda),
+      evEbitda:numero((r.stats||{}).ev_ebitda),
       debitoLungo:numero(cr.debito_lungo),contoAl:cr.conto_al||null,
       shortPct,shortGiorni:numero(si.giorni),shortData:si.data||null,
       earnings:r.earnings_date||null,earningsSrc:r.earnings_src||null,implied:seniorImpliedMove(r.ticker,r.earnings_date)};
@@ -6238,7 +6252,7 @@ function renderSeniorAnalyst(){
     return `<div class="disc-regola"><div class="disc-testa"><span class="disc-nome">${esc(r.tk)}</span></div>`
       +`<div class="disc-riga"><span class="disc-et">dimensione</span><span class="disc-mis">€${fmtNum.format(Math.round(r.v))} · ${seniorFmt(r.pesoPatr,"% patrimonio")} · ${seniorFmt(r.pesoAz,"% azionario")} · contributo rischio ${seniorFmt(r.rischio,"%")} · beta NDX ${seniorFmt(r.beta)} · corr. media ${seniorFmt(r.corr)} · ±10% ≈ ±€${fmtNum.format(Math.round(r.imp10))} · ±20% ≈ ±€${fmtNum.format(Math.round(r.imp20))}</span></div>`
       +`<div class="disc-spiega">Revisioni EPS consenso (opinion terzi): 90g ${seniorFmt(r.rev90,"%")}, 7g ${seniorFmt(r.rev7,"%")}, su/giù 30g ${r.su??"n.d."}/${r.giu??"n.d."}; target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)}. `
-      +`Debito/credito: CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?` (conto al ${esc(r.contoAl)})`:""}; scadenze/covenant/FCF dopo capex da filing EDGAR, n.d. in questo blocco se non presenti. `
+      +`Debito/credito: CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}, EBITDA TTM ${r.ebitda==null?"n.d.":r.ebitda<=0?"negativo":seniorFmt(r.ebitda/1e9)+" mld"} margine ${seniorFmt(r.margEbitda,"%")} copertura EBITDA/oneri ${seniorFmt(r.copEbitda,"x")} debito netto/EBITDA ${r.dnEbitda==null?"n.s./n.d.":seniorFmt(r.dnEbitda,"x")} EV/EBITDA ${seniorFmt(r.evEbitda,"x")}${r.contoAl?` (conto al ${esc(r.contoAl)})`:""}; scadenze/covenant/FCF dopo capex da filing EDGAR, n.d. in questo blocco se non presenti. `
       +`Posizionamento: short ${seniorFmt(r.shortPct,"% flottante")}, ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?` al ${esc(r.shortData)}`:""}; implied move opzioni ${r.implied?`${seniorFmt(r.implied.pct,"%")} (scadenza ${esc(r.implied.scadenza)}, strike ${seniorFmt(r.implied.strike)})`:"n.d."}; ${esc(testoTrimestrale(r.earnings))}; insider/flussi ETF n.d. senza fonte affidabile in snapshot. ${(r.flagAffidabilita||[]).map(esc).join(" ")} `
       +`${kpi?`KPI tesi: ${esc(kpi)}. `:""}${t.tesi?`Tesi falsificabile: ${esc(t.tesi)}`:""}</div></div>`;
   }).join("");
@@ -6259,7 +6273,7 @@ function seniorTesto(){
   L.push(`DENOMINATORI: azionario €${fmtNum.format(Math.round(den.azionarioEur||0))}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(Math.round(den.btpEur))}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(Math.round(den.cashEur))}; patrimonio €${den.patrimonioEur==null?"n.d. (cash/BTP non noti: pesi patrimonio n.d.)":fmtNum.format(Math.round(den.patrimonioEur))}. ${den.definizione||""}`);
   const schede=schedeEventoTesto(righe); if(schede) L.push(schede);
   for(const r of righe){
-    L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" AFFIDABILITA': "+r.flagAffidabilita.join(" "):""}`);
+    L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}, EBITDA TTM ${r.ebitda==null?"n.d.":r.ebitda<=0?"negativo":seniorFmt(r.ebitda/1e9)+" mld"} margine ${seniorFmt(r.margEbitda,"%")} cop. EBITDA/oneri ${seniorFmt(r.copEbitda,"x")} debito netto/EBITDA ${r.dnEbitda==null?"n.s./n.d.":seniorFmt(r.dnEbitda,"x")} EV/EBITDA ${seniorFmt(r.evEbitda,"x")}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" AFFIDABILITA': "+r.flagAffidabilita.join(" "):""}`);
   }
   return L.join("\n");
 }

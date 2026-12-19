@@ -11167,6 +11167,14 @@ check("v565 intestazione indicatori senza conteggio copiato a mano (niente 'tutt
   return !/tutti e 30/.test(html) && html.includes("data/indicatori.json");
 })());
 
+/* v566 — EBITDA nella tabella debito e nel senior analyst, con caveat CapEx/SBC */
+check("v566 EBITDA: colonne debito, leva n.s. se negativo, caveat nella nota", (() => {
+  const src = readFileSync(join(ROOT, "assets/app.js"), "utf8");
+  return src.includes("debito netto / EBITDA") && src.includes("margine · copertura oneri")
+    && src.includes("EBITDA (v566)") && src.includes("stock ")
+    && src.includes("debito netto/EBITDA") && src.includes("copertura EBITDA/oneri");
+})());
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;
