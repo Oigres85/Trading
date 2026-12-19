@@ -12,7 +12,7 @@
    "at": ""
   }
  },
- "updated_at": "2026-12-19T17:55:44Z",
+ "updated_at": "2026-12-19T18:52:02Z",
  "eurusd": 1.0669,
  "totals": {
   "usd_value": 276473.38,
@@ -1990,7 +1990,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.3
+      "meglio": 31.2
      },
      {
       "mese": 4,
@@ -18638,35 +18638,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 47159.99,
+   "price": 46762.46,
    "price_asof": "2026-12-19",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 3.19,
+   "change_pct": 2.32,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -62.6,
-   "sma200_dist_pct": -31.6,
-   "sma50_dist_pct": -21.7,
+   "ath_dist_pct": -62.9,
+   "sma200_dist_pct": -32.1,
+   "sma50_dist_pct": -22.3,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -51.8,
+   "w52_dist_pct": -52.2,
    "day_high": 47388.99,
    "day_low": 45702.73,
    "support": 40863.93,
    "resistance": 61417.12,
-   "rsi": 38.2,
-   "volume": 20593389568,
+   "rsi": 37.0,
+   "volume": 20813631488,
    "vol_ratio": 0.66,
    "atr_14": 2947.6,
-   "atr_pct": 6.25,
+   "atr_pct": 6.3,
    "sparks": {
     "w1": [
      44234.39,
      43988.54,
      44772.54,
      45702.83,
-     47159.99
+     46762.46
     ],
     "m6": [
      62818.65,
@@ -18794,7 +18794,7 @@
      43988.54,
      44772.54,
      45702.83,
-     47159.99
+     46762.46
     ],
     "all": [
      386.94,
@@ -18944,7 +18944,7 @@
      83553.85,
      77434.75,
      59535.66,
-     47159.99
+     46762.46
     ],
     "m1": [
      59321.42,
@@ -18968,7 +18968,7 @@
      43988.54,
      44772.54,
      45702.83,
-     47159.99
+     46762.46
     ],
     "m3": [
      82141.46,
@@ -19036,7 +19036,7 @@
      43988.54,
      44772.54,
      45702.83,
-     47159.99
+     46762.46
     ],
     "y1": [
      88103.38,
@@ -19112,7 +19112,7 @@
      45358.29,
      50420.13,
      45696.64,
-     47159.99
+     46762.46
     ],
     "d1": [
      45788.36,
@@ -19221,7 +19221,13 @@
      47159.99,
      47159.99,
      47159.99,
-     47159.99
+     47159.99,
+     47159.99,
+     47159.99,
+     46705.76,
+     46720.51,
+     46786.57,
+     46762.46
     ]
    },
    "earnings_date": null,
@@ -19231,13 +19237,13 @@
    "analisti": null,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.14,
-   "sortino_1y": -1.46,
-   "sharpe_6m": -1.29,
-   "sortino_6m": -1.62,
+   "sharpe_1y": -1.15,
+   "sortino_1y": -1.48,
+   "sharpe_6m": -1.33,
+   "sortino_6m": -1.66,
    "prepost": null,
-   "prezzo_limite_aggiustato": 47159.99,
-   "risk_reward": "1:2.4",
+   "prezzo_limite_aggiustato": 46762.46,
+   "risk_reward": "1:2.5",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
    "stats": null,
@@ -19252,22 +19258,22 @@
     "w1": {
      "support": 42477.93,
      "resistance": 47388.99,
-     "change_pct": 6.61
+     "change_pct": 5.72
     },
     "m1": {
      "support": 40863.93,
      "resistance": 61417.12,
-     "change_pct": -20.5
+     "change_pct": -21.17
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -42.59
+     "change_pct": -43.07
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -33.35
+     "change_pct": -33.91
     }
    },
    "financials": [],
@@ -19293,74 +19299,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 47159.99,
+     "prezzo": 46762.46,
      "medie": {
       "sma10": {
-       "liv": 46054.98,
-       "dist_pct": 2.4
+       "liv": 46015.23,
+       "dist_pct": 1.62
       },
       "ema10": {
-       "liv": 46512.75,
-       "dist_pct": 1.39
+       "liv": 46440.47,
+       "dist_pct": 0.69
       },
       "sma20": {
-       "liv": 48562.13,
-       "dist_pct": -2.89
+       "liv": 48542.25,
+       "dist_pct": -3.67
       },
       "ema20": {
-       "liv": 49291.0,
-       "dist_pct": -4.32
+       "liv": 49253.14,
+       "dist_pct": -5.06
       },
       "sma30": {
-       "liv": 52409.22,
-       "dist_pct": -10.02
+       "liv": 52395.97,
+       "dist_pct": -10.75
       },
       "ema30": {
-       "liv": 52489.88,
-       "dist_pct": -10.15
+       "liv": 52464.24,
+       "dist_pct": -10.87
       },
       "sma50": {
-       "liv": 60219.61,
-       "dist_pct": -21.69
+       "liv": 60211.66,
+       "dist_pct": -22.34
       },
       "ema50": {
-       "liv": 57862.35,
-       "dist_pct": -18.5
+       "liv": 57846.76,
+       "dist_pct": -19.16
       },
       "sma100": {
-       "liv": 71055.37,
-       "dist_pct": -33.63
+       "liv": 71051.4,
+       "dist_pct": -34.19
       },
       "ema100": {
-       "liv": 64685.68,
-       "dist_pct": -27.09
+       "liv": 64677.81,
+       "dist_pct": -27.7
       },
       "sma200": {
-       "liv": 68898.57,
-       "dist_pct": -31.55
+       "liv": 68896.59,
+       "dist_pct": -32.13
       },
       "ema200": {
-       "liv": 69045.78,
-       "dist_pct": -31.7
+       "liv": 69041.83,
+       "dist_pct": -32.27
       }
      },
      "medie_battute": 2,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 38.2,
+      "rsi14": 37.0,
       "macd": {
-       "linea": -4262.08,
-       "segnale": -4872.89,
-       "istogramma": 610.8
+       "linea": -4293.8,
+       "segnale": -4879.23,
+       "istogramma": 585.44
       },
-      "stoch_k": 54.8,
-      "stoch_d": 44.4,
-      "williams_r": -45.2,
-      "cci20": -19.1,
+      "stoch_k": 50.1,
+      "stoch_d": 42.9,
+      "williams_r": -49.9,
+      "cci20": -20.2,
       "adx14": 45.8,
       "di_su": 16.9,
       "di_giu": 31.9,
-      "momentum10": -3260.14
+      "momentum10": -3657.67
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19853,19 +19859,19 @@
       "o": 45702.73,
       "h": 47388.99,
       "l": 45702.73,
-      "c": 47159.99
+      "c": 46762.46
      }
     ],
     "performance": {
-     "s1": 3.2,
-     "m1": -21.22,
-     "m3": -42.18,
-     "m6": -25.17,
-     "a1": -35.45,
-     "ytd": -46.85,
-     "a3": 11.58,
-     "a5": 1.84,
-     "a10": 4793.42
+     "s1": 2.33,
+     "m1": -21.89,
+     "m3": -42.67,
+     "m6": -25.8,
+     "a1": -35.99,
+     "ytd": -47.3,
+     "a3": 10.64,
+     "a5": 0.98,
+     "a10": 4752.17
     },
     "stagionalita": [
      {
@@ -19978,9 +19984,9 @@
      }
     ]
    },
-   "rs_1m": -20.2,
+   "rs_1m": -20.9,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -23.1,
+   "rs_ndx_1m": -23.8,
    "beta_ndx": 0.64,
    "avg_corr": 0.34,
    "max_corr": 0.75,
@@ -37818,7 +37824,7 @@
      98.35,
      84.39,
      94.22,
-     99.64,
+     99.65,
      83.74,
      89.74,
      116.26,
@@ -70074,7 +70080,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.63,
+      "mediana": 1.64,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -73083,7 +73089,7 @@
      89.67,
      84.81,
      81.51,
-     76.14,
+     76.13,
      71.27,
      77.61,
      69.12,
@@ -104341,7 +104347,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 1.08,
-   "pe": 34.8,
+   "pe": 34.4,
    "ath": 442.23,
    "ath_dist_pct": -3.2,
    "sma200_dist_pct": 19.5,
@@ -104936,7 +104942,7 @@
     "target_mediana": 464.98,
     "affidabilita": []
    },
-   "eps": 12.32,
+   "eps": 12.45,
    "beta": 0.77,
    "sharpe_1y": 1.02,
    "sortino_1y": 1.58,
@@ -104957,10 +104963,10 @@
     "float_shares": 1699852931.0,
     "float_pct": 98.7,
     "avg_volume_30d": 6677356.0,
-    "pe_ttm": 34.7573,
-    "forward_pe": 24.9825,
-    "eps_ttm": 12.32,
-    "eps_forward": 17.1404,
+    "pe_ttm": 34.3944,
+    "forward_pe": 24.9676,
+    "eps_ttm": 12.45,
+    "eps_forward": 17.1506,
     "revenue_fy": 45902999552.0,
     "net_income_fy": 23311998976.0,
     "revenue_growth": 0.132,
@@ -117005,7 +117011,7 @@
      198.48,
      203.34,
      209.18,
-     219.97,
+     219.96,
      216.5,
      207.38,
      196.24,
@@ -121264,7 +121270,7 @@
      391.48,
      390.13,
      352.49,
-     374.72,
+     374.71,
      388.22,
      416.14,
      425.58,
@@ -123433,7 +123439,7 @@
      246.53,
      220.53,
      243.16,
-     237.52,
+     237.51,
      264.5,
      234.98,
      240.34,
@@ -146489,13 +146495,6 @@
      "url": "https://www.marketwatch.com/story/wall-streets-new-chipdollar-theory-that-ai-is-fueling-the-dollar-has-one-fatal-flaw-c0def744?mod=mw_rss_topstories"
     },
     {
-     "titolo": "China Returns to Fiscal Austerity With Growth Goal in Reach",
-     "riassunto": "China cut budget expenditure again in November after providing a brief relief to the economy in the previous month, as policymakers likely held back resources for next year with growth on track to hit their 2026 target.",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-18T10:39:25Z",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-18/china-returns-to-fiscal-austerity-with-2026-growth-goal-in-reach"
-    },
-    {
      "titolo": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
      "riassunto": "Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
      "fonte": "CNBC Economia",
@@ -146592,14 +146591,22 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-10T22:57:36Z",
      "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+    },
+    {
+     "titolo": "U.S. budget deficit jumped in November, now up 28% from a year ago on debt financing burden",
+     "riassunto": "The U.S. budget hole grew deeper in November, putting the deficit at more than half a trillion dollars just two months into the fiscal year.",
+     "fonte": "CNBC Economia",
+     "quando": "2026-12-10T19:51:51Z",
+     "url": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html"
     }
    ],
    "fonti": [
     "CNBC Economia",
-    "Bloomberg",
     "MarketWatch"
    ],
-   "fonti_mute": [],
+   "fonti_mute": [
+    "Bloomberg"
+   ],
    "fonti_non_lette": [],
    "filtro": "CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione"
   },
@@ -154506,7 +154513,7 @@
    "calls": 951321
   },
   "risk_sentiment": {
-   "score": 62,
+   "score": 61,
    "label": "Risk-On",
    "components": [
     {
@@ -154523,7 +154530,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 82
+     "score": 76
     },
     {
      "label": "Treasury 10A",
@@ -160041,57 +160048,20 @@
   },
   "_news_titoli": {
    "per_titolo": {
-    "AMD": [
-     {
-      "titolo": "The Top Stocks to Double Up on for 2027 - Yahoo Finance",
-      "riassunto": "The Top Stocks to Double Up on for 2027 Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-19T16:10:01Z",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOT2hCaTNwRVo4Y0JLRkxzZlJQeF9WanJLZEtuQmQta1BKeHBYRFNxTktGYk0wZl9fV05YMkVQcU9iZ3Jpa3FrT0txN2hsaWRVSXhfYjd5bWd5OWRtSVI1QU41QnF6X2pHdlVfOWU2eEQxcW1PZGowWlFEOE0xY2ZTYUVHV1ROb05INGROUDRjZkc?oc=5"
-     },
-     {
-      "titolo": "The Top Stocks to Double Up on for 2027 - Nasdaq",
-      "riassunto": "The Top Stocks to Double Up on for 2027 Nasdaq",
-      "fonte": "Google News",
-      "quando": "2026-12-19T16:10:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5xNHJZSjAtcXRaclY5YWNPTXQ2VDZMUVhJMVRtdllUQkR6SlJvN0FJbXE3WFlrdkFxUGNlcm93SjVXaXBlNkt1REViTzhXdEFuNV90WWhLd2JONWxRX3Rxa3dKem4?oc=5"
-     },
-     {
-      "titolo": "The Top Stocks to Double Up on for 2027 - The Motley Fool",
-      "riassunto": "The Top Stocks to Double Up on for 2027 The Motley Fool",
-      "fonte": "Google News",
-      "quando": "2026-12-19T15:50:01Z",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcnNrSF9DRHdlOU85dVFHdjFxSE0zS3NxLThweFBKYWFBRDJka2tuSEVQZFY1dHRHd3NhbXNVTlJRTThwMEpXc1pobTJ3UTBjNXFZMVNCWkxDLWg5b2wzVDRDQkd2Vm12bFFPNUVUa2l5QU9ZWGJSZk50VWxqWHlfNm9KVmw3M1kwQXM4SGswdnpveXhCTVE?oc=5"
-     },
-     {
-      "titolo": "AMD Stock $513: Week Ahead After a 23% Three-Day Rally - FinanceFeeds",
-      "riassunto": "AMD Stock $513: Week Ahead After a 23% Three-Day Rally FinanceFeeds",
-      "fonte": "Google News",
-      "quando": "2026-12-19T13:20:52Z",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVlc3amJiS0pZbG9PcnBpMWRscmhwSWNKcVlOekdqT0VudHpGMnpUTFlxTzBjWm1PWkRlZFJLckRueDRzUXJpeHpDdElQemh5eTlqdHZGR2Q2VF9ydHR0ZnJrV19DeTNTdEEyT3ZpSkcyZHRCdWVvNlF1WVJVTXljaGp6a3dOQ2t0enZYa3U1SUhDZ0FlN3BWMXhNRTlWbjFyOGFKMm1qYWt2eloyYVNZ?oc=5"
-     },
-     {
-      "titolo": "Breakfast News: Two Fools Duel Over AMD - The Globe and Mail",
-      "riassunto": "Breakfast News: Two Fools Duel Over AMD The Globe and Mail",
-      "fonte": "Google News",
-      "quando": "2026-12-19T12:54:28Z",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT0NuckYtbmJyanNqVWZTbDViR3Q3UzMyb1JKNFMxLS1lNUZiMnpaTjJTTHA3VWRVRW4xUm9teUFYbTJ5eHhDSU5tdHNobnJVQ0l1SEtFNGRtSDR5YmJaVTJJcWI2LVF1ZmhqZmZSUkk0UmVlSmZTaHc0bmY4dEVkSURYZGg3b2o3OVN6TmVSdERadXNYM0tBeXZZb0NwRWJ5SGswZXQ5N0R6Q25GUG1sb2NYVUdZWFlfRkFQUE5kMVhvUVk?oc=5"
-     },
-     {
-      "titolo": "Breakfast News: Two Fools Duel Over AMD - The Globe and Mail",
-      "riassunto": "Breakfast News: Two Fools Duel Over AMD The Globe and Mail",
-      "fonte": "Google News",
-      "quando": "2026-12-19T12:54:26Z",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0dwRHgtM1MwRkNRRHQyNjhReTMtcFd4RjVaNlRyVjBvNTVCU0Joc1dkUWl6UjJsV05nbWtTYjZ0ckxmODVRWEZ0alA0eWFEeHpzVUREZmNpWW1jdWN6cXZWcDVJc3NtTFZOWVQ4dmNjYlBzNEFzR2R5TGtUU2FIbGNWQTNmYkV4UkxYS01OSV9MU2lOd014Z2wwYmh6UlEwQS03MllMYW9lbGNYdUNjeUJwajlBU2RkSGgzTmUzUmM?oc=5"
-     }
-    ],
     "ANT": [
      {
-      "titolo": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk's SpaceX. Here's Which Stock Has the Edge - 24/7 Wall St.",
-      "riassunto": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk's SpaceX. Here's Which Stock Has the Edge 24/7 Wall St.",
+      "titolo": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027 - The Motley Fool",
+      "riassunto": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027 The Motley Fool",
       "fonte": "Google News",
-      "quando": "2026-12-19T16:47:00Z",
-      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNaFB3OUdCRlpzeXAxMUVCbWUwLV9DVktsYTFBNFBrY0dONVBScE85eldDbWl2LVBRSTdkNVlWUFl5THZpSXZaYUxubTNIVEtSbUpYRG1hZlFxUTRKN1RUeFB0Q2tvb3lvaVlnMTZEd3poX2xXaHRiZHU3NHhUREpLNGdKOV9BdjgwbU9aejl2WVhyYWdWbUhnbjRSWTExb1dta0s1UDFrd1FUWXp0emxJenlvMlNrZHN0a09LcTBnNFdxRlItUDNNeWNIYmVZejV0c1VvS1RFUm5FWTFQRm1oMlZlR1pULWhnekhmanlrT3pVVzE0clV3T3JDc1RWZHN3RUg1VElKTlVlVmp"
+      "quando": "2026-12-19T18:45:02Z",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOelpDRXpyMEdSaHZsOVZCcjYyNHMwdUZKbjhnYkZ1cVJEOHJzbGNZSkVLZzBiUjBJRE9pMmtmQ3RmQnNIMTd3RktFN0ZvT0w4TEZzMkJnaWRMVWg4RHBXTFB1ZUt0N2ZoWURWY04yUnBnNkI4dTJhM0pYTXBqc3JzaVpVdk83cWU0WUdsSUZrWkZYQmE3ZVRJeUhrZlM1aFVOOEwwMEVSWkJUZ3Qz?oc=5"
+     },
+     {
+      "titolo": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk’s SpaceX. Here’s Which Stock Has the Edge - Yahoo Finance",
+      "riassunto": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk’s SpaceX. Here’s Which Stock Has the Edge Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-19T16:47:54Z",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWl9HbVNkLUV1Ym9CVkhLREVjWUVCanNTNWhlNnhLTFVTaGsyODRhWGM4NXRveTVVTDBDaDN5aVhrRE1xdlVmV2lUc3B1S0ZqdWdrNV9qVFVyY0FtdlU2VHc3NXROeDVpOHlMQU44dXlaOG9pS3hFbnRGSlNybk92aUprMHZwaExGeno4LUk3Y3V2TWtoYTlGRkhYNG5xdXRJcXc?oc=5"
      },
      {
       "titolo": "Arm Soars 24% in a Week on Anthropic’s Robotics Tie-Up and a Chip Rebound. Time to Buy? - Yahoo Finance",
@@ -160115,21 +160085,21 @@
       "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNcTI3aTBaTzFtaXdjb1E3WF8xLUd2QXh0ZUtPVFZLZXY5YWdnM3A2NGlPY2FqQVlUaUNUSkZuOTFxRjJZYWJPSm9NLTZ1Ym5CSElteDBmZUJOME9sMlk0VFpLWXpxVnRVNkxqNHMzWlV3WXNXMHhCdEl3TnEyUW5HVks4MUU1VDdRV2hZaExPX1VZN2RXdnUtQjFxNWlDbU5ZRDVuekZwNkhJTno3RUI5RUYzSjAyay1KZnc5SnpheFF2Ujh3a0Q4VElueXJLZ25xTWdMV1hybUpXWWs3a1E?oc=5"
      },
      {
-      "titolo": "Anthropic-Nvidia deal rescues chip stocks, easing market worries - Detroit Free Press",
-      "riassunto": "Anthropic-Nvidia deal rescues chip stocks, easing market worries Detroit Free Press",
+      "titolo": "Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street - The Motley Fool",
+      "riassunto": "Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street The Motley FoolAnthropic’s Furious Stock Rally Is Outrunning Wall Street’s Bulls Barron'sIs Anthropic stock the next Amazon? Why Wall St. wants you to think so TheStreet",
       "fonte": "Google News",
-      "quando": "2026-12-19T12:04:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTnBvNnNEZXVCU3B0SC1KVXNrT2RWT2ozaXFpLUFiT3lEQzlycWNzUVpKVkhseFl0T0pEYXhrcERnZDUwZURScFF6TlBZRXhMVzF0SloxRmZiSTZOUy1Ia0RNbHZpUkZzRXFfa0VIOVkxMXdOaTNXRDNnWUtPNDU2elJNSDEyTTBKdTctOXpMZ0pOREJqU3o5YVFYbzU1SWIxeEVYQ005VGtyQXJHcUpBWVBZQUJwM1RxTnBRTEhjZWFCYTlfQmlLeGlPNA?oc=5"
-     },
-     {
-      "titolo": "Here's How Much Anthropic Stock Will Be Worth by Year-End 2027, According to Wall Street Analysts - Nasdaq",
-      "riassunto": "Here's How Much Anthropic Stock Will Be Worth by Year-End 2027, According to Wall Street Analysts Nasdaq",
-      "fonte": "Google News",
-      "quando": "2026-12-18T23:37:00Z",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWWg5Q0VUVFhzZ2JjVWtSWU5PaUkydzl1LUhTTDRubnpvdDBaTVRSYTRpOVNVQ3Q4Q1dhUkFOckVqUk9lTkg1bFNqcm5lNkhpMUlXd01uMDVYTk9wQTNzWThXcHdJQzRITTZfY0dxZ2ZGcDVzNnFMN3Y2bllnM2NITVItWUI2NGJRN2ZwM3VPYUFiQXp5WEllVzIzNHJ4aldTYlVCejlDQ1U0b3JrNU1vQUdjaWwwM0NUM0Uyc1hB?oc=5"
+      "quando": "2026-12-19T13:30:01Z",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeVpFUGJuaGZjSDBtTVgybmhBVElmaGRud3o3c2QxdWQ4b3luNXJDRGhNdVB0ajJ0alpYcm1XSE5MTzcyQTZuZTJsQm01WVVVMHFQbnkzcXg2Z2hmNmFHOUJPdlBNWUpBUmNNMkFtUHVPSkV0QVpVQ3RDSmVhdHpIY2xBZ0x3UDA3ekVYNVhVdTdHLTZTbTFzVngwd2xuTVp4bDFSeDRXQVdMWWU3bHpSajlzT1JOdw?oc=5"
      }
     ],
     "BE": [
+     {
+      "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
+      "riassunto": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle TIKR.com",
+      "fonte": "Google News",
+      "quando": "2026-12-19T14:06:56Z",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
+     },
      {
       "titolo": "Bloom Energy Stock Price Forecast — NYSE:BE ($212.21) $228 Upside Target on 4.3 GW SpaceX Pipeline - TradingNEWS",
       "riassunto": "Bloom Energy Stock Price Forecast — NYSE:BE ($212.21) $228 Upside Target on 4.3 GW SpaceX Pipeline TradingNEWS",
@@ -160164,13 +160134,6 @@
       "fonte": "Google News",
       "quando": "2026-12-18T14:07:59Z",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOc080cWhHczRBNjl4a3RIeGRHZjFOYzJLY0RRd2lTeWd3NTFSRTZsMHhmcmgxaHdqRzhQdzVWZXB4ckVvU1hWMXc1cFNZclF2VzdMbk9HSjNkNXBXY0JPa2RtNW9lcmxRa1hZQjgzWjRIaDZpanRqUkR1d1UwTjFSTmZ4VXRJaXladTFUUERKT2tOUkI5QzJOWDZZWQ?oc=5"
-     },
-     {
-      "titolo": "Why FuelCell Energy Is Struggling to Keep Pace With Bloom Energy's AI Boom - Yahoo Finance",
-      "riassunto": "Why FuelCell Energy Is Struggling to Keep Pace With Bloom Energy's AI Boom Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-18T13:45:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbGFiLTlSbDVBdE1iMXU2Sk5WVjQ0WUVOc1hhbVFwSHVqdjNnUDhQLVM3VzhfNDA2elBXQWJnOGdtUlNSU1dZd0pDWDk3eWZLNnFNRWtRdno0RHVwQU51enpkNUNhX1c3T055RmN5N3V0eU5MbDdjOHI2aVVlLVJ5aEtIYnZ0aF9NbFNlc1gyMkRqMHBrQjVUN29jZ3NRaE16U2c?oc=5"
      }
     ],
     "CRWV": [
@@ -160263,6 +160226,13 @@
     ],
     "MSTR": [
      {
+      "titolo": "Michael Saylor's Net Worth Plunges to $2.9 Billion as Analyst Urges Strategy to Sell 350K Bitcoin - Benzinga",
+      "riassunto": "Michael Saylor's Net Worth Plunges to $2.9 Billion as Analyst Urges Strategy to Sell 350K Bitcoin Benzinga",
+      "fonte": "Google News",
+      "quando": "2026-12-19T18:15:05Z",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZzlGWjFNV05ZLUpTTS1yaXU4c3BnbVJaQXhCNGttbEgwYXVpQ0FWOTcyaE41TG03NHJKYm44NWR0MlpBYVNXMlYwUktzU2pKYkhZa1dEX0tOOXZ0eTcteG1hOG1WU2xMOVFaRG4yRjJ5azFDdjJldHNXa0JUMVBGbTZISWdHM195a0Nsb3hGMU5CY2M2TTNwaDYxOWJaeFpEeFd5WGQ1NmwwOHE3SFJuN1B1WUFEYy1lYWN3VjdhS3JDTXR3cjNEZW82cU5LODQweTlZMTdSdGVPOEtWUlJndTRXTFJLZTg?oc=5"
+     },
+     {
       "titolo": "Michael Saylor Said ‘Bitcoin’s Days Are Numbered’ 13 Years Ago — Did That Prediction Come Back To Bite Strategy? - Yahoo Finance",
       "riassunto": "Michael Saylor Said ‘Bitcoin’s Days Are Numbered’ 13 Years Ago — Did That Prediction Come Back To Bite Strategy? Yahoo Finance",
       "fonte": "Google News",
@@ -160296,13 +160266,6 @@
       "fonte": "Google News",
       "quando": "2026-12-18T16:10:59Z",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNajhKT3lhb2lhcjZkT3VCYkhwVjdNeDFzeEkxMHpfNmJUR3Z5SVZuSzJpLVhBM3NVeVNHR05URlUyWm8ySDRaNU5va2RlS2VZT1NEYnVDQmZ6bXU3WDJRM1RaSTlTeEpUbXE5dnJLY21Ebmh1bDcwTm9UU0FEdlE1MWdGZS0yVnlVdGU3dkVHb29ZVWI3cHZseEwxQWxFU1l2?oc=5"
-     },
-     {
-      "titolo": "Crypto stocks slide as bitcoin falls back below $45,000 - Yahoo Finance",
-      "riassunto": "Crypto stocks slide as bitcoin falls back below $45,000 Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-18T14:59:58Z",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaWZ1Rl9lblE4RnRxb1kwZmRndnRZbDFGRzZBamxkNnRZdVQyeEhlYUFLZ3JDSGFUNmJkOWE5Z2JFMGRVUTZJMTNXQTMwR0RqdXdwMmVQNmpmLTFSU1JvTXcyNWlPSW1QT0NpZ2dGbzgyVUQ2eEFCdkNMRjN3UzFqQjdFLUFpVGo0dW5jTWFJT3VqbDhnSmpvbm5walVCU0h4MU1mei15QVJHcTZCTTRNdmx2VUVOeW54?oc=5"
      }
     ],
     "MU": [
@@ -160328,41 +160291,48 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaFdHZklPeXhrT0FTVGR2UGl4VlhxWFZrSk9MWEdTZ01xbU9TTURxYkVnc3EtZ0RvTE1TTC1uX1dxcVpHUURwQW5OX2g5WUMzOXg0ZlRweVIxVlVLY2x5dmdOZUF3TnhpSWotVGtmUkR6YnZPVkRZM1dwZlNNOHZRMUlpZ0RieHZNaGNBYWRaZ3g0bnFxWExHV19PeEFqUDQwN2V3TDBiY1puUQ?oc=5"
      },
      {
-      "titolo": "Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst - The Globe and Mail",
-      "riassunto": "Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst The Globe and Mail",
+      "titolo": "What Warren Buffett Would Say About the Micron Earnings Sell-Off (Hint: It's Bullish) - Nasdaq",
+      "riassunto": "What Warren Buffett Would Say About the Micron Earnings Sell-Off (Hint: It's Bullish) Nasdaq",
       "fonte": "Google News",
-      "quando": "2026-12-19T15:53:50Z",
-      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQXy01OXAza0FVeW52X2pzMm5pTXBHa3lEbjl1aGZmd3dveW5FRGh6T0FIV1hpQ1hFZElvN0k4RS03LTY2cFFFNHd1WFJUNjgtTlZWcWNaTnZNOFp5R2RuWXo0NmctREhsZGlydlJpczFJMHRpWUNwelZ2Y2s1UFdaZ3p0cVpPUU1rSFB6UEJUZS15Vl9oc1lBRkF1UHF5UnVVb2tqNWhUN1RDNzRNVzNKS2YybUxqdFFZdTNsV1FrSGt0SkNZSXdZYkZKbHFCNkVBNFFXLXFFTGY3NklnME5jNjdSUnpXaElrOGlPeDZZS3k2Q25uMHhNZFVVUmlKQUlfVWVLTklyTQ?oc=5"
+      "quando": "2026-12-19T06:50:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNzJlS29reEZsSk1zRVpzeVBRSG83eHJGbWxyLVBUTEU2aXRyT0VYWGtLNUowWkgtTHBCTDd4RHA5X0l3UWN6U2V1VXNYNFB3V09yUXBPdmpNMFpvX01XWUVZLUxhNWctSDRObHpwcVpWQ1I2UXNpTnN4azQ0dkxGR1g0ZHczSXNlNE45V2g0TjV6WVp4bkI2VFgwZlpKNHFJVlhGYUFpczY?oc=5"
      },
      {
-      "titolo": "Anthropic, Micron, Oracle and More: 5 Stocks Investors Couldn't Stop Buzzing About This Week - Micron Tec - Benzinga",
-      "riassunto": "Anthropic, Micron, Oracle and More: 5 Stocks Investors Couldn't Stop Buzzing About This Week - Micron Tec Benzinga",
+      "titolo": "Micron (MU) Stock Sinks As Q1 Earnings Meet Cycle Peak Fears - Yahoo Finance",
+      "riassunto": "Micron (MU) Stock Sinks As Q1 Earnings Meet Cycle Peak Fears Yahoo Finance",
       "fonte": "Google News",
-      "quando": "2026-12-19T13:30:05Z",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNcTI3aTBaTzFtaXdjb1E3WF8xLUd2QXh0ZUtPVFZLZXY5YWdnM3A2NGlPY2FqQVlUaUNUSkZuOTFxRjJZYWJPSm9NLTZ1Ym5CSElteDBmZUJOME9sMlk0VFpLWXpxVnRVNkxqNHMzWlV3WXNXMHhCdEl3TnEyUW5HVks4MUU1VDdRV2hZaExPX1VZN2RXdnUtQjFxNWlDbU5ZRDVuekZwNkhJTno3RUI5RUYzSjAyay1KZnc5SnpheFF2Ujh3a0Q4VElueXJLZ25xTWdMV1hybUpXWWs3a1E?oc=5"
+      "quando": "2026-12-18T23:14:22Z",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWGkwSXR2NnRfeWg3SlBDQ0ZneTRWZkVZQ1JhbzBDMEJ5a3NyVHZwZU04el9FbklMcVpFWUEwbmFibjhMWWNWbU1Qc0o3cHM1Si1xWDhocXNJdnY5TFhYQWF5akV4VmplaE93Y1NkcnpjLUFPOFVJU1N0emROd1N2UTIzX3lXTWljRy1sS3hZYkdYcU0?oc=5"
      },
      {
-      "titolo": "Wells Fargo rethinks AMD, Micron stocks ahead of 2027 - TheStreet",
-      "riassunto": "Wells Fargo rethinks AMD, Micron stocks ahead of 2027 TheStreet",
+      "titolo": "Micron's monster quarter came with a nasty surprise for AI investors - Yahoo Finance",
+      "riassunto": "Micron's monster quarter came with a nasty surprise for AI investors Yahoo FinanceMicron beats on earnings as revenue more than quadruples. Stock still drops CNBCWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sMicron Slides After Sales Outlook Fails to Impress Investors BloombergMicron Tops Views ",
       "fonte": "Google News",
-      "quando": "2026-12-19T01:33:00Z",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSnFhM3g0WTlnYXVFY0RNcXFKeV9EaXZCRTd1amlPLW00X3gyQU9SaWJraHRva1BISlpET2ZrYnVHb2c4NHV1dFp4U3lUaTIyaERNOGtkRWt6WVNONEpiQ01icnlBREgxWmdWZllaajNfQ2RYczA5V3lOMjZyLU9yLVk3d0NPTy1DeWIzeHlaZw?oc=5"
+      "quando": "2026-12-18T17:45:22Z",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZXFXS0Y2MENPYkNYUmZta2dHSUZYMTZOYndIX2NjVkQwbWM3dzNMRWU4LWY3U0VrVjdGNlJzZTI0UmFMS3RkM1VkRXlrTDlDdHZNNTMyRnhwZGcxMVRHNHptWHFGUVljVy1wSzlqR3dJbWdDZUpMbGQ0ZHd1bkZkeUcyOTUxTVdfNmF0Y2JyV3FETEN6dFU0TENnYzJkUVVCSWNSNGxmVkIybmV1eXBsODJFVTBPaWJHcWREQkNnZmpTRTU4aDdaWmhiWQ?oc=5"
      }
     ],
     "NVDA": [
      {
-      "titolo": "Nvidia Selloff Puts Palo Alto Networks Stock And AI Software Growth Back On Watch - Yahoo Finance",
-      "riassunto": "Nvidia Selloff Puts Palo Alto Networks Stock And AI Software Growth Back On Watch Yahoo Finance",
+      "titolo": "Prediction: Now Is the Time to Buy Nvidia Stock on the Dip - The Motley Fool",
+      "riassunto": "Prediction: Now Is the Time to Buy Nvidia Stock on the Dip The Motley Fool",
       "fonte": "Google News",
-      "quando": "2026-12-19T15:09:32Z",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbVUtbVliclRZQ0FqclBHOVdnVVE0NkVPczVLb0dGU2RLSWNvVzVUaFBLQkU5Q2VocTM3MENLSXl4ZkxnVzRhVnk5Q0JILWxjOThMQkRralRoRWg0WjJfX29pcFRTQTM2a1J1VnJPQW9hUFpvUXVlU2xneWlGcXZNM1V1eUVsMDVDUXV5cHhIVXhRQ1haT0VUVg?oc=5"
+      "quando": "2026-12-19T18:05:02Z",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNa0FSTDdTbjhnVENVLS1LM3pLWFJXR25IUk1veC1fUUItelhqeTdxbFlPSTVLeG8xRk4tMVJqR2hKRXFGa3BNdTBSdXNCWTZuZzk0aE5OVnUtZ3dQU0xVNnFmdkVMMnR1MzJ5aTMtMzZ4TzBiSkl1Wk5YMHN4SDRLNm1NcEI2OGxkMEdrN0MzRzk0TFZIaW1nUDFRaC10RHZGYnc?oc=5"
      },
      {
-      "titolo": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next. - The Motley Fool",
-      "riassunto": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next. The Motley Fool",
+      "titolo": "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says. - The Motley Fool",
+      "riassunto": "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says. The Motley Fool",
       "fonte": "Google News",
-      "quando": "2026-12-19T14:30:02Z",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSVlBa0dnUlZVQ1VVVExWTXMwS3JFSnFmWnBNcFUwa19ZNW9LaWU0UFJReVRLeEdidVBSYmFfc0drMk4wYUZGeGJ4Y0VCX2hSSnFMRV8zYkROT2xQTTQ0NFdKQk1ST3UtbHVLbEh4OGJZcEFMQ2xhWHVISmVZLXNvZmhxazlrTFA1RUZYandsTUstSi05em55TVNUUUl5ZU5DWmtrUGoxNEM5TFd0c1R1NjJhREhua0NCT1hTWTVBQVp6QQ?oc=5"
+      "quando": "2026-12-19T17:33:01Z",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZ2hFOVRwTkpuUlVkb3UzbFlwN3ZiY044dW5nX0dkYS1ua3dNYjZiNFgwVXhqTHpNalJnWEZMZ2F3SW1EVFR1djZqSmd4TDJPNC1kc1h2UEVlQ3hiRG9nVG50NEh1TnBReDgteGdHa2tETVh6ZVdxR0lCY3Q4MjZOY0tpRlJUTE9YZUh0eDhNYktOWWNHRFdKTldNRERQUzFuSld6djg1SmRQQmJQT0ZrOFBWWnFBb3d5Tk9j?oc=5"
+     },
+     {
+      "titolo": "Nvidia Stock: A Cloud Firm It Invested In Just Landed on the Entity List - 24/7 Wall St.",
+      "riassunto": "Nvidia Stock: A Cloud Firm It Invested In Just Landed on the Entity List 24/7 Wall St.",
+      "fonte": "Google News",
+      "quando": "2026-12-19T13:03:00Z",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVERCMVRhamdtUXpZcC16NzRyTThQUXV0X1ZMcWlJbW1aSVVKSlNmOHZoMktiUDJEWUZWblZjTXhoVTEzUXVlU0pvalJEekFEalpjbm9vRE9INHZpQVdjcFJPaUhFV196U2s4YnVaODJBeVpVZDRSTFVyRnJnR1hSOW9XRnhXdUMxRXlDVnp1aERSbS1PYzNmaUotSURlRGdEWm1MdTdnWi1WZ1FUUmQ2LTM4bk5yUQ?oc=5"
      },
      {
       "titolo": "Anthropic-Nvidia deal rescues chip stocks, easing market worries - Detroit Free Press",
@@ -160384,16 +160354,30 @@
       "fonte": "Google News",
       "quando": "2026-12-19T01:46:00Z",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQLXl0V1gzV0szOXU5OWhuVlhQcEYzN2QyNTI4WExaT3BxTjVfN0RIQS04MzdBZmYtSFhMWFYtVGpnbFJzMXFfMklvZ29WblJHeFQzanhqYVgwdWllZ1dxRzNhZWpSSFBPSW9nNVdoOWo2OEVSTXdSWWlLT3g3cjVnR2lteDAtVGtaTmYwSTJvWW02LXVHeTYxRnFldjNVUG9RV0xYWkliQUdYdnV0M2M0X0pZVm1qY21YUlNWeHNIeGd0VHJX?oc=5"
-     },
-     {
-      "titolo": "Nvidia (NVDA) share price outlook 2031: Earnings growth and Wall Street forecasts - Beinsure",
-      "riassunto": "Nvidia (NVDA) share price outlook 2031: Earnings growth and Wall Street forecasts Beinsure",
-      "fonte": "Google News",
-      "quando": "2026-12-19T00:59:39Z",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWU92Tk5SazVSbmpwclctMmoxdUJ2ZVRmeU5kaHRXVzRkRzhmLWFFQ1EzcTBDelNERTJpQWxqcGJrbWJ6alIxTHJiOXItMlpkQ1N3bVRfbEcybGptSVQ5NDhwUG0zU3hQb0NPRWwzZjdKRHhpUUswMnRsdkZfSlZlNHg5R3JodjZFM0psVA?oc=5"
      }
     ],
     "ORCL": [
+     {
+      "titolo": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - The Motley Fool",
+      "riassunto": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? The Motley Fool",
+      "fonte": "Google News",
+      "quando": "2026-12-19T18:33:01Z",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUWdXS21VMWtHQ1R4LWxrQjI1bXZrVjhteXJRX1J1aUtlSEU2TFRUMVIzelFSMEtyZ193NVVDdkpsdzhWYkJhMHFLQ0pYSHBEdk5salMtVGJidWlDdGJZWnp6WmFmaEhGSXBLZFZWazgwQi1oLVZYTFJjN1RVZnF3WGFFVWJUUVdFTEVXVVlyX2pmQkVtQmt6dS11SUk?oc=5"
+     },
+     {
+      "titolo": "What Does Oracle (ORCL) Need To Fix After The 24 Year Oracle24Shell Flaw? - Yahoo Finance",
+      "riassunto": "What Does Oracle (ORCL) Need To Fix After The 24 Year Oracle24Shell Flaw? Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-19T18:08:47Z",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZm9hQWdWVkpuTWJPMlBXbXdlMUtzVktxb2pWTjFTc0ZneUVfWElfUUprOG9EZHJtdmdkaWZyWVRqZ3lVSjF1b2ttOFF4VXR6aG80TzdPZVpIbXBGOEdzT09kSFRnUzJIN1Fud2NuWF9SQTBpM3RoSHRKOFVicFNEcmtYd0ZUZDBFel9NQg?oc=5"
+     },
+     {
+      "titolo": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy - Yahoo Finance",
+      "riassunto": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-19T16:00:02Z",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTmstSjJCaDhFalhfUkR4SU5TX1dpb3Rkd0FjckYzSUljbUdqbHpiaVJyV2w3NFVtNTdEY0dMcU1MZ2Raa2dWUVBlcENlRjZiaEwyNEdsOVhKZ1RVeWZ0UHdPR3habDdaUTlqaEtTYXM3SGRELVBQcm92SHN5ZmxDOXBuaEJOaW04X3V6dWFqaXZtM1k?oc=5"
+     },
      {
       "titolo": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy - Nasdaq",
       "riassunto": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy Nasdaq",
@@ -160409,32 +160393,11 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQLWtMNmZweXRrZm1ZMmI0NERkUV9tZXBqYzFabmtMT2lyZUFiaE9Ocms5VlZwdmJ1WlBic0FPaHJ5V3pfVGJnY1VLUm5HdmhzV2VEZzdIQzRQSjB0UXd1SHFEX0Y5YkVNOS1UYWRBbTlWaGVQYVFDUFB4UlJKdHEybzFsbHgxLXBBYkt0QmRyYjNSTllaY0ltXzlvdXFtTTVVZU00UWwtemFrUjZsbEdaMA?oc=5"
      },
      {
-      "titolo": "Stock market this week: Oracle jumps 24%, best since April - Opening Bell Daily",
-      "riassunto": "Stock market this week: Oracle jumps 24%, best since April Opening Bell Daily",
+      "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
+      "riassunto": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle TIKR.com",
       "fonte": "Google News",
-      "quando": "2026-12-19T11:45:09Z",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNakR4dXRSOGJHTUVvb2wwZGZONkJaRWJkMHNpT24yTER3RmdlWUlOcWlXS3RPc3IzZU53dV9vSG13TVNuN0JrM0dUcjNTajBIeFJXMWJyMU1ZU2NvM0FQYTNzbUg5QzFXMkRiZXREOE9Ba0V0SjBmdWJKM1R2c1pDZl9TNXc4S00?oc=5"
-     },
-     {
-      "titolo": "6 Green Days In A Row: Oracle Stock Is Up 25% - Trefis",
-      "riassunto": "6 Green Days In A Row: Oracle Stock Is Up 25% Trefis",
-      "fonte": "Google News",
-      "quando": "2026-12-19T08:35:14Z",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOEF5a09YSUdiY0ZpYWRJUF9NaUJRLUFEN1M5Q1k3WktEX0I2eGlINUVUakQ0X25tSjJqaDNVekhlOE9uUEZVMjRmUFFRVF9uNkViNy1DRmNxbmMxNnB5cW5tSjZjbmN3MFlyQ0g4ZDdkcVNKd2J5RVFVZ0FNUjBIS3lnTnJzdkx1eE9GdkFfSUxpVGhxN1Fjc0lHSDhVN3dLMW5HZkUySQ?oc=5"
-     },
-     {
-      "titolo": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year - Barchart.com",
-      "riassunto": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year Barchart.com",
-      "fonte": "Google News",
-      "quando": "2026-12-18T21:13:11Z",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNNjh0TEZUNlg0TWQ4eUJXWG8yR3lSWUZYaEJFbHBaTVY5SV9sRkR2TkFMSENFS3lGRnBLYXpSa2R3VnFoMTMwS3Jza2U5UnhmbThJdmFjZW95NXUxOXJXUzJrdHRtRmgtNnV6cGxVZ3hhVXlrY0hPRVdFSFhmS19ua21DeEE1bUs0U29QTVFUajZIWEl2VnlaZjdobklhNWZ4VDNVY1VEakFVSmtNd1pFVGFuTEtNMTl6eFVmZzR0T0ozelNra0JwWE0tRTNXeXZQUDVv?oc=5"
-     },
-     {
-      "titolo": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year - Yahoo Finance",
-      "riassunto": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-18T21:13:11Z",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSENqSWh3aFJwaVRlXy1SWkRrXzBTc3Z3ZElMWEpyUHdZMzhndlJuaXRST2R6YlExdTVIaHNMS0R6LXVTN3FtYkQtLTlYVkRVR0ZyVmFaY24zOWVDZFhtd1AwY3U1NDI0VVBDYzJqTkJfemwyN1Z4S2UzbExvNnR1RGNTV2NSRWxHc0lHNEJPdFBNeWxEZUZn?oc=5"
+      "quando": "2026-12-19T14:06:56Z",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
      }
     ],
     "PLTR": [
@@ -160615,9 +160578,10 @@
     ]
    },
    "senza_notizie": [],
-   "non_letti": [],
+   "non_letti": [
+    "AMD"
+   ],
    "fonti": {
-    "AMD": "Google News",
     "ANT": "Google News",
     "BE": "Google News",
     "CRWV": "Google News",
@@ -160637,7 +160601,7 @@
     "Google News"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-19T17:55:44Z"
+   "letto_il": "2026-12-19T18:52:01Z"
   },
   "fonti_operative": {
    "twelvedata_configurata": true,
@@ -160654,17 +160618,17 @@
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-19T17:55:44Z"
+    "letto_il": "2026-12-19T18:52:02Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-19T17:55:44Z"
+    "letto_il": "2026-12-19T18:52:02Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-19T17:55:44Z"
+    "letto_il": "2026-12-19T18:52:02Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -160672,57 +160636,20 @@
  "broker": null,
  "news_titoli": {
   "per_titolo": {
-   "AMD": [
-    {
-     "titolo": "The Top Stocks to Double Up on for 2027 - Yahoo Finance",
-     "riassunto": "The Top Stocks to Double Up on for 2027 Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-19T16:10:01Z",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOT2hCaTNwRVo4Y0JLRkxzZlJQeF9WanJLZEtuQmQta1BKeHBYRFNxTktGYk0wZl9fV05YMkVQcU9iZ3Jpa3FrT0txN2hsaWRVSXhfYjd5bWd5OWRtSVI1QU41QnF6X2pHdlVfOWU2eEQxcW1PZGowWlFEOE0xY2ZTYUVHV1ROb05INGROUDRjZkc?oc=5"
-    },
-    {
-     "titolo": "The Top Stocks to Double Up on for 2027 - Nasdaq",
-     "riassunto": "The Top Stocks to Double Up on for 2027 Nasdaq",
-     "fonte": "Google News",
-     "quando": "2026-12-19T16:10:00Z",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5xNHJZSjAtcXRaclY5YWNPTXQ2VDZMUVhJMVRtdllUQkR6SlJvN0FJbXE3WFlrdkFxUGNlcm93SjVXaXBlNkt1REViTzhXdEFuNV90WWhLd2JONWxRX3Rxa3dKem4?oc=5"
-    },
-    {
-     "titolo": "The Top Stocks to Double Up on for 2027 - The Motley Fool",
-     "riassunto": "The Top Stocks to Double Up on for 2027 The Motley Fool",
-     "fonte": "Google News",
-     "quando": "2026-12-19T15:50:01Z",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcnNrSF9DRHdlOU85dVFHdjFxSE0zS3NxLThweFBKYWFBRDJka2tuSEVQZFY1dHRHd3NhbXNVTlJRTThwMEpXc1pobTJ3UTBjNXFZMVNCWkxDLWg5b2wzVDRDQkd2Vm12bFFPNUVUa2l5QU9ZWGJSZk50VWxqWHlfNm9KVmw3M1kwQXM4SGswdnpveXhCTVE?oc=5"
-    },
-    {
-     "titolo": "AMD Stock $513: Week Ahead After a 23% Three-Day Rally - FinanceFeeds",
-     "riassunto": "AMD Stock $513: Week Ahead After a 23% Three-Day Rally FinanceFeeds",
-     "fonte": "Google News",
-     "quando": "2026-12-19T13:20:52Z",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVlc3amJiS0pZbG9PcnBpMWRscmhwSWNKcVlOekdqT0VudHpGMnpUTFlxTzBjWm1PWkRlZFJLckRueDRzUXJpeHpDdElQemh5eTlqdHZGR2Q2VF9ydHR0ZnJrV19DeTNTdEEyT3ZpSkcyZHRCdWVvNlF1WVJVTXljaGp6a3dOQ2t0enZYa3U1SUhDZ0FlN3BWMXhNRTlWbjFyOGFKMm1qYWt2eloyYVNZ?oc=5"
-    },
-    {
-     "titolo": "Breakfast News: Two Fools Duel Over AMD - The Globe and Mail",
-     "riassunto": "Breakfast News: Two Fools Duel Over AMD The Globe and Mail",
-     "fonte": "Google News",
-     "quando": "2026-12-19T12:54:28Z",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNT0NuckYtbmJyanNqVWZTbDViR3Q3UzMyb1JKNFMxLS1lNUZiMnpaTjJTTHA3VWRVRW4xUm9teUFYbTJ5eHhDSU5tdHNobnJVQ0l1SEtFNGRtSDR5YmJaVTJJcWI2LVF1ZmhqZmZSUkk0UmVlSmZTaHc0bmY4dEVkSURYZGg3b2o3OVN6TmVSdERadXNYM0tBeXZZb0NwRWJ5SGswZXQ5N0R6Q25GUG1sb2NYVUdZWFlfRkFQUE5kMVhvUVk?oc=5"
-    },
-    {
-     "titolo": "Breakfast News: Two Fools Duel Over AMD - The Globe and Mail",
-     "riassunto": "Breakfast News: Two Fools Duel Over AMD The Globe and Mail",
-     "fonte": "Google News",
-     "quando": "2026-12-19T12:54:26Z",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ0dwRHgtM1MwRkNRRHQyNjhReTMtcFd4RjVaNlRyVjBvNTVCU0Joc1dkUWl6UjJsV05nbWtTYjZ0ckxmODVRWEZ0alA0eWFEeHpzVUREZmNpWW1jdWN6cXZWcDVJc3NtTFZOWVQ4dmNjYlBzNEFzR2R5TGtUU2FIbGNWQTNmYkV4UkxYS01OSV9MU2lOd014Z2wwYmh6UlEwQS03MllMYW9lbGNYdUNjeUJwajlBU2RkSGgzTmUzUmM?oc=5"
-    }
-   ],
    "ANT": [
     {
-     "titolo": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk's SpaceX. Here's Which Stock Has the Edge - 24/7 Wall St.",
-     "riassunto": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk's SpaceX. Here's Which Stock Has the Edge 24/7 Wall St.",
+     "titolo": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027 - The Motley Fool",
+     "riassunto": "Prediction: A $10,000 Investment in Anthropic Made Now Will Be Worth This Much by the End of 2027 The Motley Fool",
      "fonte": "Google News",
-     "quando": "2026-12-19T16:47:00Z",
-     "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNaFB3OUdCRlpzeXAxMUVCbWUwLV9DVktsYTFBNFBrY0dONVBScE85eldDbWl2LVBRSTdkNVlWUFl5THZpSXZaYUxubTNIVEtSbUpYRG1hZlFxUTRKN1RUeFB0Q2tvb3lvaVlnMTZEd3poX2xXaHRiZHU3NHhUREpLNGdKOV9BdjgwbU9aejl2WVhyYWdWbUhnbjRSWTExb1dta0s1UDFrd1FUWXp0emxJenlvMlNrZHN0a09LcTBnNFdxRlItUDNNeWNIYmVZejV0c1VvS1RFUm5FWTFQRm1oMlZlR1pULWhnekhmanlrT3pVVzE0clV3T3JDc1RWZHN3RUg1VElKTlVlVmp"
+     "quando": "2026-12-19T18:45:02Z",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOelpDRXpyMEdSaHZsOVZCcjYyNHMwdUZKbjhnYkZ1cVJEOHJzbGNZSkVLZzBiUjBJRE9pMmtmQ3RmQnNIMTd3RktFN0ZvT0w4TEZzMkJnaWRMVWg4RHBXTFB1ZUt0N2ZoWURWY04yUnBnNkI4dTJhM0pYTXBqc3JzaVpVdk83cWU0WUdsSUZrWkZYQmE3ZVRJeUhrZlM1aFVOOEwwMEVSWkJUZ3Qz?oc=5"
+    },
+    {
+     "titolo": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk’s SpaceX. Here’s Which Stock Has the Edge - Yahoo Finance",
+     "riassunto": "Anthropic Just Surpassed $2 Trillion in Market Value and Is $19 Billion Away From Dethroning Elon Musk’s SpaceX. Here’s Which Stock Has the Edge Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-19T16:47:54Z",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWl9HbVNkLUV1Ym9CVkhLREVjWUVCanNTNWhlNnhLTFVTaGsyODRhWGM4NXRveTVVTDBDaDN5aVhrRE1xdlVmV2lUc3B1S0ZqdWdrNV9qVFVyY0FtdlU2VHc3NXROeDVpOHlMQU44dXlaOG9pS3hFbnRGSlNybk92aUprMHZwaExGeno4LUk3Y3V2TWtoYTlGRkhYNG5xdXRJcXc?oc=5"
     },
     {
      "titolo": "Arm Soars 24% in a Week on Anthropic’s Robotics Tie-Up and a Chip Rebound. Time to Buy? - Yahoo Finance",
@@ -160746,21 +160673,21 @@
      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNcTI3aTBaTzFtaXdjb1E3WF8xLUd2QXh0ZUtPVFZLZXY5YWdnM3A2NGlPY2FqQVlUaUNUSkZuOTFxRjJZYWJPSm9NLTZ1Ym5CSElteDBmZUJOME9sMlk0VFpLWXpxVnRVNkxqNHMzWlV3WXNXMHhCdEl3TnEyUW5HVks4MUU1VDdRV2hZaExPX1VZN2RXdnUtQjFxNWlDbU5ZRDVuekZwNkhJTno3RUI5RUYzSjAyay1KZnc5SnpheFF2Ujh3a0Q4VElueXJLZ25xTWdMV1hybUpXWWs3a1E?oc=5"
     },
     {
-     "titolo": "Anthropic-Nvidia deal rescues chip stocks, easing market worries - Detroit Free Press",
-     "riassunto": "Anthropic-Nvidia deal rescues chip stocks, easing market worries Detroit Free Press",
+     "titolo": "Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street - The Motley Fool",
+     "riassunto": "Here's What a $6,500 Investment in Anthropic Stock Could Be Worth Over the Next 18 Months, According to Wall Street The Motley FoolAnthropic’s Furious Stock Rally Is Outrunning Wall Street’s Bulls Barron'sIs Anthropic stock the next Amazon? Why Wall St. wants you to think so TheStreet",
      "fonte": "Google News",
-     "quando": "2026-12-19T12:04:00Z",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTnBvNnNEZXVCU3B0SC1KVXNrT2RWT2ozaXFpLUFiT3lEQzlycWNzUVpKVkhseFl0T0pEYXhrcERnZDUwZURScFF6TlBZRXhMVzF0SloxRmZiSTZOUy1Ia0RNbHZpUkZzRXFfa0VIOVkxMXdOaTNXRDNnWUtPNDU2elJNSDEyTTBKdTctOXpMZ0pOREJqU3o5YVFYbzU1SWIxeEVYQ005VGtyQXJHcUpBWVBZQUJwM1RxTnBRTEhjZWFCYTlfQmlLeGlPNA?oc=5"
-    },
-    {
-     "titolo": "Here's How Much Anthropic Stock Will Be Worth by Year-End 2027, According to Wall Street Analysts - Nasdaq",
-     "riassunto": "Here's How Much Anthropic Stock Will Be Worth by Year-End 2027, According to Wall Street Analysts Nasdaq",
-     "fonte": "Google News",
-     "quando": "2026-12-18T23:37:00Z",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWWg5Q0VUVFhzZ2JjVWtSWU5PaUkydzl1LUhTTDRubnpvdDBaTVRSYTRpOVNVQ3Q4Q1dhUkFOckVqUk9lTkg1bFNqcm5lNkhpMUlXd01uMDVYTk9wQTNzWThXcHdJQzRITTZfY0dxZ2ZGcDVzNnFMN3Y2bllnM2NITVItWUI2NGJRN2ZwM3VPYUFiQXp5WEllVzIzNHJ4aldTYlVCejlDQ1U0b3JrNU1vQUdjaWwwM0NUM0Uyc1hB?oc=5"
+     "quando": "2026-12-19T13:30:01Z",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeVpFUGJuaGZjSDBtTVgybmhBVElmaGRud3o3c2QxdWQ4b3luNXJDRGhNdVB0ajJ0alpYcm1XSE5MTzcyQTZuZTJsQm01WVVVMHFQbnkzcXg2Z2hmNmFHOUJPdlBNWUpBUmNNMkFtUHVPSkV0QVpVQ3RDSmVhdHpIY2xBZ0x3UDA3ekVYNVhVdTdHLTZTbTFzVngwd2xuTVp4bDFSeDRXQVdMWWU3bHpSajlzT1JOdw?oc=5"
     }
    ],
    "BE": [
+    {
+     "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
+     "riassunto": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle TIKR.com",
+     "fonte": "Google News",
+     "quando": "2026-12-19T14:06:56Z",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
+    },
     {
      "titolo": "Bloom Energy Stock Price Forecast — NYSE:BE ($212.21) $228 Upside Target on 4.3 GW SpaceX Pipeline - TradingNEWS",
      "riassunto": "Bloom Energy Stock Price Forecast — NYSE:BE ($212.21) $228 Upside Target on 4.3 GW SpaceX Pipeline TradingNEWS",
@@ -160795,13 +160722,6 @@
      "fonte": "Google News",
      "quando": "2026-12-18T14:07:59Z",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOc080cWhHczRBNjl4a3RIeGRHZjFOYzJLY0RRd2lTeWd3NTFSRTZsMHhmcmgxaHdqRzhQdzVWZXB4ckVvU1hWMXc1cFNZclF2VzdMbk9HSjNkNXBXY0JPa2RtNW9lcmxRa1hZQjgzWjRIaDZpanRqUkR1d1UwTjFSTmZ4VXRJaXladTFUUERKT2tOUkI5QzJOWDZZWQ?oc=5"
-    },
-    {
-     "titolo": "Why FuelCell Energy Is Struggling to Keep Pace With Bloom Energy's AI Boom - Yahoo Finance",
-     "riassunto": "Why FuelCell Energy Is Struggling to Keep Pace With Bloom Energy's AI Boom Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-18T13:45:00Z",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbGFiLTlSbDVBdE1iMXU2Sk5WVjQ0WUVOc1hhbVFwSHVqdjNnUDhQLVM3VzhfNDA2elBXQWJnOGdtUlNSU1dZd0pDWDk3eWZLNnFNRWtRdno0RHVwQU51enpkNUNhX1c3T055RmN5N3V0eU5MbDdjOHI2aVVlLVJ5aEtIYnZ0aF9NbFNlc1gyMkRqMHBrQjVUN29jZ3NRaE16U2c?oc=5"
     }
    ],
    "CRWV": [
@@ -160894,6 +160814,13 @@
    ],
    "MSTR": [
     {
+     "titolo": "Michael Saylor's Net Worth Plunges to $2.9 Billion as Analyst Urges Strategy to Sell 350K Bitcoin - Benzinga",
+     "riassunto": "Michael Saylor's Net Worth Plunges to $2.9 Billion as Analyst Urges Strategy to Sell 350K Bitcoin Benzinga",
+     "fonte": "Google News",
+     "quando": "2026-12-19T18:15:05Z",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZzlGWjFNV05ZLUpTTS1yaXU4c3BnbVJaQXhCNGttbEgwYXVpQ0FWOTcyaE41TG03NHJKYm44NWR0MlpBYVNXMlYwUktzU2pKYkhZa1dEX0tOOXZ0eTcteG1hOG1WU2xMOVFaRG4yRjJ5azFDdjJldHNXa0JUMVBGbTZISWdHM195a0Nsb3hGMU5CY2M2TTNwaDYxOWJaeFpEeFd5WGQ1NmwwOHE3SFJuN1B1WUFEYy1lYWN3VjdhS3JDTXR3cjNEZW82cU5LODQweTlZMTdSdGVPOEtWUlJndTRXTFJLZTg?oc=5"
+    },
+    {
      "titolo": "Michael Saylor Said ‘Bitcoin’s Days Are Numbered’ 13 Years Ago — Did That Prediction Come Back To Bite Strategy? - Yahoo Finance",
      "riassunto": "Michael Saylor Said ‘Bitcoin’s Days Are Numbered’ 13 Years Ago — Did That Prediction Come Back To Bite Strategy? Yahoo Finance",
      "fonte": "Google News",
@@ -160927,13 +160854,6 @@
      "fonte": "Google News",
      "quando": "2026-12-18T16:10:59Z",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNajhKT3lhb2lhcjZkT3VCYkhwVjdNeDFzeEkxMHpfNmJUR3Z5SVZuSzJpLVhBM3NVeVNHR05URlUyWm8ySDRaNU5va2RlS2VZT1NEYnVDQmZ6bXU3WDJRM1RaSTlTeEpUbXE5dnJLY21Ebmh1bDcwTm9UU0FEdlE1MWdGZS0yVnlVdGU3dkVHb29ZVWI3cHZseEwxQWxFU1l2?oc=5"
-    },
-    {
-     "titolo": "Crypto stocks slide as bitcoin falls back below $45,000 - Yahoo Finance",
-     "riassunto": "Crypto stocks slide as bitcoin falls back below $45,000 Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-18T14:59:58Z",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaWZ1Rl9lblE4RnRxb1kwZmRndnRZbDFGRzZBamxkNnRZdVQyeEhlYUFLZ3JDSGFUNmJkOWE5Z2JFMGRVUTZJMTNXQTMwR0RqdXdwMmVQNmpmLTFSU1JvTXcyNWlPSW1QT0NpZ2dGbzgyVUQ2eEFCdkNMRjN3UzFqQjdFLUFpVGo0dW5jTWFJT3VqbDhnSmpvbm5walVCU0h4MU1mei15QVJHcTZCTTRNdmx2VUVOeW54?oc=5"
     }
    ],
    "MU": [
@@ -160959,41 +160879,48 @@
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaFdHZklPeXhrT0FTVGR2UGl4VlhxWFZrSk9MWEdTZ01xbU9TTURxYkVnc3EtZ0RvTE1TTC1uX1dxcVpHUURwQW5OX2g5WUMzOXg0ZlRweVIxVlVLY2x5dmdOZUF3TnhpSWotVGtmUkR6YnZPVkRZM1dwZlNNOHZRMUlpZ0RieHZNaGNBYWRaZ3g0bnFxWExHV19PeEFqUDQwN2V3TDBiY1puUQ?oc=5"
     },
     {
-     "titolo": "Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst - The Globe and Mail",
-     "riassunto": "Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst The Globe and Mail",
+     "titolo": "What Warren Buffett Would Say About the Micron Earnings Sell-Off (Hint: It's Bullish) - Nasdaq",
+     "riassunto": "What Warren Buffett Would Say About the Micron Earnings Sell-Off (Hint: It's Bullish) Nasdaq",
      "fonte": "Google News",
-     "quando": "2026-12-19T15:53:50Z",
-     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQXy01OXAza0FVeW52X2pzMm5pTXBHa3lEbjl1aGZmd3dveW5FRGh6T0FIV1hpQ1hFZElvN0k4RS03LTY2cFFFNHd1WFJUNjgtTlZWcWNaTnZNOFp5R2RuWXo0NmctREhsZGlydlJpczFJMHRpWUNwelZ2Y2s1UFdaZ3p0cVpPUU1rSFB6UEJUZS15Vl9oc1lBRkF1UHF5UnVVb2tqNWhUN1RDNzRNVzNKS2YybUxqdFFZdTNsV1FrSGt0SkNZSXdZYkZKbHFCNkVBNFFXLXFFTGY3NklnME5jNjdSUnpXaElrOGlPeDZZS3k2Q25uMHhNZFVVUmlKQUlfVWVLTklyTQ?oc=5"
+     "quando": "2026-12-19T06:50:00Z",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNzJlS29reEZsSk1zRVpzeVBRSG83eHJGbWxyLVBUTEU2aXRyT0VYWGtLNUowWkgtTHBCTDd4RHA5X0l3UWN6U2V1VXNYNFB3V09yUXBPdmpNMFpvX01XWUVZLUxhNWctSDRObHpwcVpWQ1I2UXNpTnN4azQ0dkxGR1g0ZHczSXNlNE45V2g0TjV6WVp4bkI2VFgwZlpKNHFJVlhGYUFpczY?oc=5"
     },
     {
-     "titolo": "Anthropic, Micron, Oracle and More: 5 Stocks Investors Couldn't Stop Buzzing About This Week - Micron Tec - Benzinga",
-     "riassunto": "Anthropic, Micron, Oracle and More: 5 Stocks Investors Couldn't Stop Buzzing About This Week - Micron Tec Benzinga",
+     "titolo": "Micron (MU) Stock Sinks As Q1 Earnings Meet Cycle Peak Fears - Yahoo Finance",
+     "riassunto": "Micron (MU) Stock Sinks As Q1 Earnings Meet Cycle Peak Fears Yahoo Finance",
      "fonte": "Google News",
-     "quando": "2026-12-19T13:30:05Z",
-     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNcTI3aTBaTzFtaXdjb1E3WF8xLUd2QXh0ZUtPVFZLZXY5YWdnM3A2NGlPY2FqQVlUaUNUSkZuOTFxRjJZYWJPSm9NLTZ1Ym5CSElteDBmZUJOME9sMlk0VFpLWXpxVnRVNkxqNHMzWlV3WXNXMHhCdEl3TnEyUW5HVks4MUU1VDdRV2hZaExPX1VZN2RXdnUtQjFxNWlDbU5ZRDVuekZwNkhJTno3RUI5RUYzSjAyay1KZnc5SnpheFF2Ujh3a0Q4VElueXJLZ25xTWdMV1hybUpXWWs3a1E?oc=5"
+     "quando": "2026-12-18T23:14:22Z",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWGkwSXR2NnRfeWg3SlBDQ0ZneTRWZkVZQ1JhbzBDMEJ5a3NyVHZwZU04el9FbklMcVpFWUEwbmFibjhMWWNWbU1Qc0o3cHM1Si1xWDhocXNJdnY5TFhYQWF5akV4VmplaE93Y1NkcnpjLUFPOFVJU1N0emROd1N2UTIzX3lXTWljRy1sS3hZYkdYcU0?oc=5"
     },
     {
-     "titolo": "Wells Fargo rethinks AMD, Micron stocks ahead of 2027 - TheStreet",
-     "riassunto": "Wells Fargo rethinks AMD, Micron stocks ahead of 2027 TheStreet",
+     "titolo": "Micron's monster quarter came with a nasty surprise for AI investors - Yahoo Finance",
+     "riassunto": "Micron's monster quarter came with a nasty surprise for AI investors Yahoo FinanceMicron beats on earnings as revenue more than quadruples. Stock still drops CNBCWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sMicron Slides After Sales Outlook Fails to Impress Investors BloombergMicron Tops Views ",
      "fonte": "Google News",
-     "quando": "2026-12-19T01:33:00Z",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSnFhM3g0WTlnYXVFY0RNcXFKeV9EaXZCRTd1amlPLW00X3gyQU9SaWJraHRva1BISlpET2ZrYnVHb2c4NHV1dFp4U3lUaTIyaERNOGtkRWt6WVNONEpiQ01icnlBREgxWmdWZllaajNfQ2RYczA5V3lOMjZyLU9yLVk3d0NPTy1DeWIzeHlaZw?oc=5"
+     "quando": "2026-12-18T17:45:22Z",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZXFXS0Y2MENPYkNYUmZta2dHSUZYMTZOYndIX2NjVkQwbWM3dzNMRWU4LWY3U0VrVjdGNlJzZTI0UmFMS3RkM1VkRXlrTDlDdHZNNTMyRnhwZGcxMVRHNHptWHFGUVljVy1wSzlqR3dJbWdDZUpMbGQ0ZHd1bkZkeUcyOTUxTVdfNmF0Y2JyV3FETEN6dFU0TENnYzJkUVVCSWNSNGxmVkIybmV1eXBsODJFVTBPaWJHcWREQkNnZmpTRTU4aDdaWmhiWQ?oc=5"
     }
    ],
    "NVDA": [
     {
-     "titolo": "Nvidia Selloff Puts Palo Alto Networks Stock And AI Software Growth Back On Watch - Yahoo Finance",
-     "riassunto": "Nvidia Selloff Puts Palo Alto Networks Stock And AI Software Growth Back On Watch Yahoo Finance",
+     "titolo": "Prediction: Now Is the Time to Buy Nvidia Stock on the Dip - The Motley Fool",
+     "riassunto": "Prediction: Now Is the Time to Buy Nvidia Stock on the Dip The Motley Fool",
      "fonte": "Google News",
-     "quando": "2026-12-19T15:09:32Z",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbVUtbVliclRZQ0FqclBHOVdnVVE0NkVPczVLb0dGU2RLSWNvVzVUaFBLQkU5Q2VocTM3MENLSXl4ZkxnVzRhVnk5Q0JILWxjOThMQkRralRoRWg0WjJfX29pcFRTQTM2a1J1VnJPQW9hUFpvUXVlU2xneWlGcXZNM1V1eUVsMDVDUXV5cHhIVXhRQ1haT0VUVg?oc=5"
+     "quando": "2026-12-19T18:05:02Z",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNa0FSTDdTbjhnVENVLS1LM3pLWFJXR25IUk1veC1fUUItelhqeTdxbFlPSTVLeG8xRk4tMVJqR2hKRXFGa3BNdTBSdXNCWTZuZzk0aE5OVnUtZ3dQU0xVNnFmdkVMMnR1MzJ5aTMtMzZ4TzBiSkl1Wk5YMHN4SDRLNm1NcEI2OGxkMEdrN0MzRzk0TFZIaW1nUDFRaC10RHZGYnc?oc=5"
     },
     {
-     "titolo": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next. - The Motley Fool",
-     "riassunto": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next. The Motley Fool",
+     "titolo": "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says. - The Motley Fool",
+     "riassunto": "Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says. The Motley Fool",
      "fonte": "Google News",
-     "quando": "2026-12-19T14:30:02Z",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSVlBa0dnUlZVQ1VVVExWTXMwS3JFSnFmWnBNcFUwa19ZNW9LaWU0UFJReVRLeEdidVBSYmFfc0drMk4wYUZGeGJ4Y0VCX2hSSnFMRV8zYkROT2xQTTQ0NFdKQk1ST3UtbHVLbEh4OGJZcEFMQ2xhWHVISmVZLXNvZmhxazlrTFA1RUZYandsTUstSi05em55TVNUUUl5ZU5DWmtrUGoxNEM5TFd0c1R1NjJhREhua0NCT1hTWTVBQVp6QQ?oc=5"
+     "quando": "2026-12-19T17:33:01Z",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZ2hFOVRwTkpuUlVkb3UzbFlwN3ZiY044dW5nX0dkYS1ua3dNYjZiNFgwVXhqTHpNalJnWEZMZ2F3SW1EVFR1djZqSmd4TDJPNC1kc1h2UEVlQ3hiRG9nVG50NEh1TnBReDgteGdHa2tETVh6ZVdxR0lCY3Q4MjZOY0tpRlJUTE9YZUh0eDhNYktOWWNHRFdKTldNRERQUzFuSld6djg1SmRQQmJQT0ZrOFBWWnFBb3d5Tk9j?oc=5"
+    },
+    {
+     "titolo": "Nvidia Stock: A Cloud Firm It Invested In Just Landed on the Entity List - 24/7 Wall St.",
+     "riassunto": "Nvidia Stock: A Cloud Firm It Invested In Just Landed on the Entity List 24/7 Wall St.",
+     "fonte": "Google News",
+     "quando": "2026-12-19T13:03:00Z",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVERCMVRhamdtUXpZcC16NzRyTThQUXV0X1ZMcWlJbW1aSVVKSlNmOHZoMktiUDJEWUZWblZjTXhoVTEzUXVlU0pvalJEekFEalpjbm9vRE9INHZpQVdjcFJPaUhFV196U2s4YnVaODJBeVpVZDRSTFVyRnJnR1hSOW9XRnhXdUMxRXlDVnp1aERSbS1PYzNmaUotSURlRGdEWm1MdTdnWi1WZ1FUUmQ2LTM4bk5yUQ?oc=5"
     },
     {
      "titolo": "Anthropic-Nvidia deal rescues chip stocks, easing market worries - Detroit Free Press",
@@ -161015,16 +160942,30 @@
      "fonte": "Google News",
      "quando": "2026-12-19T01:46:00Z",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQLXl0V1gzV0szOXU5OWhuVlhQcEYzN2QyNTI4WExaT3BxTjVfN0RIQS04MzdBZmYtSFhMWFYtVGpnbFJzMXFfMklvZ29WblJHeFQzanhqYVgwdWllZ1dxRzNhZWpSSFBPSW9nNVdoOWo2OEVSTXdSWWlLT3g3cjVnR2lteDAtVGtaTmYwSTJvWW02LXVHeTYxRnFldjNVUG9RV0xYWkliQUdYdnV0M2M0X0pZVm1qY21YUlNWeHNIeGd0VHJX?oc=5"
-    },
-    {
-     "titolo": "Nvidia (NVDA) share price outlook 2031: Earnings growth and Wall Street forecasts - Beinsure",
-     "riassunto": "Nvidia (NVDA) share price outlook 2031: Earnings growth and Wall Street forecasts Beinsure",
-     "fonte": "Google News",
-     "quando": "2026-12-19T00:59:39Z",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWU92Tk5SazVSbmpwclctMmoxdUJ2ZVRmeU5kaHRXVzRkRzhmLWFFQ1EzcTBDelNERTJpQWxqcGJrbWJ6alIxTHJiOXItMlpkQ1N3bVRfbEcybGptSVQ5NDhwUG0zU3hQb0NPRWwzZjdKRHhpUUswMnRsdkZfSlZlNHg5R3JodjZFM0psVA?oc=5"
     }
    ],
    "ORCL": [
+    {
+     "titolo": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - The Motley Fool",
+     "riassunto": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? The Motley Fool",
+     "fonte": "Google News",
+     "quando": "2026-12-19T18:33:01Z",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUWdXS21VMWtHQ1R4LWxrQjI1bXZrVjhteXJRX1J1aUtlSEU2TFRUMVIzelFSMEtyZ193NVVDdkpsdzhWYkJhMHFLQ0pYSHBEdk5salMtVGJidWlDdGJZWnp6WmFmaEhGSXBLZFZWazgwQi1oLVZYTFJjN1RVZnF3WGFFVWJUUVdFTEVXVVlyX2pmQkVtQmt6dS11SUk?oc=5"
+    },
+    {
+     "titolo": "What Does Oracle (ORCL) Need To Fix After The 24 Year Oracle24Shell Flaw? - Yahoo Finance",
+     "riassunto": "What Does Oracle (ORCL) Need To Fix After The 24 Year Oracle24Shell Flaw? Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-19T18:08:47Z",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZm9hQWdWVkpuTWJPMlBXbXdlMUtzVktxb2pWTjFTc0ZneUVfWElfUUprOG9EZHJtdmdkaWZyWVRqZ3lVSjF1b2ttOFF4VXR6aG80TzdPZVpIbXBGOEdzT09kSFRnUzJIN1Fud2NuWF9SQTBpM3RoSHRKOFVicFNEcmtYd0ZUZDBFel9NQg?oc=5"
+    },
+    {
+     "titolo": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy - Yahoo Finance",
+     "riassunto": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-19T16:00:02Z",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTmstSjJCaDhFalhfUkR4SU5TX1dpb3Rkd0FjckYzSUljbUdqbHpiaVJyV2w3NFVtNTdEY0dMcU1MZ2Raa2dWUVBlcENlRjZiaEwyNEdsOVhKZ1RVeWZ0UHdPR3habDdaUTlqaEtTYXM3SGRELVBQcm92SHN5ZmxDOXBuaEJOaW04X3V6dWFqaXZtM1k?oc=5"
+    },
     {
      "titolo": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy - Nasdaq",
      "riassunto": "Oracle Is Down by 50% This Year, but Now Might Be the Best Time to Buy Nasdaq",
@@ -161040,32 +160981,11 @@
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQLWtMNmZweXRrZm1ZMmI0NERkUV9tZXBqYzFabmtMT2lyZUFiaE9Ocms5VlZwdmJ1WlBic0FPaHJ5V3pfVGJnY1VLUm5HdmhzV2VEZzdIQzRQSjB0UXd1SHFEX0Y5YkVNOS1UYWRBbTlWaGVQYVFDUFB4UlJKdHEybzFsbHgxLXBBYkt0QmRyYjNSTllaY0ltXzlvdXFtTTVVZU00UWwtemFrUjZsbEdaMA?oc=5"
     },
     {
-     "titolo": "Stock market this week: Oracle jumps 24%, best since April - Opening Bell Daily",
-     "riassunto": "Stock market this week: Oracle jumps 24%, best since April Opening Bell Daily",
+     "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
+     "riassunto": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle TIKR.com",
      "fonte": "Google News",
-     "quando": "2026-12-19T11:45:09Z",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNakR4dXRSOGJHTUVvb2wwZGZONkJaRWJkMHNpT24yTER3RmdlWUlOcWlXS3RPc3IzZU53dV9vSG13TVNuN0JrM0dUcjNTajBIeFJXMWJyMU1ZU2NvM0FQYTNzbUg5QzFXMkRiZXREOE9Ba0V0SjBmdWJKM1R2c1pDZl9TNXc4S00?oc=5"
-    },
-    {
-     "titolo": "6 Green Days In A Row: Oracle Stock Is Up 25% - Trefis",
-     "riassunto": "6 Green Days In A Row: Oracle Stock Is Up 25% Trefis",
-     "fonte": "Google News",
-     "quando": "2026-12-19T08:35:14Z",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOEF5a09YSUdiY0ZpYWRJUF9NaUJRLUFEN1M5Q1k3WktEX0I2eGlINUVUakQ0X25tSjJqaDNVekhlOE9uUEZVMjRmUFFRVF9uNkViNy1DRmNxbmMxNnB5cW5tSjZjbmN3MFlyQ0g4ZDdkcVNKd2J5RVFVZ0FNUjBIS3lnTnJzdkx1eE9GdkFfSUxpVGhxN1Fjc0lHSDhVN3dLMW5HZkUySQ?oc=5"
-    },
-    {
-     "titolo": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year - Barchart.com",
-     "riassunto": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year Barchart.com",
-     "fonte": "Google News",
-     "quando": "2026-12-18T21:13:11Z",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNNjh0TEZUNlg0TWQ4eUJXWG8yR3lSWUZYaEJFbHBaTVY5SV9sRkR2TkFMSENFS3lGRnBLYXpSa2R3VnFoMTMwS3Jza2U5UnhmbThJdmFjZW95NXUxOXJXUzJrdHRtRmgtNnV6cGxVZ3hhVXlrY0hPRVdFSFhmS19ua21DeEE1bUs0U29QTVFUajZIWEl2VnlaZjdobklhNWZ4VDNVY1VEakFVSmtNd1pFVGFuTEtNMTl6eFVmZzR0T0ozelNra0JwWE0tRTNXeXZQUDVv?oc=5"
-    },
-    {
-     "titolo": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year - Yahoo Finance",
-     "riassunto": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-18T21:13:11Z",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSENqSWh3aFJwaVRlXy1SWkRrXzBTc3Z3ZElMWEpyUHdZMzhndlJuaXRST2R6YlExdTVIaHNMS0R6LXVTN3FtYkQtLTlYVkRVR0ZyVmFaY24zOWVDZFhtd1AwY3U1NDI0VVBDYzJqTkJfemwyN1Z4S2UzbExvNnR1RGNTV2NSRWxHc0lHNEJPdFBNeWxEZUZn?oc=5"
+     "quando": "2026-12-19T14:06:56Z",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
     }
    ],
    "PLTR": [
@@ -161246,9 +161166,10 @@
    ]
   },
   "senza_notizie": [],
-  "non_letti": [],
+  "non_letti": [
+   "AMD"
+  ],
   "fonti": {
-   "AMD": "Google News",
    "ANT": "Google News",
    "BE": "Google News",
    "CRWV": "Google News",
@@ -161268,13 +161189,18 @@
    "Google News"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-19T17:55:44Z"
+  "letto_il": "2026-12-19T18:52:01Z"
  },
  "predictions": [
   {
    "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
    "yes": 82,
    "link": "https://polymarket.com/event/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
+  },
+  {
+   "question": "Will Bitcoin reach $47,500 in December?",
+   "yes": 88,
+   "link": "https://polymarket.com/event/will-bitcoin-reach-47pt5k-in-december-2026-from-december-14"
   },
   {
    "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
@@ -161293,13 +161219,8 @@
   },
   {
    "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-   "yes": 23,
+   "yes": 22,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959"
-  },
-  {
-   "question": "Will Bitcoin reach $48,000 December 14-20?",
-   "yes": 46,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-48k-december-14-20-2026"
   }
  ],
  "options": {
@@ -241456,7 +241377,7 @@
    "titles": {},
    "macro_scores": {
     "fear_greed": 40,
-    "risk_sentiment": 62,
+    "risk_sentiment": 61,
     "credit": 74,
     "systemic_risk": 67,
     "corp_profit": 52,
@@ -241650,7 +241571,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 4 ore"
+    "note": "18 voci, la piu' recente di 5 ore"
    },
    {
     "key": "sec_calendario",
@@ -241730,7 +241651,7 @@
     "age_days": 0,
     "max_age": 1,
     "status": "ok",
-    "note": "13 titoli con voci su 13"
+    "note": "12 titoli con voci su 13, 1 strozzati"
    },
    {
     "key": "prezzi_seduta",
@@ -241762,7 +241683,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-19T17:55:44Z"
+    "note": "64 elementi letti il 2026-12-19T18:52:02Z"
    },
    {
     "key": "blocco_predictions",
@@ -241770,7 +241691,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-19T17:55:44Z"
+    "note": "6 elementi letti il 2026-12-19T18:52:02Z"
    },
    {
     "key": "blocco_futures",
@@ -241778,7 +241699,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-19T17:55:44Z"
+    "note": "2 elementi letti il 2026-12-19T18:52:02Z"
    },
    {
     "key": "snapshot_eta",
@@ -241790,6 +241711,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-19T17:55:44Z"
+  "generated_at": "2026-12-19T18:52:02Z"
  }
 }
