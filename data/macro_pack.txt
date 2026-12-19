@@ -1,4 +1,4 @@
-⟦ BUILD v565 · generato 19/12/2026 18:52 ⟧
+⟦ BUILD v565 · generato 19/12/2026 19:09 ⟧
 
 Sei il motore di sintesi per un fondo growth privato speculativo di lungo termine. Obiettivo dichiarato dal CEO: far crescere il più possibile il portafoglio. La dashboard è solo fonte di lettura di dati datati e provenienziati; Investing.com, quando disponibile, è controllo incrociato per calendario, consenso analisti, tecnica e notizie. Nessuna regola, soglia, tetto o gate imposto dal sistema decide al posto del CEO.
 
@@ -28,10 +28,10 @@ SENIOR ANALYST v554
 - Gemini secondo analista avversario sullo stesso pacchetto/prompt quando attivo; API non attiva senza chiave sicura a Muse, nessuna chiave nella dashboard. Alert solo materiali. Revisione capitale trimestrale senza regole imposte.
 
 
-DATI AL 19/12/2026, 18:52:02 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 13:52, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -0,06% [ultima chiusura di Seoul, borsa ferma] · Fut NDX -0,2% · Fut S&P -0,23% · BTC +2,32% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~43.6h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 3 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 19/12/2026, 19:09:50 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 14:09, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -0,06% [ultima chiusura di Seoul, borsa ferma] · Fut NDX -0,2% · Fut S&P -0,23% · BTC +2,46% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~43.4h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 3 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 19/12/2026, 18:52:02 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-18 — 1 giorno fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 19/12/2026, 19:09:50 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-18 — 1 giorno fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · PROVENIENZA PREZZI: twelvedata 63 · yahoo 10 · Borsa Italiana, prezzo di riferimento 1 (righe) · TRIMESTRALI: yahoo-calendar (data attesa, non confermata dall'emittente) 61 · confermata IR: Micron IR, comunicato 2026-11-19: risultati Q1 FY2027 il 17/12/2026 dopo la chiusura, call 14:30 MT https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026 1 · confermata IR: Oracle, comunicato 2026-12-07: risultati Q2 FY2027 il 14/12/2026 dopo la chiusura, call 16:00 CT https://www.prnewswire.com/news-releases/oracle-sets-the-date-for-its-second-quarter-fiscal-year-2027-earnings-announcement-302958203.html 1 · assenza dichiarata: nessuna data confermata IR/EDGAR nota al 2026-12-11 1 · incrocio: Investing (calendario) e SEC 8-K passato in macro.sec_calendario.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): novembre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): novembre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): dicembre 2026 · Curva 10A-2A: 18/12/2026 · Curva 10A-3M: 18/12/2026 · Treasury USA 30A: 17/12/2026 · Tasso reale 10A (TIPS): 17/12/2026 · Inflazione attesa 10A (breakeven): 18/12/2026 · Manifattura Philly Fed (al posto dell'ISM): dicembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
@@ -72,7 +72,7 @@ QUADRO MACRO:
 - TITOLI MACRO — 3 dentro le ultime 8 ORE (fonti: CNBC Economia, MarketWatch · lette e senza voci macro in questo run: Bloomberg) · 3 pubblicate DOPO l'ultima chiusura USA del 2026-12-18, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
     · [MarketWatch, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] The economy is beset by high inflation and an AI backlash. Will the new year be better?
       High inflation, rising interest rates and AI anxiety pose obstacles to growth
-    · [MarketWatch, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Why this bond-market indicator suggests the stock market’s selloff has further to go
+    · [MarketWatch, 6h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Why this bond-market indicator suggests the stock market’s selloff has further to go
       Credit spreads aren’t nearly as tight as they need to be — and that’s bad news for the S&P 500
     · [MarketWatch, 6h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Wall Street’s new ‘chipdollar’ theory — that AI is fueling the dollar — has one fatal flaw
       Chipdollar describes a new era of U.S. dollar strength driven by commerce tied to artificial intelligence and semiconductors rather than oil.
@@ -200,18 +200,22 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (91,6% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
-  [BE] · [Google News, 5h fa] Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com
-      Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle TIKR.com
+  [AMD] · [Google News, 3h fa] The Top Stocks to Double Up on for 2027 - Yahoo Finance
+      The Top Stocks to Double Up on for 2027 Yahoo Finance
+  [AMD] · [Google News, 3h fa] The Top Stocks to Double Up on for 2027 - Nasdaq
+      The Top Stocks to Double Up on for 2027 Nasdaq
+  [BE] · [Google News, 0h fa] Should You Sell Bloom Energy Stock After This Week's Jump? - The Motley Fool
+      Should You Sell Bloom Energy Stock After This Week's Jump? The Motley Fool
   [BE] · [Google News, 17h fa] Bloom Energy Stock Price Forecast — NYSE:BE ($212.21) $228 Upside Target on 4.3 GW SpaceX Pipeline - TradingNEWS
       Bloom Energy Stock Price Forecast — NYSE:BE ($212.21) $228 Upside Target on 4.3 GW SpaceX Pipeline TradingNEWS
-  [CRWV] · [Google News, 5h fa] Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius - Yahoo Finance
+  [CRWV] · [Google News, 6h fa] Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius - Yahoo Finance
       Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius Yahoo Finance
-  [CRWV] · [Google News, 10h fa] CoreWeave: Burning Cash But Borrowing Smarter - Seeking Alpha
+  [CRWV] · [Google News, 11h fa] CoreWeave: Burning Cash But Borrowing Smarter - Seeking Alpha
       CoreWeave: Burning Cash But Borrowing Smarter Seeking Alpha
-  [MRVL] · [Google News, 3h fa] The Top Stocks to Double Up on for 2027 - The Motley Fool
-      The Top Stocks to Double Up on for 2027 The Motley Fool
-  [MRVL] · [Google News, 19h fa] Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst - Yahoo Finance
+  [MRVL] · [Google News, 20h fa] Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst - Yahoo Finance
       Micron vs. Marvell: One AI Stock Is for Buying the Dip, One Is for Holding Fire, Says Top Analyst Yahoo Finance
+  [MRVL] · [Google News, 25h fa] The Biggest AI Opportunity of 2027 Might Not Be Where You Think - Yahoo Finance
+      The Biggest AI Opportunity of 2027 Might Not Be Where You Think Yahoo Finance
   [MSTR] · [Google News, 1h fa] Michael Saylor's Net Worth Plunges to $2.9 Billion as Analyst Urges Strategy to Sell 350K Bitcoin - Benzinga
       Michael Saylor's Net Worth Plunges to $2.9 Billion as Analyst Urges Strategy to Sell 350K Bitcoin Benzinga
   [MSTR] · [Google News, 10h fa] Michael Saylor Said ‘Bitcoin’s Days Are Numbered’ 13 Years Ago — Did That Prediction Come Back To Bite Strategy? - Yahoo Finance
@@ -220,31 +224,30 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       Is Sandisk Stock a Buy After What Micron Just Said About the Flash Market? The Motley Fool
   [MU] · [Google News, 3h fa] Micron slides as consumer market weakness, looming data-center regulations cloud outlook - Reuters
       Micron slides as consumer market weakness, looming data-center regulations cloud outlook Reuters
+  [NVDA] · [Google News, 1h fa] Prediction: Now Is the Time to Buy Nvidia Stock on the Dip - Nasdaq
+      Prediction: Now Is the Time to Buy Nvidia Stock on the Dip Nasdaq
   [NVDA] · [Google News, 1h fa] Prediction: Now Is the Time to Buy Nvidia Stock on the Dip - The Motley Fool
       Prediction: Now Is the Time to Buy Nvidia Stock on the Dip The Motley Fool
-  [NVDA] · [Google News, 1h fa] Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says. - The Motley Fool
-      Is Nvidia Stock a Steal at $137 Before 2027? Here's What the Valuation Says. The Motley Fool
-  [ORCL] · [Google News, 0h fa] Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - The Motley Fool
+  [ORCL] · [Google News, 1h fa] Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - The Motley Fool
       Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? The Motley Fool
   [ORCL] · [Google News, 1h fa] What Does Oracle (ORCL) Need To Fix After The 24 Year Oracle24Shell Flaw? - Yahoo Finance
       What Does Oracle (ORCL) Need To Fix After The 24 Year Oracle24Shell Flaw? Yahoo Finance
   [PLTR] · [Google News, 6h fa] Palantir, Fortinet Lead Five Stocks Triggering Buy Points With These Bullish Traits - Investor's Business Daily
       Palantir, Fortinet Lead Five Stocks Triggering Buy Points With These Bullish Traits Investor's Business Daily
-  [PLTR] · [Google News, 8h fa] Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund - The Globe and Mail
+  [PLTR] · [Google News, 9h fa] Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund - The Globe and Mail
       Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund The Globe and Mail
   [RGTI] · [Google News, 19h fa] Rigetti Computing (RGTI) Stock Looks Overvalued Against Industry Book Value - Yahoo Finance
       Rigetti Computing (RGTI) Stock Looks Overvalued Against Industry Book Value Yahoo Finance
   [RGTI] · [Google News, 20h fa] Rigetti and Other Quantum Stocks Suddenly Rebounded After a Rough Patch - Barron's
       Rigetti and Other Quantum Stocks Suddenly Rebounded After a Rough Patch Barron's
-  [SKHY] · [Google News, 2h fa] HBM Will “Triple Year-Over-Year” in 2027, Says Micron’s CEO. Sold Out, Micron Leaves the Overflow to SK Hynix - Yahoo Finance
+  [SKHY] · [Google News, 3h fa] HBM Will “Triple Year-Over-Year” in 2027, Says Micron’s CEO. Sold Out, Micron Leaves the Overflow to SK Hynix - Yahoo Finance
       HBM Will “Triple Year-Over-Year” in 2027, Says Micron’s CEO. Sold Out, Micron Leaves the Overflow to SK Hynix Yahoo Finance
   [SKHY] · [Google News, 4h fa] KOSPI Stocks to Watch in 2027: Samsung, SK hynix and KB Financial Lead Broker Picks After 40% Drop - International Business Times
       KOSPI Stocks to Watch in 2027: Samsung, SK hynix and KB Financial Lead Broker Picks After 40% Drop International Business Times
   [WDC] · [Google News, 13h fa] Western Digital Corporation (WDC) Stock Forecasts - Yahoo Finance
       Western Digital Corporation (WDC) Stock Forecasts Yahoo Finance
-  [WDC] · [Google News, 17h fa] Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning - The Globe and Mail
+  [WDC] · [Google News, 18h fa] Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning - The Globe and Mail
       Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning The Globe and Mail
-⚠ NON LETTI in questo run (nessuno dei canali ha risposto): AMD. Per questi titoli l'assenza di notizie qui NON e' un'informazione: e' un buco della raccolta.
 
 === MISURE DEL LIBRO, SENZA SOGLIE IMPOSTE ===
 Misure descrittive con denominatore dichiarato. Nessun tetto, gate, stato o azione imposta dal sistema: evidenze, scenari e conseguenze; la decisione resta al CEO. Le stesse grandezze possono comparire nel blocco del libro: contale una volta sola.
