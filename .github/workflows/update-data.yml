@@ -142,8 +142,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Misure del libro (data/libro.json) — anche se la pipeline e' caduta
-        if: always()
+      # v569 (BUG-01): era if: always() — se l'audit bocciava data.json girava sul
+      # dato bocciato, ma Commit (success() implicito) era skipped e il libro non
+      # veniva mai committato: scopo mancato e misure su dati non approvati.
+      - name: Misure del libro (data/libro.json)
+        if: success()
         run: |
           set +e
           python scripts/analisi_libro.py --compatto > /tmp/libro.json 2>/tmp/libro.err
@@ -171,7 +174,29 @@ jobs:
             git push && exit 0
             echo "push rifiutato, riprovo con rebase ($i)…"
             git fetch origin main
-            git rebase -X ours origin/main || git rebase --abort
+            # v569 (BUG-01): in rebase ours/theirs sono INVERTITI (ours=origin/main,
+            # theirs=questo commit fresco): `-X ours` scartava i dati freschi in
+            # conflitto su data/*. Risoluzione per-path sui soli file in conflitto:
+            # data/* fresco locale, alert_state unione (entrambi gli alert inviati),
+            # verdict_history unione righe, resto remoto.
+            if ! git rebase origin/main; then
+              for f in $(git diff --name-only --diff-filter=U); do
+                case "$f" in
+                  data/*) git checkout --theirs -- "$f" ;;
+                  config/alert_state.json)
+                    git show ":2:$f" > /tmp/as_ours.json
+                    git show ":3:$f" > /tmp/as_theirs.json
+                    python3 scripts/merge_alert_state.py /tmp/as_ours.json /tmp/as_theirs.json "$f" \
+                      || git checkout --ours -- "$f" ;;
+                  config/verdict_history.jsonl)
+                    { git show ":2:$f"; git show ":3:$f"; } | sort -u > /tmp/vh.jsonl \
+                      && mv /tmp/vh.jsonl "$f" ;;
+                  *) git checkout --ours -- "$f" ;;
+                esac
+              done
+              git add -A
+              GIT_EDITOR=true git rebase --continue || git rebase --abort
+            fi
             sleep 3
           done
           echo "push fallito dopo i tentativi" && exit 1
