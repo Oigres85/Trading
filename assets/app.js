@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "568";
+const BUILD_VERSION = "569";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -3932,6 +3932,60 @@ function mossaRelativa(k) {
   return Math.round(Math.abs(d[d.length - 1] - media) / sd * 10) / 10;
 }
 
+/* v569 (BUG-08a) — la data di OSSERVAZIONE di una scheda, dalla sua serie vera.
+   Prima la map finale cercava m[chiave_scheda]: per tassi10/liquidity/rotazione la
+   chiave scheda != chiave blocco (tassi/liquidity_split/tilt), il blocco era null e
+   asofBlocco deduceva la data dalle barre dei titoli: serie FRED/BEA timbrate
+   "CHIUSURA DEL 18/12" anche con osservazione 17/12, 01/10 o 01/07. Ora alias
+   espliciti + campi data validati ISO; fetched_at e' acquisizione, non osservazione;
+   nessuna data = ND dichiarato, mai un timbro fittizio. */
+function dataOsservazioneScheda(k, m) {
+  const iso = (v) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) ? v.slice(0, 10) : null;
+  const obs = (v) => { const d = iso(v); return d ? { data: d, tipo: "osservazione" } : null; };
+  if (!m || typeof m !== "object") return null;
+  if (k === "tassi10") {
+    const a10 = ((m.tassi || {}).scadenze || []).find(x => x && x.key === "a10");
+    return obs(a10 && a10.observation_date);
+  }
+  if (k === "liquidity") return obs((m.liquidity_split || {}).retail_date);
+  if (k === "rotazione") {
+    const ds = (m.tilt || []).map(t => iso(t && t.asof)).filter(Boolean).sort();
+    return ds.length ? { data: ds[ds.length - 1], tipo: "osservazione" } : null;
+  }
+  if (k === "corp_profit") {
+    const pr = (m.corp_profit || {}).profits || [];
+    return obs(pr.length ? pr[pr.length - 1].d : null);
+  }
+  if (k === "fedwatch") return obs(((m.fedwatch || {}).effr || {}).data);
+  if (k === "fed_market") return obs((m.fed_market || {}).rate_date);
+  if (k === "sp500_pe" || k === "forward_pe") {
+    const d = iso((m[k] || {}).fetched_at);
+    return d ? { data: d, tipo: "acquisizione" } : null;
+  }
+  if (k === "carry" || k === "stagionalita_ndx" || k === "seasonality") return null;
+  const b = m[k];
+  if (!b || typeof b !== "object" || Array.isArray(b)) return null;
+  for (const f of ["asof", "observation_date", "retail_date", "rate_date", "date", "data"]) {
+    const r = obs(b[f]); if (r) return r;
+  }
+  return null;
+}
+function cadenzaScheda(k, m) {
+  const MERCATO = /^(putcall|breadth|momentum|froth|vix|fear_greed|futures)$|^(mat:|mk:)/;
+  const chiave = String(k || "").replace(/^(in:|fg:)/, "");
+  if (MERCATO.test(k) || MERCATO.test(chiave)) {
+    return rigaFreschezzaMercato(m[chiave] || m[k] || null);
+  }
+  const r = dataOsservazioneScheda(chiave, m) || dataOsservazioneScheda(k, m);
+  if (!r) return "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli";
+  const it = r.data.slice(8, 10) + "/" + r.data.slice(5, 7) + "/" + r.data.slice(0, 4);
+  const giorni = Math.round((new Date().setHours(0,0,0,0) - new Date(r.data + "T00:00:00")) / 86400000);
+  if (r.tipo === "acquisizione") {
+    return `acquisito il ${it} (${giorniFa(giorni)}, carry-forward) · data di osservazione non dichiarata`;
+  }
+  return `ultima osservazione: ${it} (${giorniFa(giorni)}) · data della serie, non delle barre dei titoli`;
+}
+
 function indicatoriClassifica() {
   const m = DATA?.macro || {}, out = [];
   { const vx = vixComeIndicatore(m); if (vx) out.push(vx); }   // v251
@@ -4328,9 +4382,7 @@ function indicatoriClassifica() {
   return out.filter(x => !FUORI.has(x.k) && String(x.k).indexOf("fg:") !== 0)
     .map(x => {
       if (x.cadenza) return x;
-      const chiave = String(x.k || "").replace(/^(in:|mk:|fg:)/, "");
-      const blocco = m[chiave] || m[x.k] || null;
-      return { ...x, cadenza: rigaFreschezzaMercato(blocco) };
+      return { ...x, cadenza: cadenzaScheda(x.k, m) };
     })
     /* ═══ v306 — SI ORDINA PER QUANTO SI E' MOSSO, NON PER IL PUNTEGGIO ═══════════════════
        Il punteggio 0-100 e' lo stesso numero che v200 ha tolto dal pacchetto dopo aver misurato

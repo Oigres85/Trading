@@ -11228,6 +11228,33 @@ check("v568 freschezza: minoranza piu' vecchia dichiarata, allineate tace", suVe
     guai.push("una quotazione indietro di una seduta non e' dichiarata: " + d);
   return guai.length ? guai.join(" · ") : true;`));
 
+/* v569 (BUG-08a) — cadenza schede: data reale della serie, niente timbro dedotto */
+check("v569 cadenza: tassi10/liquidity date reali, carry ND dichiarato", suVeriEsito(`
+  const m = DATA.macro;
+  const a10 = m.tassi.scadenze.find(x => x.key === "a10");
+  const salva = { obs: a10.observation_date, ret: m.liquidity_split.retail_date };
+  try {
+    a10.observation_date = "2026-12-17";
+    m.liquidity_split.retail_date = "2026-10-01";
+    const schede = indicatoriClassifica();
+    const per = (k) => schede.find(x => x.k === k);
+    const guai = [];
+    if (!per("tassi10") || per("tassi10").cadenza.indexOf("17/12/2026") < 0
+        || per("tassi10").cadenza.indexOf("dedotta") >= 0)
+      guai.push("tassi10 cadenza=" + (per("tassi10") || {}).cadenza);
+    if (!per("liquidity") || per("liquidity").cadenza.indexOf("01/10/2026") < 0)
+      guai.push("liquidity cadenza=" + (per("liquidity") || {}).cadenza);
+    if (per("carry") && (per("carry").cadenza.indexOf("ND") < 0
+        || /\\d{2}\\/\\d{2}\\/\\d{4}/.test(per("carry").cadenza)))
+      guai.push("carry cadenza=" + per("carry").cadenza);
+    if (per("sp500_pe") && per("sp500_pe").cadenza.indexOf("acquisito il") < 0)
+      guai.push("sp500_pe cadenza=" + per("sp500_pe").cadenza);
+    return guai.length ? guai.join(" · ") : true;
+  } finally {
+    a10.observation_date = salva.obs;
+    m.liquidity_split.retail_date = salva.ret;
+  }`));
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;

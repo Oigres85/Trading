@@ -7488,6 +7488,38 @@ def aggiorna_short(righe, precedenti=None, post=None, get=None, oggi=None):
             "calendario_url": SI_CALENDARIO, **{k: sorted(v) for k, v in stati.items()}}
 
 
+def ultima_seduta_memoria(path):
+    """v569 (BUG-08b) — ultima seduta con dato vero in una memoria .jsonl (righe
+    {"assente": 403} escluse). None se file assente/illeggibile/nessuna riga utile:
+    l'assenza si dichiara nel check, non diventa una data inventata."""
+    try:
+        righe = Path(path).read_text(encoding="utf-8").splitlines()
+    except Exception:  # noqa: BLE001
+        return None
+    date = []
+    for r in righe:
+        try:
+            d = json.loads(r)
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(d, dict) and d.get("azioni") is not None and isinstance(d.get("data"), str):
+            date.append(d["data"][:10])
+    return max(date) if date else None
+
+
+def parita_lotti(posizioni_qty, lotti):
+    """v569 (BUG-08c) — [(ticker, qty_lotti, qty_posizioni)] dove il registro lotti
+    fiscali e le posizioni non coincidono. Confronta solo i ticker presenti in
+    entrambi: una riga parziale non e' un disallineamento. Nessuna tranche inventata."""
+    out = []
+    for voce in (lotti or {}).get("incrementi_da_documentare") or []:
+        tk = voce.get("ticker")
+        if tk in (posizioni_qty or {}) and voce.get("qty_totale") is not None:
+            if float(voce["qty_totale"]) != float(posizioni_qty[tk]):
+                out.append((tk, voce["qty_totale"], posizioni_qty[tk]))
+    return out
+
+
 def validate_macro(macro, righe=None):
     """DATA ASSERTIONS (post-incidente margin debt congelato): valida il macro PRIMA che
     finisca nel payload AI. Due famiglie di regole:
@@ -7860,12 +7892,12 @@ def validate_macro(macro, righe=None):
         from collections import Counter as _Counter
         _sedute = _Counter(str(r.get("price_asof"))[:10] for r in righe
                            if r.get("price_asof") and str(r.get("price_asof"))[:4].isdigit())
+        _fonti = _Counter(str(r.get("price_src") or "n.d.") for r in righe)
         if not _sedute:
             add("prezzi_seduta", None, 4, "missing", "nessuna riga porta price_asof")
         else:
             _mag, _n = _sedute.most_common(1)[0]
             _a = age_of(_mag)
-            _fonti = _Counter(str(r.get("price_src") or "n.d.") for r in righe)
             _arr = [f"{r.get('ticker')} ({str(r.get('price_asof'))[:10]}, "
                     f"attesa {str(r.get('price_asof_arretrata_da'))[:10]})"
                     for r in righe if r.get("price_asof_arretrata_da")]
@@ -7920,6 +7952,39 @@ def validate_macro(macro, righe=None):
     # (file per il CEO, docs/WORKFLOW_WATCHDOG_V553.md) allarma se nessun run parte.
     add("snapshot_eta", today.isoformat(), 2, "ok",
         "snapshot generato in questo run; se updated_at supera 36h senza nuovi run, watchdog Issue")
+    # v569 (BUG-08b) — la memoria CBOE put/call la scrive solo il giro analisi
+    # (posizionamento.py), nessun workflow: ferma dal 2026-11-20 in silenzio.
+    # Ora la sua eta' e' un check dichiarato (max 5 giorni come cds_ice).
+    _cboe = ultima_seduta_memoria(ROOT / "memoria" / "cboe_putcall.jsonl")
+    if not _cboe:
+        add("cboe_putcall_memoria", None, 5, "missing",
+            "memoria CBOE put/call assente o senza righe utili")
+    else:
+        _a = age_of(_cboe)
+        add("cboe_putcall_memoria", _cboe, 5,
+            "ok" if (_a is not None and _a <= 5) else "stale",
+            "memoria CBOE aggiornata solo dal giro analisi (posizionamento.py), non dalla "
+            "pipeline giornaliera: percentile put/call fermo a questa seduta")
+    # v569 (BUG-08c) — parita' lotti fiscali vs posizioni: MSTR 263 vs 318 in
+    # silenzio. Status "disallineato": alert nel pacchetto, nessun banner datato.
+    try:
+        _lotti = json.loads((ROOT / "config" / "lotti_fiscali.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        _lotti = None
+    _qty = {r.get("ticker"): r.get("qta") for r in (righe or [])
+            if isinstance(r, dict) and r.get("ticker") and r.get("qta") is not None}
+    if not _lotti or not _qty:
+        add("lotti_fiscali", None, None, "missing",
+            "registro lotti fiscali o quantita' posizioni non disponibili: parita' non verificabile")
+    else:
+        _mm = parita_lotti(_qty, _lotti)
+        if _mm:
+            add("lotti_fiscali", today.isoformat(), None, "disallineato",
+                "; ".join(f"{tk}: lotti {ql} vs posizioni {qp}" for tk, ql, qp in _mm)
+                + " — tranche incrementi da documentare da nota broker, nessuna tranche "
+                  "inventata; conseguenze fiscali condizionali")
+        else:
+            add("lotti_fiscali", today.isoformat(), None, "ok")
     return {"checks": checks, "alerts": alerts,
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
