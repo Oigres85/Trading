@@ -22,6 +22,12 @@ si dichiara: si misura, nello stesso modo per ogni metodo (v161, una grandezza u
   volte su 100?
 - l'ERRORE DI CALIBRAZIONE (ECE): la distanza media, pesata per numerosita', fra le probabilita' dette e le frequenze
   avverate, fascia per fascia;
+- v570 ORIZZONTI SOVRAPPOSTI: previsioni giornaliere con orizzonte h condividono h-1 giorni di esito, quindi
+  N casi NON sono N prove indipendenti (pseudo-replicazione): gli intervalli di Wilson su N sono ottimisti.
+  Passando `orizzonte=h` a valuta() si dichiara N_eff ≈ N/h (blocchi non sovrapposti) e ogni fascia porta
+  anche l'intervallo Wilson su N_eff (basso_eff/alto_eff), piu' largo e onesto; `misurabile` richiede
+  N_eff >= MIN_VALUTAZIONE, non N. Senza orizzonte dichiarato N_eff = N e lo si dice (sovrapposizione
+  non dichiarata = intervalli da leggere come limite inferiore dell'incertezza);
 - su n previsioni insieme: quante se ne attendono (la somma delle p) e la probabilita' che se ne avverino almeno k
   (Poisson-binomiale: vale se gli eventi fossero indipendenti — non lo sono del tutto, e lo si dice).
 
@@ -122,17 +128,28 @@ def fascia(p, larghezza=LARGHEZZA_FASCIA):
     return min(k, int(round(1 / larghezza)) - 1)
 
 
-def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA, min_valutazione=MIN_VALUTAZIONE):
+def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA, min_valutazione=MIN_VALUTAZIONE,
+           orizzonte=None):
     """La misura dell'affidabilita' di un metodo su previsioni RISOLTE.
     ps: le probabilita' dette; ys: gli esiti (vero/falso); basi: la base AL MOMENTO di ogni previsione (senza futuro).
     Senza basi la base e' la frequenza delle stesse previsioni (in-campione): lo si dichiara nel campo 'base_dichiarata'.
-    {'n', 'avverate', 'brier', 'brier_base', 'abilita', 'log_loss', 'log_loss_base', 'ece',
-    'fasce': [{da, a, n, p_media, frequenza, basso, alto, misurabile}], 'misurabile', 'base_dichiarata'}."""
+    {'n', 'n_eff', 'orizzonte', 'sovrapposizione', 'avverate', 'brier', 'brier_base', 'abilita', 'log_loss',
+    'log_loss_base', 'ece', 'fasce': [{da, a, n, n_eff, p_media, frequenza, basso, alto, basso_eff, alto_eff,
+    misurabile}], 'misurabile', 'base_dichiarata'}.
+    v570: orizzonte=h (sedute) dichiara la sovrapposizione: N_eff = N/h blocchi non sovrapposti circa,
+    intervalli di fascia anche su N_eff, misurabile su N_eff. orizzonte None/1: N_eff = N, dichiarato."""
     ps, ys, basi = _valida(ps, ys, basi)
     n = len(ps)
-    out = {"n": n, "avverate": int(sum(ys)), "brier": brier(ps, ys), "brier_base": None, "abilita": None,
+    h = max(1, int(orizzonte)) if orizzonte else 1
+    n_eff = n / h
+    out = {"n": n, "n_eff": n_eff, "orizzonte": h,
+           "sovrapposizione": (f"orizzonte {h} sedute: casi sovrapposti, N_eff circa {n_eff:.0f} blocchi "
+                               f"non sovrapposti su N={n}; intervalli su N ottimisti, leggere basso_eff/alto_eff"
+                               if h > 1 else "orizzonte non dichiarato o 1 seduta: N_eff = N, intervalli "
+                                             "Wilson come limite inferiore dell'incertezza se i casi si sovrappongono"),
+           "avverate": int(sum(ys)), "brier": brier(ps, ys), "brier_base": None, "abilita": None,
            "log_loss": log_loss(ps, ys), "log_loss_base": None, "ece": None,
-           "fasce": [], "misurabile": n >= min_valutazione,
+           "fasce": [], "misurabile": n_eff >= min_valutazione,
            "base_dichiarata": "la base di ogni previsione, calcolata col solo passato" if basi is not None
            else "la frequenza delle stesse previsioni (in campione)"}
     if not n:
@@ -155,8 +172,11 @@ def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA,
         pm = sum(p for p, _ in g) / m
         fr = avv / m
         lo, hi = wilson(avv, m)
+        m_eff = m / h
+        lo_e, hi_e = wilson(fr * m_eff, m_eff) if m_eff else (None, None)
         out["fasce"].append({"da": round(k * larghezza, 10), "a": round((k + 1) * larghezza, 10), "n": m,
-                             "p_media": pm, "frequenza": fr, "basso": lo, "alto": hi, "misurabile": m >= min_fascia})
+                             "n_eff": m_eff, "p_media": pm, "frequenza": fr, "basso": lo, "alto": hi,
+                             "basso_eff": lo_e, "alto_eff": hi_e, "misurabile": m_eff >= min_fascia})
         ece += m / n * abs(pm - fr)
     out["ece"] = ece
     return out
@@ -267,14 +287,18 @@ def riga_affidabilita(p, valutazione, metodo=None):
     elif not f["misurabile"]:
         testo = f"nella fascia {_p(f['da'])}-{_p(f['a'])} solo {f['n']} previsioni risolte: non misurabile"
     else:
+        _eff = valutazione.get("orizzonte", 1) > 1 and f.get("basso_eff") is not None
         testo = (f"quando {nome} ha detto {_p(f['da'])}-{_p(f['a'])}, e' successo nel {_p(f['frequenza'])} dei casi "
-                 f"({f['n']}, fra {_p(f['basso'])} e {_p(f['alto'])})")
+                 f"({f['n']} casi" + (f", N_eff circa {f['n_eff']:.0f} per orizzonte {valutazione['orizzonte']} sedute "
+                                      f"sovrapposto, fra {_p(f['basso_eff'])} e {_p(f['alto_eff'])})" if _eff
+                                     else f", fra {_p(f['basso'])} e {_p(f['alto'])})"))
     from statistica import _n
     ab = valutazione.get("abilita")
     sk = ("" if ab is None else f" · contro la base: abilita' {_n(ab, 2, True)} "
           f"({'sa qualcosa in piu' if ab > SOGLIA_ABILITA else ('non si distingue' if ab >= -SOGLIA_ABILITA else 'fa peggio')} della base)")
     if not valutazione.get("misurabile"):
-        sk += f" · ⚠ {valutazione['n']} previsioni risolte, sotto le {MIN_VALUTAZIONE}: affidabilita' non ancora solida"
+        sk += (f" · ⚠ {valutazione['n']} previsioni risolte (N_eff circa {valutazione.get('n_eff', valutazione['n']):.0f}), "
+               f"sotto le {MIN_VALUTAZIONE} effettive: affidabilita' non ancora solida")
     return testo + sk
 
 
@@ -324,6 +348,15 @@ def verifiche():
               and _solleva(lambda: valuta([1.2], [1]))
               and _solleva(lambda: brier([0.5], [1, 0]))
               and _solleva(lambda: log_loss([-0.1], [0])), ""))
+    v_ov = valuta([0.6] * 400, [i % 5 < 3 for i in range(400)], basi=[0.5] * 400, orizzonte=20)
+    _f_ov = v_ov["fasce"][0]
+    V.append(("v570 sovrapposizione: N=400 orizzonte 20 → N_eff 20, non misurabile, intervallo eff piu' largo",
+              v_ov["n_eff"] == 20 and not v_ov["misurabile"]
+              and (_f_ov["alto_eff"] - _f_ov["basso_eff"]) > (_f_ov["alto"] - _f_ov["basso"])
+              and "N_eff" in v_ov["sovrapposizione"], f"N_eff {v_ov['n_eff']}"))
+    V.append(("v570 senza orizzonte: N_eff = N dichiarato, non nascosto",
+              valuta([0.5] * 10, [1, 0] * 5)["n_eff"] == 10
+              and "N_eff = N" in valuta([0.5] * 10, [1, 0] * 5)["sovrapposizione"], ""))
     q = quante_si_avverano([0.5, 0.5])
     V.append(("quante_si_avverano: due monete — attese 1, almeno una 75%, entrambe 25%",
               abs(q["attese"] - 1) < 1e-12 and abs(q["almeno"][1] - 0.75) < 1e-12 and abs(q["almeno"][2] - 0.25) < 1e-12, ""))

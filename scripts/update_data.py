@@ -7952,9 +7952,8 @@ def validate_macro(macro, righe=None):
     # (file per il CEO, docs/WORKFLOW_WATCHDOG_V553.md) allarma se nessun run parte.
     add("snapshot_eta", today.isoformat(), 2, "ok",
         "snapshot generato in questo run; se updated_at supera 36h senza nuovi run, watchdog Issue")
-    # v569 (BUG-08b) — la memoria CBOE put/call la scrive solo il giro analisi
-    # (posizionamento.py), nessun workflow: ferma dal 2026-11-20 in silenzio.
-    # Ora la sua eta' e' un check dichiarato (max 5 giorni come cds_ice).
+    # v569 (BUG-08b) — eta' della memoria CBOE put/call dichiarata (max 5 giorni);
+    # v570 la pipeline la aggiorna best-effort a ogni run (cboe_putcall.py).
     _cboe = ultima_seduta_memoria(ROOT / "memoria" / "cboe_putcall.jsonl")
     if not _cboe:
         add("cboe_putcall_memoria", None, 5, "missing",
@@ -7963,8 +7962,8 @@ def validate_macro(macro, righe=None):
         _a = age_of(_cboe)
         add("cboe_putcall_memoria", _cboe, 5,
             "ok" if (_a is not None and _a <= 5) else "stale",
-            "memoria CBOE aggiornata solo dal giro analisi (posizionamento.py), non dalla "
-            "pipeline giornaliera: percentile put/call fermo a questa seduta")
+            "memoria CBOE aggiornata dalla pipeline (v570, best-effort) e dal giro analisi: "
+            "percentile put/call fermo a questa seduta se la fonte non ha risposto")
     # v569 (BUG-08c) — parita' lotti fiscali vs posizioni: MSTR 263 vs 318 in
     # silenzio. Status "disallineato": alert nel pacchetto, nessun banner datato.
     try:
@@ -8745,6 +8744,17 @@ def main():
     except Exception:  # noqa: BLE001
         prev_data = {}
     PREV_DATA = prev_data
+
+    # v570 — memoria CBOE put/call aggiornata dalla pipeline (best-effort dichiarato):
+    # prima la scriveva solo il giro manuale di analisi e restava ferma in silenzio.
+    # Se la fonte tace, niente valori inventati: il check cboe_putcall_memoria dichiara lo stale.
+    try:
+        import cboe_putcall as _cboe_pc
+        _agg_pc = _cboe_pc.aggiorna_memoria()
+        print(f"   cboe put/call: +{_agg_pc['nuove']} sedute, {_agg_pc['assenti']} assenze, "
+              f"{len(_agg_pc['non_lette'])} non lette, ultima seduta {_agg_pc['ultima_seduta']}")
+    except Exception as e:  # noqa: BLE001
+        print(f"!! cboe put/call: {e}", file=sys.stderr)
 
     equities = fetch_equities()
     btp = fetch_btp(next((r for r in (PREV_DATA.get("portfolio") or []) if isinstance(r, dict)

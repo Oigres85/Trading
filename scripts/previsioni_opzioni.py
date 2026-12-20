@@ -74,7 +74,7 @@ MIN_DATE_BASE = 20                # sotto 20 date di risoluzione nell'universo l
 ORE_CALIBRAZIONE = 24
 TOLLERANZA_PENDENZA = 0.10        # pendenza di calibrazione entro 1 ± 0,10: «calibrata nella pendenza» (convenzione)
 MIN_FASCE_PENDENZA = 3            # sotto tre fasce misurabili la pendenza di calibrazione non si legge (convenzione)
-VERSIONE = 3                      # cambia con le convenzioni: una cache scritta con altre regole non si riusa
+VERSIONE = 4  # v570 N_eff orizzonti sovrapposti;                      # cambia con le convenzioni: una cache scritta con altre regole non si riusa
 
 FAMIGLIE_CAL = {                  # nome → (tipo, orizzonte, distanze della soglia dal prezzo)
     "chiude_sopra_20": ("chiude_sopra", 20, (0.0,)),
@@ -386,10 +386,10 @@ def verso_di(pendenza):
     return "sovraconfidente (probabilita' troppo estreme)" if pendenza < 1 else "sottoconfidente (probabilita' troppo timide)"
 
 
-def misura(righe):
+def misura(righe, orizzonte=None):
     ps = [r["p"] for r in righe]
     ys = [r["y"] for r in righe]
-    v = A.valuta(ps, ys, basi=[r["base"] for r in righe])
+    v = A.valuta(ps, ys, basi=[r["base"] for r in righe], orizzonte=orizzonte)  # v570 N_eff
     # una pendenza si legge solo se le probabilita' dette si allargano su almeno MIN_FASCE_PENDENZA fasce misurabili:
     #   «sopra il prezzo di oggi» col lognormale a deriva zero sta tutto fra 40 e 50% (N(-s/2)), e la regressione
     #   su una nuvola senza ampiezza da' un numero qualsiasi (misurato: -0,52 a 60 sedute)
@@ -451,7 +451,9 @@ def calibrazione_lognormale(B, veicoli=None, adesso=None, usa_cache=True, percor
            "tagliati": {tk: Bs[tk][0]["t"][:10] for tk in Bs if Bs[tk] and B[tk] and Bs[tk][0]["t"] != B[tk][0]["t"]},
            "convenzioni": {"finestra": FINESTRA, "riscaldamento": RISCALDAMENTO, "passo": PASSO, "deriva": "zero",
                            "scala_carico": list(SCALA_CARICO), "min_date_base": MIN_DATE_BASE},
-           "famiglie": {f: misura(r) for f, r in prove.items()}, "da_cache": False}
+           "famiglie": {f: misura(r, orizzonte=int(f.rsplit("_", 1)[1]) if f.rsplit("_", 1)[1].isdigit() else None)
+                         for f, r in prove.items()},  # v570: orizzonte dal nome famiglia
+           "da_cache": False}
     if usa_cache:
         try:
             os.makedirs(os.path.dirname(percorso), exist_ok=True)

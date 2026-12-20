@@ -398,6 +398,9 @@ def s_volatilita(P, B):
                  + (f"{_n(g['lungo'], 2)}%" if g["lungo"] else "n.d.") + f" · persistenza {_n(g['persistenza'], 2)}")
     R.append("una STIMA dello stato di adesso (quanto oscilla il mercato in questi giorni), non una previsione del "
              "prezzo; il costo dell'attesa ufficiale resta quello di numeri_libro.py")
+    R.append("⚠ v570: parametri GARCH stimati FULL-SAMPLE (in-sample su tutta la finestra, ultimo giorno incluso): "
+             "lettura descrittiva dello stato, NON una previsione fuori campione; la volatilita' di adesso usa "
+             "anche l'informazione di oggi")
     return R, None
 
 
@@ -447,6 +450,9 @@ def s_regimi(P, B):
                  + f" · volatilita' annua {_p(g['vol'][0], 0)} da calmo, {_p(g['vol'][1], 0)} in tensione")
     R.append("il modello riconosce i regimi dai soli rendimenti, senza sapere niente di macro: e' un controllo "
              "indipendente delle sei luci, non una settima luce — e una stima dello stato di adesso, non una previsione")
+    R.append("⚠ v570: HMM stimato FULL-SAMPLE (in-sample, stati e probabilita' di oggi usano tutta la finestra): "
+             "riconoscimento descrittivo ex post, NON probabilita' fuori campione; in tempo reale il regime si "
+             "riconosce con ritardo")
     return R, None
 
 
@@ -491,7 +497,10 @@ def resa_riassunto(P, R, adesso):
     fuori = ", ".join(f"{tk} ({_p(P['peso'].get(tk), 1)})" for tk in sorted(P["esclusi"]))
     return "\n".join([testa] + [f"  {r}" for r in R] + [
         f"  il portafoglio di oggi sulle {len(P['rend'])} sedute dal {datetime.fromisoformat(P['dal']):%d/%m/%Y}"
-        + (f"; fuori per la storia corta: {fuori}" if fuori else "") + " — non il rendimento avuto, nessuna proiezione"])
+        + (f"; fuori per la storia corta: {fuori}" if fuori else "")
+        + " — pesi di OGGI riportati sul passato (non point-in-time) e nomi scelti oggi, quindi sopravvissuti "
+          "(survivorship): non il rendimento avuto, nessuna proiezione; regime/volatilita' stimati full-sample "
+          "in-sample, descrittivi e non fuori campione (v570)"])
 
 
 ESECUTORI = {"rendimento": s_rendimento, "rischio": s_rischio, "robusta": s_robusta,

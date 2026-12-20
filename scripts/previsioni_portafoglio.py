@@ -544,7 +544,8 @@ def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, ca
                         ps.append(prob(sim[v][k], h))
                         ys.append(vero[k] < h)
                         bs.append(b)
-    valutazioni = {f"{k}|{h}|{v}": A.valuta(ps, ys, bs) for (k, h, v), (ps, ys, bs) in raccolta.items()}
+    valutazioni = {f"{k}|{h}|{v}": A.valuta(ps, ys, bs, orizzonte=h)  # v570 N_eff: orizzonti sovrapposti
+                   for (k, h, v), (ps, ys, bs) in raccolta.items()}
     out = {"scritto": adesso.astimezone(timezone.utc).isoformat(timespec="seconds"), "parametri": par,
            "serie": sorted(dati), "fuori": fuori, "valutazioni": valutazioni, "basi": basi,
            "senza_base": senza_base, "secondi": round(time.time() - t0, 1),
@@ -602,7 +603,9 @@ def resa(previsioni, calibrazione):
         R.append(f"  partenza: {_p(ctx['calo'], 2, True)} dal massimo del {_data_it(ctx['massimo'])} (registro del "
                  f"{_data_it(ctx['seduta_calo'])}; al livello di riferimento {_p(SOGLIA_SALVAVITA, 0, True)} manca un "
                  f"altro {_p(ctx['ulteriore'], 1, True)}: una misura del rischio, nessuna vendita collegata) · "
-                 f"⚠ nomi di oggi (sopravvivenza), e nell'ultimo anno il portafoglio di oggi ha fatto "
+                 f"⚠ pesi/quantita' di OGGI riportati sul passato (non point-in-time: non e' la performance reale "
+                 f"del libro) e nomi scelti oggi (survivorship: il passato pende verso chi e' andato bene); "
+                 f"nell'ultimo anno il portafoglio di oggi ha fatto "
                  f"{_p(ctx['deriva'], 0, True)}: la variante «solo rumore» lo toglie"
                  + (f" · fuori per la storia corta: {fuori}" if fuori else ""))
     per = {}
@@ -658,7 +661,8 @@ def resa_calibrazione(cal):
     R = []
     for key, v in sorted((cal or {}).get("valutazioni", {}).items()):
         an, h, var = key.split("|")
-        R.append(f"  {NOMI_ANALOGHI[an]} entro {h} [{VARIANTI[var]}]: {v['n']} casi, avverati {v['avverate']} · Brier "
+        R.append(f"  {NOMI_ANALOGHI[an]} entro {h} [{VARIANTI[var]}]: {v['n']} casi (N_eff circa "
+                 f"{v.get('n_eff', v['n']):.0f}, orizzonte {h} sovrapposto), avverati {v['avverate']} · Brier "
                  f"{_n(v['brier'], 3)} (base {_n(v['brier_base'], 3)}) · abilita' {_n(v['abilita'], 2, True)} · ECE "
                  f"{_n(v['ece'], 3)}" + ("" if v["misurabile"] else " ⚠ non ancora misurabile"))
     return R

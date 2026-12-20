@@ -4210,6 +4210,17 @@ check("v569 merge_alert_state: unione per chiave, updated max, last_custom prese
       _u569["last_alerted"] == {"a": [1], "b": [2, 3], "c": [4]}
       and _u569["updated"] == "2026-12-20T09:00" and _u569["last_custom"] == "x")
 
+# v570: writer CBOE condiviso pipeline/analisi, fixture senza rete
+import cboe_putcall as _pc570
+check("v570 cboe_putcall: verifiche modulo (append/dedup/assenze/fonte muta)",
+      all(esito for _, esito, _ in _pc570.verifiche()))
+import affidabilita as _af570
+_v570 = _af570.valuta([0.6] * 400, [i % 5 < 3 for i in range(400)], basi=[0.5] * 400, orizzonte=20)
+check("v570 affidabilita N_eff: orizzonte 20 su N=400 → N_eff 20, non misurabile, intervallo eff largo",
+      _v570["n_eff"] == 20 and not _v570["misurabile"]
+      and (_v570["fasce"][0]["alto_eff"] - _v570["fasce"][0]["basso_eff"])
+          > (_v570["fasce"][0]["alto"] - _v570["fasce"][0]["basso"]))
+
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)

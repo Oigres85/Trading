@@ -166,6 +166,10 @@ aggiorna"*. In concreto:
 - **`scripts/notify_alerts.py` non si esegue**: apre una Issue sul repo, cioè scrive fuori.
 - **`scripts/log_verdict.mjs` non si esegue**: modifica `data/data.json`, e questo comando legge
   i dati, non li cambia.
+- **`scripts/cboe_putcall.py` resta fuori** (v570): è il nucleo della memoria CBOE
+  put/call (`memoria/cboe_putcall.jsonl`) condiviso da `posizionamento.py` e dalla
+  pipeline giornaliera, che lo aggiorna best-effort a ogni run — strumento di
+  scrittura della pipeline, non un passo di questo comando, che legge e non scrive.
 - **`scripts/merge_alert_state.py` resta fuori** (v569): è l'unione di `config/alert_state.json`
   che il workflow `update-data.yml` usa in caso di conflitto di rebase (BUG-01) — strumento
   della pipeline, non un passo di questo comando, che legge e non scrive.
