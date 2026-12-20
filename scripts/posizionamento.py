@@ -69,14 +69,15 @@ import brief            # noqa: E402
 import numeri_libro as NL  # noqa: E402  (solo i formattatori: virgola decimale, un posto solo — v443)
 from comuni import art     # noqa: E402  (v510 — l'articolo davanti a un numero: «l'11%», non «il 11%»)
 import rotazione        # noqa: E402
+import cboe_putcall as _PC  # noqa: E402  (v570 — nucleo put/call condiviso con la pipeline)
 
 RADICE = Path(__file__).resolve().parent.parent
 NEW_YORK, ROMA = brief.NEW_YORK, brief.ROMA
-CACHE_PC = RADICE / "memoria" / "cboe_putcall.jsonl"
+CACHE_PC = _PC.CACHE_PC
 # la storia per TITOLO non la pubblica nessuna fonte gratuita: si costruisce, una riga per seduta conclusa
 CACHE_TIT = RADICE / "memoria" / "opzioni_titoli.jsonl"
 MIN_STORIA = 20          # sotto 20 sedute registrate un percentile non si pubblica (convenzione)
-URL_PC = "https://cdn.cboe.com/data/us/options/market_statistics/daily/{d}_daily_options"
+URL_PC = _PC.URL_PC
 URL_CATENA = "https://cdn.cboe.com/api/global/delayed_quotes/options/{tk}.json"
 URL_COT = "https://www.cftc.gov/files/dea/history/fut_fin_txt_{a}.zip"
 URL_BTC = "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600"
@@ -84,16 +85,14 @@ URL_BTC = "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularit
 # ⚠ Convenzioni, dichiarate (v240): nessuna di queste e' un dato del mercato.
 SEDUTE_PC = 252          # la distribuzione del put/call: un anno di sedute
 MEDIA_PC = 10            # un giorno solo e' rumore: si legge anche la media di 10 sedute
-GIORNI_PC = 380          # giorni di calendario tenuti in memoria (un anno di sedute e un margine)
-MARGINE_ASSENTE = 4      # un giorno feriale senza file, piu' vecchio di cosi', e' una borsa chiusa
+GIORNI_PC = _PC.GIORNI_PC
+MARGINE_ASSENTE = _PC.MARGINE_ASSENTE
 ANNI_COT = 3             # tre anni di rilevazioni settimanali per la distribuzione del posizionamento
 FASCIA = (0.5, 2.0)      # strike plausibili attorno al prezzo: la sanita' degli strike della pipeline (v104)
 GIORNI_CONTI = 60        # i conti abbastanza vicini da cercare la scadenza che li comprende
 PARALLELI = 6            # fonti gratuite: non si martellano (v399)
 
-RATIO = {"EQUITY PUT/CALL RATIO": "azioni", "TOTAL PUT/CALL RATIO": "totale", "INDEX PUT/CALL RATIO": "indici",
-         "SPX + SPXW PUT/CALL RATIO": "spx", "CBOE VOLATILITY INDEX (VIX) PUT/CALL RATIO": "vix",
-         "EXCHANGE TRADED PRODUCTS PUT/CALL RATIO": "etp"}
+RATIO = _PC.RATIO
 
 # Il CODICE del regolatore, non il nome: "NASDAQ-100 Consolidated" oggi, un altro nome domani (C10).
 MERCATI_COT = (("20974+", "Nasdaq-100 (future consolidati)"), ("13874+", "S&P 500 (future consolidati)"),
@@ -143,80 +142,13 @@ def _rango(x):
 
 
 # ══════════════════════════════════════ PUT/CALL DI MERCATO (CBOE) ══════════════════════════════════════
-def leggi_pc(j, d):
-    """Il file CBOE di una seduta → una riga di memoria. I rapporti sono quelli PUBBLICATI dalla borsa, a due
-    decimali: ricalcolarli dai volumi darebbe una seconda resa della stessa grandezza (v415)."""
-    r = {"data": d}
-    for x in (j or {}).get("ratios") or []:
-        k = RATIO.get(str(x.get("name", "")).strip().upper())
-        if k:
-            try:
-                r[k] = float(x["value"])
-            except (KeyError, TypeError, ValueError):
-                pass
-    vol = {v.get("name"): v for v in ((j or {}).get("EQUITY OPTIONS") or [])}.get("VOLUME") or {}
-    if vol.get("put") is not None and vol.get("call") is not None:
-        r["azioni_put"], r["azioni_call"] = vol["put"], vol["call"]
-    return r
-
-
-def leggi_memoria_pc(p=CACHE_PC):
-    out = {}
-    try:
-        testo = Path(p).read_text(encoding="utf-8")
-    except OSError:
-        return out
-    for riga in testo.splitlines():
-        try:
-            r = json.loads(riga)
-        except ValueError:
-            continue
-        if isinstance(r, dict) and r.get("data"):
-            out[r["data"]] = r
-    return out
-
-
-def scrivi_memoria_pc(righe, p=CACHE_PC):
-    Path(p).write_text("".join(json.dumps(righe[d], ensure_ascii=False, sort_keys=True) + "\n" for d in sorted(righe)),
-                       encoding="utf-8")
-
-
-def giorni_mancanti(oggi, memoria, giorni=GIORNI_PC):
-    """I giorni feriali della finestra che la memoria non ha (ne' come seduta ne' come assenza). Oggi compreso:
-    se la borsa non ha ancora pubblicato, risponde 403 e non si registra niente."""
-    return [g.isoformat() for g in (oggi - timedelta(days=k) for k in range(giorni))
-            if g.weekday() < 5 and g.isoformat() not in memoria]
-
-
-def aggiorna_pc(oggi, memoria, leggi=scarica, paralleli=PARALLELI):
-    """Legge le sedute mancanti. Un 403/404 su un giorno vecchio di oltre MARGINE_ASSENTE giorni e' una borsa
-    chiusa e si registra (cosi' non si chiede di nuovo); su un giorno recente e' un file non ancora pubblicato e
-    non si registra. Un errore di rete non e' un'assenza: si conta fra le NON lette (v389)."""
-    mancanti = giorni_mancanti(oggi, memoria)
-
-    def uno(d):
-        try:
-            return d, leggi_pc(json.loads(leggi(URL_PC.format(d=d))), d), None
-        except urllib.error.HTTPError as e:
-            return d, None, e.code
-        except Exception as e:  # noqa: BLE001
-            return d, None, type(e).__name__
-
-    nuove, assenti, non_lette, attese = 0, 0, [], []
-    with ThreadPoolExecutor(paralleli) as ex:
-        for d, r, err in ex.map(uno, mancanti):
-            if r is not None:
-                memoria[d] = r
-                nuove += 1
-            elif err in (403, 404):
-                if (oggi - date.fromisoformat(d)).days > MARGINE_ASSENTE:
-                    memoria[d] = {"data": d, "assente": err}
-                    assenti += 1
-                else:
-                    attese.append(d)
-            else:
-                non_lette.append(d)
-    return {"nuove": nuove, "assenti": assenti, "non_lette": non_lette, "non_ancora_pubblicate": attese}
+# v570 — leggi_pc/leggi_memoria_pc/scrivi_memoria_pc/giorni_mancanti/aggiorna_pc vivono in
+# cboe_putcall.py: la stessa derivazione la usa la pipeline giornaliera (update_data.py).
+leggi_pc = _PC.leggi_pc
+leggi_memoria_pc = _PC.leggi_memoria_pc
+scrivi_memoria_pc = _PC.scrivi_memoria_pc
+giorni_mancanti = _PC.giorni_mancanti
+aggiorna_pc = _PC.aggiorna_pc
 
 
 def medie_semplici(valori, m=MEDIA_PC):

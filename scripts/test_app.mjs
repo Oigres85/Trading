@@ -11255,6 +11255,15 @@ check("v569 cadenza: tassi10/liquidity date reali, carry ND dichiarato", suVeriE
     m.liquidity_split.retail_date = salva.ret;
   }`));
 
+/* v570 — denominatori pacchetto al centesimo da totals.denominatori */
+check("v570 denominatori: pacchetto breve riconcilia al centesimo con lo snapshot", suVeriEsito(`
+  const den = (DATA.totals || {}).denominatori || {};
+  const breve = buildCIOTextBreve();
+  const riga = breve.split(String.fromCharCode(10)).find(x => x.indexOf("DENOMINATORI") === 0) || "";
+  const atteso = fmtNum.format(den.patrimonio_eur);
+  return riga.indexOf(atteso) >= 0 && riga.indexOf("al centesimo") >= 0
+    ? true : "riga=" + riga + " atteso patrimonio " + atteso;`));
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;

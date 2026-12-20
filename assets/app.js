@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "569";
+const BUILD_VERSION = "570";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -6276,7 +6276,13 @@ function seniorRighe(){
       shortPct,shortGiorni:numero(si.giorni),shortData:si.data||null,
       earnings:r.earnings_date||null,earningsSrc:r.earnings_src||null,implied:seniorImpliedMove(r.ticker,r.earnings_date)};
   }).sort((a,b)=>b.v-a.v);
-  out.denominatori={azionarioEur:totAz,btpEur,cashEur,patrimonioEur:totPatr,
+  /* v570: denominatori dallo snapshot (totals.denominatori, al centesimo), non ricalcolati
+     per riga: il ricalcolo perdeva ~1 € contro data.json e il pacchetto non riconciliava. */
+  const denSnap=((DATA&&DATA.totals)||{}).denominatori||{};
+  const denVal=(v,ripiego)=>Number.isFinite(numero(v))?numero(v):ripiego;
+  out.denominatori={azionarioEur:denVal(denSnap.azionario_eur,totAz),
+    btpEur:denVal(denSnap.btp_eur,btpEur),cashEur:denVal(denSnap.liquidita_eur,cashEur),
+    patrimonioEur:denVal(denSnap.patrimonio_eur,totPatr),
     definizione:"patrimonio = azionario + BTP a mercato + liquidita' dichiarata; azionario = sole azioni/ETF posseduti; contributo rischio = sottoinsieme con storia sufficiente, esclusi dichiarati nella pipeline"};
   return out;
 }
@@ -6356,7 +6362,7 @@ function seniorTesto(){
     "Secondo analista Gemini avversario: stesso pacchetto e prompt, obbligo citare dati e invalidazioni, confronto divergenze Muse vs Gemini nel registro; API Gemini non attiva finche' CEO non fornisce chiave Google AI Studio a Muse tramite scheda sicura. Alert solo materiali: cambio guidance, revisioni, debito/CDS, KPI tesi, macro. Revisione capitale trimestrale: nuovo capitale, esposizione fattore desiderata dal CEO, tesi che guadagnano/perdono diritto a capitale.",
     "ANT si giudica come ogni altra posizione: conflitto dichiarato, tesi falsificabile, KPI, scenari e invalidazione."];
   const den=righe.denominatori||{};
-  L.push(`DENOMINATORI: azionario €${fmtNum.format(Math.round(den.azionarioEur||0))}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(Math.round(den.btpEur))}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(Math.round(den.cashEur))}; patrimonio €${den.patrimonioEur==null?"n.d. (cash/BTP non noti: pesi patrimonio n.d.)":fmtNum.format(Math.round(den.patrimonioEur))}. ${den.definizione||""}`);
+  L.push(`DENOMINATORI (al centesimo, da totals.denominatori dello snapshot): azionario €${fmtNum.format(den.azionarioEur||0)}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(den.btpEur)}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(den.cashEur)}; patrimonio €${den.patrimonioEur==null?"n.d. (cash/BTP non noti: pesi patrimonio n.d.)":fmtNum.format(den.patrimonioEur)}. ${den.definizione||""}`);
   const schede=schedeEventoTesto(righe); if(schede) L.push(schede);
   for(const r of righe){
     L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}, ${seniorEbitdaTxt(r)}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" AFFIDABILITA': "+r.flagAffidabilita.join(" "):""}`);
@@ -13929,7 +13935,7 @@ function buildCIOTextBreve() {
   const shock=((DATA.macro||{}).shock_alert||{});
   const L=[`PACCHETTO BREVE DECISIONALE v${BUILD_VERSION} — snapshot ${DATA.updated_at||"n.d."}; appendice completa: data/macro_pack.txt`,
     "Uso: sintesi per decidere cosa approfondire; fatti/misure/opinioni separati, nessuna regola imposta, ANT come le altre posizioni, per ora niente rotazioni in perdita come piano operativo, fisco amministrato e minus assenti dichiarati.",
-    `DENOMINATORI: azionario €${fmtNum.format(Math.round(den.azionarioEur||0))}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(Math.round(den.btpEur))}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(Math.round(den.cashEur))}; patrimonio €${den.patrimonioEur==null?"n.d.":fmtNum.format(Math.round(den.patrimonioEur))} (azionario+BTP+cash). Contributo rischio: sottoinsieme storia sufficiente, esclusi nella pipeline.`,
+    `DENOMINATORI (al centesimo, da totals.denominatori dello snapshot): azionario €${fmtNum.format(den.azionarioEur||0)}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(den.btpEur)}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(den.cashEur)}; patrimonio €${den.patrimonioEur==null?"n.d.":fmtNum.format(den.patrimonioEur)} (azionario+BTP+cash). Contributo rischio: sottoinsieme storia sufficiente, esclusi nella pipeline.`,
     `FONTI PREZZI operative nello snapshot: ${Object.entries(fonti).map(([k,v])=>`${k} ${v}`).join(" · ")||"n.d."}. Se Twelve Data/Tiingo sono 0, nessuna primaria e' operativa: Yahoo resta fallback dichiarato; Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.`,
     shock.active?`SHOCK MACRO attivo: ${(shock.sources||[]).map(s=>typeof s==="object"&&s?`${s.src||"?"} ${s.chg!=null?s.chg+"%":""}`.trim():String(s)).join(" · ")||"fonti n.d."} — evidenza da confermare, nessuna azione imposta.`:"SHOCK MACRO: nessun alert attivo nello snapshot.",
     alerts.length?`DATA QUALITY ALERT: ${alerts.join(" | ")}`:"DATA QUALITY: nessun alert bloccante dichiarato nello snapshot (controlli completi in appendice).",

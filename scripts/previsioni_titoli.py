@@ -431,12 +431,13 @@ def calibrazione(B, passo=PASSO, veicoli=None, adesso=None, percorso=CACHE, usa_
                 date.append(T.t[t])
     val, per_fascia = {}, {}
     for g, a in sorted(acc.items()):
-        val[g] = A.valuta(a["ps"], a["ys"], a["basi"])
+        val[g] = A.valuta(a["ps"], a["ys"], a["basi"], orizzonte=int(g.rsplit("|", 1)[1]))  # v570 N_eff
         pf = {}
         for et in sorted(set(a["fz"])):
             sel = [j for j, x in enumerate(a["fz"]) if x == et]
-            v = A.valuta([a["ps"][j] for j in sel], [a["ys"][j] for j in sel], [a["basi"][j] for j in sel])
-            pf[et] = {k: v[k] for k in ("n", "avverate", "brier", "brier_base", "abilita", "ece")}
+            v = A.valuta([a["ps"][j] for j in sel], [a["ys"][j] for j in sel], [a["basi"][j] for j in sel],
+                         orizzonte=int(g.rsplit("|", 1)[1]))  # v570 N_eff
+            pf[et] = {k: v[k] for k in ("n", "n_eff", "avverate", "brier", "brier_base", "abilita", "ece")}
         per_fascia[g] = pf
     out = {"scritto": adesso.isoformat(timespec="seconds"), "passo": passo, "convenzioni": _convenzioni(),
            # v568 (BUG-07): la chiave "universo" era scritta due volte (hash, poi lista):
