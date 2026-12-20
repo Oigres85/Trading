@@ -1,4 +1,4 @@
-⟦ BUILD v570 · generato 20/12/2026 18:54 ⟧
+⟦ BUILD v570 · generato 20/12/2026 19:09 ⟧
 
 Sei il motore di sintesi per un fondo growth privato speculativo di lungo termine. Obiettivo dichiarato dal CEO: far crescere il più possibile il portafoglio. La dashboard è solo fonte di lettura di dati datati e provenienziati; Investing.com, quando disponibile, è controllo incrociato per calendario, consenso analisti, tecnica e notizie. Nessuna regola, soglia, tetto o gate imposto dal sistema decide al posto del CEO.
 
@@ -28,10 +28,10 @@ SENIOR ANALYST v554
 - Gemini secondo analista avversario sullo stesso pacchetto/prompt quando attivo; API non attiva senza chiave sicura a Muse, nessuna chiave nella dashboard. Alert solo materiali. Revisione capitale trimestrale senza regole imposte.
 
 
-DATI AL 20/12/2026, 18:53:59 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 13:54, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -0,06% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +2,52% · Fut S&P +1,94% · BTC -0,72% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~19.6h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 2 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+DATI AL 20/12/2026, 19:09:43 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 14:09, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI -0,06% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +2,52% · Fut S&P +1,94% · BTC -0,44% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~19.4h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 2 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 20/12/2026, 18:53:59 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-18 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 20/12/2026, 19:09:43 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-18 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile.
 · PROVENIENZA PREZZI: twelvedata 63 · yahoo 10 · Borsa Italiana, prezzo di riferimento 1 (righe) · TRIMESTRALI: yahoo-calendar (data attesa, non confermata dall'emittente) 61 · confermata IR: Micron IR, comunicato 2026-11-19: risultati Q1 FY2027 il 17/12/2026 dopo la chiusura, call 14:30 MT https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026 1 · confermata IR: Oracle, comunicato 2026-12-07: risultati Q2 FY2027 il 14/12/2026 dopo la chiusura, call 16:00 CT https://www.prnewswire.com/news-releases/oracle-sets-the-date-for-its-second-quarter-fiscal-year-2027-earnings-announcement-302958203.html 1 · assenza dichiarata: nessuna data confermata IR/EDGAR nota al 2026-12-11 1 · incrocio: Investing (calendario) e SEC 8-K passato in macro.sec_calendario.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): novembre 2026 · Inflazione PCE (a/a): ottobre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): novembre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): dicembre 2026 · Curva 10A-2A: 18/12/2026 · Curva 10A-3M: 18/12/2026 · Treasury USA 30A: 17/12/2026 · Tasso reale 10A (TIPS): 17/12/2026 · Inflazione attesa 10A (breakeven): 18/12/2026 · Manifattura Philly Fed (al posto dell'ISM): dicembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
@@ -131,11 +131,10 @@ STRUTTURA DELLE MEDIE dove il breve e il lungo NON concordano (l'unico posto in 
 - Tasso EFFETTIVO (EFFR) 4,14% del 17/12/2026 (NY Fed) — e' dove le banche si prestano DENTRO il target 4,00–4,25% dichiarato in QUADRO MACRO, non un secondo tasso di politica monetaria.
 
 MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment speculativo macro — accelerazioni repentine sulle aspettative tassi Fed pesano di più):
-- Will Bitcoin dip to $35,000 by December 31, 2026?: 6% [Δ7g —]
 - Will Bitcoin reach $50,000 December 14-20?: 3% [Δ7g —]
-- Will Bitcoin reach $48,000 December 14-20?: 32% [Δ7g —]
+- Will Bitcoin dip to $35,000 by December 31, 2026?: 6% [Δ7g —]
+- Will Bitcoin reach $48,000 December 14-20?: 31% [Δ7g —]
 - Will Bitcoin dip to $44,000 December 14-20?: 3% [Δ7g —]
-- Will Bitcoin reach $47,500 in December?: 89% [Δ7g —]
 
 === IL LIBRO SU CUI QUESTO QUADRO MACRO ATTERRA — E' L'OGGETTO DELL'ANALISI, NON UN CONTORNO ===
 Pesi sul solo comparto AZIONARIO, che e' il denominatore con cui le posizioni si confrontano fra loro. ⚠ MA NON E' IL PATRIMONIO: l'azionario vale l'85% del totale, accanto a liquidita' (al 2026-12-17) e titoli di Stato. Ogni misura di rischio piu' sotto e' calcolata sull'azionario: sul patrimonio intero va moltiplicata per 0,85. Gli importi assoluti, se servono, sono aritmetica dichiarata su liquidita' e fisco noti.
@@ -215,7 +214,7 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       Marvell Technology CEO Matthew Murphy sells $1.14M in stock Investing.com
   [MSTR] · [Google News, 1h fa] Did Price Target Cut Just Shift Strategy (MSTR) Stock's Investment Narrative? - Simply Wall St
       Did Price Target Cut Just Shift Strategy (MSTR) Stock's Investment Narrative? Simply Wall St
-  [MSTR] · [Google News, 1h fa] Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? - The Globe and Mail
+  [MSTR] · [Google News, 2h fa] Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? - The Globe and Mail
       Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? The Globe and Mail
   [MU] · [Google News, 2h fa] Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? - The Globe and Mail
       Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? The Globe and Mail
@@ -225,10 +224,10 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       3 Things That Will Determine What Happens to Nvidia Stock in 2027 The Motley Fool
   [NVDA] · [Google News, 1h fa] Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - Nasdaq
       Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? Nasdaq
-  [ORCL] · [Google News, 7h fa] Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool
+  [ORCL] · [Google News, 0h fa] Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) - Seeking Alpha
+      Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) Seeking Alpha
+  [ORCL] · [Google News, 8h fa] Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool
       Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy The Motley Fool
-  [ORCL] · [Google News, 23h fa] Cramer’s OpenAI warning sends a signal to Oracle stock investors - TheStreet
-      Cramer’s OpenAI warning sends a signal to Oracle stock investors TheStreet
   [PLTR] · [Google News, 2h fa] If a Market Crash Is Coming in 2027, Here Are 5 Stocks I'm Loading Up On - Nasdaq
       If a Market Crash Is Coming in 2027, Here Are 5 Stocks I'm Loading Up On Nasdaq
   [PLTR] · [Google News, 2h fa] If a Market Crash Is Coming in 2027, Here Are 5 Stocks I'm Loading Up On - The Motley Fool
@@ -239,11 +238,11 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       Rigetti and Other Quantum Stocks Suddenly Rebounded After a Rough Patch Barron's
   [SKHY] · [Google News, 11h fa] SK Hynix Stock Falls Nearly 10% After U.S. IPO - Baystreet.ca
       SK Hynix Stock Falls Nearly 10% After U.S. IPO Baystreet.ca
-  [SKHY] · [Google News, 22h fa] Micron’s China Sales Are Down to the “Single-Digit Range,” Says Its CEO. China’s Order Cuts Target SK Hynix Instead - TIKR.com
+  [SKHY] · [Google News, 23h fa] Micron’s China Sales Are Down to the “Single-Digit Range,” Says Its CEO. China’s Order Cuts Target SK Hynix Instead - TIKR.com
       Micron’s China Sales Are Down to the “Single-Digit Range,” Says Its CEO. China’s Order Cuts Target SK Hynix Instead TIKR.com
   [WDC] · [Google News, 12h fa] Did Micron Guidance Just Shift Western Digital Stock's Investment Narrative? - Simply Wall St
       Did Micron Guidance Just Shift Western Digital Stock's Investment Narrative? Simply Wall St
-  [WDC] · [Google News, 45h fa] Western Digital Corp. stock underperforms Friday when compared to competitors - MarketWatch
+  [WDC] · [Google News, 46h fa] Western Digital Corp. stock underperforms Friday when compared to competitors - MarketWatch
       Western Digital Corp. stock underperforms Friday when compared to competitors MarketWatch
 
 === MISURE DEL LIBRO, SENZA SOGLIE IMPOSTE ===

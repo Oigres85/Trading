@@ -12,7 +12,7 @@
    "at": ""
   }
  },
- "updated_at": "2026-12-20T18:53:59Z",
+ "updated_at": "2026-12-20T19:09:43Z",
  "eurusd": 1.0669,
  "totals": {
   "usd_value": 276473.38,
@@ -500,7 +500,7 @@
      33.88,
      30.71,
      34.61,
-     44.62,
+     44.63,
      33.36,
      40.49,
      44.24,
@@ -1994,7 +1994,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.3
+      "meglio": 31.2
      },
      {
       "mese": 4,
@@ -18672,35 +18672,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 46707.96,
+   "price": 46838.43,
    "price_asof": "2026-12-20",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -0.72,
+   "change_pct": -0.44,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -63.0,
-   "sma200_dist_pct": -32.1,
-   "sma50_dist_pct": -21.6,
+   "ath_dist_pct": -62.9,
+   "sma200_dist_pct": -31.9,
+   "sma50_dist_pct": -21.4,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -52.3,
+   "w52_dist_pct": -52.1,
    "day_high": 47361.46,
    "day_low": 46065.48,
    "support": 40863.93,
    "resistance": 61417.12,
-   "rsi": 37.2,
-   "volume": 15292849152,
+   "rsi": 37.4,
+   "volume": 15333053440,
    "vol_ratio": 0.47,
    "atr_14": 2833.33,
-   "atr_pct": 6.07,
+   "atr_pct": 6.05,
    "sparks": {
     "w1": [
      43988.54,
      44772.54,
      45702.83,
      47046.84,
-     46707.96
+     46838.43
     ],
     "m6": [
      64506.25,
@@ -18828,7 +18828,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46707.96
+     46838.43
     ],
     "all": [
      386.94,
@@ -18978,7 +18978,7 @@
      83553.85,
      77434.75,
      59535.66,
-     46707.96
+     46838.43
     ],
     "m1": [
      59959.48,
@@ -19002,7 +19002,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46707.96
+     46838.43
     ],
     "m3": [
      81500.8,
@@ -19070,7 +19070,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46707.96
+     46838.43
     ],
     "y1": [
      88344.0,
@@ -19146,7 +19146,7 @@
      43018.34,
      46876.63,
      44234.39,
-     46707.96
+     46838.43
     ],
     "d1": [
      46873.67,
@@ -19261,7 +19261,8 @@
      46755.56,
      46720.33,
      46693.81,
-     46707.96
+     46721.2,
+     46871.87
     ]
    },
    "earnings_date": null,
@@ -19271,12 +19272,12 @@
    "analisti": null,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.16,
-   "sortino_1y": -1.49,
-   "sharpe_6m": -1.32,
-   "sortino_6m": -1.65,
+   "sharpe_1y": -1.15,
+   "sortino_1y": -1.48,
+   "sharpe_6m": -1.31,
+   "sortino_6m": -1.64,
    "prepost": null,
-   "prezzo_limite_aggiustato": 46707.96,
+   "prezzo_limite_aggiustato": 46838.43,
    "risk_reward": "1:2.6",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -19292,22 +19293,22 @@
     "w1": {
      "support": 42477.93,
      "resistance": 47420.43,
-     "change_pct": 6.18
+     "change_pct": 6.48
     },
     "m1": {
      "support": 40863.93,
      "resistance": 61417.12,
-     "change_pct": -22.1
+     "change_pct": -21.88
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -42.69
+     "change_pct": -42.53
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -37.29
+     "change_pct": -37.12
     }
    },
    "financials": [],
@@ -19333,74 +19334,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 46707.96,
+     "prezzo": 46838.43,
      "medie": {
       "sma10": {
-       "liv": 46026.8,
-       "dist_pct": 1.48
+       "liv": 46039.85,
+       "dist_pct": 1.73
       },
       "ema10": {
-       "liv": 46531.41,
-       "dist_pct": 0.38
+       "liv": 46555.13,
+       "dist_pct": 0.61
       },
       "sma20": {
-       "liv": 47915.09,
-       "dist_pct": -2.52
+       "liv": 47921.61,
+       "dist_pct": -2.26
       },
       "ema20": {
-       "liv": 49035.25,
-       "dist_pct": -4.75
+       "liv": 49047.67,
+       "dist_pct": -4.5
       },
       "sma30": {
-       "liv": 52002.41,
-       "dist_pct": -10.18
+       "liv": 52006.76,
+       "dist_pct": -9.94
       },
       "ema30": {
-       "liv": 52110.03,
-       "dist_pct": -10.37
+       "liv": 52118.44,
+       "dist_pct": -10.13
       },
       "sma50": {
-       "liv": 59602.81,
-       "dist_pct": -21.63
+       "liv": 59605.42,
+       "dist_pct": -21.42
       },
       "ema50": {
-       "liv": 57420.66,
-       "dist_pct": -18.66
+       "liv": 57425.77,
+       "dist_pct": -18.44
       },
       "sma100": {
-       "liv": 70749.58,
-       "dist_pct": -33.98
+       "liv": 70750.89,
+       "dist_pct": -33.8
       },
       "ema100": {
-       "liv": 64327.65,
-       "dist_pct": -27.39
+       "liv": 64330.24,
+       "dist_pct": -27.19
       },
       "sma200": {
-       "liv": 68811.48,
-       "dist_pct": -32.12
+       "liv": 68812.13,
+       "dist_pct": -31.93
       },
       "ema200": {
-       "liv": 68828.59,
-       "dist_pct": -32.14
+       "liv": 68829.89,
+       "dist_pct": -31.95
       }
      },
      "medie_battute": 2,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 37.2,
+      "rsi14": 37.4,
       "macd": {
-       "linea": -3973.51,
-       "segnale": -4694.46,
-       "istogramma": 720.95
+       "linea": -3963.1,
+       "segnale": -4692.37,
+       "istogramma": 729.28
       },
-      "stoch_k": 49.5,
-      "stoch_d": 50.2,
-      "williams_r": -50.5,
-      "cci20": -13.6,
+      "stoch_k": 51.0,
+      "stoch_d": 50.7,
+      "williams_r": -49.0,
+      "cci20": -13.2,
       "adx14": 44.7,
       "di_su": 16.4,
       "di_giu": 30.8,
-      "momentum10": -168.67
+      "momentum10": -38.2
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19893,19 +19894,19 @@
       "o": 47038.07,
       "h": 47361.46,
       "l": 46065.48,
-      "c": 46707.96
+      "c": 46838.43
      }
     ],
     "performance": {
-     "s1": 5.59,
-     "m1": -21.26,
-     "m3": -43.14,
-     "m6": -25.65,
-     "a1": -33.98,
-     "ytd": -47.36,
-     "a3": 10.51,
-     "a5": 0.87,
-     "a10": 4746.52
+     "s1": 5.89,
+     "m1": -21.04,
+     "m3": -42.98,
+     "m6": -25.44,
+     "a1": -33.8,
+     "ytd": -47.21,
+     "a3": 10.82,
+     "a5": 1.15,
+     "a10": 4760.05
     },
     "stagionalita": [
      {
@@ -20018,9 +20019,9 @@
      }
     ]
    },
-   "rs_1m": -21.8,
+   "rs_1m": -21.6,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -24.7,
+   "rs_ndx_1m": -24.5,
    "beta_ndx": 0.64,
    "avg_corr": 0.34,
    "max_corr": 0.75,
@@ -58977,7 +58978,7 @@
      187.52,
      190.07,
      182.04,
-     178.66,
+     178.67,
      169.5,
      168.37,
      190.29,
@@ -77440,7 +77441,7 @@
    "rating": {
     "key": "buy",
     "n": 8,
-    "target": 113.61,
+    "target": 113.63,
     "upside_pct": 67.6
    },
    "analisti": {
@@ -77455,9 +77456,9 @@
     "eps_min": 1.48,
     "eps_max": 3.86,
     "eps_n": 18,
-    "target_min": 81.27,
-    "target_max": 167.09,
-    "target_mediana": 117.57,
+    "target_min": 81.28,
+    "target_max": 167.11,
+    "target_mediana": 117.59,
     "affidabilita": []
    },
    "eps": 0.66,
@@ -77494,7 +77495,7 @@
     "debt_to_equity": 13.949,
     "dividend_yield": 0.0025,
     "price_to_book": null,
-    "target_mean": 113.6107,
+    "target_mean": 113.6265,
     "fcf": null,
     "gross_margin": 0.3383,
     "enterprise_value": null,
@@ -91784,7 +91785,7 @@
      40.75,
      41.92,
      40.05,
-     36.22,
+     36.23,
      38.7,
      36.23,
      34.54,
@@ -102546,7 +102547,7 @@
      284.33,
      290.47,
      309.08,
-     312.5,
+     312.51,
      301.63,
      299.71,
      266.92,
@@ -104481,7 +104482,7 @@
      223.31,
      213.76,
      219.13,
-     226.2,
+     226.19,
      215.24,
      231.26,
      231.51,
@@ -110364,7 +110365,7 @@
      250.07,
      268.43,
      324.5,
-     348.6,
+     348.61,
      345.54,
      336.45,
      329.49,
@@ -111609,7 +111610,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -116832,7 +116833,7 @@
      198.48,
      203.34,
      209.18,
-     219.96,
+     219.97,
      216.5,
      207.38,
      196.24,
@@ -121060,7 +121061,7 @@
      338.05,
      334.1,
      356.49,
-     375.42,
+     375.41,
      399.62,
      411.66,
      450.2,
@@ -134240,7 +134241,7 @@
      {
       "mese": 5,
       "media": 2.24,
-      "mediana": 2.15,
+      "mediana": 2.14,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -11.1,
@@ -159606,7 +159607,10 @@
     }
    ],
    "treasury_curve": null,
-   "bce_eurusd": null,
+   "bce_eurusd": {
+    "errore": "HTTPSConnectionPool(host='data-api.ecb.europa.eu', port=443): Read timed out. (read timeout=20)",
+    "fonte": "BCE SDMX"
+   },
    "bls": {
     "errore": "Expecting value: line 1 column 1 (char 0)",
     "fonte": "BLS public API v1"
@@ -160219,6 +160223,13 @@
     ],
     "ORCL": [
      {
+      "titolo": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) - Seeking Alpha",
+      "riassunto": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) Seeking Alpha",
+      "fonte": "Google News",
+      "quando": "2026-12-20T19:00:00Z",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRjg0RzNTa0l4NXFJUDFlYnFhOG5Od3N2TjlZZ1FXLTF2V0ZUeC10MEVfY3NFcWhoTnRuTGNFem0xNUx6OWtERVVZQzIxVEdoem1mNzdGZm15OVN1RThwbG1raGxCelhLZFVzODhhSnFERDhhM1k3RnRPR1JFUGl0cG9fWVdRZjRYWC1ZVlFveFJXT1AwV1FrVlFoT1EwdWZnb1o5SjBNRFJSTjQ1cTJqZHBBaTNJRm8?oc=5"
+     },
+     {
       "titolo": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool",
       "riassunto": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy The Motley Fool",
       "fonte": "Google News",
@@ -160252,13 +160263,6 @@
       "fonte": "Google News",
       "quando": "2026-12-19T14:06:56Z",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
-     },
-     {
-      "titolo": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year - Barchart.com",
-      "riassunto": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year Barchart.com",
-      "fonte": "Google News",
-      "quando": "2026-12-18T21:13:11Z",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNNjh0TEZUNlg0TWQ4eUJXWG8yR3lSWUZYaEJFbHBaTVY5SV9sRkR2TkFMSENFS3lGRnBLYXpSa2R3VnFoMTMwS3Jza2U5UnhmbThJdmFjZW95NXUxOXJXUzJrdHRtRmgtNnV6cGxVZ3hhVXlrY0hPRVdFSFhmS19ua21DeEE1bUs0U29QTVFUajZIWEl2VnlaZjdobklhNWZ4VDNVY1VEakFVSmtNd1pFVGFuTEtNMTl6eFVmZzR0T0ozelNra0JwWE0tRTNXeXZQUDVv?oc=5"
      }
     ],
     "PLTR": [
@@ -160291,18 +160295,18 @@
       "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOQ3JzdnMtejRjWEpIbWNjQjBqN3RENFdha01aY0E0Z3FKekdTNEtPd1h4RFVNVHJncl9haDVUN1paNWNQVmx4ZDNFNGRnNndNcTYxdDRqaktMQTc3NWs1QnVnOGdDOVhlRlQxQVpPMkVESXZMT3I4MjBjM0VrdER3RGIwWTBMQVVDMTdReThjdlh3RHNfdjVxUEFVXzdnMUo2MGRLM2NLWThERDlabFUxajliSUczR3NGLXMxanFHY3FsMUw1aVZMaDg3ckhINFY2alppdnA2TXpkMW9XY1pyV0tCUnVFRHFhSE9pbGtPQ0IwQkc1Y25HSHNvUEtpcWNWbENWMnNCZWZUd3J"
      },
      {
-      "titolo": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 - Nasdaq",
-      "riassunto": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 Nasdaq",
-      "fonte": "Google News",
-      "quando": "2026-12-20T06:20:00Z",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOHd2a1dtMHN0X09uNWVJSndVTmRiNEtIMTR0ZV9DMnVjSlBIbWlXc2pVdG16SFNFT3h3MEJJUWtqZjRpVkR5X3hRVEg0UFFsWW92aUVMZXRZeFcwcllpLVBrUlFQNFlvRzJJOW9LTU1pMTI4T3pHb1Z0MHN4b28wSnlMMkxHTVF4d3NtT0xvTHpmX05y?oc=5"
-     },
-     {
       "titolo": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. - Yahoo Finance",
       "riassunto": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. Yahoo FinancePrediction: Palantir Stock Will Be Worth This Much by Year-End 2027 The Motley FoolPalantir, Fortinet Lead Five Stocks Triggering Buy Points With These Bullish Traits Investor's Business Daily",
       "fonte": "Google News",
       "quando": "2026-12-19T23:24:02Z",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTkYxeXlPZGYybHpLbnNaTW9MbG1OZHBweFpuMFlaR1lIV1VsMk9pNml4UkhOeDRHRzdWY0t5ZTk3b2xHSkNoRVZfOWhKdlN3SGxuWkJzQzItd1VpakhSVGoyRFJlUmRYN2xWVTI3NmlVSVpscDdfWUt3bWUxQUllWHZqYVhaXzV3bG1nN2tiWDl6MmE4ZHRwVFpLNEZYcFAw?oc=5"
+     },
+     {
+      "titolo": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund - The Motley Fool",
+      "riassunto": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund The Motley Fool",
+      "fonte": "Google News",
+      "quando": "2026-12-19T09:57:01Z",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOGFoSFdLSXF5N3B1MDNadFhRWXhmVWRYYU9IckdXV1c4c3FBSDFaTGRIem9UeUt4QWg5RTZyOHlWYmJGbEZzbHMtTzdRTndnRWlUQXI2a0VDX3ZkVzZjNmhPQnl6V0Q0WTdnMDRRdEVoc0tCOFhOWHV5ckw3XzV0X3JUSURjNlJqcklFSmtkVEVoQWpERDJJb2RlVHFqRnVD?oc=5"
      }
     ],
     "RGTI": [
@@ -160461,7 +160465,7 @@
     "Google News"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-20T18:53:58Z"
+   "letto_il": "2026-12-20T19:09:43Z"
   },
   "fonti_operative": {
    "twelvedata_configurata": true,
@@ -160478,17 +160482,17 @@
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-20T18:53:59Z"
+    "letto_il": "2026-12-20T19:09:43Z"
    },
    "predictions": {
     "presente": true,
-    "conteggio": 5,
-    "letto_il": "2026-12-20T18:53:59Z"
+    "conteggio": 4,
+    "letto_il": "2026-12-20T19:09:43Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-20T18:53:59Z"
+    "letto_il": "2026-12-20T19:09:43Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -160850,6 +160854,13 @@
    ],
    "ORCL": [
     {
+     "titolo": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) - Seeking Alpha",
+     "riassunto": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) Seeking Alpha",
+     "fonte": "Google News",
+     "quando": "2026-12-20T19:00:00Z",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRjg0RzNTa0l4NXFJUDFlYnFhOG5Od3N2TjlZZ1FXLTF2V0ZUeC10MEVfY3NFcWhoTnRuTGNFem0xNUx6OWtERVVZQzIxVEdoem1mNzdGZm15OVN1RThwbG1raGxCelhLZFVzODhhSnFERDhhM1k3RnRPR1JFUGl0cG9fWVdRZjRYWC1ZVlFveFJXT1AwV1FrVlFoT1EwdWZnb1o5SjBNRFJSTjQ1cTJqZHBBaTNJRm8?oc=5"
+    },
+    {
      "titolo": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool",
      "riassunto": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy The Motley Fool",
      "fonte": "Google News",
@@ -160883,13 +160894,6 @@
      "fonte": "Google News",
      "quando": "2026-12-19T14:06:56Z",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
-    },
-    {
-     "titolo": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year - Barchart.com",
-     "riassunto": "Oracle Stock Is Down Nearly 40% in 2026, but This Analyst Says It Is a Top Buy for the New Year Barchart.com",
-     "fonte": "Google News",
-     "quando": "2026-12-18T21:13:11Z",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNNjh0TEZUNlg0TWQ4eUJXWG8yR3lSWUZYaEJFbHBaTVY5SV9sRkR2TkFMSENFS3lGRnBLYXpSa2R3VnFoMTMwS3Jza2U5UnhmbThJdmFjZW95NXUxOXJXUzJrdHRtRmgtNnV6cGxVZ3hhVXlrY0hPRVdFSFhmS19ua21DeEE1bUs0U29QTVFUajZIWEl2VnlaZjdobklhNWZ4VDNVY1VEakFVSmtNd1pFVGFuTEtNMTl6eFVmZzR0T0ozelNra0JwWE0tRTNXeXZQUDVv?oc=5"
     }
    ],
    "PLTR": [
@@ -160922,18 +160926,18 @@
      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOQ3JzdnMtejRjWEpIbWNjQjBqN3RENFdha01aY0E0Z3FKekdTNEtPd1h4RFVNVHJncl9haDVUN1paNWNQVmx4ZDNFNGRnNndNcTYxdDRqaktMQTc3NWs1QnVnOGdDOVhlRlQxQVpPMkVESXZMT3I4MjBjM0VrdER3RGIwWTBMQVVDMTdReThjdlh3RHNfdjVxUEFVXzdnMUo2MGRLM2NLWThERDlabFUxajliSUczR3NGLXMxanFHY3FsMUw1aVZMaDg3ckhINFY2alppdnA2TXpkMW9XY1pyV0tCUnVFRHFhSE9pbGtPQ0IwQkc1Y25HSHNvUEtpcWNWbENWMnNCZWZUd3J"
     },
     {
-     "titolo": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 - Nasdaq",
-     "riassunto": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 Nasdaq",
-     "fonte": "Google News",
-     "quando": "2026-12-20T06:20:00Z",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOHd2a1dtMHN0X09uNWVJSndVTmRiNEtIMTR0ZV9DMnVjSlBIbWlXc2pVdG16SFNFT3h3MEJJUWtqZjRpVkR5X3hRVEg0UFFsWW92aUVMZXRZeFcwcllpLVBrUlFQNFlvRzJJOW9LTU1pMTI4T3pHb1Z0MHN4b28wSnlMMkxHTVF4d3NtT0xvTHpmX05y?oc=5"
-    },
-    {
      "titolo": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. - Yahoo Finance",
      "riassunto": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. Yahoo FinancePrediction: Palantir Stock Will Be Worth This Much by Year-End 2027 The Motley FoolPalantir, Fortinet Lead Five Stocks Triggering Buy Points With These Bullish Traits Investor's Business Daily",
      "fonte": "Google News",
      "quando": "2026-12-19T23:24:02Z",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTkYxeXlPZGYybHpLbnNaTW9MbG1OZHBweFpuMFlaR1lIV1VsMk9pNml4UkhOeDRHRzdWY0t5ZTk3b2xHSkNoRVZfOWhKdlN3SGxuWkJzQzItd1VpakhSVGoyRFJlUmRYN2xWVTI3NmlVSVpscDdfWUt3bWUxQUllWHZqYVhaXzV3bG1nN2tiWDl6MmE4ZHRwVFpLNEZYcFAw?oc=5"
+    },
+    {
+     "titolo": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund - The Motley Fool",
+     "riassunto": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund The Motley Fool",
+     "fonte": "Google News",
+     "quando": "2026-12-19T09:57:01Z",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOGFoSFdLSXF5N3B1MDNadFhRWXhmVWRYYU9IckdXV1c4c3FBSDFaTGRIem9UeUt4QWg5RTZyOHlWYmJGbEZzbHMtTzdRTndnRWlUQXI2a0VDX3ZkVzZjNmhPQnl6V0Q0WTdnMDRRdEVoc0tCOFhOWHV5ckw3XzV0X3JUSURjNlJqcklFSmtkVEVoQWpERDJJb2RlVHFqRnVD?oc=5"
     }
    ],
    "RGTI": [
@@ -161092,33 +161096,28 @@
    "Google News"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-20T18:53:58Z"
+  "letto_il": "2026-12-20T19:09:43Z"
  },
  "predictions": [
-  {
-   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 6,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
-  },
   {
    "question": "Will Bitcoin reach $50,000 December 14-20?",
    "yes": 3,
    "link": "https://polymarket.com/event/will-bitcoin-reach-50k-december-14-20-2026"
   },
   {
+   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+   "yes": 6,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
+  },
+  {
    "question": "Will Bitcoin reach $48,000 December 14-20?",
-   "yes": 32,
+   "yes": 31,
    "link": "https://polymarket.com/event/will-bitcoin-reach-48k-december-14-20-2026"
   },
   {
    "question": "Will Bitcoin dip to $44,000 December 14-20?",
    "yes": 3,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-14-20-2026-from-december-18"
-  },
-  {
-   "question": "Will Bitcoin reach $47,500 in December?",
-   "yes": 89,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-47pt5k-in-december-2026-from-december-14"
   }
  ],
  "options": {
@@ -241615,7 +241614,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-20T18:53:59Z"
+    "note": "64 elementi letti il 2026-12-20T19:09:43Z"
    },
    {
     "key": "blocco_predictions",
@@ -241623,7 +241622,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "5 elementi letti il 2026-12-20T18:53:59Z"
+    "note": "4 elementi letti il 2026-12-20T19:09:43Z"
    },
    {
     "key": "blocco_futures",
@@ -241631,7 +241630,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-20T18:53:59Z"
+    "note": "2 elementi letti il 2026-12-20T19:09:43Z"
    },
    {
     "key": "snapshot_eta",
@@ -241661,6 +241660,6 @@
   "alerts": [
    "lotti_fiscali: disallineato — MSTR: lotti 263 vs posizioni 318 — tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
   ],
-  "generated_at": "2026-12-20T18:53:59Z"
+  "generated_at": "2026-12-20T19:09:43Z"
  }
 }
