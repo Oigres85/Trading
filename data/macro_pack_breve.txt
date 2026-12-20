@@ -1,9 +1,9 @@
-PACCHETTO BREVE DECISIONALE v568 — snapshot 2026-12-20T10:39:21Z; appendice completa: data/macro_pack.txt
+PACCHETTO BREVE DECISIONALE v569 — snapshot 2026-12-20T13:47:46Z; appendice completa: data/macro_pack.txt
 Uso: sintesi per decidere cosa approfondire; fatti/misure/opinioni separati, nessuna regola imposta, ANT come le altre posizioni, per ora niente rotazioni in perdita come piano operativo, fisco amministrato e minus assenti dichiarati.
 DENOMINATORI: azionario €259.137; BTP €40.716; liquidita' €5000; patrimonio €304.853 (azionario+BTP+cash). Contributo rischio: sottoinsieme storia sufficiente, esclusi nella pipeline.
 FONTI PREZZI operative nello snapshot: twelvedata 63 · yahoo 10 · Borsa Italiana, prezzo di riferimento 1. Se Twelve Data/Tiingo sono 0, nessuna primaria e' operativa: Yahoo resta fallback dichiarato; Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.
 SHOCK MACRO: nessun alert attivo nello snapshot.
-DATA QUALITY: nessun alert bloccante dichiarato nello snapshot (controlli completi in appendice).
+DATA QUALITY ALERT: cboe_putcall_memoria: stale — memoria CBOE aggiornata solo dal giro analisi (posizionamento.py), non dalla pipeline giornaliera: percentile put/call fermo a questa seduta | lotti_fiscali: disallineato — MSTR: lotti 263 vs posizioni 318 — tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali
 POSIZIONI (peso patrimonio / peso azionario / contributo rischio sottoinsieme):
 - MU: €52.906; 17,4% patr.; 20,4% az.; rischio 26,6%; beta NDX 2,5; corr 0,7; ±10% ±€5291; rev EPS 90g/7g 15,6%/1,2% (38 analisti); target 1200 vs 806,4; short 2,2% al 2026-11-30; EBITDA TTM 109,3 mld [Normalized EBITDA] margine 82% cop. EBITDA/oneri 1030,9x debito netto/EBITDA -0,3x EV/EBITDA 5,4x conto al 2026-08-31; trimestrale pubblicata il 2026-12-17 (3 giorni fa): evento chiuso, da leggere ex post; prossima data n.d. finche' una fonte non la dichiara.
 - AMD: €48.068; 15,8% patr.; 18,5% az.; rischio 21,9%; beta NDX 2,6; corr 0,6; ±10% ±€4807; rev EPS 90g/7g 13,3%/0,2% (49 analisti); target 650 vs 512,8; short 2,8% al 2026-11-30; EBITDA TTM 11,3 mld [Normalized EBITDA] margine 24,9% cop. EBITDA/oneri 65,8x debito netto/EBITDA -0,6x EV/EBITDA 74,9x conto al 2026-09-30; trimestrale fra 44 giorni (2027-02-02).
