@@ -11171,8 +11171,21 @@ check("v565 intestazione indicatori senza conteggio copiato a mano (niente 'tutt
 check("v566 EBITDA: colonne debito, leva n.s. se negativo, caveat nella nota", (() => {
   const src = readFileSync(join(ROOT, "assets/app.js"), "utf8");
   return src.includes("debito netto / EBITDA") && src.includes("margine · copertura oneri")
-    && src.includes("EBITDA (v566)") && src.includes("stock ")
+    && src.includes("EBITDA (v567)") && src.includes("stock ")
     && src.includes("debito netto/EBITDA") && src.includes("copertura EBITDA/oneri");
+})());
+
+/* v567 — seniorEbitdaTxt: niente "n.d. mld" (NaN), valuta e n.s. nel pacchetto */
+check("v567 EBITDA testo senior: assente=n.d. pulito, KRW esplicita, margine n.s.", (() => {
+  const src = readFileSync(join(ROOT, "assets/app.js"), "utf8");
+  const fn = src.slice(src.indexOf("function seniorEbitdaTxt"), src.indexOf("function seniorImpliedMove"));
+  const seniorFmt = (v, u = "") => Number.isFinite(v) ? String(Math.round(v * 10) / 10) + u : "n.d.";
+  const f = new Function("seniorFmt", fn + "; return seniorEbitdaTxt;")(seniorFmt);
+  const assente = f({ ebitda: NaN, margEbitda: NaN, copEbitda: NaN, dnEbitda: NaN, evEbitda: NaN });
+  const krw = f({ ebitda: 2.35125522e14, margEbitda: 87.3, copEbitda: 362.7, dnEbitda: -0.42, evEbitda: NaN, ebitdaVal: "KRW", ebitdaFonte: "Normalized EBITDA", ebitdaTrim: 4 });
+  const ns = f({ ebitda: 1.45e10, margEbitda: NaN, margEbitdaNs: "x", copEbitda: 237.5, dnEbitda: 0.06, evEbitda: NaN });
+  return !assente.includes("n.d. mld") && assente.includes("EBITDA TTM n.d.")
+    && krw.includes("KRW") && krw.includes("Normalized EBITDA") && ns.includes("margine n.s.");
 })());
 
 let fail = 0;

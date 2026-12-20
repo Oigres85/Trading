@@ -1797,7 +1797,7 @@ def fuori_mercato(ticker, settimane=6):
             "incomplete": sum(1 for x in fuori if x.get("incompleta"))}
 
 
-def credito(t):
+def credito(t, comb=None):
     """⚠⚠ AL POSTO DEL CDS, I FATTI CHE IL CDS PREZZA.
     Su CoreWeave questi numeri dicono piu' di qualunque spread: oneri finanziari per trimestre
     267 -> 311 -> 388 -> 536 milioni, cioe' RADDOPPIATI in un anno e 1,5 miliardi su dodici mesi,
@@ -1853,10 +1853,23 @@ def credito(t):
         out["debito_corrente"] = corr
     if lungo is not None:
         out["debito_lungo"] = lungo
-    # v566 — EBITDA accanto a EBIT, mai al suo posto: per nomi con ammortamenti enormi
-    # (MU, WDC, CRWV) la copertura su EBIT e la leva su EBITDA raccontano due meta' diverse,
-    # e l'EBITDA senza FCF/CapEx/stock compensation inganna. Fonte dichiarata: voce EBITDA
-    # dell'aggregatore, con Normalized EBITDA solo come riserva etichettata.
+    # v566 — EBITDA accanto a EBIT, mai al suo posto. v567 (review Gemini Enterprise
+    # verificata): trimestri ALLINEATI sulle colonne EBITDA (ricavi/oneri sulle stesse
+    # colonne, non somme indipendenti: i fiscali non solari MU/NVDA/MRVL/ORCL perdevano
+    # il margine), margine >100% o <-200% = n.s. dichiarato (poste non operative /
+    # ricavi pre-scala: MSTR, ANT, RGTI), leva solo su 4 trimestri, debito netto UNICO
+    # da combustione() (Total Debt - liquidita'), mai ricalcolato qui.
+    def _allineata(voce_rif, voce):
+        if inc is None or getattr(inc, "empty", True) or voce_rif not in inc.index or voce not in inc.index:
+            return None
+        try:
+            rif = inc.loc[voce_rif].dropna().iloc[:4]
+            alt = inc.loc[voce].reindex(rif.index)
+        except Exception:
+            return None
+        if len(rif) == 0 or alt.isna().any():
+            return None
+        return float(alt.sum())
     ebitda, n_ebitda, data_ebitda = _somma_trimestri(inc, "EBITDA")
     fonte_ebitda = "EBITDA"
     if ebitda is None:
@@ -1868,23 +1881,37 @@ def credito(t):
         out["ebitda_trimestri"] = n_ebitda
         if data_ebitda and data_ebitda != out.get("conto_al"):
             out["ebitda_al"] = data_ebitda
-        ricavi, n_ric, data_ric = _somma_trimestri(inc, "Total Revenue")
-        if ricavi and ricavi > 0 and data_ric == data_ebitda:
+        ricavi = _allineata(fonte_ebitda, "Total Revenue")
+        if ricavi and ricavi > 0:
             out["ricavi_ttm"] = ricavi
-            out["margine_ebitda_pct"] = round(ebitda / ricavi * 100, 1)
-        if oneri and oneri > 0 and data_on == data_ebitda:
-            out["copertura_ebitda"] = round(ebitda / oneri, 2)
-        # debito netto: corrente + lungo - liquidita' (cassa e titoli a breve, aggregato se c'e')
-        cassa, _ = _riga_bilancio(bs, "Cash And Cash Equivalents")
-        aggregato, _ = _riga_bilancio(bs, "Cash Cash Equivalents And Short Term Investments")
-        breve, _ = _riga_bilancio(bs, "Other Short Term Investments")
-        liq = aggregato if aggregato is not None else (
-            (cassa or 0) + (breve or 0) if (cassa is not None or breve is not None) else None)
-        if (corr is not None or lungo is not None) and liq is not None:
-            debito_netto = (corr or 0) + (lungo or 0) - liq
+            marg = round(ebitda / ricavi * 100, 1)
+            if marg > 100 or marg < -200:
+                out["margine_ebitda_ns"] = "poste non operative o ricavi pre-scala: margine non significativo"
+            else:
+                out["margine_ebitda_pct"] = marg
+        oneri_all = _allineata(fonte_ebitda, "Interest Expense")
+        if oneri_all and oneri_all > 0:
+            out["copertura_ebitda"] = round(ebitda / oneri_all, 2)
+        debito_netto = (comb or {}).get("debito_netto")
+        if debito_netto is None:
+            tot, _ = _riga_bilancio(bs, "Total Debt")
+            cassa, _ = _riga_bilancio(bs, "Cash And Cash Equivalents")
+            aggregato, _ = _riga_bilancio(bs, "Cash Cash Equivalents And Short Term Investments")
+            breve, _ = _riga_bilancio(bs, "Other Short Term Investments")
+            if aggregato is not None and (cassa is None or aggregato >= cassa):
+                liq = aggregato
+            elif cassa is not None or breve is not None:
+                liq = (cassa or 0) + (breve or 0)
+            else:
+                liq = None
+            debito_lordo = tot if tot is not None else (
+                (corr or 0) + (lungo or 0) if (corr is not None or lungo is not None) else None)
+            if debito_lordo is not None and liq is not None:
+                debito_netto = debito_lordo - liq
+        if debito_netto is not None:
             out["debito_netto"] = debito_netto
-            # con EBITDA <= 0 il rapporto cambia segno e non misura la leva: n.d. dichiarato
-            if ebitda > 0:
+            # leva solo su TTM pieno e EBITDA positivo: altrimenti segno/periodo falsano
+            if ebitda > 0 and n_ebitda == 4:
                 out["debito_netto_ebitda"] = round(debito_netto / ebitda, 2)
     return {k: v for k, v in out.items() if v is not None}
 
@@ -3487,7 +3514,7 @@ def fetch_symbol(ticker, name=None, currency="USD"):
         # ⚠ v367 — credito (al posto del CDS) e flusso fuori mercato. Ogni fonte in un try
         # suo: FINRA e' un servizio esterno, e un suo disservizio non deve far cadere il run.
         try:
-            _cred = credito(t)
+            _cred = credito(t, _comb)
             if _cred:
                 _cred["valuta"] = g("financialCurrency") or g("currency")
         except Exception as _e:
