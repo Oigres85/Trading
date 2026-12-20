@@ -40,12 +40,20 @@ const universo = new Map([...(data.portfolio || []), ...(data.watchlist || [])]
    +190pp a 7 giorni, numero assurdo che ha smascherato il difetto. `m6` è giornaliera (126 barre
    ≈ 6 mesi di borsa) ed è presente e coerente su tutti: copre ampiamente lo storico dei segnali. */
 const SERIE_KEY = "m6";
+/* v568: NIENTE compressione del tempo. Prima i valori non finiti venivano FILTRATI:
+   un buco in mezzo alla serie spostava tutte le barre precedenti di una posizione
+   rispetto al benchmark (l'allineamento e' per offset dall'ultima barra), e il
+   rendimento "avanti" confrontava sedute diverse senza dirlo. Ora l'allineamento
+   per indice si conserva: se la serie ha buchi non finiti, il titolo e' escluso
+   (null) e dichiarato nel rapporto, non riparato in silenzio. */
+const ESCLUSI_BUCHI = new Set();
 function serie(tk) {
   const r = universo.get(tk);
   const a = r && r.sparks && r.sparks[SERIE_KEY];
   if (!Array.isArray(a) || a.length < 40) return null;
-  const s = a.map(Number).filter(x => Number.isFinite(x));
-  return s.length >= 40 ? s : null;
+  const s = a.map(Number);
+  if (s.some(x => !Number.isFinite(x))) { ESCLUSI_BUCHI.add(tk); return null; }
+  return s;
 }
 /* ⚠⚠ IL BENCHMARK VA CERCATO FRA QUELLI CHE ESISTONO DAVVERO (v386). Fino a qui la lista era
    ^IXIC || QQQ e NESSUNO DEI DUE E' MAI STATO nella watchlist (23 simboli, verificato su
@@ -146,6 +154,7 @@ for (const [tk, arr] of perTicker) {
 const med = (a) => a.reduce((s, v) => s + v, 0) / a.length;
 console.log(`\nBACKTEST DEI SEGNALI — orizzonte ${ORIZZONTE} giorni di borsa, extra-rendimento vs ${BENCH_TK}`);
 console.log(`Storico per-titolo: ${storia.length} giornate (${storia[0]?.date} → ${storia[storia.length - 1]?.date}) · osservazioni mature: ${tutti.length}`);
+if (ESCLUSI_BUCHI.size) console.log(`⚠ titoli esclusi per buchi non finiti nella serie ${SERIE_KEY} (allineamento per indice non riparabile): ${[...ESCLUSI_BUCHI].join(", ")}`);
 if (tutti.length) {
   console.log(`Riferimento — TUTTE le osservazioni: media ${med(tutti.map(x => x.rel)).toFixed(2)}pp · quota positive ${Math.round(tutti.filter(x => x.rel > 0).length / tutti.length * 100)}%`);
   console.log("(un segnale è informativo solo se BATTE questo riferimento, non se «va spesso bene»)\n");

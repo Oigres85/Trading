@@ -447,17 +447,35 @@ function c12_fattiSopravvissuti(t) {
    L'invariante non e' "le date devono coincidere" (non dipende da noi): e' che quando NON
    coincidono il payload debba DICHIARARLO, perche' chi legge sta sommando mele e pere. */
 function c13_seduteMiste(t, ctx) {
+  /* v568 (BUG-05): le posizioni vere stanno in watchlist con `qta` (le 13 azionarie);
+     DATA.portfolio contiene solo il BTP in EUR. Filtrare portfolio con r.qty dava sempre
+     zero date: C13 era verde per assenza, la classe di difetto che questo file esiste
+     per intercettare. Ora si guardano watchlist (qta>0, valuta non EUR) piu' portfolio,
+     e zero date trovate e' un flag, non un ok. */
   const date = JSON.parse(vm.runInContext(
-    "JSON.stringify((DATA.portfolio||[]).filter(r=>r.qty&&r.currency!=='EUR'&&r.price_asof).map(r=>r.price_asof))", ctx));
+    "JSON.stringify([...(DATA.watchlist||[]),...(DATA.portfolio||[])]"
+    + ".filter(r=>r&&(r.qta??r.qty)>0&&r.currency&&r.currency!=='EUR'&&r.price_asof)"
+    + ".map(r=>r.price_asof))", ctx));
   const distinte = [...new Set(date)];
-  const dichiarato = /PREZZI DA SEDUTE DIVERSE/.test(t);
+  /* la dichiarazione vera nel pacchetto e' disallineoSedute() («MA NON TUTTE: …»,
+     v568 anche con la frase PREZZI DA SEDUTE DIVERSE): cercare solo la seconda
+     forma rendeva il controllo cieco in entrambe le direzioni. */
+  const dichiarato = /PREZZI DA SEDUTE DIVERSE|MA NON TUTTE:/.test(t);
+  if (!date.length) {
+    flag("C13 nessuna data di prezzo sulle posizioni",
+      "nessuna posizione vera (watchlist qta>0 non EUR, portfolio) porta price_asof: "
+      + "non si puo' sapere se gli aggregati sommano sedute diverse — verde per assenza vietato");
+    return;
+  }
   if (distinte.length > 1 && !dichiarato) {
     flag("C13 aggregati su sedute miste non dichiarate",
       `il portafoglio è prezzato su ${distinte.length} sedute (${distinte.sort().join(", ")}) ma il payload non lo dichiara: `
       + "patrimonio, pesi NAV, Sharpe, VaR/ES, MCR e alpha descrivono un book mai esistito a un solo istante");
   } else if (distinte.length <= 1 && dichiarato) {
-    flag("C13 avviso sedute miste senza motivo",
-      "il payload dichiara prezzi da sedute diverse ma tutte le posizioni sono alla stessa chiusura");
+    /* la dichiarazione conta TUTTE le quotazioni watchlist, non solo le posizioni:
+       puo' esserci per righe non possedute mentre il book e' allineato. Non e' un
+       avviso senza motivo, e' un denominatore piu' largo, dichiarato. */
+    ok(`C13 posizioni alla stessa chiusura (${distinte[0]}); il disallineamento dichiarato riguarda quotazioni non possedute`);
   } else ok(distinte.length > 1
     ? `C13 book prezzato su ${distinte.length} sedute — e il payload lo dichiara`
     : "C13 tutte le posizioni alla stessa chiusura");

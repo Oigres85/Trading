@@ -10,6 +10,9 @@ diversi (v200): i metodi stanno affiancati.
 Una previsione e' una probabilita' su un evento che si risolve in SI' o NO entro una scadenza. La sua affidabilita' non
 si dichiara: si misura, nello stesso modo per ogni metodo (v161, una grandezza una derivazione):
 - BRIER: la media di (p - esito)², 0 e' perfetto, 0,25 e' dire sempre 50%;
+- LOG-LOSS (v568): la media di -log(p assegnata all'esito vero), con p ritagliata a [1e-6, 1-1e-6]:
+  punisce la sovraconfidenza molto piu' del Brier (dire 99% e sbagliare costa ~4,6, non ~0,98);
+  dire sempre 50% vale ln2 = 0,693;
 - la BASE: la frequenza dell'evento senza condizioni (tutti i giorni), calcolata anch'essa solo col passato, e il
   Brier di chi dice sempre la base;
 - l'ABILITA' (Brier skill score) = 1 - Brier / Brier della base: sopra zero il metodo sa qualcosa in piu' della base,
@@ -71,12 +74,45 @@ def _esiti(ys):
     return [1.0 if bool(y) else 0.0 for y in ys]
 
 
+def _valida(ps, ys, basi=None):
+    """v568: lunghezze uguali e p in [0, 1], o ValueError. Prima zip troncava in silenzio:
+    una previsione senza esito (o viceversa) spariva dalla misura senza dirlo."""
+    ps = [float(p) for p in ps]
+    ys = _esiti(ys)
+    if len(ps) != len(ys):
+        raise ValueError(f"ps e ys di lunghezza diversa: {len(ps)} previsioni, {len(ys)} esiti")
+    for p in ps:
+        if not 0.0 <= p <= 1.0:
+            raise ValueError(f"probabilita' fuori da [0, 1]: {p}")
+    if basi is not None:
+        basi = [float(b) for b in basi]
+        if len(basi) != len(ps):
+            raise ValueError(f"basi di lunghezza diversa: {len(basi)} basi, {len(ps)} previsioni")
+        for b in basi:
+            if not 0.0 <= b <= 1.0:
+                raise ValueError(f"base fuori da [0, 1]: {b}")
+    return ps, ys, basi
+
+
 def brier(ps, ys):
     """Media di (p - esito)²; None se non ci sono previsioni."""
-    ys = _esiti(ys)
+    ps, ys, _ = _valida(ps, ys)
     if not ps:
         return None
-    return sum((float(p) - y) ** 2 for p, y in zip(ps, ys)) / len(ps)
+    return sum((p - y) ** 2 for p, y in zip(ps, ys)) / len(ps)
+
+
+def log_loss(ps, ys, eps=1e-6):
+    """Media di -log(p dell'esito vero), p ritagliata a [eps, 1-eps] (il ritaglio e' dichiarato:
+    senza, una sola previsione certa e sbagliata varrebbe infinito). None se non ci sono previsioni."""
+    ps, ys, _ = _valida(ps, ys)
+    if not ps:
+        return None
+    tot = 0.0
+    for p, y in zip(ps, ys):
+        q = min(max(p, eps), 1 - eps)
+        tot += -math.log(q) if y else -math.log(1 - q)
+    return tot / len(ps)
 
 
 def fascia(p, larghezza=LARGHEZZA_FASCIA):
@@ -90,12 +126,12 @@ def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA,
     """La misura dell'affidabilita' di un metodo su previsioni RISOLTE.
     ps: le probabilita' dette; ys: gli esiti (vero/falso); basi: la base AL MOMENTO di ogni previsione (senza futuro).
     Senza basi la base e' la frequenza delle stesse previsioni (in-campione): lo si dichiara nel campo 'base_dichiarata'.
-    {'n', 'avverate', 'brier', 'brier_base', 'abilita', 'ece', 'fasce': [{da, a, n, p_media, frequenza, basso, alto,
-    misurabile}], 'misurabile', 'base_dichiarata'}."""
-    ps = [float(p) for p in ps]
-    ys = _esiti(ys)
+    {'n', 'avverate', 'brier', 'brier_base', 'abilita', 'log_loss', 'log_loss_base', 'ece',
+    'fasce': [{da, a, n, p_media, frequenza, basso, alto, misurabile}], 'misurabile', 'base_dichiarata'}."""
+    ps, ys, basi = _valida(ps, ys, basi)
     n = len(ps)
-    out = {"n": n, "avverate": int(sum(ys)), "brier": brier(ps, ys), "brier_base": None, "abilita": None, "ece": None,
+    out = {"n": n, "avverate": int(sum(ys)), "brier": brier(ps, ys), "brier_base": None, "abilita": None,
+           "log_loss": log_loss(ps, ys), "log_loss_base": None, "ece": None,
            "fasce": [], "misurabile": n >= min_valutazione,
            "base_dichiarata": "la base di ogni previsione, calcolata col solo passato" if basi is not None
            else "la frequenza delle stesse previsioni (in campione)"}
@@ -104,7 +140,8 @@ def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA,
     if basi is None:
         f = sum(ys) / n
         basi = [f] * n
-    out["brier_base"] = brier([float(b) for b in basi], ys)
+    out["brier_base"] = brier(basi, ys)
+    out["log_loss_base"] = log_loss(basi, ys)
     if out["brier_base"]:
         out["abilita"] = 1 - out["brier"] / out["brier_base"]
     gruppi = {}
@@ -262,6 +299,31 @@ def verifiche():
     v2 = valuta([0.9] * 200, [i % 2 == 0 for i in range(200)], basi=[0.5] * 200)
     V.append(("valuta: un metodo sovraconfidente ha ECE alto e abilita' negativa (fa peggio della base)",
               v2["ece"] > 0.35 and v2["abilita"] < 0, f"ece {v2['ece']:.3f} abilita' {v2['abilita']:.3f}"))
+    V.append(("log-loss: dire sempre 50% vale ln2, come il Brier vale 0,25",
+              abs(log_loss([0.5] * 4, [1, 0, 1, 0]) - math.log(2)) < 1e-12
+              and abs(v["log_loss_base"] - math.log(2)) < 1e-9, f"{log_loss([0.5] * 4, [1, 0, 1, 0]):.6f}"))
+    # sovraconfidente: dice 99% e sbaglia meta' delle volte. Il Brier resta sotto 0,5,
+    # la log-loss esplode sopra ln2: e' la misura che non perdona la certezza sbagliata.
+    ps_sc, ys_sc = [0.99] * 200, [i % 2 == 0 for i in range(200)]
+    v_sc = valuta(ps_sc, ys_sc, basi=[0.5] * 200)
+    V.append(("log-loss: il sovraconfidente (99% quando succede il 50%) e' punito piu' che dal Brier",
+              v_sc["log_loss"] > 2.0 and v_sc["log_loss"] > v_sc["log_loss_base"]
+              and v_sc["brier"] < 0.5 and v_sc["log_loss"] / math.log(2) > v_sc["brier"] / 0.25,
+              f"log-loss {v_sc['log_loss']:.3f} contro base {v_sc['log_loss_base']:.3f}, brier {v_sc['brier']:.3f}"))
+    V.append(("log-loss: p=1 sbagliata non vale infinito (ritaglio eps dichiarato)",
+              abs(log_loss([1.0], [0]) - (-math.log(1e-6))) < 1e-9, f"{log_loss([1.0], [0]):.3f}"))
+    def _solleva(fn):
+        try:
+            fn()
+            return False
+        except ValueError:
+            return True
+    V.append(("valuta: lunghezze diverse o p fuori [0,1] sollevano ValueError, niente troncamento zip",
+              _solleva(lambda: valuta([0.5, 0.5], [1]))
+              and _solleva(lambda: valuta([0.5], [1], basi=[0.5, 0.5]))
+              and _solleva(lambda: valuta([1.2], [1]))
+              and _solleva(lambda: brier([0.5], [1, 0]))
+              and _solleva(lambda: log_loss([-0.1], [0])), ""))
     q = quante_si_avverano([0.5, 0.5])
     V.append(("quante_si_avverano: due monete — attese 1, almeno una 75%, entrambe 25%",
               abs(q["attese"] - 1) < 1e-12 and abs(q["almeno"][1] - 0.75) < 1e-12 and abs(q["almeno"][2] - 0.25) < 1e-12, ""))

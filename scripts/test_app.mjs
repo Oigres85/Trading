@@ -11188,6 +11188,46 @@ check("v567 EBITDA testo senior: assente=n.d. pulito, KRW esplicita, margine n.s
     && krw.includes("KRW") && krw.includes("Normalized EBITDA") && ns.includes("margine n.s.");
 })());
 
+/* v568 (BUG-08) — ogni blocco "fusa" punta a una scheda visibile esistente;
+   credit/systemic_risk sono "pacchetto" (nessuna scheda mostra HY OAS) */
+check("v568 registro: fuse solo verso schede esistenti, credit/systemic nel pacchetto", suVeri(`
+  const r = registroIndicatori();
+  const chiavi = new Set(r.schede_visibili.map(s => s.chiave));
+  const fuse = r.blocchi_macro.filter(b => b.stato === "fusa");
+  const orfane = fuse.filter(b => !b.target_chiave || !chiavi.has(b.target_chiave));
+  const per = (k) => r.blocchi_macro.find(b => b.chiave === k);
+  return orfane.length === 0 && fuse.length >= 3
+    && per("credit").stato === "pacchetto" && per("systemic_risk").stato === "pacchetto"
+    && per("decouple").target_chiave === "corp_profit"
+    && per("forward_pe").target_chiave === "sp500_pe"
+    && per("yield_recession").target_chiave === "in:curve";`));
+
+/* v568 (BUG-05) — pacchetto breve: intestazione BUILD_VERSION, EBITDA per posizione,
+   niente JSON grezzo banche centrali */
+check("v568 pacchetto breve: v=BUILD_VERSION, EBITDA presente, niente JSON grezzo", suVeri(`
+  const t = buildCIOTextBreve();
+  return t.indexOf("PACCHETTO BREVE DECISIONALE v" + BUILD_VERSION) >= 0
+    && t.indexOf("EBITDA TTM") >= 0
+    && t.indexOf("banche centrali/calendario={") < 0
+    && t.indexOf('"decisioni"') < 0
+    && t.indexOf("prossime decisioni banche centrali:") >= 0;`));
+
+/* v568 (BUG-05) — disallineoSedute dichiara anche le quotazioni piu' vecchie della maggioranza */
+check("v568 freschezza: minoranza piu' vecchia dichiarata, allineate tace", suVeriEsito(`
+  const az = [...(DATA.portfolio || []), ...(DATA.watchlist || [])]
+    .filter(r => r && typeof r.price_asof === "string" && !/(-(USD|USDT|EUR)|=[XF])$/i.test(String(r.ticker || "")));
+  if (az.length < 4) return "meno di quattro quotazioni datate: il check non misura niente";
+  const base = az[0].price_asof;
+  for (const r of az) r.price_asof = base;
+  const guai = [];
+  if (disallineoSedute() !== "") guai.push("allineate ma dichiara disallineamento");
+  const prima = new Date(Date.parse(base + "T12:00:00Z") - 86400000).toISOString().slice(0, 10);
+  az[0].price_asof = prima;
+  const d = disallineoSedute();
+  if (d.indexOf("MA NON TUTTE") < 0 || d.indexOf(prima) < 0)
+    guai.push("una quotazione indietro di una seduta non e' dichiarata: " + d);
+  return guai.length ? guai.join(" · ") : true;`));
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;
