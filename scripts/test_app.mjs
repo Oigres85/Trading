@@ -11404,6 +11404,22 @@ check("v571 EV/EBITDA: periodo diverso marcato in senior e breve, allineato no",
     if (salva.dep === undefined) delete per.MU; else per.MU = salva.dep;
   }`));
 
+/* v571 fix run #2962 — alert lotti_fiscali con qty/PMC nel breve pubblico:
+   emit cadeva sulla guardia "PMC" e il pacchetto restava quello vecchio.
+   Nel breve solo chiave+stato, niente valori di carico. */
+check("v571 run2962: breve senza PMC/valori lotti, alert dichiarato", suVeriEsito(`
+  const salva = DATA.data_quality;
+  try {
+    DATA.data_quality = Object.assign({}, salva || {}, { alerts: [
+      "lotti_fiscali: disallineato — MSTR qty: registro 263 vs righe 318; MSTR pmc: registro 138.72308 vs righe 124.98984 — parita' qty+PMC su 13 posizioni"] });
+    const breve = buildCIOTextBreve();
+    const guai = [];
+    if (breve.indexOf("PMC") >= 0) guai.push("PMC nel breve");
+    if (breve.indexOf("138.72308") >= 0 || breve.indexOf("124.98984") >= 0) guai.push("valori carico nel breve");
+    if (breve.indexOf("lotti_fiscali: disallineato") < 0) guai.push("alert lotti assente");
+    return guai.length ? guai.join(" · ") : true;
+  } finally { DATA.data_quality = salva; }`));
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;
