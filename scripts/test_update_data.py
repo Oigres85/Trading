@@ -2257,9 +2257,9 @@ check("v501 Altman sul bilancio PIU' RECENTE: il trimestrale con l'EBIT dei quat
       and _v501a[:7] == (90.0, 50.0, 40.0, 30.0, 15.0, 8.0, "2025-12-31") and _v501a[7].startswith("annuale")
       and _v501n[5] == 8.0 and _v501n[7].startswith("annuale"))
 _alt501 = _SRC_UD_CODICE.find("_az = altman_zpp(*altman_voci(t, _cred))")
-check("v501 collegamento: il giro dei titoli calcola lo Z'' con altman_voci sul credito GIA' letto (dopo credito(t)) e "
+check("v501 collegamento: il giro dei titoli calcola lo Z'' con altman_voci sul credito GIA' letto (dopo credito(t, _comb)) e "
       "pubblica data, base e componenti; il vecchio calcolo sull'annuale non e' rimasto in linea",
-      _alt501 > 0 and 0 < _SRC_UD_CODICE.find("_cred = credito(t)") < _alt501
+      _alt501 > 0 and 0 < _SRC_UD_CODICE.find("_cred = credito(t, _comb)") < _alt501
       and "bs = t.balance_sheet\n            def bs_row" not in _SRC_UD)
 
 _fin501 = {"stato": "misurato", "da": "2026-10-01", "a": "2026-10-08"}
@@ -4157,6 +4157,26 @@ _cr566n = ud.credito(_T566(_inc566n, _bs566))
 check("v566 EBITDA negativo: niente leva col segno cambiato, margine e copertura restano misure",
       _cr566n.get("ebitda_ttm") == -40.0 and "debito_netto_ebitda" not in _cr566n
       and _cr566n.get("margine_ebitda_pct") == -2.5)
+
+# v567 — allineamento trimestri fiscali, margine n.s., debito netto unico, leva solo TTM pieno
+_cols567 = [pd.Timestamp(d) for d in ("2026-11-30", "2026-08-31", "2026-05-31", "2026-02-28", "2025-11-30")]
+_inc567 = pd.DataFrame({_cols567[0]: {"Interest Expense": 25.0, "EBIT": 50.0, "Total Revenue": 999.0},
+                        **{c: {"Interest Expense": 25.0, "EBIT": 50.0, "EBITDA": 100.0,
+                               "Total Revenue": 400.0} for c in _cols567[1:]}})
+_cr567 = ud.credito(_T566(_inc567, _bs566), {"debito_netto": 1234.0})
+check("v567 margine su trimestri allineati EBITDA (colonna preliminare esclusa) e debito netto da combustione",
+      _cr567.get("margine_ebitda_pct") == 25.0 and _cr567.get("debito_netto") == 1234.0
+      and _cr567.get("copertura_ebitda") == 4.0)
+_inc567b = pd.DataFrame({c: {"Interest Expense": 25.0, "EBIT": -50.0, "EBITDA": 1000.0,
+                             "Total Revenue": 100.0} for c in _cols566})
+_cr567b = ud.credito(_T566(_inc567b, _bs566))
+check("v567 margine >100% = n.s. dichiarato, niente percentuale fuorviante",
+      "margine_ebitda_pct" not in _cr567b and bool(_cr567b.get("margine_ebitda_ns")))
+_inc567c = pd.DataFrame({c: {"Interest Expense": 25.0, "EBIT": 50.0, "EBITDA": 100.0,
+                             "Total Revenue": 400.0} for c in _cols566[:3]})
+_cr567c = ud.credito(_T566(_inc567c, _bs566))
+check("v567 EBITDA su 3 trimestri: niente leva su flusso parziale",
+      _cr567c.get("ebitda_trimestri") == 3 and "debito_netto_ebitda" not in _cr567c)
 
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
