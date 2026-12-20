@@ -5,7 +5,10 @@ Nel workflow update-data, se mentre la pipeline gira un altro run committa su
 main, il rebase del commit fresco puo' confliggere su alert_state.json: entrambi
 i run hanno DAVVERO inviato i loro alert, quindi nessuno dei due stati puo'
 vincere intero (l'altro rimanderebbe duplicati). Unione per chiave:
-- last_alerted: unione per chiave (liste unite senza duplicati, ordine stabile);
+- last_alerted: quello del file con `updated` MASSIMO (v571): unire stati di
+  istanti diversi resuscita alert gia' rientrati (ours T1 dq=[x], theirs T2
+  dq=[] -> []: a T2 l'alert era rientrato e l'unione lo rimandava). Unione
+  per chiave SOLO a parita' di updated (stesso istante, due invii veri);
 - updated: il massimo ISO dei due;
 - last_custom: quello del file con updated piu' recente che lo porta
   (a parita', il secondo = theirs = commit fresco della pipeline).
@@ -20,18 +23,23 @@ from pathlib import Path
 def unisci(a, b):
     a = a if isinstance(a, dict) else {}
     b = b if isinstance(b, dict) else {}
-    out = dict(a)
-    out.update(b)
-    la, lb = a.get("last_alerted") or {}, b.get("last_alerted") or {}
-    unione = {}
-    for k in list(la) + [k for k in lb if k not in la]:
-        va, vb = la.get(k), lb.get(k)
-        if isinstance(va, list) and isinstance(vb, list):
-            unione[k] = va + [x for x in vb if x not in va]
-        else:
-            unione[k] = vb if vb is not None else va
-    out["last_alerted"] = unione
     ua, ub = str(a.get("updated") or ""), str(b.get("updated") or "")
+    # v571: la base e' il file piu' recente (a parita' b=theirs/fresco): le
+    # chiavi extra di uno stato vecchio non devono sovrascrivere il nuovo.
+    out = dict(b if ub >= ua else a)
+    la, lb = a.get("last_alerted") or {}, b.get("last_alerted") or {}
+    if ua == ub:
+        unione = {}
+        for k in list(la) + [k for k in lb if k not in la]:
+            va, vb = la.get(k), lb.get(k)
+            if isinstance(va, list) and isinstance(vb, list):
+                unione[k] = va + [x for x in vb if x not in va]
+            else:
+                unione[k] = vb if vb is not None else va
+        out["last_alerted"] = unione
+    else:
+        # updated diverso: vince intero il piu' recente, rientri compresi.
+        out["last_alerted"] = dict(lb if ub > ua else la)
     out["updated"] = max(ua, ub) or None
     # last_custom: dal piu' recente che lo porta; a parita' vince b (theirs/fresco)
     sorgenti = [(ua, 0, a), (ub, 1, b)]

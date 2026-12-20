@@ -122,7 +122,8 @@ EVENTI = tuple(dict(zip(CAMPI, e)) for e in EVENTI)
 def _convenzioni():
     return {"orizzonti": ORIZZONTI, "distanza": DISTANZA, "min_casi": MIN_CASI, "min_storia": MIN_STORIA,
             "fasce": FASCE_PCT, "verso": SEDUTE_VERSO, "passo": PASSO_CALIBRAZIONE,
-            "eventi": [[e["chiave"], e["sid"], e["tipo"], e["soglia"], bool(e["derivazione"])] for e in EVENTI]}
+            "eventi": [[e["chiave"], e["sid"], e["tipo"], e["soglia"], bool(e["derivazione"])] for e in EVENTI],
+            "v571": "cluster date/passo, ECE equipopolata, log-loss, declassata descrittiva"}
 
 
 # ══════════════════════════════════ le serie ══════════════════════════════════
@@ -358,7 +359,10 @@ def _calibra(P):
         g["date"].append(P["date"][t])
     out = {}
     for lato, g in gr.items():
-        v = A.valuta(g["ps"], g["ys"], basi=g["basi"])
+        # v571 cluster: date reali, passo reale; serie singola (M=1 per data) -> rho 0 non applicabile, dichiarato
+        v = A.valuta(g["ps"], g["ys"], basi=g["basi"], orizzonte=P["h"], passo=PASSO_CALIBRAZIONE,
+                     date=g["date"], rho=0.0)
+        v["rho_nota"] = "serie singola: un caso per data, rho non applicabile (0 dichiarato)"
         v.update({"non_disponibili": g["nd"], "larghi": g["larghi"],
                   "dal": g["date"][0] if g["date"] else None, "al": g["date"][-1] if g["date"] else None})
         out[lato] = v
@@ -469,8 +473,8 @@ def resa(previsioni, calibrazione, assenze=None):
     """Le righe brevi in italiano: per ogni previsione la probabilita', l'intervallo, i casi, la base, l'ultimo dato
     con la sua data, e l'affidabilita' misurata (walk-forward) dello stesso evento, orizzonte e lato."""
     val = (calibrazione or {}).get("valutazioni") or {}
-    L = ["PREVISIONI MACRO — metodo «serie storiche» (FRED): probabilita', non fatti; ogni numero col suo metodo, "
-         "la sua base e la sua affidabilita' misurata sul passato senza guardare il futuro"]
+    L = ["MACRO DESCRITTIVA — metodo «serie storiche» (FRED): predittivo direzionale SPENTO/DECLASSATO (v571), "
+         "frequenze storiche descrittive, non fatti e non una previsione direzionale validata"]
     for r in previsioni:
         x = r["extra"]
         lo, hi = r["intervallo"] or (None, None)
@@ -484,9 +488,12 @@ def resa(previsioni, calibrazione, assenze=None):
             L.append("    ⚠ lato «oltre»: la serie e' gia' oltre la soglia, l'evento e' quasi certo per persistenza e "
                      "l'abilita' contro una base quasi certa non dice niente")
         if v and v.get("n"):
-            L.append(f"    affidabilita' (walk-forward {_d(v['dal'])}-{_d(v['al'])}, {v['n']} previsioni, "
+            L.append(f"    affidabilita' descrittiva (walk-forward {_d(v['dal'])}-{_d(v['al'])}, N_eff "
+                     f"{ST._n(v.get('n_eff', v['n']), 1)} (n grezzo {v['n']}), "
                      f"{v['non_disponibili']} date senza casi): Brier {ST._n(v['brier'], 3)} contro "
-                     f"{ST._n(v['brier_base'], 3)} della base, ECE {ST._n(v['ece'], 3)} · "
+                     f"{ST._n(v['brier_base'], 3)} della base, log-loss {ST._n(v.get('log_loss'), 3)}/"
+                     f"{ST._n(v.get('log_loss_base'), 3)} skill {ST._n(v.get('log_loss_skill'), 2, True)}, "
+                     f"ECE {ST._n(v['ece'], 3)} · "
                      + A.riga_affidabilita(r["probabilita"], v, "serie_storiche"))
         else:
             L.append("    " + A.riga_affidabilita(r["probabilita"], v, "serie_storiche"))
@@ -502,8 +509,8 @@ def resa(previsioni, calibrazione, assenze=None):
                  + " — le ICE BofA hanno solo tre anni su FRED (licenza)")
     for sid, e in ((calibrazione or {}).get("errori") or {}).items():
         L.append(f"  ⚠ {sid}: {e}")
-    L.append(f"  ⚠ con una data ogni {PASSO_CALIBRAZIONE} osservazioni le finestre a 60 si sovrappongono: gli intervalli "
-             "delle fasce sono ottimisti; gli eventi dello stesso giorno non sono indipendenti fra loro")
+    L.append(f"  ⚠ N_eff a cluster: una data ogni {PASSO_CALIBRAZIONE} osservazioni, divisore max(1, h/passo); "
+             "gli eventi dello stesso giorno non sono indipendenti fra loro")
     return L
 
 
@@ -629,6 +636,12 @@ def verifiche():
               ap.get("n", 0) > 50 and ap.get("abilita") is not None
               and ap.get("base_dichiarata") == "la base di ogni previsione, calcolata col solo passato",
               f"{ap.get('n')} previsioni, abilita' {ST._n(ap.get('abilita'), 3)}, ECE {ST._n(ap.get('ece'), 3)}"))
+    cal60 = _calibra(prepara(oss, "tocca_sopra", 22.0, 60)).get("aperto") or {}
+    V.append(("v571 cluster macro: h=60 passo=20 -> N_eff = n/3 circa, log-loss skill presente",
+              cal60.get("n", 0) > 0 and abs(cal60["n_eff"] - cal60["n"] / 3) < 1e-6
+              and cal60.get("log_loss_skill") is not None and "serie singola" in cal60.get("rho_nota", ""),
+              f"n {cal60.get('n')} N_eff {ST._n(cal60.get('n_eff'), 1)} log-loss "
+              f"{ST._n(cal60.get('log_loss'), 3)}/{ST._n(cal60.get('log_loss_base'), 3)}"))
     V.append(("tempo delle verifiche sotto 60 s", time.time() - t0 < 60, f"{time.time() - t0:.1f} s"))
     return V
 

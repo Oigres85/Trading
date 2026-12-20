@@ -879,8 +879,55 @@ _TD_CACHE = {}
 _TD_CALLS = [0]
 _TD_OK = [0]
 _TD_FAIL = [0]
+_TD_RISPARMIATE = [0]   # v571: chiamate non fatte per gate intraday (dichiarate)
 _TD_TIMES = []
 TD_MAX_CALLS_RUN = 90  # free Basic: 8 crediti/min, 800/giorno; 73 simboli/run, margine run multipli
+
+
+def _ultima_seduta_completa(adesso_et):
+    """Data ISO dell'ultima seduta USA completa a quell'istante ET (festivita'
+    ignorate, dichiarato: in un giorno di festa post-chiusura la chiamata
+    parte e restituisce la barra precedente — quota spesa, mai dato falso)."""
+    from datetime import timedelta as _td
+    d = adesso_et.date()
+    if d.weekday() < 5 and (adesso_et.hour, adesso_et.minute) >= (16, 0):
+        return d.isoformat()
+    d -= _td(days=1)
+    while d.weekday() >= 5:
+        d -= _td(days=1)
+    return d.isoformat()
+
+
+def td_gate_intraday(ticker, adesso=None, prev_data=None):
+    """v571 — QUOTA TWELVE DATA: la barra 1day intraday e' parziale e cambia
+    a ogni run; bruciare 8 crediti/min per rileggerla a ogni run orario
+    esaurisce gli 800/giorno e la primaria muore proprio post-chiusura,
+    quando la barra e' definitiva. Regola: chiamate solo nei run UTILI
+    (pre-apertura, post-chiusura, weekend: barra finale) OPPURE intraday
+    quando PREV_DATA non ha gia' la chiusura dell'ultima seduta completa
+    (niente da riusare: la chiamata serve). Intraday con chiusura precedente
+    gia' in PREV_DATA: si riusa quella come riferimento dichiarato e la
+    chiamata si risparmia (conteggio in fonti_operative/log).
+    Ritorna (chiama: bool, motivo: str)."""
+    from zoneinfo import ZoneInfo
+    adesso = adesso or datetime.now(ZoneInfo("America/New_York"))
+    if adesso.tzinfo is None:
+        adesso = adesso.replace(tzinfo=ZoneInfo("America/New_York"))
+    else:
+        adesso = adesso.astimezone(ZoneInfo("America/New_York"))
+    intraday = adesso.weekday() < 5 and (9, 30) <= (adesso.hour, adesso.minute) < (16, 0)
+    if not intraday:
+        return True, "run utile/post-chiusura: barra 1day finale"
+    prev = prev_data if prev_data is not None else PREV_DATA
+    tk = str(ticker or "").upper()
+    riga = next((r for lista in ("watchlist", "portfolio")
+                 for r in (prev.get(lista) or [])
+                 if isinstance(r, dict) and str(r.get("ticker") or "").upper() == tk), None)
+    ultima = _ultima_seduta_completa(adesso)
+    if riga and str(riga.get("price_asof") or "")[:10] >= ultima:
+        return False, (f"intraday: chiusura {ultima} gia' in PREV_DATA "
+                       f"(price_asof {str(riga.get('price_asof'))[:10]}), chiamata risparmiata")
+    return True, "intraday senza chiusura precedente in PREV_DATA: chiamata utile"
 
 def twelvedata_daily(ticker):
     """v560 — Twelve Data free, alternativa a Tiingo (login bloccato da Cloudflare).
@@ -890,6 +937,16 @@ def twelvedata_daily(ticker):
         return _TD_CACHE[tk]
     key = os.environ.get("TWELVE_DATA_API_KEY")
     out = None
+    if key:
+        _chiama, _motivo = td_gate_intraday(ticker)
+        if not _chiama:
+            _TD_RISPARMIATE[0] += 1
+            if _TD_RISPARMIATE[0] == 1:
+                print(f"·· twelvedata: gate quota v571 — {_motivo}; le altre "
+                      f"chiamate intraday con chiusura in PREV_DATA si risparmiano "
+                      f"(conteggio finale in fonti_operative)", file=sys.stderr)
+            _TD_CACHE[tk] = None
+            return None
     if key and _TD_CALLS[0] < TD_MAX_CALLS_RUN:
         now = time.monotonic()
         _TD_TIMES[:] = [t for t in _TD_TIMES if now - t < 61]
@@ -934,6 +991,8 @@ def primaria_daily(ticker):
         out = twelvedata_daily(ticker)
         if out is not None:
             return out
+        if not td_gate_intraday(ticker)[0]:
+            return None   # v571 gate quota: niente ripiego su Tiingo, Yahoo intraday dichiarato
     return tiingo_daily(ticker)
 
 def backup_daily(ticker):
@@ -1847,8 +1906,8 @@ def credito(t, comb=None):
                 out["oneri_trim"] = [round(float(x)) for x in s.iloc[:4]][::-1]
         except Exception:
             pass
-    corr, _ = _riga_bilancio(bs, "Current Debt")
-    lungo, _ = _riga_bilancio(bs, "Long Term Debt")
+    corr, d_corr = _riga_bilancio(bs, "Current Debt")
+    lungo, d_lungo = _riga_bilancio(bs, "Long Term Debt")
     if corr is not None:
         out["debito_corrente"] = corr
     if lungo is not None:
@@ -1879,7 +1938,10 @@ def credito(t, comb=None):
         out["ebitda_ttm"] = ebitda
         out["ebitda_fonte"] = fonte_ebitda
         out["ebitda_trimestri"] = n_ebitda
-        if data_ebitda and data_ebitda != out.get("conto_al"):
+        # v571: ebitda_al SEMPRE esposto (non solo se diverso da conto_al):
+        # chi marca EV/EBITDA in UI deve poter confrontare le date senza
+        # inferirle dall'assenza del campo.
+        if data_ebitda:
             out["ebitda_al"] = data_ebitda
         ricavi = _allineata(fonte_ebitda, "Total Revenue")
         if ricavi and ricavi > 0:
@@ -1893,11 +1955,21 @@ def credito(t, comb=None):
         if oneri_all and oneri_all > 0:
             out["copertura_ebitda"] = round(ebitda / oneri_all, 2)
         debito_netto = (comb or {}).get("debito_netto")
+        # v571: la data del BILANCIO da cui viene il debito netto, esposta
+        # sempre: da combustione() (bilancio_al) o dalle righe bs lette qui.
+        bilancio_al = (comb or {}).get("bilancio_al") if debito_netto is not None else None
+        if debito_netto is not None and not bilancio_al:
+            # combustione senza data dichiarata: la data si legge dalle righe
+            # di bilancio qui (stessa fonte), mai inventata.
+            bilancio_al = (_riga_bilancio(bs, "Total Debt")[1]
+                           or _riga_bilancio(bs, "Cash And Cash Equivalents")[1]
+                           or d_corr or d_lungo)
         if debito_netto is None:
-            tot, _ = _riga_bilancio(bs, "Total Debt")
-            cassa, _ = _riga_bilancio(bs, "Cash And Cash Equivalents")
-            aggregato, _ = _riga_bilancio(bs, "Cash Cash Equivalents And Short Term Investments")
-            breve, _ = _riga_bilancio(bs, "Other Short Term Investments")
+            tot, d_tot = _riga_bilancio(bs, "Total Debt")
+            cassa, d_cassa = _riga_bilancio(bs, "Cash And Cash Equivalents")
+            aggregato, d_agg = _riga_bilancio(bs, "Cash Cash Equivalents And Short Term Investments")
+            breve, d_breve = _riga_bilancio(bs, "Other Short Term Investments")
+            bilancio_al = d_tot or d_agg or d_cassa or d_corr or d_lungo or d_breve
             if aggregato is not None and (cassa is None or aggregato >= cassa):
                 liq = aggregato
             elif cassa is not None or breve is not None:
@@ -1908,10 +1980,16 @@ def credito(t, comb=None):
                 (corr or 0) + (lungo or 0) if (corr is not None or lungo is not None) else None)
             if debito_lordo is not None and liq is not None:
                 debito_netto = debito_lordo - liq
+        if bilancio_al:
+            out["bilancio_al"] = bilancio_al
         if debito_netto is not None:
             out["debito_netto"] = debito_netto
-            # leva solo su TTM pieno e EBITDA positivo: altrimenti segno/periodo falsano
-            if ebitda > 0 and n_ebitda == 4:
+            # leva solo su TTM pieno, EBITDA positivo E bilancio alla stessa
+            # data dell'ultimo trimestre EBITDA (v571): un debito netto di un
+            # trimestre diverso diviso per l'EBITDA TTM mescola due istanti
+            # (emissione/rimborso fra le due date falsano la leva in silenzio).
+            # Date diverse o ignote -> rapporto ASSENTE, date esposte sopra.
+            if ebitda > 0 and n_ebitda == 4 and bilancio_al and bilancio_al == data_ebitda:
                 out["debito_netto_ebitda"] = round(debito_netto / ebitda, 2)
     return {k: v for k, v in out.items() if v is not None}
 
@@ -7507,16 +7585,84 @@ def ultima_seduta_memoria(path):
     return max(date) if date else None
 
 
-def parita_lotti(posizioni_qty, lotti):
-    """v569 (BUG-08c) — [(ticker, qty_lotti, qty_posizioni)] dove il registro lotti
-    fiscali e le posizioni non coincidono. Confronta solo i ticker presenti in
-    entrambi: una riga parziale non e' un disallineamento. Nessuna tranche inventata."""
+def ultima_riga_memoria(path):
+    """v571 — ultima riga UTILE (non assenza) di una memoria .jsonl, intera:
+    la completezza delle chiavi si giudica sulla riga, non sulla sola data."""
+    try:
+        righe = Path(path).read_text(encoding="utf-8").splitlines()
+    except Exception:  # noqa: BLE001
+        return None
+    utili = []
+    for r in righe:
+        try:
+            d = json.loads(r)
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(d, dict) and not d.get("assente") and isinstance(d.get("data"), str):
+            utili.append(d)
+    return max(utili, key=lambda d: d["data"][:10]) if utili else None
+
+
+def parita_lotti(posizioni, lotti, righe=None):
+    """v571 — parita' TUTTE le posizioni (13 azionarie), quantita' E PMC,
+    BIDIREZIONALE. Prima si confrontavano solo i 4 ticker con incrementi da
+    documentare: una variazione di quantita'/PMC su uno degli altri 9 (MU,
+    NVDA, ...) passava in silenzio.
+    Registro atteso = posizioni ({tk: qty} o {tk: {qta, pmc}}) aggiornato dai
+    lotti fiscali: incrementi_da_documentare (qty_totale/pmc_usd_totale) ed
+    eventuali voci complete lotti["posizioni"]/lotti["lotti"] ({ticker,
+    qty_totale|qta, pmc_usd_totale|pmc}) se il registro le portera'.
+    Confronto: con `righe` (le righe pubblicate, {tk:{qta,pmc}} o lista di
+    dict con ticker/qta/pmc) registro vs righe in entrambe le direzioni —
+    manca da un lato, qty diversa o PMC diverso = disallineamento. Senza
+    righe: registro lotti vs posizioni, entrambe le direzioni.
+    Ritorna [(ticker, campo, atteso, trovato)], campo in qty/pmc/presenza.
+    Nessuna tranche inventata: qui si confronta, non si ricostruisce."""
+    def _norm(v):
+        if isinstance(v, dict):
+            return {"qty": v.get("qta", v.get("qty", v.get("qty_totale"))),
+                    "pmc": v.get("pmc", v.get("pmc_usd_totale"))}
+        return {"qty": v, "pmc": None}
+    pos = {str(tk).upper(): _norm(v) for tk, v in (posizioni or {}).items()}
+    registro = {tk: dict(v) for tk, v in pos.items()}
+    da_lotti = {}
+    for chiave in ("incrementi_da_documentare", "posizioni", "lotti"):
+        for voce in (lotti or {}).get(chiave) or []:
+            if not isinstance(voce, dict) or not voce.get("ticker"):
+                continue
+            tk = str(voce["ticker"]).upper()
+            n = _norm(voce)
+            da_lotti[tk] = n
+            base = registro.setdefault(tk, {"qty": None, "pmc": None})
+            if n["qty"] is not None:
+                base["qty"] = n["qty"]
+            if n["pmc"] is not None:
+                base["pmc"] = n["pmc"]
+    if righe is not None:
+        if isinstance(righe, dict):
+            trovato = {str(tk).upper(): _norm(v) for tk, v in righe.items()}
+        else:
+            trovato = {str(r["ticker"]).upper(): _norm(r) for r in righe
+                       if isinstance(r, dict) and r.get("ticker")
+                       and (r.get("qta") is not None or r.get("qty") is not None)}
+        atteso, etichetta = registro, "righe"
+    else:
+        atteso, trovato, etichetta = da_lotti, pos, "posizioni"
     out = []
-    for voce in (lotti or {}).get("incrementi_da_documentare") or []:
-        tk = voce.get("ticker")
-        if tk in (posizioni_qty or {}) and voce.get("qty_totale") is not None:
-            if float(voce["qty_totale"]) != float(posizioni_qty[tk]):
-                out.append((tk, voce["qty_totale"], posizioni_qty[tk]))
+    for tk in sorted(set(atteso) | set(trovato)):
+        if tk not in trovato:
+            out.append((tk, "presenza", "nel registro", f"assente in {etichetta}"))
+            continue
+        if tk not in atteso:
+            out.append((tk, "presenza", "assente nel registro", f"presente in {etichetta}"))
+            continue
+        for campo in ("qty", "pmc"):
+            a, b = atteso[tk].get(campo), trovato[tk].get(campo)
+            if a is None or b is None:
+                continue
+            tol = 1e-9 if campo == "qty" else max(1e-6, abs(float(a)) * 1e-9)
+            if abs(float(a) - float(b)) > tol:
+                out.append((tk, campo, a, b))
     return out
 
 
@@ -7927,14 +8073,38 @@ def validate_macro(macro, righe=None):
             + "fonte: config IR/Yahoo-calendar dichiarata per riga; incrocio Investing free/SEC 8-K")
         _fo = macro.get("fonti_operative") or {}
         _prim_righe = _fonti.get("twelvedata", 0) + _fonti.get("tiingo", 0)
-        add("fonti_prezzi", today.isoformat(), None,
-            "ok" if _prim_righe else "stale",
+        # v571: copertura primaria sui soli simboli USD servibili dalla
+        # primaria (stesso perimetro di fetch_symbol.riserva_possibile).
+        # Prima bastava 1 riga primaria su 63 per «ok»: 1 successo e 62
+        # fallimenti si presentavano come fonte operativa. Sotto l'80% con
+        # primaria configurata = degraded (alert), salvo risparmio gate
+        # intraday dichiarato (chiamate risparmiate, Yahoo intraday voluto).
+        _usd = [r for r in righe if str(r.get("currency") or "USD") == "USD"
+                and not re.search(r"[\^=]|\-", str(r.get("ticker") or ""))]
+        _prim_usd = sum(1 for r in _usd if r.get("price_src") in ("twelvedata", "tiingo"))
+        _copertura = (_prim_usd / len(_usd)) if _usd else None
+        _configurata = bool(_fo.get("twelvedata_configurata") or _fo.get("tiingo_configurata"))
+        _risparmiate = _fo.get("twelvedata_risparmiate_gate_intraday") or 0
+        if _configurata and _copertura is not None and _copertura < 0.8 and not _risparmiate:
+            _stato_fp = "degraded"
+        elif _prim_righe or _risparmiate:
+            _stato_fp = "ok"
+        else:
+            _stato_fp = "stale"
+        add("fonti_prezzi", today.isoformat(), None, _stato_fp,
             f"Twelve Data righe {_fonti.get('twelvedata', 0)} configurata={bool(_fo.get('twelvedata_configurata'))} "
             f"chiamate={_fo.get('twelvedata_chiamate', 'n.d.')} successi={_fo.get('twelvedata_successi', 'n.d.')} "
-            f"fallimenti={_fo.get('twelvedata_fallimenti', 'n.d.')}; "
+            f"fallimenti={_fo.get('twelvedata_fallimenti', 'n.d.')} "
+            f"risparmiate_gate_intraday={_risparmiate}; "
             f"Tiingo righe {_fonti.get('tiingo', 0)} configurata={bool(_fo.get('tiingo_configurata'))}; "
-            + ("fonte primaria operativa" if _prim_righe else
-               "nessuna primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"))
+            f"copertura primaria {_prim_usd}/{len(_usd)} simboli USD"
+            + (f" ({_copertura*100:.0f}%)" if _copertura is not None else "")
+            + ("; DEGRADED: copertura primaria <80% dei simboli USD, Yahoo effettiva sulla maggioranza"
+               if _stato_fp == "degraded" else
+               "; risparmio quota intraday dichiarato (chiusura precedente in PREV_DATA), "
+               "Yahoo intraday voluto, primaria al run utile/post-chiusura" if _risparmiate else
+               "; fonte primaria operativa" if _prim_righe else
+               "; nessuna primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"))
 
     # v553 — blocchi options/predictions/futures sorvegliati: timestamp reale di lettura,
     # assenza dichiarata (mai silenzio). macro["blocchi_freschezza"] e' scritto da main.
@@ -7960,30 +8130,61 @@ def validate_macro(macro, righe=None):
             "memoria CBOE put/call assente o senza righe utili")
     else:
         _a = age_of(_cboe)
-        add("cboe_putcall_memoria", _cboe, 5,
-            "ok" if (_a is not None and _a <= 5) else "stale",
-            "memoria CBOE aggiornata dalla pipeline (v570, best-effort) e dal giro analisi: "
-            "percentile put/call fermo a questa seduta se la fonte non ha risposto")
+        # v571 completezza chiavi attese sull'ultima riga utile: una riga con
+        # la sola azioni era «fresca» e spx/indici/vix sparivano in silenzio
+        # (matching nomi CBOE rotto). Chiavi mancanti = degrado PARZIALE
+        # dichiarato, distinto da stale/missing.
+        _riga_cboe = ultima_riga_memoria(ROOT / "memoria" / "cboe_putcall.jsonl") or {}
+        _mancanti = [k for k in ("spx", "indici", "vix", "azioni")
+                     if _riga_cboe.get(k) is None]
+        if _mancanti:
+            add("cboe_putcall_memoria", _cboe, 5, "parziale",
+                f"ultima seduta {_cboe} incompleta: chiavi attese mancanti "
+                f"{', '.join(_mancanti)} su spx/indici/vix/azioni — degrado parziale "
+                f"dichiarato, le serie mancanti sono ferme a prima di questa seduta")
+        else:
+            add("cboe_putcall_memoria", _cboe, 5,
+                "ok" if (_a is not None and _a <= 5) else "stale",
+                "memoria CBOE aggiornata dalla pipeline (v570, best-effort) e dal giro analisi: "
+                "percentile put/call fermo a questa seduta se la fonte non ha risposto; "
+                "chiavi spx/indici/vix/azioni complete sull'ultima riga")
     # v569 (BUG-08c) — parita' lotti fiscali vs posizioni: MSTR 263 vs 318 in
     # silenzio. Status "disallineato": alert nel pacchetto, nessun banner datato.
     try:
         _lotti = json.loads((ROOT / "config" / "lotti_fiscali.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         _lotti = None
-    _qty = {r.get("ticker"): r.get("qta") for r in (righe or [])
-            if isinstance(r, dict) and r.get("ticker") and r.get("qta") is not None}
-    if not _lotti or not _qty:
+    # v571: registro atteso da config/posizioni.json (tutte le 13 azionarie,
+    # BTP escluso: non e' un lotto fiscale azionario) aggiornato dai lotti
+    # fiscali, confrontato qty+PMC bidirezionale con le righe pubblicate.
+    try:
+        _pos_raw = json.loads((ROOT / "config" / "posizioni.json").read_text(encoding="utf-8"))
+        _posizioni = {str(r["ticker"]).upper(): {"qta": r.get("qta"), "pmc": r.get("pmc")}
+                      for r in (_pos_raw.get("posizioni") or [])
+                      if isinstance(r, dict) and r.get("ticker")
+                      and not str(r["ticker"]).startswith(("BTP", "BOT", "CCT"))}
+    except Exception:  # noqa: BLE001
+        _posizioni = {}
+    _righe_pos = [r for r in (righe or []) if isinstance(r, dict) and r.get("ticker")
+                  and (r.get("qta") is not None or r.get("qty") is not None)
+                  and not str(r["ticker"]).startswith(("BTP", "BOT", "CCT"))]
+    if not _lotti or not _posizioni or not _righe_pos:
         add("lotti_fiscali", None, None, "missing",
-            "registro lotti fiscali o quantita' posizioni non disponibili: parita' non verificabile")
+            "registro lotti fiscali, posizioni o righe pubblicate non disponibili: "
+            "parita' non verificabile")
     else:
-        _mm = parita_lotti(_qty, _lotti)
+        _mm = parita_lotti(_posizioni, _lotti, righe=_righe_pos)
         if _mm:
             add("lotti_fiscali", today.isoformat(), None, "disallineato",
-                "; ".join(f"{tk}: lotti {ql} vs posizioni {qp}" for tk, ql, qp in _mm)
-                + " — tranche incrementi da documentare da nota broker, nessuna tranche "
+                "; ".join(f"{tk} presenza: {a}, {b}" if campo == "presenza"
+                          else f"{tk} {campo}: registro {a} vs righe {b}"
+                          for tk, campo, a, b in _mm)
+                + f" — parita' qty+PMC su {len(_posizioni)} posizioni bidirezionale; "
+                  "tranche incrementi da documentare da nota broker, nessuna tranche "
                   "inventata; conseguenze fiscali condizionali")
         else:
-            add("lotti_fiscali", today.isoformat(), None, "ok")
+            add("lotti_fiscali", today.isoformat(), None, "ok",
+                f"qty+PMC allineati su {len(_posizioni)} posizioni (registro lotti/posizioni vs righe)")
     return {"checks": checks, "alerts": alerts,
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
@@ -8545,6 +8746,14 @@ def _macro_scores(macro):
 
 def compute_risk_metrics(rows, watch_rows=None):
     """Motore di rischio istituzionale sul pannello dei LOG-rendimenti giornalieri allineati (12M).
+    v571 RISCHIO UNIFICATO con analisi_libro.misura: contributo/Sharpe/Sortino/VaR
+    dal NAV a QUOTE COSTANTI NAV_t = Σ q_i·P_i,t (q_i ricavate dal controvalore
+    attuale, q_i ∝ w_i/P_i,T; i livelli relativi P_i,t/P_i,T si ricostruiscono
+    dai log-rendimenti del pannello), niente pesi finali ribilanciati ogni
+    giorno sulla storia. Beta/correlazioni restano sul pannello log.
+    Differenza residua dichiarata: fonti prezzo (qui Twelve Data primaria,
+    in analisi_libro Yahoo indipendente) — coherence_check C18 sorveglia la
+    divergenza del contributo libro.json vs data.json oltre 0,1pp.
     Pesi = controvalore ATTUALE mark-to-market (mai il costo storico). Calcola e annota:
     - Sharpe di portafoglio (media/covarianza dei log-return, Rf in spazio log);
     - beta vs Nasdaq 100 per titolo via regressione OLS (cov/var sui log-return), NON il
@@ -8552,8 +8761,8 @@ def compute_risk_metrics(rows, watch_rows=None):
     - beta di portafoglio = Σ w_i·beta_i (pesi MTM);
     - matrice di correlazione: per ogni titolo correlazione MEDIA e MASSIMA vs il resto
       del portafoglio (per la watchlist: vs le posizioni possedute → filtro d'ingresso);
-    - MCR: contributo marginale al rischio, quota % della varianza totale di portafoglio
-      attribuibile a ogni posizione (w_i·(Σw)_i / wᵀΣw).
+    - MCR: contributo Euler al rischio, quota % della varianza del NAV a quote
+      costanti attribuibile a ogni posizione (Cov(c_i, r_NAV)/Var(r_NAV)).
     Ritorna {"sharpe", "portfolio_beta_ndx", "avg_pairwise_corr"} e annota le row in place."""
     series, weights = {}, {}
     for r in rows:
@@ -8629,30 +8838,39 @@ def compute_risk_metrics(rows, watch_rows=None):
                          "max_corr": round(float(vals.max()), 2),
                          "max_corr_with": str(vals.idxmax())}
 
-    # --- MCR: quota % della varianza di portafoglio attribuibile a ogni posizione ---
-    cov_d = df.cov().values
-    port_var_d = float(w @ cov_d @ w)
+    # --- NAV a quote costanti (v571, stesso metodo di analisi_libro) ---
+    # livelli relativi P_i,t/P_i,T dai log-rendimenti: exp(cumsum - totale).
+    # h_i,t-1 = w_i · P_i,t-1/P_i,T (controvalore a meno di scala); componente
+    # c_i,t = h_i,t-1·(exp(r_i,t)-1)/NAV_{t-1}; r_NAV = Σ c_i,t (semplice).
+    cum = df.cumsum().values
+    rel_prev = np.exp(cum - df.values - cum[-1])               # P_i,t-1/P_i,T
+    h_prev = rel_prev * w
+    nav_prev = h_prev.sum(axis=1)
+    comp = h_prev * np.expm1(df.values) / nav_prev[:, None]
+    port_ret_d = comp.sum(axis=1)                              # rendimenti NAV semplici
+    port_var_d = float(np.var(port_ret_d, ddof=1)) if len(port_ret_d) > 1 else 0.0
+
+    # --- MCR Euler: quota % della varianza del NAV attribuibile a ogni posizione ---
     mcr = {}
     if port_var_d > 0:
-        contrib = w * (cov_d @ w) / port_var_d * 100          # somma = 100%
+        cov_comp = np.array([np.cov(comp[:, i], port_ret_d, ddof=1)[0, 1]
+                             for i in range(len(tickers))])
+        contrib = cov_comp / port_var_d * 100                  # somma = 100%
         mcr = {t: round(float(c), 1) for t, c in zip(tickers, contrib)}
 
-    # --- Sharpe di portafoglio sui log-return (Rf coerente in spazio log) ---
-    mean_d = df.mean().values
-    port_mean_annual = float(np.dot(w, mean_d)) * TRADING_DAYS
+    # --- Sharpe di portafoglio sui rendimenti NAV semplici (Rf annuo semplice) ---
+    port_mean_annual = float(np.mean(port_ret_d)) * TRADING_DAYS
     port_sigma = (port_var_d * TRADING_DAYS) ** 0.5
-    rf_log = math.log1p(RISK_FREE_RATE)
-    sharpe = round((port_mean_annual - rf_log) / port_sigma, 2) if port_sigma > 0 else None
+    sharpe = round((port_mean_annual - RISK_FREE_RATE) / port_sigma, 2) if port_sigma > 0 else None
 
     # --- Sortino: come lo Sharpe ma col solo rischio NEGATIVO (downside deviation).
     # Su un portafoglio growth lo Sharpe punisce anche i rally; il Sortino separa la
-    # varianza "cattiva" (perdite sotto Rf) da quella buona. Stesso pannello, stessa Rf. ---
+    # varianza "cattiva" (perdite sotto Rf) da quella buona. Stessa serie NAV. ---
     sortino = None
-    port_ret_d = df.values @ w                                 # serie giornaliera del portafoglio
-    downside = np.minimum(port_ret_d - rf_log / TRADING_DAYS, 0.0)
+    downside = np.minimum(port_ret_d - RISK_FREE_RATE / TRADING_DAYS, 0.0)
     dd_annual = float(np.sqrt(np.mean(downside ** 2)) * (TRADING_DAYS ** 0.5))
     if dd_annual > 0:
-        sortino = round((port_mean_annual - rf_log) / dd_annual, 2)
+        sortino = round((port_mean_annual - RISK_FREE_RATE) / dd_annual, 2)
 
     # --- VaR/ES 1 giorno al 95%: % del controvalore azionario a rischio nel 5% dei
     # giorni peggiori; l'Expected Shortfall è la perdita MEDIA quando il VaR viene
@@ -8708,7 +8926,10 @@ def compute_risk_metrics(rows, watch_rows=None):
             "finestra_sedute": int(df.shape[0]),
             "finestra_da": str(df.index[0].date()), "finestra_a": str(df.index[-1].date()),
             "var95_1d_pct": var95_1d_pct, "es95_1d_pct": es95_1d_pct,
-            "var95_hist_pct": var95_hist_pct, "es95_hist_pct": es95_hist_pct}
+            "var95_hist_pct": var95_hist_pct, "es95_hist_pct": es95_hist_pct,
+            "metodo_rischio": "NAV quote costanti Σq_i·P_i,t; log-rendimenti intersezione "
+                              "sedute; fonti Twelve Data primaria/Yahoo fallback "
+                              "(analisi_libro: Yahoo indipendente, C18 >0,1pp)"}
 
 
 def strip_private(rows):
@@ -8997,6 +9218,9 @@ def main():
         "twelvedata_configurata": bool(os.environ.get("TWELVE_DATA_API_KEY")),
         "twelvedata_chiamate": _TD_CALLS[0], "twelvedata_successi": _TD_OK[0],
         "twelvedata_fallimenti": _TD_FAIL[0],
+        "twelvedata_risparmiate_gate_intraday": _TD_RISPARMIATE[0],
+        "twelvedata_nota_quota": ("v571: chiamate solo run utili/post-chiusura o intraday "
+                                  "senza chiusura precedente in PREV_DATA; risparmio dichiarato qui"),
         "tiingo_configurata": bool(os.environ.get("TIINGO_API_KEY")),
         "tiingo_chiamate": _TIINGO_CALLS[0], "tiingo_successi": _TIINGO_OK[0],
         "tiingo_fallimenti": _TIINGO_FAIL[0],
@@ -9057,6 +9281,7 @@ def main():
             # ma main non la copiava: finestraRischio() in app.js dichiarava sempre "non nota"
             "finestra_sedute": risk.get("finestra_sedute"),
             "finestra_da": risk.get("finestra_da"), "finestra_a": risk.get("finestra_a"),
+            "metodo_rischio": risk.get("metodo_rischio"),
             # correlazione media tra le coppie di posizioni (diversificazione interna)
             "avg_pairwise_corr": risk.get("avg_pairwise_corr"),
             # VaR/ES parametrici 1g 95% sul comparto azionario (il BTP non ha serie):

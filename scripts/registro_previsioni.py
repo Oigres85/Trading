@@ -533,7 +533,26 @@ def bilancio(percorso=REGISTRO, per=("metodo", "famiglia")):
         risolte = [r for r in rr if stato(r) == "risolta"]
         con_base = [r for r in risolte if _numero(r.get("base"))]
         basi = [float(r["base"]) for r in risolte] if risolte and len(con_base) == len(risolte) else None
-        v = A.valuta([r["probabilita"] for r in risolte], [r["esito"] for r in risolte], basi=basi)
+        # v571 cluster: data di partenza di ogni record (cluster dello stesso giorno), orizzonte mediano del
+        # gruppo, passo = distanza mediana fra date distinte (giorni di calendario -> sedute circa x5/7);
+        # rho stimata intra-data o dichiarata 0,57. Approssimazione dichiarata: il gruppo mescola orizzonti.
+        import statistics as _st
+        _date = [str((r.get("risolutore") or {}).get("dal") or r.get("scritto") or r.get("id"))[:10] for r in risolte]
+        _sed = [int((r.get("risolutore") or {}).get("sedute") or 0) for r in risolte]
+        _sed = [x for x in _sed if x > 0]
+        _h = int(_st.median(_sed)) if _sed else 1
+        _uniche = sorted(set(_date))
+        if len(_uniche) >= 2:
+            from datetime import date as _d
+            _gap = [_d.fromisoformat(b).toordinal() - _d.fromisoformat(a).toordinal()
+                    for a, b in zip(_uniche, _uniche[1:])]
+            _passo = max(1.0, _st.median(_gap) * 5 / 7)
+        else:
+            _passo = float(_h)
+        v = A.valuta([r["probabilita"] for r in risolte], [r["esito"] for r in risolte], basi=basi,
+                     orizzonte=_h, passo=_passo, date=_date)
+        v["cluster_nota"] = (f"cluster per data di partenza, orizzonte mediano {_h} sedute, passo circa "
+                             f"{_passo:.1f} sedute, rho stimata o dichiarata (gruppo a orizzonti misti: approssimato)")
         G.append({"chiave": {**dict(zip(per, chiave[:-1])), **({"variante": chiave[-1]} if chiave[-1] else {})},
                   **conta(rr), "valutazione": v,
                   "senza_base": len(risolte) - len(con_base),
@@ -587,7 +606,7 @@ def resa_bilancio(b):
     testa = _registro_non_letto(b["stato"], b.get("errore"))
     if testa:
         return [testa]
-    L = [f"AFFIDABILITA' DAL VIVO — {b['registrate']} previsioni registrate: {b['risolte']} risolte (SI' {b['si']}, "
+    L = [f"AFFIDABILITA' DAL VIVO DESCRITTIVA (predittivo direzionale spento/declassato v571) — {b['registrate']} previsioni registrate: {b['risolte']} risolte (SI' {b['si']}, "
          f"NO {b['no']}) · {b['aperte']} aperte" + (f" (di cui {b['ferme']} ferme per un dato o un risolutore)" if b["ferme"] else "")
          + f" · {b['non_risolvibili']} non risolvibili"]
     if b["guaste"]:
@@ -602,14 +621,19 @@ def resa_bilancio(b):
             L.append(f"  {_nome_gruppo(g['chiave'])} — {conti} · affidabilita' non ancora misurata (nessuna risolta)")
             continue
         ab = v["abilita"]
-        L.append(f"  {_nome_gruppo(g['chiave'])} — {conti} · Brier {_n(v['brier'], 3)} contro {_n(v['brier_base'], 3)} della "
-                 f"base → abilita' {_n(ab, 2, True) if ab is not None else 'n.d.'} · ECE {_p(v['ece'], 1)}"
+        L.append(f"  {_nome_gruppo(g['chiave'])} — {conti} · N_eff {_n(v.get('n_eff', v['n']), 1)} (n grezzo {v['n']}, "
+                 f"rho {_n(v.get('rho'), 2)}) · Brier {_n(v['brier'], 3)} contro {_n(v['brier_base'], 3)} della "
+                 f"base → abilita' {_n(ab, 2, True) if ab is not None else 'n.d.'} · log-loss "
+                 f"{_n(v.get('log_loss'), 3)}/{_n(v.get('log_loss_base'), 3)} skill "
+                 f"{_n(v.get('log_loss_skill'), 2, True)} · ECE {_p(v['ece'], 1)}"
                  + (f" · base: {v['base_dichiarata']}" + (f" ({g['senza_base']} senza base)" if g["senza_base"] else "")
                     if g["senza_base"] else "")
-                 + ("" if v["misurabile"] else f" · ⚠ {v['n']} risolte, sotto le {A.MIN_VALUTAZIONE}: non ancora solida"))
+                 + ("" if v["misurabile"] else
+                    f" · ⚠ N_eff {_n(v.get('n_eff', v['n']), 1)} sotto le {A.MIN_VALUTAZIONE}: non ancora solida"))
         L.append("    fasce: " + " · ".join(
-            f"{_p(f['da'])}-{_p(f['a'])} → {_p(f['frequenza'])} su {f['n']}"
-            + (f" (fra {_p(f['basso'])} e {_p(f['alto'])})" if f["misurabile"] else " (non misurabile)")
+            f"{_p(f['da'])}-{_p(f['a'])} → {_p(f['frequenza'])} su N_eff {_n(f.get('n_eff', f['n']), 1)} (n grezzo {f['n']})"
+            + (f" (fra {_p(f.get('basso_eff', f['basso']))} e {_p(f.get('alto_eff', f['alto']))})"
+               if f["misurabile"] else " (non misurabile)")
             for f in v["fasce"]))
     return L
 
@@ -819,6 +843,11 @@ def _prove(V, tmp):
     V.append(("(e) i conteggi: registrate, aperte, risolte, non risolvibili",
               (b["registrate"], b["aperte"], b["risolte"], b["non_risolvibili"]) == (1201, 1, 1200, 0)
               and g["casi_simili"]["aperte"] == 1, f"{b['registrate']}/{b['aperte']}/{b['risolte']}/{b['non_risolvibili']}"))
+    V.append(("v571 bilancio a cluster: 1000 risolte lo stesso giorno non sono 1000 prove (N_eff piccolo, rho dichiarata)",
+              vc["n"] == 1000 and vc["n_eff"] < 5 and vc["rho"] == A.RHO_DICHIARATA
+              and vc["log_loss_skill"] is not None and "cluster" in vc.get("cluster_nota", ""),
+              f"n {vc['n']} N_eff {_n(vc['n_eff'], 1)} rho {_n(vc['rho'], 2)} log-loss "
+              f"{_n(vc['log_loss'], 3)}/{_n(vc['log_loss_base'], 3)}"))
     q = n_previsioni([_rec("X", "tocca_su", 1, "2026-11-05", 5, 0.5), _rec("Y", "tocca_su", 1, "2026-11-05", 5, 0.5)])
     gq = q["gruppi"]["casi_simili"]
     V.append(("n_previsioni: due monete aperte — attese 1, almeno 1 con il 75%, e la nota sull'indipendenza",

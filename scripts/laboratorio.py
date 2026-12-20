@@ -25,9 +25,12 @@ Le regole del CEO valgono anche qui:
 - NESSUNA PROIEZIONE (CLAUDE.md, istruzione 1): solo misure sul passato e stime dello STATO di adesso dei modelli
   (volatilita', regime), dichiarate come stime di un modello, mai come previsioni di prezzo;
 - NESSUNA «QUANTITA' GIUSTA» (v439): i pesi di un ottimizzatore sono un termometro della concentrazione, non un ordine;
-- il PORTAFOGLIO DI OGGI (quantita' di LIBRO.md §1, prezzi dell'ultima chiusura) e' riportato sul passato coi pesi di
-  oggi, ribilanciati ogni giorno: non e' il rendimento che il CEO ha avuto, e' come si sarebbe comportato questo
-  portafoglio. ⚠ I nomi sono quelli scelti OGGI, cioe' anche sopravvissuti: il passato pende verso chi e' andato bene;
+- il PORTAFOGLIO DI OGGI (quantita' di LIBRO.md §1) e' riportato sul passato a QUANTITA' COSTANTI (v571):
+  NAV_t = somma_i q_i * P_i,t, rendimento = variazione del NAV. Prima i rendimenti giornalieri erano pesati
+  coi pesi di OGGI (prezzi finali: look-ahead) e ribilanciati ogni giorno. I pesi di oggi restano solo come
+  fotografia di adesso (rischio/contributi), dichiarati. Non e' il rendimento che il CEO ha avuto.
+  ⚠ I nomi sono quelli scelti OGGI, cioe' anche sopravvissuti: il passato pende verso chi e' andato bene;
+  predittivo direzionale spento/declassato (v571): misure descrittive sul passato, nessuna previsione;
 - le ASSENZE si dichiarano (v389, v406): una libreria non installata, un nome con la storia corta, una serie non letta
   si nominano col perche', non spariscono;
 - le soglie sono CONVENZIONI dichiarate (v240), qui sotto, mai proposte.
@@ -133,17 +136,20 @@ def dati(adesso=None, rete=True):
 
 
 def portafoglio(B, posiz, finestra=FINESTRA):
-    """Il portafoglio di oggi riportato sul passato. I pesi: quantita' di LIBRO.md × ultima chiusura. Le date si
-    allineano per DATA (v207, v393): contano solo i giorni in cui TUTTI i nomi dentro hanno una chiusura. Un nome con
-    meno di finestra+1 chiusure esce dal calcolo storico e si nomina col suo peso (v389). None se non resta nessuno."""
+    """Il portafoglio di oggi riportato sul passato a QUANTITA' COSTANTI (v571, niente pesi look-ahead):
+    NAV_t = somma_i q_i * P_i,t sulle date comuni, rp = variazione giornaliera del NAV. `w`/`peso` sono i
+    pesi di OGGI (fotografia di adesso per rischio e contributi), NON i pesi storici. Le date si allineano
+    per DATA (v207, v393). Un nome con meno di finestra+1 chiusure esce e si nomina col suo peso (v389).
+    None se non resta nessuno."""
     import pandas as pd
-    valori, esclusi = {}, {}
+    valori, esclusi, quote = {}, {}, {}
     for tk, p in sorted(posiz.items()):
         b = B.get(tk)
         if not b:
             esclusi[tk] = "barre non lette"
             continue
-        valori[tk] = float(p["qta"]) * float(b[-1]["c"])
+        quote[tk] = float(p["qta"])
+        valori[tk] = quote[tk] * float(b[-1]["c"])
     tot = sum(valori.values())
     serie = {tk: chiusure(B[tk]) for tk in valori}
     dentro = {tk: s for tk, s in serie.items() if len(s) > finestra}
@@ -155,11 +161,15 @@ def portafoglio(B, posiz, finestra=FINESTRA):
     comuni = sorted(set.intersection(*(set(s) for s in dentro.values())))[-(finestra + 1):]
     prezzi = pd.DataFrame({tk: [dentro[tk][d] for d in comuni] for tk in dentro}, index=pd.to_datetime(comuni))
     rend = prezzi.pct_change().iloc[1:]
-    v_dentro = sum(valori[tk] for tk in dentro)
-    w = pd.Series({tk: valori[tk] / v_dentro for tk in dentro})
-    return {"prezzi": prezzi, "rend": rend, "w": w, "rp": rend @ w, "valore": tot, "valore_dentro": v_dentro,
+    q = pd.Series({tk: quote[tk] for tk in dentro})
+    nav = prezzi @ q
+    v_dentro = float(nav.iloc[-1]) if len(nav) else 0.0
+    w = pd.Series({tk: valori[tk] / sum(valori[t] for t in dentro) for tk in dentro})  # pesi di oggi, dichiarati
+    return {"prezzi": prezzi, "rend": rend, "w": w, "quote": q, "nav": nav, "rp": nav.pct_change().iloc[1:],
+            "valore": tot, "valore_dentro": v_dentro,
             "esclusi": esclusi, "peso": {tk: v / tot for tk, v in valori.items()} if tot else {},
-            "dal": comuni[0], "al": comuni[-1]}
+            "dal": comuni[0], "al": comuni[-1],
+            "metodo_nav": "quantita' costanti: NAV_t = somma q_i*P_i,t (v571); w = pesi di oggi, solo fotografia"}
 
 
 def riferimento(B, tk, date=None, lunga=None):
@@ -498,9 +508,9 @@ def resa_riassunto(P, R, adesso):
     return "\n".join([testa] + [f"  {r}" for r in R] + [
         f"  il portafoglio di oggi sulle {len(P['rend'])} sedute dal {datetime.fromisoformat(P['dal']):%d/%m/%Y}"
         + (f"; fuori per la storia corta: {fuori}" if fuori else "")
-        + " — pesi di OGGI riportati sul passato (non point-in-time) e nomi scelti oggi, quindi sopravvissuti "
-          "(survivorship): non il rendimento avuto, nessuna proiezione; regime/volatilita' stimati full-sample "
-          "in-sample, descrittivi e non fuori campione (v570)"])
+        + " — NAV a quantita' costanti di oggi (v571, niente pesi look-ahead) e nomi scelti oggi, quindi "
+          "sopravvissuti (survivorship): non il rendimento avuto; predittivo direzionale spento/declassato, "
+          "regime/volatilita' descrittivi in-sample, non fuori campione"])
 
 
 ESECUTORI = {"rendimento": s_rendimento, "rischio": s_rischio, "robusta": s_robusta,
@@ -537,12 +547,13 @@ def resa(L):
     from zoneinfo import ZoneInfo
     ora = L["adesso"].astimezone(ZoneInfo("Europe/Rome"))
     P = L["P"]
-    righe = [f"LABORATORIO DEL PORTAFOGLIO (v532) — {ora:%d/%m/%Y %H:%M} ora italiana · nove librerie open source, una "
-             "domanda ciascuna"]
+    righe = [f"LABORATORIO DEL PORTAFOGLIO DESCRITTIVO (v532/v571: predittivo direzionale spento/declassato) — "
+             f"{ora:%d/%m/%Y %H:%M} ora italiana · nove librerie open source, una domanda ciascuna"]
     if P is None:
         return "\n".join(righe + ["  ⚠ nessuna posizione con la storia sufficiente: il laboratorio non ha un portafoglio"])
     dentro = sum(P["peso"].get(tk, 0) for tk in P["w"].index)
-    righe.append(f"  il portafoglio di OGGI coi pesi di oggi, ribilanciato ogni giorno, sulle {len(P['rend'])} sedute dal "
+    righe.append(f"  il portafoglio di OGGI a quantita' costanti (NAV = somma q_i*P_i,t, v571; i pesi di oggi sono solo "
+                 f"la fotografia di adesso), sulle {len(P['rend'])} sedute dal "
                  f"{datetime.fromisoformat(P['dal']):%d/%m/%Y} al {datetime.fromisoformat(P['al']):%d/%m/%Y}: "
                  f"{len(P['w'])} nomi, {_p(dentro, 1)} dell'azionario in dollari")
     for tk, perche in sorted(P["esclusi"].items()):
@@ -559,7 +570,39 @@ def resa(L):
     return "\n".join(righe)
 
 
+def verifiche():
+    """(nome, esito, dettaglio) — fixture sintetiche, senza rete."""
+    V = []
+    def barre(prezzi):
+        return [{"t": f"2026-01-0{i + 1}", "c": float(x), "h": float(x), "l": float(x), "v": 1, "a": float(x)}
+                for i, x in enumerate(prezzi)]
+    # v571 accettazione: q=[1,1], A 100->200, B 100->50: NAV 200->250 = +25% (coi pesi di oggi sarebbe +60%)
+    B = {"A": barre([100, 200]), "B": barre([100, 50])}
+    pos = {"A": {"qta": 1}, "B": {"qta": 1}}
+    P = portafoglio(B, pos, finestra=1)
+    r = float(P["rp"].iloc[-1]) if P is not None and len(P["rp"]) else None
+    V.append(("v571 NAV quote costanti: q=[1,1] A 100->200 B 100->50 = +25%, non il +60% dei pesi di oggi",
+              r is not None and abs(r - 0.25) < 1e-12 and abs(float(P["nav"].iloc[0]) - 200) < 1e-9
+              and abs(float(P["nav"].iloc[-1]) - 250) < 1e-9,
+              f"NAV {float(P['nav'].iloc[0]):.0f}->{float(P['nav'].iloc[-1]):.0f}, rp {_p(r, 1, True)}"))
+    # il NAV non guarda il futuro: cambiare l'ultima chiusura non cambia il NAV delle date prima
+    B2 = {"A": barre([100, 110, 200]), "B": barre([100, 90, 50])}
+    B3 = {"A": barre([100, 110, 999]), "B": barre([100, 90, 1])}
+    p2, p3 = portafoglio(B2, pos, finestra=2), portafoglio(B3, pos, finestra=2)
+    V.append(("v571 NAV senza look-ahead: il futuro non cambia NAV e rendimenti passati",
+              list(p2["nav"].iloc[:2]) == list(p3["nav"].iloc[:2])
+              and abs(float(p2["rp"].iloc[0]) - float(p3["rp"].iloc[0])) < 1e-12,
+              f"NAV passati {[float(x) for x in p2['nav'].iloc[:2]]}"))
+    return V
+
+
 def main(argv):
+    if argv[:1] == ["verifiche"]:
+        ok = True
+        for nome, esito, dettaglio in verifiche():
+            print(("PASS  " if esito else "FAIL  ") + nome + (f" — {dettaglio}" if dettaglio else ""))
+            ok &= bool(esito)
+        return 0 if ok else 1
     if argv[:1] == ["riassunto"]:
         adesso = datetime.now(timezone.utc)
         nomi, posiz = SA.universo()

@@ -11,9 +11,11 @@ Metodo, uguale per ogni segnale:
 - un EPISODIO e' il primo giorno di un tratto in cui il segnale e' acceso, dopo almeno GAP sedute spente;
 - per ogni episodio: il rendimento a 21 e 63 sedute, il calo massimo nelle 63 sedute dopo, e quanto il mercato era
   GIA' sotto il massimo dell'anno quando il segnale si e' acceso;
-- la FREQUENZA DI BASE: gli stessi numeri su tutti i giorni. Lo scarto si legge in errori standard binomiali della
-  base sul numero di episodi — approssimato, perche' le finestre di 63 sedute si sovrappongono: sotto due errori
-  standard la differenza e' DENTRO IL RUMORE (convenzione, v240);
+- la FREQUENZA DI BASE CAUSALE (v571): per ogni episodio, gli stessi numeri sui soli giorni la cui finestra era
+  gia' conclusa prima dell'episodio (niente base full-sample col futuro). Lo scarto si legge in errori standard
+  binomiali sul numero EFFETTIVO di episodi (finestre sovrapposte: divisore finestra/gap) — sotto due errori
+  standard la differenza e' DENTRO IL RUMORE (convenzione, v240). Misura DESCRITTIVA: predittivo direzionale
+  spento/declassato (v571), nessun numero viziato presentato come valido;
 - per ogni calo di almeno il 10% dal massimo precedente: il segnale si e' acceso ENTRO il giorno in cui il calo toccava
   il -5% (contando fino a 21 sedute prima del massimo), solo DENTRO il calo, o MAI.
 ⚠ Nessun segnale si valuta con un dato che quel giorno non era pubblico: i percentili usano solo la storia fino a quel
@@ -66,6 +68,7 @@ PRIMA = 21               # ... contando fino a 21 sedute prima del massimo
 ANNO = 252
 CODA = 10                # le code di una distribuzione: fino al 10° percentile e dal 90°
 RUMORE = 2.0             # sotto due errori standard lo scarto dalla base e' dentro il rumore
+MIN_BASE_CAUSALE = 60    # v571: giorni di base causale minimi per episodio, sotto misura declassata (None)
 MIN_PERCENTILE = 60      # sotto 60 valori nessun percentile: su pochi valori e' rumore
 MIN_SETTIMANE_COT = 104  # due anni di rapporti prima del primo percentile dei grandi operatori
 MESI_VALUTAZIONE = 240   # il P/E contro i propri 20 anni: la finestra che indici.py pubblica (rango20)
@@ -83,7 +86,7 @@ MERCATI_COT = (("13874+", "S&P 500", "spx"), ("20974+", "Nasdaq-100", "ndx"))   
 PARTI = "ABCDEFGH"
 
 _it, _sg, _gma = NL._it, NL._sg, POS._gma
-PROVE = []      # (nome, soglia, scarti) di ogni confronto con la base: il conto dei confronti chiude il rapporto
+# v571: niente PROVE globale mutabile — il conto dei confronti viaggia in una lista locale passata alle parti.
 
 
 # ══════════════════════════════════════ LE MISURE (nessuna rete qui) ══════════════════════════════════════
@@ -113,11 +116,18 @@ def dopo(px, i, avanti=AVANTI, finestra=FINESTRA, anno=ANNO):
 
 
 def confronto(px, accesi, avanti=AVANTI, finestra=FINESTRA, gap=GAP):
-    """Gli episodi del segnale contro la frequenza di base di tutti i giorni con la finestra completa."""
+    """Gli episodi del segnale contro la base CAUSALE (v571): per l'episodio i la base usa solo i giorni j con
+    finestra conclusa prima di i (j + finestra < i); sotto MIN_BASE_CAUSALE giorni di base, base/scarto None
+    (misura declassata dichiarata, mai un numero viziato come valido)."""
     idx = episodi(accesi, gap)
-    ep = [dopo(px, i, avanti, finestra) for i in idx]
-    base = [b for b in (dopo(px, i, avanti, finestra) for i in range(len(px))) if b["calo"] is not None]
-    comp = [e for e in ep if e["calo"] is not None]
+    tutti = [dopo(px, i, avanti, finestra) for i in range(len(px))]
+    ep = [tutti[i] for i in idx]
+    comp_idx = [i for i in idx if tutti[i]["calo"] is not None]
+    comp = [tutti[i] for i in comp_idx]
+
+    def base_causale(i):
+        return [tutti[j] for j in range(0, max(0, i - finestra))
+                if tutti[j]["calo"] is not None]
 
     def med(v, k):
         v = [x[k] for x in v if x[k] is not None]
@@ -127,16 +137,26 @@ def confronto(px, accesi, avanti=AVANTI, finestra=FINESTRA, gap=GAP):
         return (sum(1 for x in v if x["calo"] <= -s) / len(v)) if v else None
 
     out = {"idx": idx, "n": len(idx), "completi": len(comp), "episodi": ep,
-           "gia5": (sum(1 for e in ep if e["gia"] <= -AVVISO) / len(ep)) if ep else None}
+           "gia5": (sum(1 for e in ep if e["gia"] <= -AVVISO) / len(ep)) if ep else None,
+           "base_causale": True, "declassata": "descrittiva (v571): predittivo direzionale spento/declassato"}
+    basi_ep = [base_causale(i) for i in comp_idx]
+    out["base_n_min"] = min((len(b) for b in basi_ep), default=0)
     for a in avanti:
-        out[f"r{a}"], out[f"base_r{a}"] = med(ep, f"r{a}"), med(base, f"r{a}")
-    for s in SOGLIE_CALO:
-        p, b = quota(comp, s), quota(base, s)
-        se = math.sqrt(b * (1 - b) / len(comp)) if comp and b is not None else None
-        out[f"calo{round(s * 100)}"] = {"quota": p, "base": b, "se": se,
-                                        "scarti": (p - b) / se if se else None}
+        out[f"r{a}"] = med(ep, f"r{a}")
+        basi_med = [med(b, f"r{a}") for b in basi_ep if len(b) >= MIN_BASE_CAUSALE]
+        out[f"base_r{a}"] = statistics.median([x for x in basi_med if x is not None]) if basi_med else None
+    # episodi effettivi: finestre di `finestra` con gap fra episodi si sovrappongono
+    n_eff = len(comp) / max(1.0, finestra / max(1, gap)) if comp else 0.0
+    out["n_eff"] = n_eff
+    for s_ in SOGLIE_CALO:
+        p_ = quota(comp, s_)
+        basi_q = [quota(b, s_) for b in basi_ep if len(b) >= MIN_BASE_CAUSALE]
+        b_ = statistics.fmean(basi_q) if basi_q and len(basi_q) == len(comp) else None
+        se = math.sqrt(b_ * (1 - b_) / n_eff) if (n_eff and b_ is not None) else None
+        out[f"calo{round(s_ * 100)}"] = {"quota": p_, "base": b_, "se": se,
+                                         "scarti": (p_ - b_) / se if se else None,
+                                         "base_causale_n": len(basi_q)}
     return out
-
 
 def lettura(k, rumore=RUMORE):
     """Lo scarto dalla base, in errori standard, e la sua lettura."""
@@ -295,7 +315,7 @@ def _q(x):
     return "n.d." if x is None else f"{_it(x * 100, 0)}%"
 
 
-def righe_segnale(nome, date_, px, accesi, dettaglio=False, avanti=AVANTI, finestra=FINESTRA):
+def righe_segnale(nome, date_, px, accesi, dettaglio=False, avanti=AVANTI, finestra=FINESTRA, prove=None):
     if len(px) <= finestra:
         return [f"   {nome}: storia troppo corta ({len(px)} sedute)"]
     c = confronto(px, accesi, avanti, finestra)
@@ -307,11 +327,14 @@ def righe_segnale(nome, date_, px, accesi, dettaglio=False, avanti=AVANTI, fines
         return L
     L.append("      dopo il segnale, mediana: " + " · ".join(
         f"a {a} sedute {_pc(c[f'r{a}'])} (base {_pc(c[f'base_r{a}'])})" for a in avanti))
-    L.append(f"      calo ulteriore entro {finestra} sedute: " + " · ".join(
+    L.append(f"      calo ulteriore entro {finestra} sedute (descrittivo, base causale v571, episodi effettivi "
+             f"circa {_it(c.get('n_eff') or 0, 1)}): " + " · ".join(
         f"di almeno il {round(s * 100)}% {_q(c[f'calo{round(s * 100)}']['quota'])} "
-        f"(base {_q(c[f'calo{round(s * 100)}']['base'])}; {lettura(c[f'calo{round(s * 100)}'])})" for s in SOGLIE_CALO))
+        f"(base causale {_q(c[f'calo{round(s * 100)}']['base'])}; {lettura(c[f'calo{round(s * 100)}'])})"
+        for s in SOGLIE_CALO))
     L.append(f"      al segnale il mercato era gia' oltre il -5% dal massimo dell'anno nel {_q(c['gia5'])} degli episodi")
-    PROVE.extend((nome, s, c[f"calo{round(s * 100)}"]["scarti"]) for s in SOGLIE_CALO)
+    if prove is not None:   # v571: lista locale del chiamante, niente globale mutabile
+        prove.extend((nome, s, c[f"calo{round(s * 100)}"]["scarti"]) for s in SOGLIE_CALO)
     an = anticipo(px, cali(px), accesi)
     giud = [a for a in an if a["esito"] != "non calcolabile"]
     conta = {k: sum(1 for a in giud if a["esito"] == k) for k in ("entro", "dentro", "mai")}
@@ -351,7 +374,7 @@ def righe_prove(prove, rumore=RUMORE):
 
 def righe_quinti(nome, date_, px, rango):
     L = [f"   {nome}, sedute dal {_gma(date_[0])} al {_gma(date_[-1])} (giorni per quinto del percentile dell'anno; "
-         "finestre sovrapposte)"]
+         "finestre sovrapposte; DESCRITTIVO declassato v571, nessuna base causale: non una misura predittiva)"]
     for q in quinti(px, rango):
         L.append(f"      percentile {q['da']}-{q['a']}: {_it(q['n'], 0)} giorni · mediana a 21 sedute {_pc(q['r21'])}, "
                  f"a 63 {_pc(q['r63'])} · cali di almeno il 10% entro 63 sedute {_q(q['calo10'])}")
@@ -505,7 +528,7 @@ def _mancano(dati, errori, *chiavi):
     return f"   NON misurabile adesso: fonti non lette — {', '.join(m)}" if m else None
 
 
-def parte_a(dati, errori, dettaglio):
+def parte_a(dati, errori, dettaglio, prove=None):
     L = ["A) CURVA DELLA VOLATILITA' INVERTITA — VIX/VIX3M >= 1: la paura a un mese supera quella a tre (CBOE)"]
     vix, v3m = dati.get("vix"), dati.get("vix3m")
     if _mancano(dati, errori, "vix", "vix3m"):
@@ -516,17 +539,17 @@ def parte_a(dati, errori, dettaglio):
             L.append(f"   {nome}: prezzi NON letti ({errori.get(k, 'vuoti')})")
             continue
         d_ = [d for d in sorted(p) if d in vix and v3m.get(d)]
-        L += righe_segnale(nome, d_, [p[d] for d in d_], [vix[d] / v3m[d] >= 1 for d in d_], dettaglio)
+        L += righe_segnale(nome, d_, [p[d] for d in d_], [vix[d] / v3m[d] >= 1 for d in d_], dettaglio, prove=prove)
     return L
 
 
-def parte_b(dati, errori, dettaglio):
+def parte_b(dati, errori, dettaglio, prove=None):
     L = ["B) GAMMA DEI DEALER NEGATIVA — GEX dell'S&P 500 < 0, la stima di SqueezeMetrics"]
     if _mancano(dati, errori, "dix", "spx"):
         return L + [_mancano(dati, errori, "dix", "spx")]
     dx, p = dati["dix"], dati["spx"]
     d_ = [d for d in sorted(p) if d in dx]
-    return L + righe_segnale("S&P 500", d_, [p[d] for d in d_], [dx[d]["gex"] < 0 for d in d_], dettaglio)
+    return L + righe_segnale("S&P 500", d_, [p[d] for d in d_], [dx[d]["gex"] < 0 for d in d_], dettaglio, prove=prove)
 
 
 def parte_c(dati, errori, dettaglio):
@@ -538,7 +561,7 @@ def parte_c(dati, errori, dettaglio):
     return L + righe_quinti("S&P 500", d_, [p[d] for d in d_], percentile_mobile([dx[d]["dix"] for d in d_]))
 
 
-def parte_d(dati, errori, dettaglio):
+def parte_d(dati, errori, dettaglio, prove=None):
     L = [f"D) PUT/CALL DELLE AZIONI (CBOE) — media di {POS.MEDIA_PC} sedute nelle code del proprio anno"]
     if _mancano(dati, errori, "pc", "spx"):
         return L + [_mancano(dati, errori, "pc", "spx")]
@@ -551,13 +574,13 @@ def parte_d(dati, errori, dettaglio):
     rango = percentile_mobile(medie)
     px = [p[d] for d in d_]
     L += righe_segnale(f"coda ALTA (paura, dal {100 - CODA}° percentile) → S&P 500", d_, px,
-                       [coda(r, True) for r in rango], dettaglio)
+                       [coda(r, True) for r in rango], dettaglio, prove=prove)
     L += righe_segnale(f"coda BASSA (compiacenza, fino al {CODA}° percentile) → S&P 500", d_, px,
-                       [coda(r, False) for r in rango], dettaglio)
+                       [coda(r, False) for r in rango], dettaglio, prove=prove)
     return L
 
 
-def parte_e(dati, errori, dettaglio):
+def parte_e(dati, errori, dettaglio, prove=None):
     L = [f"E) GRANDI OPERATORI (CFTC) — netto dei fondi a leva nelle code dei propri {POS.ANNI_COT} anni, dal venerdi' "
          "in cui il rapporto esce"]
     if _mancano(dati, errori, "cot"):
@@ -579,13 +602,13 @@ def parte_e(dati, errori, dettaglio):
         stato = su_sedute(d_, pub)
         px = [p[d] for d in d_]
         L += righe_segnale(f"{nome}, fondi a leva nella coda CORTA (fino al {CODA}° percentile)", d_, px,
-                           [coda(r, False) for r in stato], dettaglio)
+                           [coda(r, False) for r in stato], dettaglio, prove=prove)
         L += righe_segnale(f"{nome}, fondi a leva nella coda LUNGA (dal {100 - CODA}° percentile)", d_, px,
-                           [coda(r, True) for r in stato], dettaglio)
+                           [coda(r, True) for r in stato], dettaglio, prove=prove)
     return L
 
 
-def parte_f(dati, errori, dettaglio):
+def parte_f(dati, errori, dettaglio, prove=None):
     L = ["F) MULTIPLI DELL'S&P 500 (multpl) — nella coda alta dei propri 20 anni, dal mese dopo; orizzonti di 63 e 252 "
          "sedute (i multipli lavorano piano)"]
     if _mancano(dati, errori, "spx"):
@@ -599,7 +622,7 @@ def parte_f(dati, errori, dettaglio):
         d_ = [d for d in sorted(p) if pub and d >= pub[0][0]]
         stato = su_sedute(d_, pub)
         L += righe_segnale(f"{nome} dal {100 - CODA}° percentile → S&P 500", d_, [p[d] for d in d_],
-                           [coda(r, True) for r in stato], dettaglio, avanti=AVANTI_VALUTAZIONE,
+                           [coda(r, True) for r in stato], dettaglio, avanti=AVANTI_VALUTAZIONE, prove=prove,
                            finestra=max(AVANTI_VALUTAZIONE))
     return L
 
@@ -672,25 +695,63 @@ ESEGUI = {"A": parte_a, "B": parte_b, "C": parte_c, "D": parte_d, "E": parte_e, 
           "H": parte_h}
 
 
+def verifiche():
+    """(nome, esito, dettaglio) — fixture sintetiche, senza rete."""
+    V = []
+    # base causale: un crollo SOLO nel futuro lontano non entra nella base degli episodi prima di lui.
+    px = [100.0] * 400 + [100.0 * (0.99 ** i) for i in range(1, 200)]
+    accesi = [i in (200, 300) for i in range(len(px))]
+    c1 = confronto(px, accesi)
+    px2 = [100.0] * len(px)   # futuro perturbato: niente crollo
+    c2 = confronto(px2, accesi)
+    V.append(("v571 base causale: perturbare il futuro dopo gli episodi non cambia base e scarti",
+              c1["calo10"]["base"] == c2["calo10"]["base"] == 0.0
+              and c1["base_r21"] == c2["base_r21"] and c1["base_causale"] is True,
+              f"base calo10 {c1['calo10']['base']} vs {c2['calo10']['base']}, n_eff {_it(c1['n_eff'], 1)}"))
+    # episodio troppo presto: base causale insufficiente -> None dichiarato, non un numero viziato
+    c3 = confronto(px, [i == 30 for i in range(len(px))])
+    V.append(("v571 base causale insufficiente: base/scarto None (declassata), non un numero come valido",
+              c3["calo10"]["base"] is None and c3["calo10"]["scarti"] is None,
+              f"base {c3['calo10']['base']}, giorni base min {c3['base_n_min']}"))
+    prove = []
+    righe_segnale("test", [f"2026-{(i % 12) + 1:02d}-{(i % 28) + 1:02d}" for i in range(len(px))], px, accesi,
+                  prove=prove)
+    V.append(("v571 niente PROVE globale: il conto viaggia nella lista locale del chiamante",
+              len(prove) == len(SOGLIE_CALO) and "PROVE" not in globals(), f"{len(prove)} confronti locali"))
+    return V
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--parti", default=PARTI, help="quali parti, per lettera (predefinito: tutte)")
+    ap.add_argument("--verifiche", action="store_true", help="le prove sintetiche, senza rete")
     ap.add_argument("--dettaglio", action="store_true", help="elenca cali ed episodi")
     ap.add_argument("--cache", default=None, help="cartella per i file immutabili di CBOE e CFTC")
     a = ap.parse_args()
+    if a.verifiche:
+        ok = True
+        for nome, esito, dettaglio in verifiche():
+            print(("PASS  " if esito else "FAIL  ") + nome + (f" — {dettaglio}" if dettaglio else ""))
+            ok &= bool(esito)
+        raise SystemExit(0 if ok else 1)
     parti = [p for p in a.parti.upper() if p in PARTI]
     adesso = datetime.now(POS.NEW_YORK)
     dati, errori = carica(parti, adesso.date(), a.cache)
     L = [f"MISURA DEI SEGNALI DI MERCATO — {adesso.astimezone(POS.ROMA):%d/%m/%Y %H:%M} ora italiana · NON e' un gate: "
          "avrebbero anticipato i cali? (decisione del CEO del 18/10/2026)",
-         f"   metodo: episodio = primo giorno acceso dopo {GAP} sedute spente · base = tutti i giorni · scarto in errori "
+         f"   metodo DESCRITTIVO (predittivo direzionale spento/declassato v571): episodio = primo giorno acceso dopo "
+         f"{GAP} sedute spente · base CAUSALE (finestre concluse prima dell'episodio) · scarto in errori "
          f"standard binomiali (approssimati: le finestre si sovrappongono), sotto {_it(RUMORE, 0)} = dentro il rumore · "
          f"un calo di almeno il {round(CALO * 100)}% e' anticipato se il segnale si accende entro il giorno in cui tocca "
          f"il -{round(AVVISO * 100)}% (da {PRIMA} sedute prima del massimo)", ""]
+    prove = []   # v571 locale: niente globale mutabile
     for p in parti:
-        L += ESEGUI[p](dati, errori, a.dettaglio)
+        try:
+            L += ESEGUI[p](dati, errori, a.dettaglio, prove=prove)
+        except TypeError:
+            L += ESEGUI[p](dati, errori, a.dettaglio)
         L.append("")
-    L += righe_prove(PROVE)
+    L += righe_prove(prove)
     if "D" in parti and dati.get("pc"):
         c = dati["pc"][1]
         L.append(f"   put/call: {c['memoria']} sedute dalla memoria del sistema, {c['lette']} lette ora, {c['cache']} dalla "

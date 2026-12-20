@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -39,6 +40,42 @@ RATIO = {"EQUITY PUT/CALL RATIO": "azioni", "TOTAL PUT/CALL RATIO": "totale", "I
          "SPX + SPXW PUT/CALL RATIO": "spx", "CBOE VOLATILITY INDEX (VIX) PUT/CALL RATIO": "vix",
          "EXCHANGE TRADED PRODUCTS PUT/CALL RATIO": "etp"}
 
+# v571 — le chiavi attese in ogni seduta utile: validate_macro dichiara il
+# degrado parziale se l'ultima riga ne perde una (prima: riga «utile» con la
+# sola azioni passava il check di freschezza e spx/vix sparivano in silenzio).
+CHIAVI_ATTESE = ("spx", "indici", "vix", "azioni")
+
+
+def chiave_ratio(nome):
+    """Nome pubblicato CBOE -> chiave di memoria, matching NORMALIZZATO (v571).
+
+    Il match esatto sul nome intero si rompeva a ogni variante editoriale
+    della borsa («SPX PUT/CALL RATIO» senza «+ SPXW», spazi/punteggiatura
+    diversi): la chiave spariva dalla riga senza un errore. Ora si
+    normalizza (maiuscole, non-alfanumerici -> spazio) e si classifica per
+    prefisso/parola: SPX* in testa -> spx (SPX, SPXW, SPX+SPXW), VIX come
+    parola -> vix (prima di INDEX: «VOLATILITY INDEX (VIX)» e' il vix, non
+    gli indici), poi EQUITY/TOTAL/INDEX/EXCHANGE TRADED PRODUCTS."""
+    norm = re.sub(r"[^A-Z0-9]+", " ", str(nome or "").upper()).strip()
+    if not norm:
+        return None
+    if norm in RATIO:
+        return RATIO[norm]
+    parole = norm.split()
+    if parole[0].startswith("SPX"):
+        return "spx"
+    if "VIX" in parole:
+        return "vix"
+    if "EQUITY" in parole:
+        return "azioni"
+    if "TOTAL" in parole:
+        return "totale"
+    if "INDEX" in parole:
+        return "indici"
+    if parole[:2] == ["EXCHANGE", "TRADED"] or "ETP" in parole:
+        return "etp"
+    return None
+
 
 def scarica(url, timeout=30):
     """GET con compressione: il file di seduta e' piccolo, la forma e' quella di posizionamento."""
@@ -53,8 +90,13 @@ def leggi_pc(j, d):
     decimali: ricalcolarli dai volumi darebbe una seconda resa della stessa grandezza (v415)."""
     r = {"data": d}
     for x in (j or {}).get("ratios") or []:
-        k = RATIO.get(str(x.get("name", "")).strip().upper())
+        k = chiave_ratio(x.get("name", ""))
         if k:
+            # SPXW da solo non sovrascrive un SPX/SPX+SPXW gia' letto: sono
+            # perimetri diversi e l'ordine di pubblicazione non e' una regola.
+            if k == "spx" and "spx" in r and re.sub(
+                    r"[^A-Z0-9]+", " ", str(x.get("name", "")).upper()).split()[:1] == ["SPXW"]:
+                continue
             try:
                 r[k] = float(x["value"])
             except (KeyError, TypeError, ValueError):
@@ -195,6 +237,22 @@ def verifiche():
         V.append(("fonte muta: nessuna scrittura, non lette dichiarate, ultima seduta vera",
                   out["scritta"] is False and out["non_lette"] and out["ultima_seduta"] == "2026-12-16"
                   and p.read_text(encoding="utf-8") == prima, str(out)))
+    riga = leggi_pc({"ratios": [
+        {"name": "SPX PUT/CALL RATIO", "value": "1.21"},
+        {"name": "spxw  put/call ratio", "value": 9.99},
+        {"name": "CBOE Volatility Index (VIX) Put/Call Ratio", "value": 0.31},
+        {"name": "INDEX PUT/CALL RATIO", "value": 1.05},
+        {"name": "Equity Put/Call Ratio", "value": 0.66},
+        {"name": "SOMETHING ELSE RATIO", "value": 5.0}]}, "2026-12-18")
+    V.append(("matching normalizzato: prefissi SPX/SPXW -> spx (SPXW non sovrascrive SPX), VIX prima di INDEX, ignoti fuori",
+              riga.get("spx") == 1.21 and riga.get("vix") == 0.31
+              and riga.get("indici") == 1.05 and riga.get("azioni") == 0.66
+              and len(riga) == 5, str(riga)))
+    V.append(("chiave_ratio: varianti editoriali SPX + SPXW / SPXW / SPX",
+              chiave_ratio("SPX + SPXW PUT/CALL RATIO") == "spx"
+              and chiave_ratio("SPXW PUT/CALL RATIO") == "spx"
+              and chiave_ratio("  spx-put/call  ") == "spx"
+              and chiave_ratio("") is None and chiave_ratio(None) is None, ""))
     return V
 
 

@@ -26,12 +26,10 @@ numeri_libro.salvavita (non ricalcolato), e il massimo si riarma come nel salvav
 Il carico si «tocca» col massimo della seduta: il rapporto massimo/chiusura dello stesso giorno storico, della stessa
 riga.
 
-DUE VARIANTI AFFIANCATE, MAI MEDIATE (v200):
-- «deriva dell'ultimo anno»: i rendimenti come sono — l'ultimo anno e' stato eccezionale, e la simulazione lo ripete;
-- «solo rumore»: ogni titolo centrato a media zero (rendimenti semplici): nessun guadagno atteso, il valore atteso di
-  ogni titolo resta quello di oggi, e la mediana dei piu' volatili scende (l'attrito della volatilita').
-⚠ La DISTORSIONE DA SOPRAVVIVENZA: i nomi sono quelli scelti OGGI, anche perche' sono andati bene; il passato pende
-verso chi e' andato bene, e la variante con la deriva ne eredita la pendenza.
+v571: variante «con la deriva» SPENTA (era look-ahead/sopravvivenza: ripeteva l'ultimo anno eccezionale dei nomi
+scelti oggi). Resta SOLO il bootstrap a DERIVA ZERO, DESCRITTIVO (bande di rumore, predittivo direzionale
+spento/declassato): ogni titolo centrato a media zero, nessun guadagno atteso proiettato.
+⚠ La DISTORSIONE DA SOPRAVVIVENZA resta nella scelta dei nomi e nella volatilita' stimata sul passato.
 
 LA CALIBRAZIONE (walk-forward, senza futuro): lo STESSO metodo (stessa funzione `simula`, stessa finestra, stessi
 blocchi) su QQQ, SMH e le altre serie delle barre, alla data t SOLO coi rendimenti fino a t, contro l'esito vero dopo
@@ -55,6 +53,7 @@ Uso:
                                                             le verifiche e le previsioni di oggi
 """
 import bisect
+import hashlib
 import json
 import math
 import os
@@ -90,7 +89,7 @@ CALENDARIO = "QQQ"                  # le sedute si contano sul calendario delle 
 PASSO = 20                          # calibrazione: una data ogni 20 sedute per serie
 CALO_ANALOGO = -0.10                # calibrazione: solo le date ad almeno il 10% sotto il massimo dell'anno, come oggi
 MIN_BASE = 100                      # sotto questi esiti gia' noti la base di un caso non si calcola e il caso salta
-VARIANTI = {"storico": "deriva dell'ultimo anno", "rumore": "solo rumore, media zero"}
+VARIANTI = {"rumore": "bootstrap deriva zero, descrittivo (v571: variante con la deriva spenta)"}
 ANALOGHI = {"calo": ORIZZONTI_SALVAVITA, "torna": ORIZZONTI_MASSIMO, "tocca": ORIZZONTI_CARICO}
 NOMI_ANALOGHI = {"calo": "il calo dal massimo dell'anno arriva a -30%",
                  "torna": "la chiusura torna al massimo dell'anno",
@@ -154,13 +153,14 @@ def tocchi(L, soglia=None):
     return out
 
 
-def simula(R, Q, w, livello0, soglia, livelli_tocco, H, n=PERCORSI, seme=SEME, variante="storico",
+def simula(R, Q, w, livello0, soglia, livelli_tocco, H, n=PERCORSI, seme=SEME, variante="rumore",
            colonne_separate=False):
     """Il metodo, uno per previsioni e calibrazione. R (T, N): rendimenti giornalieri semplici, righe = giorni;
     Q (T, N): massimo/chiusura dello stesso giorno; w: pesi a quantita' ferme (None: nessun portafoglio);
     livello0: il livello di partenza contro il massimo (1 + calo); livelli_tocco {colonna: prezzo/livello da
     toccare}: il primo giorno in cui il massimo della seduta lo tocca. (tocchi del portafoglio o None, {colonna: primo
-    tocco}). variante 'rumore': ogni colonna centrata a media zero."""
+    tocco}). variante 'rumore' (unica emessa, v571): ogni colonna centrata a media zero, descrittiva.
+    'storico' resta solo come meccanica interna non emessa (variante con la deriva spenta)."""
     R = np.asarray(R, dtype=float)
     Q = np.asarray(Q, dtype=float)
     if variante == "rumore":
@@ -463,7 +463,18 @@ def _base(pool, data):
 def _parametri(percorsi):
     return {"finestra": FINESTRA, "blocco": BLOCCO, "percorsi": percorsi, "seme": SEME, "passo": PASSO,
             "calo_analogo": CALO_ANALOGO, "soglia": SOGLIA_SALVAVITA, "min_base": MIN_BASE,
-            "analoghi": {k: list(v) for k, v in ANALOGHI.items()}, "versione": 2}
+            "analoghi": {k: list(v) for k, v in ANALOGHI.items()}, "varianti": list(VARIANTI), "versione": 3}
+
+
+def impronta_dati(B):
+    """v571: hash di TUTTE le barre (universo, date, chiusure, massimi, rettificate): cambiare una chiusura
+    invalida la cache di calibrazione (prima la chiave erano solo i parametri: dati nuovi, misura vecchia)."""
+    h = hashlib.sha256()
+    for tk in sorted(B or {}):
+        h.update(tk.encode())
+        for x in B.get(tk) or []:
+            h.update(repr((str(x.get("t"))[:10], x.get("c"), x.get("h"), x.get("l"), x.get("a"))).encode())
+    return h.hexdigest()
 
 
 def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, cache=CACHE, tieni=False):
@@ -472,14 +483,18 @@ def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, ca
     'senza_base': {...}, 'secondi'}. Dalla cache se ha meno di VALIDITA_ORE ore e gli stessi parametri."""
     adesso = adesso or datetime.now(timezone.utc)
     par = _parametri(percorsi)
+    imp = impronta_dati(B)
     if not rifai and cache:
         try:
             c = json.load(open(cache, encoding="utf-8"))
             eta = (adesso - datetime.fromisoformat(c["scritto"])).total_seconds() / 3600
             fresca = 0 <= eta < VALIDITA_ORE
-            if c.get("parametri") == par and (fresca or tieni):
+            # v571: fresca solo a impronta uguale (chiusura cambiata invalida); tieni=True e' la pagina
+            # che chiede esplicitamente la scaduta senza ricalibrare: riuso marcato tenuta + impronta diversa
+            if c.get("parametri") == par and ((fresca and c.get("impronta_dati") == imp) or tieni):
                 c["dalla_cache"] = True
-                c["tenuta"] = not fresca       # v547: riusata oltre la sua validita' (la pagina non ricalibra)
+                c["tenuta"] = not fresca or c.get("impronta_dati") != imp
+                c["impronta_diversa"] = c.get("impronta_dati") != imp
                 return c
         except Exception:  # noqa: BLE001 — una cache illeggibile si rifa'
             pass
@@ -515,7 +530,7 @@ def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, ca
         basi[f"{key[0]}|{key[1]}"] = {"frequenza": cum[-1] / len(cum) if cum else None, "n": len(cum),
                                       "fino_al": dd[-1] if dd else None}
     # 2. i casi: una data ogni PASSO sedute, SOLO coi dati fino a quella data
-    raccolta = {(k, h, v): ([], [], []) for k, hs in ANALOGHI.items() for h in hs for v in VARIANTI}
+    raccolta = {(k, h, v): ([], [], [], []) for k, hs in ANALOGHI.items() for h in hs for v in VARIANTI}
     senza_base = {f"{k}|{h}": 0 for k, hs in ANALOGHI.items() for h in hs}
     for j, (tk, (date, a, q)) in enumerate(sorted(dati.items())):
         n = len(a)
@@ -540,13 +555,15 @@ def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, ca
                         senza_base[f"{k}|{h}"] += 1
                         continue
                     for v in VARIANTI:
-                        ps, ys, bs = raccolta[(k, h, v)]
+                        ps, ys, bs, ds = raccolta[(k, h, v)]
                         ps.append(prob(sim[v][k], h))
                         ys.append(vero[k] < h)
                         bs.append(b)
-    valutazioni = {f"{k}|{h}|{v}": A.valuta(ps, ys, bs, orizzonte=h)  # v570 N_eff: orizzonti sovrapposti
-                   for (k, h, v), (ps, ys, bs) in raccolta.items()}
+                        ds.append(date[i])
+    valutazioni = {f"{k}|{h}|{v}": A.valuta(ps, ys, bs, orizzonte=h, passo=PASSO, date=ds)
+                   for (k, h, v), (ps, ys, bs, ds) in raccolta.items()}  # v571 cluster per data, rho stimata
     out = {"scritto": adesso.astimezone(timezone.utc).isoformat(timespec="seconds"), "parametri": par,
+           "impronta_dati": imp, "declassata": "descrittiva (v571): bootstrap deriva zero, predittivo direzionale spento",
            "serie": sorted(dati), "fuori": fuori, "valutazioni": valutazioni, "basi": basi,
            "senza_base": senza_base, "secondi": round(time.time() - t0, 1),
            "ultima_seduta": max((d[0][-1] for d in dati.values()), default=None)}
@@ -568,14 +585,18 @@ def _affid_breve(p, val):
     f = A.fascia_di(p, val)
     ab = val.get("abilita")
     coda = (f" · abilita' {_n(ab, 2, True)}" if ab is not None else "") + \
-           ("" if val.get("misurabile") else f" ⚠ {val['n']} casi, sotto i {A.MIN_VALUTAZIONE}")
+           (f" · log-loss {_n(val.get('log_loss'), 3)}/{_n(val.get('log_loss_base'), 3)} "
+            f"skill {_n(val.get('log_loss_skill'), 2, True)}" if val.get("log_loss") is not None else "") + \
+           ("" if val.get("misurabile") else
+            f" ⚠ N_eff {_n(val.get('n_eff', val['n']), 1)} (n grezzo {val['n']}), sotto i {A.MIN_VALUTAZIONE}")
     if not f:
         return f"nessun caso nella fascia {_p(A.fascia(p) * A.LARGHEZZA_FASCIA)}-" \
                f"{_p((A.fascia(p) + 1) * A.LARGHEZZA_FASCIA)}" + coda
     if not f["misurabile"]:
-        return f"fascia {_p(f['da'])}-{_p(f['a'])}: {f['n']} casi, non misurabile" + coda
-    return (f"fascia {_p(f['da'])}-{_p(f['a'])}: avverata {_p(f['frequenza'])} ({f['n']} casi, "
-            f"{_p(f['basso'])}-{_p(f['alto'])})" + coda)
+        return (f"fascia {_p(f['da'])}-{_p(f['a'])}: N_eff {_n(f.get('n_eff', f['n']), 1)} "
+                f"(n grezzo {f['n']}), non misurabile" + coda)
+    return (f"fascia {_p(f['da'])}-{_p(f['a'])}: avverata {_p(f['frequenza'])} (N_eff {_n(f.get('n_eff', f['n']), 1)}, "
+            f"n grezzo {f['n']}, {_p(f.get('basso_eff', f['basso']))}-{_p(f.get('alto_eff', f['alto']))})" + coda)
 
 
 def _fascia_corta(p, val):
@@ -583,13 +604,14 @@ def _fascia_corta(p, val):
     f = A.fascia_di(p, val)
     if not f:
         return "fascia senza casi"
-    testo = f"detto {_n(100 * f['da'], 0)}-{_p(f['a'])} → avverato {_p(f['frequenza'])} su {f['n']}"
+    testo = (f"detto {_n(100 * f['da'], 0)}-{_p(f['a'])} → avverato {_p(f['frequenza'])} su N_eff "
+             f"{_n(f.get('n_eff', f['n']), 1)} (n grezzo {f['n']})")
     return testo + ("" if f["misurabile"] else " (non misurabile)")
 
 
 def resa(previsioni, calibrazione):
-    """Le righe in italiano: ogni evento con le due varianti affiancate (mai mediate), la base, e dove cade ogni
-    probabilita' nella calibrazione del suo analogo."""
+    """Le righe in italiano: bootstrap a deriva zero DESCRITTIVO (v571, variante con la deriva spenta), la base,
+    e dove cade ogni probabilita' nella calibrazione del suo analogo (N_eff a cluster, log-loss)."""
     cal = calibrazione or {}
     V = cal.get("valutazioni") or {}
     ctx = getattr(previsioni, "contesto", {}) or {}
@@ -597,7 +619,8 @@ def resa(previsioni, calibrazione):
     if ctx:
         fuori = ", ".join(f"{tk} ({_p(ctx['pesi_fuori'].get(tk), 1)})" for tk in sorted(ctx["esclusi"]))
         percorsi = f"{ctx['percorsi']:,}".replace(",", ".")
-        R.append(f"PREVISIONI DEL PORTAFOGLIO (probabilita', non fatti) — simulazione: bootstrap a blocchi circolare di "
+        R.append(f"PORTAFOGLIO — BANDE DESCRITTIVE bootstrap deriva zero (predittivo direzionale SPENTO/DECLASSATO "
+                 f"v571, variante con la deriva spenta; non fatti) — bootstrap a blocchi circolare di "
                  f"{BLOCCO} sedute, {percorsi} percorsi, seme {SEME}, sulle righe intere di "
                  f"{ctx['sedute']} sedute dal {_data_it(ctx['dal'])} al {_data_it(ctx['al'])}, quantita' ferme")
         R.append(f"  partenza: {_p(ctx['calo'], 2, True)} dal massimo del {_data_it(ctx['massimo'])} (registro del "
@@ -606,7 +629,8 @@ def resa(previsioni, calibrazione):
                  f"⚠ pesi/quantita' di OGGI riportati sul passato (non point-in-time: non e' la performance reale "
                  f"del libro) e nomi scelti oggi (survivorship: il passato pende verso chi e' andato bene); "
                  f"nell'ultimo anno il portafoglio di oggi ha fatto "
-                 f"{_p(ctx['deriva'], 0, True)}: la variante «solo rumore» lo toglie"
+                 f"{_p(ctx['deriva'], 0, True)} (NAV a quantita' costanti): il bootstrap a deriva zero lo toglie, "
+                 f"non lo proietta"
                  + (f" · fuori per la storia corta: {fuori}" if fuori else ""))
     per = {}
     for r in previsioni or []:
@@ -622,26 +646,24 @@ def resa(previsioni, calibrazione):
         if sog == "rami secchi":
             rami_righe.setdefault(h, {})["_tutti"] = vv
             continue
-        R.append(f"• {ev}: {_p(vv['storico']['probabilita'])} con la deriva · {_p(vv['rumore']['probabilita'])} "
-                 f"col solo rumore · base {_p(r0['base'])}")
-        R.append("    affidabilita' — deriva: " + _affid_breve(vv["storico"]["probabilita"], V.get(f"{an}|storico"))
-                 + " | rumore: " + _affid_breve(vv["rumore"]["probabilita"], V.get(f"{an}|rumore")))
+        R.append(f"• {ev}: {_p(vv['rumore']['probabilita'])} bootstrap deriva zero descrittivo · base {_p(r0['base'])}")
+        R.append("    affidabilita' descrittiva — " + _affid_breve(vv["rumore"]["probabilita"], V.get(f"{an}|rumore")))
     for h in sorted(rami_righe):
         g = rami_righe[h]
         tutti = g.get("_tutti")
-        testa = (f"• tutti i rami secchi al carico entro {h} sedute: {_p(tutti['storico']['probabilita'])} con la "
-                 f"deriva · {_p(tutti['rumore']['probabilita'])} col solo rumore (moltiplicando quelle da soli: "
-                 f"{_p(tutti['storico']['extra']['prodotto_se_indipendenti'])} · "
+        testa = (f"• tutti i rami secchi al carico entro {h} sedute: {_p(tutti['rumore']['probabilita'])} bootstrap "
+                 f"deriva zero descrittivo (moltiplicando quelle da soli: "
                  f"{_p(tutti['rumore']['extra']['prodotto_se_indipendenti'])})" if tutti else
                  f"• rami secchi al carico entro {h} sedute (l'evento congiunto non si calcola)")
-        soli = " · ".join(f"{tk} {_p(g[tk]['storico']['probabilita'])}/{_p(g[tk]['rumore']['probabilita'])}"
-                          for tk in RAMI_SECCHI if tk in g)
-        R.append(testa + f" | da soli (deriva/rumore): {soli}")
+        soli = " · ".join(f"{tk} {_p(g[tk]['rumore']['probabilita'])}" for tk in RAMI_SECCHI if tk in g)
+        R.append(testa + f" | da soli (deriva zero): {soli}")
         for v in VARIANTI:
             val = V.get(f"tocca|{h}|{v}")
             if val and val.get("n") and any(tk in g for tk in RAMI_SECCHI):
-                R.append(f"    affidabilita' da soli [{VARIANTI[v]}], analogo «{NOMI_ANALOGHI['tocca']}» (abilita' "
-                         f"{_n(val['abilita'], 2, True)}, ECE {_n(val['ece'], 2)}): "
+                R.append(f"    affidabilita' descrittiva da soli [{VARIANTI[v]}], analogo «{NOMI_ANALOGHI['tocca']}» "
+                         f"(abilita' {_n(val['abilita'], 2, True)}, log-loss {_n(val.get('log_loss'), 3)}/"
+                         f"{_n(val.get('log_loss_base'), 3)} skill {_n(val.get('log_loss_skill'), 2, True)}, "
+                         f"ECE {_n(val['ece'], 2)}, N_eff {_n(val.get('n_eff', val['n']), 1)}): "
                          + " · ".join(f"{tk} " + _fascia_corta(g[tk][v]["probabilita"], val)
                                       for tk in RAMI_SECCHI if tk in g))
     for a in getattr(previsioni, "assenze", []) or []:
@@ -650,7 +672,7 @@ def resa(previsioni, calibrazione):
         R.append(f"  calibrazione walk-forward (stesso metodo, {cal['parametri']['percorsi']} percorsi per caso, senza "
                  f"futuro) su {len(cal.get('serie') or [])} serie, una data ogni {PASSO} sedute ad almeno "
                  f"{_p(-CALO_ANALOGO)} sotto il massimo dell'anno; base = la frequenza su tutti i giorni gia' risolti · "
-                 "l'evento congiunto non ha calibrazione propria · le varianti stanno affiancate, mai mediate")
+                 "l'evento congiunto non ha calibrazione propria · solo deriva zero descrittiva, N_eff a cluster")
     else:
         R.append("  ⚠ calibrazione non disponibile: l'affidabilita' non e' misurata")
     return R
@@ -661,10 +683,12 @@ def resa_calibrazione(cal):
     R = []
     for key, v in sorted((cal or {}).get("valutazioni", {}).items()):
         an, h, var = key.split("|")
-        R.append(f"  {NOMI_ANALOGHI[an]} entro {h} [{VARIANTI[var]}]: {v['n']} casi (N_eff circa "
-                 f"{v.get('n_eff', v['n']):.0f}, orizzonte {h} sovrapposto), avverati {v['avverate']} · Brier "
-                 f"{_n(v['brier'], 3)} (base {_n(v['brier_base'], 3)}) · abilita' {_n(v['abilita'], 2, True)} · ECE "
-                 f"{_n(v['ece'], 3)}" + ("" if v["misurabile"] else " ⚠ non ancora misurabile"))
+        R.append(f"  {NOMI_ANALOGHI[an]} entro {h} [{VARIANTI.get(var, var)}]: N_eff {_n(v.get('n_eff', v['n']), 1)} "
+                 f"(n grezzo {v['n']}, rho {_n(v.get('rho'), 2)}), avverati {v['avverate']} · Brier "
+                 f"{_n(v['brier'], 3)} (base {_n(v['brier_base'], 3)}) · abilita' {_n(v['abilita'], 2, True)} · "
+                 f"log-loss {_n(v.get('log_loss'), 3)}/{_n(v.get('log_loss_base'), 3)} "
+                 f"skill {_n(v.get('log_loss_skill'), 2, True)} · ECE {_n(v['ece'], 3)}"
+                 + ("" if v["misurabile"] else " ⚠ non ancora misurabile"))
     return R
 
 
@@ -765,15 +789,16 @@ def verifiche():
                          percorsi=800)
     partenze = {r["extra"]["calo_partenza"] for r in pr}
     tipi = {(r["risolutore"]["tipo"], r["extra"]["variante"]) for r in pr}
-    Vv.append(("(e) previsioni_oggi: partenza = il calo di numeri_libro.salvavita, due varianti per ogni evento, "
-               "record dello schema comune", partenze == {sv["calo"]} and len(tipi) == 6 and
+    Vv.append(("(e) previsioni_oggi: partenza = il calo di numeri_libro.salvavita, SOLO deriva zero (v571: variante "
+               "con la deriva spenta), record dello schema comune", partenze == {sv["calo"]} and len(tipi) == 3
+               and all(v == "rumore" for _, v in tipi) and
                all(r["famiglia"] == "portafoglio" and r["metodo"] == "simulazione" and 0 <= r["probabilita"] <= 1
                    for r in pr) and len({r["id"] for r in pr}) == len(pr),
                f"{len(pr)} record · calo di partenza {_p(sv['calo'], 2, True)}"))
-    cong = {r["extra"]["orizzonte"]: r for r in pr if r["soggetto"] == "rami secchi" and r["extra"]["variante"] == "storico"}
+    cong = {r["extra"]["orizzonte"]: r for r in pr if r["soggetto"] == "rami secchi" and r["extra"]["variante"] == "rumore"}
     soli = {}
     for r in pr:
-        if r["soggetto"] in RAMI_SECCHI and r["extra"]["variante"] == "storico":
+        if r["soggetto"] in RAMI_SECCHI and r["extra"]["variante"] == "rumore":
             soli.setdefault(r["extra"]["orizzonte"], []).append(r["probabilita"])
     Vv.append(("(e) sul portafoglio: l'evento congiunto dei rami secchi <= ciascuno da solo",
                bool(cong) and all(cong[h]["probabilita"] <= min(soli[h]) + 1e-12 for h in cong),
@@ -801,6 +826,28 @@ def verifiche():
                "buco nei dati = None, tutti al carico = True, uno no = False",
                (e_tocco, e_no, e_presto, e_buco, e_car, e_car_no) == (True, False, None, None, True, False),
                f"{(e_tocco, e_no, e_presto, e_buco, e_car, e_car_no)}"))
+    # v571 cache: cambiare una chiusura invalida l'impronta e la calibrazione non si riusa
+    import copy as _copy
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _td:
+        _cache = os.path.join(_td, "cal.json")
+        _Bcal = {tk: _barre_sintetiche(np.random.default_rng(11 + k), 340, 0.02, -0.001)
+                 for k, tk in enumerate(("X1", "X2"))}
+        _c1 = calibrazione(_Bcal, percorsi=50, cache=_cache)
+        _c2 = calibrazione(_Bcal, percorsi=50, cache=_cache)
+        _Bmod = _copy.deepcopy(_Bcal)
+        _Bmod["X1"][-1]["c"] *= 1.05
+        _Bmod["X1"][-1]["a"] *= 1.05
+        _c3 = calibrazione(_Bmod, percorsi=50, cache=_cache)
+        Vv.append(("v571 cache impronta_dati: stessa impronta riusa, una chiusura cambiata invalida",
+                   _c2.get("dalla_cache") is True and not _c3.get("dalla_cache")
+                   and _c1["impronta_dati"] != _c3["impronta_dati"]
+                   and impronta_dati(_Bcal) != impronta_dati(_Bmod),
+                   f"impronte {_c1['impronta_dati'][:8]} vs {_c3['impronta_dati'][:8]}"))
+    _testo_resa = "\n".join(resa(pr, {}))
+    Vv.append(("v571 resa: deriva zero descrittiva dichiarata, nessuna variante con la deriva",
+               "deriva zero" in _testo_resa and "DECLASSATO" in _testo_resa and "con la deriva:" not in _testo_resa
+               and "con la deriva ·" not in _testo_resa, _testo_resa.splitlines()[0][:100] if _testo_resa else ""))
     return Vv
 
 

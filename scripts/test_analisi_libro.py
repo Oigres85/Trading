@@ -39,11 +39,16 @@ m_eq = A.misura(tk, px, eq, bench=None)
 m_cc = A.misura(tk, px, conc, bench=None)
 check("le scommesse effettive scendono se il libro e' concentrato",
       m_cc["eff"] < m_eq["eff"] - .1, f"equipesato {m_eq['eff']:.2f} · concentrato {m_cc['eff']:.2f}")
-# ⚠ l'equipeso deve coincidere con la formula classica 1/(1/k + (k-1)/k*rho)
+# ⚠ v571: le scommesse usano i pesi MEDI del NAV a quote costanti nella
+# finestra, non i pesi finali: con pesi finali uguali i medi non lo sono
+# (i prezzi derivano), quindi eff segue 1/((1-rho)*HH_medi + rho), e la
+# formula classica equipesata resta il caso HH=1/k.
 k = len(tk); rho = m_eq["rho"]
-classica = 1 / (1 / k + (k - 1) / k * rho)
-check("con pesi uguali la formula generale coincide con quella classica",
-      abs(m_eq["eff"] - classica) < 1e-9, f"{m_eq['eff']:.6f} vs {classica:.6f}")
+hh_medi = sum(v ** 2 for v in m_eq["pesi_medi"].values())
+generale = 1 / ((1 - rho) * hh_medi + rho)
+check("v571 eff dai pesi medi NAV: formula generale con HH dei pesi medi",
+      abs(m_eq["eff"] - generale) < 1e-9 and abs(hh_medi - 1 / k) > 1e-6,
+      f"{m_eq['eff']:.6f} vs {generale:.6f}, HH medi {hh_medi:.4f} vs 1/k {1/k:.4f}")
 
 # ── 2. un nome con storia corta non deve troncare gli altri ────────────────────────────
 px2 = serie(5, .4, semi=3)
@@ -60,6 +65,42 @@ check("i contributi al rischio sommano a 1", abs(sum(m_cc["contrib"].values()) -
       f"somma {sum(m_cc['contrib'].values()):.6f}")
 check("la posizione piu' pesante porta il contributo maggiore",
       max(m_cc["contrib"], key=m_cc["contrib"].get) == tk[0])
+
+# ── 3bis. v571 NAV quote costanti: niente pesi finali sulla storia ─────────────
+# Prezzi costruiti: A raddoppia presto poi piatto, B piatto poi volatile.
+# Col vecchio metodo (pesi finali ribilanciati) il contributo di A restava
+# ancorato al peso finale; col NAV q_i costanti conta la storia vera dei
+# controvalori. Verifica contro formula indipendente Σq_i·P_i,t.
+idx571 = pd.bdate_range("2026-01-01", periods=120)
+r571 = np.random.default_rng(5)
+pa571 = 100 * np.cumprod(1 + np.concatenate([r571.normal(.01, .03, 60),
+                                             r571.normal(0, .001, 60)]))
+pb571 = 50 * np.cumprod(1 + np.concatenate([r571.normal(0, .001, 60),
+                                            r571.normal(0, .03, 60)]))
+px571 = pd.DataFrame({"A": pa571, "B": pb571}, index=idx571)
+q571 = {"A": 10.0, "B": 40.0}
+val571 = {t: q571[t] * px571[t].iloc[-1] for t in "AB"}
+w571 = {t: val571[t] / sum(val571.values()) for t in "AB"}
+m571 = A.misura(["A", "B"], px571, w571, bench=None)
+nav571 = q571["A"] * pa571 + q571["B"] * pb571
+comp571 = {t: q571[t] * np.diff(px571[t].values) / nav571[:-1] for t in "AB"}
+rnav571 = comp571["A"] + comp571["B"]
+att571 = {t: float(np.cov(comp571[t], rnav571, ddof=1)[0, 1] / np.var(rnav571, ddof=1))
+          for t in "AB"}
+check("v571 contributo NAV quote costanti = Euler indipendente Σq_i·P_i,t",
+      all(abs(m571["contrib"][t] - att571[t]) < 1e-12 for t in "AB")
+      and abs(sum(m571["contrib"].values()) - 1) < 1e-12,
+      f"{m571['contrib']} vs {att571}")
+check("v571 vol/drawdown dal NAV quote costanti, finestra dichiarata",
+      abs(m571["vol"] - float(np.std(rnav571, ddof=1) * math.sqrt(252))) < 1e-12
+      and abs(m571["dd_max"] - float((nav571 / np.maximum.accumulate(nav571) - 1).min())) < 1e-12
+      and m571["da"] == str(idx571[1].date()) and "NAV quote costanti" in m571["metodo"],
+      f"vol {m571['vol']:.4f} dd {m571['dd_max']:.4f} da {m571['da']}")
+check("v571 pesi medi finestra dai controvalori NAV, non solo finali",
+      abs(m571["pesi_medi"]["A"]
+          - float(np.mean(q571["A"] * pa571 / nav571))) < 1e-12
+      and abs(m571["pesi_medi"]["A"] - w571["A"]) > 0.01,
+      f"medio {m571['pesi_medi']['A']:.3f} finale {w571['A']:.3f}")
 
 # ── 4. degrada dichiarando, invece di inventare ────────────────────────────────────────
 check("senza benchmark la correlazione al ribasso resta n.d. invece di essere stimata male",
@@ -5809,12 +5850,11 @@ _acc500 = [False] * 200
 _acc500[60] = True
 _cf500 = MS.confronto(_pxc500, _acc500)
 _b10_500 = sum(1 for i in range(200 - 63) if min(_pxc500[i:i + 64]) / _pxc500[i] - 1 <= -0.10) / (200 - 63)
-check("v500 misura: la frequenza di base su tutti i giorni con la finestra completa, lo scarto in errori standard "
-      "binomiali della base sul numero di episodi, e la lettura con la soglia dichiarata",
+check("v571 misura: base CAUSALE — episodio a i=60 con finestra 63 non ha giorni di base conclusi prima, "
+      "quindi base/scarti None declassati (mai base in-sample su tutti i giorni); lettura soglia dichiarata",
       _cf500["n"] == 1 and _cf500["completi"] == 1 and _cf500["calo10"]["quota"] == 1.0
-      and abs(_cf500["calo10"]["base"] - _b10_500) < 1e-12
-      and abs(_cf500["calo10"]["se"] - math.sqrt(_b10_500 * (1 - _b10_500) / 1)) < 1e-12
-      and abs(_cf500["calo10"]["scarti"] - (1.0 - _b10_500) / _cf500["calo10"]["se"]) < 1e-12
+      and _cf500["calo10"]["base"] is None and _cf500["calo10"]["scarti"] is None
+      and _cf500.get("base_causale") is True
       and MS.lettura({"scarti": 1.9}).endswith("DENTRO IL RUMORE") and MS.lettura({"scarti": 2.1}).endswith("SOPRA la base")
       and MS.lettura({"scarti": -2.5}).endswith("SOTTO la base") and MS.lettura({"scarti": None}) == "non misurabile"
       and MS.RUMORE == 2.0, str(_cf500["calo10"]))
@@ -5896,7 +5936,7 @@ check("v500 misura: cio' che non ha storia si dichiara con quanta ne e' stata ra
 _mssrc500 = Path(__file__).with_name("misura_segnali_mercato.py").read_text(encoding="utf-8")
 check("v500 misura, collegamento: ogni parte ha la sua funzione e le sue fonti, i lettori sono quelli del sistema (CBOE e "
       "CFTC da posizionamento, gli storici da indici), il conto dei confronti chiude, e /aggiorna la dichiara fuori",
-      set(MS.ESEGUI) == set(MS.PARTI) == set(MS.SERVE) and "L += righe_prove(PROVE)" in _corpo_di(_mssrc500, "main")
+      set(MS.ESEGUI) == set(MS.PARTI) == set(MS.SERVE) and "righe_prove(prove)" in _corpo_di(_mssrc500, "main") and "\nPROVE =" not in _mssrc500
       and "POS.leggi_pc(" in _mssrc500 and "POS._cot(anno)" in _mssrc500 and "IND.leggi_vol(" in _mssrc500
       and "IND.leggi_multpl(" in _mssrc500
       and "`scripts/misura_segnali_mercato.py` resta **fuori**" in (Path(__file__).resolve().parent.parent / ".claude"
@@ -11102,7 +11142,7 @@ check("v533 il riassunto: tre righe — giorni peggiori con chi porta il rischio
       "una proiezione: " + " | ".join(_R533),
       len(_R533) == 3 and _b533 == 0 and _R533[0].startswith("giorni peggiori:") and "il primo a portare" in _R533[0]
       and "SMH in tensione" in _R533[1] and "QQQ in tensione" in _R533[1] and "non una previsione" in _R533[2]
-      and _rr533.startswith("LABORATORIO IN TRE RIGHE") and "A5" in _rr533 and "nessuna proiezione" in _rr533
+      and _rr533.startswith("LABORATORIO IN TRE RIGHE") and "A5" in _rr533 and "predittivo direzionale spento" in _rr533
       and f"{LB532.rischio_base(_P532)[0][0] * 100:.1f}".replace(".", ",") + "%" in _R533[0])
 _cm533 = {f: [c[1] for c in _AN528.comandi(f)] for f in ("pre-market", "seduta", "after-hours", "chiuso")}
 check("v533 collegamenti: il comando unico esegue le tre righe in ogni fase, PRIMA della sintesi; la scheda ha sezione, "
@@ -11232,8 +11272,12 @@ check("v537 rilievo 1: la base del portafoglio sta sullo STESSO dominio dei casi
       "ancora oltre la soglia) — un giorno a -5% non entra nella base di chi e' a -26%",
       not _PP537._nel_dominio("torna", -0.05) and _PP537._nel_dominio("torna", -0.15)
       and not _PP537._nel_dominio("calo", -0.35) and _PP537._nel_dominio("calo", -0.20))
-_righe537 = [{"p": {"1": 0.01, "7": 0.5, "30": 0.99}, "avverato": False},
-             {"p": {"1": 0.60, "7": 0.6, "30": 0.60}, "avverato": True}]
+_righe537 = ([{"p": {"1": 0.5, "7": 0.5, "30": 0.5}, "avverato": i % 2 == 0,
+               "scadenza": "2026-01-01", "chiuso": "2026-01-01"} for i in range(30)]
+             + [{"p": {"1": 0.01, "7": 0.5, "30": 0.99}, "avverato": False,
+                 "scadenza": "2026-06-01", "chiuso": "2026-06-01"},
+                {"p": {"1": 0.60, "7": 0.6, "30": 0.60}, "avverato": True,
+                 "scadenza": "2026-06-01", "chiuso": "2026-06-01"}])
 _cal537 = _MP537.calibra(_righe537)
 check("v537 rilievo 2: la calibrazione di Polymarket conta solo i prezzi nella banda dei mercati mostrati (3-97%): un "
       "mercato gia' deciso (1%, 99%) non entra nella misura",

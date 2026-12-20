@@ -77,17 +77,22 @@ def famiglia_alert(new):
             return FAMIGLIE[k]
     return "alert-data-quality"
 
-def build_message(new, data, current=None):
+def build_message(new, data, current=None, famiglia=None):
+    """v571: con `famiglia`, il messaggio porta SOLO quella famiglia: ogni
+    famiglia ha la sua Issue (label distinta), cosi' la chiusura/rientro di
+    una non chiude ne' nasconde l'altra. Senza famiglia: forma storica."""
     parts = []
     current = current or {}
+    if famiglia is not None:
+        new = {k: (v if k == famiglia else []) for k, v in new.items()}
     if new.get("shock"):
         dettaglio = current.get("shock_dettaglio") or new["shock"]
         parts.append("🚨 MACRO SHOCK ALERT: " + " · ".join(dettaglio)
                      + " (Asia/futures oltre -2% con Wall Street chiusa) → evidenza macro da valutare, nessuna azione imposta.")
-    if new["squeeze"]:
+    if new.get("squeeze"):
         parts.append("⚡ TURNAROUND SQUEEZE setup: " + ", ".join(new["squeeze"])
                      + " (short≥20% + volumi anomali + sopra SMA50) — evidenza descrittiva, nessuna azione imposta.")
-    if new["dq"]:
+    if new.get("dq"):
         dettaglio = current.get("dq_dettaglio") or new["dq"]
         parts.append("🟡 Data quality: " + ", ".join(dettaglio))
     if not parts:
@@ -119,12 +124,13 @@ def assicura_label(label):
         pass  # esiste gia' o best-effort: la creazione issue resta il segnale
 
 def chiudi_superate(label, conserva_numero=None):
-    """Chiude best-effort le issue alert vecchie della stessa famiglia e le storiche
-    con label generica alert. Mai chiude freshness/pipeline dedicate."""
+    """Chiude best-effort le issue alert vecchie della SOLA famiglia `label`
+    (v571: niente piu' sweep sulla label generica `alert` — una Issue storica
+    generica puo' portare un'altra famiglia ancora attiva, e chiuderla dal
+    rientro di questa la nascondeva; le generiche restano da chiudere a mano,
+    dichiarate). Mai chiude freshness/pipeline dedicate."""
     try:
         labels = [label] if label != "alert" else []
-        if label.startswith("alert-"):
-            labels.append("alert")
         visti = set()
         for lab in labels:
             q = urllib.parse.quote(lab)
@@ -227,8 +233,9 @@ def verifiche():
     import tempfile
     V = []
     g = globals()
-    salva = {k: g[k] for k in ("STATE", "DATA", "send_github_issue", "chiudi_superate")}
+    salva = {k: g[k] for k in ("STATE", "DATA", "send_github_issue", "chiudi_superate", "_api")}
     argv_salva = sys.argv
+    chiudi_orig = chiudi_superate   # i rami sopra la sostituiscono in globals()
     try:
         with tempfile.TemporaryDirectory() as td:
             g["STATE"] = Path(td) / "alert_state.json"
@@ -256,6 +263,56 @@ def verifiche():
                       s2.get("last_custom") == "2026-12-20|redteam"
                       and s2.get("last_alerted", {}).get("dq") == ["prezzi_seduta"],
                       str(sorted(s2))))
+            # ramo 3 (v571): shock+dq nuovi insieme -> DUE Issue, label distinte,
+            # messaggi separati; la chiusura superate e' per sola famiglia.
+            inviate3, chiuse3 = [], []
+            def _send3(msg, label="alert-data-quality"):
+                inviate3.append((label, msg))
+                return 200 + len(inviate3)
+            g["send_github_issue"] = _send3
+            g["chiudi_superate"] = lambda label, conserva_numero=None: chiuse3.append(label)
+            g["STATE"].write_text(json.dumps({"last_custom": "2026-12-20|redteam",
+                                              "last_alerted": {}, "updated": "x"}))
+            g["DATA"].write_text(json.dumps({
+                "updated_at": "2026-12-20T02:00:00Z",
+                "data_quality": {"alerts": ["prezzi_seduta: stale"]},
+                "macro": {"shock_alert": {"active": True,
+                                          "sources": [{"src": "KOSPI", "chg": -3.1}]}}}))
+            main()
+            V.append(("shock+dq nuovi: una Issue per famiglia, label e messaggi distinti",
+                      [l for l, _ in inviate3] == ["alert-macro-shock", "alert-data-quality"]
+                      and "MACRO SHOCK" in inviate3[0][1] and "Data quality" not in inviate3[0][1]
+                      and "Data quality" in inviate3[1][1] and "MACRO SHOCK" not in inviate3[1][1]
+                      and chiuse3 == ["alert-macro-shock", "alert-data-quality"],
+                      str([(l, m.splitlines()[1][:40]) for l, m in inviate3])))
+            # ramo 4 (v571): shock rientra, dq resta -> si chiude SOLO shock.
+            chiuse4 = []
+            g["chiudi_superate"] = lambda label, conserva_numero=None: chiuse4.append(label)
+            g["DATA"].write_text(json.dumps({
+                "updated_at": "2026-12-20T03:00:00Z",
+                "data_quality": {"alerts": ["prezzi_seduta: stale"]}}))
+            main()
+            V.append(("rientro shock con dq attiva: chiusura della sola famiglia shock",
+                      chiuse4 == ["alert-macro-shock", "alert-squeeze"]
+                      and "alert-data-quality" not in chiuse4, str(chiuse4)))
+            # ramo 5 (v571): chiudi_superate vera (API finta) non tocca altre label.
+            chiamate5 = []
+            salva_api = g["_api"]
+            def _api5(path, method="GET", payload=None):
+                chiamate5.append((method, path))
+                if method == "GET" and "labels=alert-macro-shock" in path:
+                    return [{"number": 11}] if not any(m == "PATCH" for m, _ in chiamate5) else []
+                return []
+            g["_api"] = _api5
+            try:
+                chiudi_orig("alert-macro-shock")
+            finally:
+                g["_api"] = salva_api
+            V.append(("chiudi_superate(shock): interroga e chiude solo label shock, mai dq/generica",
+                      any("labels=alert-macro-shock" in pth for _, pth in chiamate5)
+                      and not any("alert-data-quality" in pth or "labels=alert&" in pth
+                                  for _, pth in chiamate5)
+                      and ("PATCH", "/issues/11") in chiamate5, str(chiamate5)))
     finally:
         g.update(salva)
         sys.argv = argv_salva
@@ -294,22 +351,39 @@ def main():
                 chiudi_superate(label)
         print("notify: nessuna novità")
         return
-    sent = False
-    try:
-        label = famiglia_alert(new)
-        numero = send_github_issue(msg, label)
-        sent = bool(numero)
-        if sent:
-            chiudi_superate(label, conserva_numero=numero)
-    except Exception as e:  # noqa: BLE001
-        print(f"!! notify: {e}", file=sys.stderr)
-    if sent:
-        # v568 (BUG-09): preserva le chiavi esistenti (last_custom di send_custom):
-        # riscrivere STATE con sole last_alerted/updated cancellava il dedup custom.
-        state.update({"last_alerted": current, "updated": data.get("updated_at")})
+    # v571 — UNA ISSUE PER FAMIGLIA: prima shock+dq nuovi finivano in una sola
+    # Issue etichettata con la prima famiglia; al rientro di quella, la
+    # chiusura chiudeva anche l'altra ancora attiva (e viceversa la pulizia
+    # delle superate). Ora ogni famiglia viaggia, si chiude e si ritenta da
+    # sola: lo stato dedup avanza solo per le famiglie davvero inviate.
+    famiglie_new = [k for k in ("shock", "dq", "squeeze") if new.get(k)]
+    inviate, fallite = [], []
+    for fam in famiglie_new:
+        try:
+            msg_fam = build_message(new, data, current, famiglia=fam)
+            numero = send_github_issue(msg_fam, FAMIGLIE[fam]) if msg_fam else None
+            if numero:
+                chiudi_superate(FAMIGLIE[fam], conserva_numero=numero)
+                inviate.append(fam)
+            else:
+                fallite.append(fam)
+        except Exception as e:  # noqa: BLE001
+            print(f"!! notify {fam}: {e}", file=sys.stderr)
+            fallite.append(fam)
+    if inviate:
+        # v568 (BUG-09): preserva le chiavi esistenti (last_custom di send_custom).
+        # v571: last_alerted avanza per le sole famiglie inviate (e per quelle
+        # senza novita'); una famiglia fallita resta al valore precedente e
+        # viene ritentata al prossimo run, senza duplicare le altre.
+        prev = state.get("last_alerted") or {}
+        nuovo_stato = dict(current)
+        for fam in fallite:
+            nuovo_stato[fam] = prev.get(fam, [])
+        state.update({"last_alerted": nuovo_stato, "updated": data.get("updated_at")})
         STATE.write_text(json.dumps(state, indent=1))
-    else:
-        print("!! notify: Issue non creata — si ritenta al prossimo run", file=sys.stderr)
+    if fallite:
+        print(f"!! notify: Issue non create per {', '.join(fallite)} — si ritenta al prossimo run",
+              file=sys.stderr)
 
 
 if __name__ == "__main__":

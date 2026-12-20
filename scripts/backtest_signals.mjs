@@ -29,6 +29,147 @@ const ORIZZONTE = arg("--orizzonte", 7);          // giorni di BORSA in avanti
 const VERBOSE = process.argv.includes("--verbose");
 const MIN_OSS = 8;                                 // sotto questa soglia non si pubblica un hit-rate
 
+/* v571 — CALENDARIO SEDUTE ISO, NIENTE borsaTra SULLE FESTIVITA'.
+   borsaTra contava i feriali: una festivita' USA (Labor Day, Thanksgiving,
+   Natale...) dentro la finestra spostava il segnale di una barra rispetto
+   alle sparks — rendimento misurato su sedute diverse da quelle dichiarate.
+   Qui le sedute sono date ISO generate dalle regole NYSE (festivita' fisse
+   con osservanza ven/lun, mobili n-esimo giorno, Venerdi' Santo da computo
+   pasquale; chiusure straordinarie non modellate, dichiarato) e le distanze
+   sono differenze di INDICE di seduta: errore 0 barre sulle festivita'. */
+const _iso = (d) => d.toISOString().slice(0, 10);
+function _pasqua(anno) {  // computo gregoriano (Meeus)
+  const a = anno % 19, b = Math.floor(anno / 100), c = anno % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mese = Math.floor((h + l - 7 * m + 114) / 31);
+  const giorno = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(Date.UTC(anno, mese - 1, giorno));
+}
+function festivitaNYSE(anno) {
+  const out = new Set();
+  const agg = (d) => out.add(_iso(d));
+  const osservata = (mese, giorno) => {  // fissa: sab->ven prima, dom->lun dopo
+    const d = new Date(Date.UTC(anno, mese - 1, giorno));
+    if (d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() - 1);
+    if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1);
+    agg(d);
+  };
+  const nEsimo = (mese, dow, n) => {
+    const d = new Date(Date.UTC(anno, mese - 1, 1));
+    while (d.getUTCDay() !== dow) d.setUTCDate(d.getUTCDate() + 1);
+    d.setUTCDate(d.getUTCDate() + 7 * (n - 1));
+    agg(d);
+  };
+  const ultimo = (mese, dow) => {
+    const d = new Date(Date.UTC(anno, mese, 0));
+    while (d.getUTCDay() !== dow) d.setUTCDate(d.getUTCDate() - 1);
+    agg(d);
+  };
+  osservata(1, 1);            // Capodanno
+  nEsimo(1, 1, 3);            // MLK
+  nEsimo(2, 1, 3);            // Presidents
+  const vs = _pasqua(anno); vs.setUTCDate(vs.getUTCDate() - 2); agg(vs);  // Venerdi' Santo
+  ultimo(5, 1);               // Memorial
+  osservata(6, 19);           // Juneteenth
+  osservata(7, 4);            // Independence
+  nEsimo(9, 1, 1);            // Labor
+  nEsimo(11, 4, 4);           // Thanksgiving
+  osservata(12, 25);          // Natale
+  return out;
+}
+const _festCache = new Map();
+const eSeduta = (iso) => {
+  const d = new Date(iso + "T00:00:00Z");
+  if (d.getUTCDay() === 0 || d.getUTCDay() === 6) return false;
+  const anno = d.getUTCFullYear();
+  if (!_festCache.has(anno)) _festCache.set(anno, festivitaNYSE(anno));
+  return !_festCache.get(anno).has(iso);
+};
+/* indice di seduta: giorni di seduta da un'epoca fissa (conteggio esatto,
+   finestre di pochi anni: il loop e' trascurabile e senza tabelle da mantenere) */
+const _EPOCA = Date.UTC(2020, 0, 1);
+function indiceSeduta(iso) {
+  // sedute in [_EPOCA, iso] = feriali - festivita' feriali; una data
+  // non-seduta ha l'indice della seduta precedente.
+  const fine = new Date(iso + "T00:00:00Z").getTime();
+  const giorni = Math.floor((fine - _EPOCA) / 86400000) + 1;
+  let feriali = Math.floor(giorni / 7) * 5;
+  for (let i = Math.floor(giorni / 7) * 7; i < giorni; i++) {
+    const dow = new Date(_EPOCA + i * 86400000).getUTCDay();
+    if (dow !== 0 && dow !== 6) feriali++;
+  }
+  let feste = 0;
+  for (let anno = 2020; anno <= Number(iso.slice(0, 4)); anno++) {
+    if (!_festCache.has(anno)) _festCache.set(anno, festivitaNYSE(anno));
+    for (const f of _festCache.get(anno)) {
+      if (f >= "2020-01-01" && f <= iso) {
+        const dow = new Date(f + "T00:00:00Z").getUTCDay();
+        if (dow !== 0 && dow !== 6) feste++;
+      }
+    }
+  }
+  return feriali - feste;
+}
+/* sedute fra due date ISO (a esclusa, b inclusa se seduta): 0 se stessa seduta */
+const seduteTra = (da, a) => indiceSeduta(a) - indiceSeduta(da);
+/* data ISO della seduta `n` sedute dopo `iso` (n puo' essere negativo) */
+function spostaSedute(iso, n) {
+  const d = new Date(iso + "T00:00:00Z");
+  let restano = Math.abs(n);
+  while (restano > 0) {
+    d.setUTCDate(d.getUTCDate() + (n > 0 ? 1 : -1));
+    if (eSeduta(_iso(d))) restano--;
+  }
+  return _iso(d);
+}
+/* v571 base di riferimento SENZA lookahead: per un segnale alla data D, la
+   base e' la media dei soli esiti GIA' RISOLTI prima di D (finestra chiusa
+   prima del segnale: dataFine < D). Prima la base includeva esiti futuri
+   rispetto al segnale — il confronto «batte il riferimento» usava informazione
+   che al segnale non esisteva. Ritorna {base, n} o null se nessuno risolto. */
+function baseRisoltiPrima(osservazioni, dataSegnale) {
+  const risolti = osservazioni.filter(o => o.dataFine < dataSegnale);
+  if (!risolti.length) return null;
+  return { base: risolti.reduce((s, o) => s + o.rel, 0) / risolti.length, n: risolti.length };
+}
+
+if (process.argv.includes("--verifiche")) {
+  const V = [];
+  const eq = (nome, got, atteso) => V.push([nome, got === atteso, `${got} vs ${atteso}`]);
+  // Labor Day 2026-09-07 (lun): gio 09-03 -> mar 09-08 sono 2 sedute (ven, mar),
+  // borsaTra ne contava 3 (ven, lun festa, mar): errore 1 barra -> ora 0.
+  eq("festivita' Labor Day: sedute gio 2026-09-03 -> mar 2026-09-08 = 2 (errore 0 barre)",
+     seduteTra("2026-09-03", "2026-09-08"), 2);
+  eq("Thanksgiving 2026-11-26: mer 11-25 -> ven 11-27 = 1 seduta",
+     seduteTra("2026-11-25", "2026-11-27"), 1);
+  eq("Natale 2026-12-25 (ven): gio 12-24 -> lun 12-28 = 1 seduta",
+     seduteTra("2026-12-24", "2026-12-28"), 1);
+  eq("Venerdi' Santo 2026-04-03: gio 04-02 -> lun 04-06 = 1 seduta",
+     seduteTra("2026-04-02", "2026-04-06"), 1);
+  eq("Capodanno osservato: 2027-01-01 ven festa, gio 2026-12-31 -> lun 2027-01-04 = 1",
+     seduteTra("2026-12-31", "2027-01-04"), 1);
+  eq("segnale in festivita' aggancia la seduta precedente (indice uguale)",
+     seduteTra("2026-09-04", "2026-09-07"), 0);
+  eq("spostaSedute oltre Labor Day: ven 2026-09-04 +1 = mar 2026-09-08",
+     spostaSedute("2026-09-04", 1), "2026-09-08");
+  const oss = [{ dataFine: "2026-09-01", rel: 2 }, { dataFine: "2026-09-10", rel: 100 },
+               { dataFine: "2026-08-20", rel: 4 }];
+  const b = baseRisoltiPrima(oss, "2026-09-04");
+  V.push(["base solo esiti risolti prima del segnale (futuro rel=100 escluso)",
+          b && b.n === 2 && b.base === 3, JSON.stringify(b)]);
+  V.push(["nessun esito risolto prima: base null dichiarata, non 0",
+          baseRisoltiPrima(oss, "2026-08-01") === null, ""]);
+  let ok = true;
+  for (const [nome, esito, det] of V) {
+    console.log((esito ? "PASS  " : "FAIL  ") + nome + (det ? ` — ${det}` : ""));
+    ok = ok && esito;
+  }
+  process.exit(ok ? 0 : 1);
+}
+
 const data = JSON.parse(readFileSync(join(ROOT, "data", "data.json"), "utf8").replace(/\bNaN\b/g, "null"));
 const universo = new Map([...(data.portfolio || []), ...(data.watchlist || [])]
   .filter(r => r && r.ticker).map(r => [r.ticker, r]));
@@ -85,15 +226,13 @@ if (!BENCH) {
   process.exit(1);
 }
 
-/* giorni di BORSA fra due date (approssimazione: esclude sabati e domeniche, ignora le festività —
-   su finestre di 2-4 settimane lo scarto è al massimo di una barra ed è identico per titolo e indice) */
-function borsaTra(da, a) {
-  let n = 0;
-  const d = new Date(da + "T00:00:00Z"), fine = new Date(a + "T00:00:00Z");
-  while (d < fine) { d.setUTCDate(d.getUTCDate() + 1); const g = d.getUTCDay(); if (g !== 0 && g !== 6) n++; }
-  return n;
-}
-const OGGI = String(data.updated_at || new Date().toISOString()).slice(0, 10);
+/* v571: ultima barra = price_asof ISO del benchmark (la data vera dell'ultima
+   candela sparks), non updated_at: in weekend/festa updated_at e' dopo
+   l'ultima seduta e borsaTra contava barre inesistenti. Fallback dichiarato
+   a updated_at se il benchmark non porta price_asof. */
+const _benchRow = universo.get(BENCH_TK) || {};
+const ULTIMA_BARRA = String(_benchRow.price_asof || data.updated_at
+  || new Date().toISOString()).slice(0, 10);
 
 /* valore della serie N barre PRIMA dell'ultima */
 const indietro = (arr, n) => { const i = arr.length - 1 - n; return i >= 0 && i < arr.length ? arr[i] : null; };
@@ -102,7 +241,7 @@ const indietro = (arr, n) => { const i = arr.length - 1 - n; return i >= 0 && i 
 function relativoAvanti(tk, dataSegnale) {
   const s = serie(tk);
   if (!s) return null;
-  const k = borsaTra(dataSegnale, OGGI);            // barre fa in cui cade il segnale
+  const k = seduteTra(dataSegnale, ULTIMA_BARRA);   // barre fa in cui cade il segnale (festivita' escluse)
   const kFine = k - ORIZZONTE;                      // barre fa in cui cade la fine finestra
   if (kFine < 0 || k >= s.length || k >= BENCH.length) return null;   // finestra non ancora matura
   const p0 = indietro(s, k), p1 = indietro(s, kFine);
@@ -141,12 +280,12 @@ const tutti = [];
 for (const [tk, arr] of perTicker) {
   for (let i = 0; i < arr.length; i++) {
     const o = arr[i];
-    const prec = arr.filter(x => borsaTra(x.date, o.date) >= 5 && borsaTra(x.date, o.date) <= 9).pop();
+    const prec = arr.filter(x => seduteTra(x.date, o.date) >= 5 && seduteTra(x.date, o.date) <= 9).pop();
     o.drs7 = prec ? Math.round((o.rs - prec.rs) * 10) / 10 : null;
     const rel = relativoAvanti(tk, o.date);
     if (rel == null) continue;
-    tutti.push({ tk, ...o, rel });
-    for (const e of esiti) if (e.test(o)) e.oss.push({ tk, date: o.date, rel, rs: o.rs, drs7: o.drs7, mcr: o.mcr });
+    tutti.push({ tk, ...o, rel, dataFine: spostaSedute(o.date, ORIZZONTE) });
+    for (const e of esiti) if (e.test(o)) e.oss.push({ tk, date: o.date, rel, rs: o.rs, drs7: o.drs7, mcr: o.mcr, dataFine: spostaSedute(o.date, ORIZZONTE) });
   }
 }
 
@@ -156,8 +295,8 @@ console.log(`\nBACKTEST DEI SEGNALI — orizzonte ${ORIZZONTE} giorni di borsa, 
 console.log(`Storico per-titolo: ${storia.length} giornate (${storia[0]?.date} → ${storia[storia.length - 1]?.date}) · osservazioni mature: ${tutti.length}`);
 if (ESCLUSI_BUCHI.size) console.log(`⚠ titoli esclusi per buchi non finiti nella serie ${SERIE_KEY} (allineamento per indice non riparabile): ${[...ESCLUSI_BUCHI].join(", ")}`);
 if (tutti.length) {
-  console.log(`Riferimento — TUTTE le osservazioni: media ${med(tutti.map(x => x.rel)).toFixed(2)}pp · quota positive ${Math.round(tutti.filter(x => x.rel > 0).length / tutti.length * 100)}%`);
-  console.log("(un segnale è informativo solo se BATTE questo riferimento, non se «va spesso bene»)\n");
+  console.log(`Riferimento descrittivo — TUTTE le osservazioni: media ${med(tutti.map(x => x.rel)).toFixed(2)}pp · quota positive ${Math.round(tutti.filter(x => x.rel > 0).length / tutti.length * 100)}%`);
+  console.log("(il verdetto NON usa questa media: la base di ogni segnale sono i soli esiti risolti PRIMA di quel segnale, v571 — niente lookahead)\n");
 }
 
 for (const e of esiti) {
@@ -166,8 +305,15 @@ for (const e of esiti) {
   const rels = e.oss.map(x => x.rel);
   const m = med(rels);
   const quotaNeg = Math.round(rels.filter(r => r < 0).length / n * 100);
-  const base = tutti.length ? med(tutti.map(x => x.rel)) : 0;
-  const delta = m - base;
+  // v571: delta per osservazione contro la base risolta prima del SUO segnale;
+  // osservazioni senza base pregressa escluse dal delta e dichiarate.
+  const deltas = [];
+  for (const o of e.oss) {
+    const b = baseRisoltiPrima(tutti, o.date);
+    if (b) deltas.push(o.rel - b.base);
+  }
+  const senzaBase = n - deltas.length;
+  const delta = deltas.length ? med(deltas) : 0;
   const verdetto = n < MIN_OSS
     ? `campione troppo piccolo (${n} < ${MIN_OSS}): nessun giudizio`
     : e.attesa.startsWith("sotto")
@@ -181,6 +327,7 @@ for (const e of esiti) {
   const tks = new Set(e.oss.map(x => x.tk)), dates = new Set(e.oss.map(x => x.date));
   console.log(`  ${e.id}`);
   console.log(`     ${n} osservazioni · media ${m.toFixed(2)}pp · negative ${quotaNeg}% · atteso: ${e.attesa}`);
+  console.log(`     base risolta-prima: delta medio ${deltas.length ? delta.toFixed(2) + "pp" : "n.d."} su ${deltas.length} osservazioni con base pregressa${senzaBase ? ` (${senzaBase} senza esiti risolti prima, escluse dal delta)` : ""}`);
   console.log(`     campione REALE: ${tks.size} titoli distinti su ${dates.size} date — le rilevazioni giornaliere dello stesso titolo si sovrappongono e NON sono indipendenti`);
   console.log(`     → ${verdetto}${tks.size < 5 ? " ⚠ meno di 5 titoli distinti: nessuna generalizzazione possibile" : ""}`);
   if (VERBOSE) e.oss.slice(0, 6).forEach(x => console.log(`        ${x.date} ${x.tk.padEnd(7)} rs=${x.rs} drs7=${x.drs7 ?? "—"} → ${x.rel.toFixed(2)}pp`));
