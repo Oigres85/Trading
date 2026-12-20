@@ -220,7 +220,57 @@ def send_custom(text):
     print("!! notify custom: Issue non creata", file=sys.stderr)
 
 
+def verifiche():
+    """Prove senza rete (v568, BUG-09): main() non deve cancellare last_custom da STATE,
+    in nessuno dei due rami (nessuna novita' / alert inviato). STATE e DATA puntano a
+    file temporanei; send_github_issue e chiudi_superate sono sostituiti in memoria."""
+    import tempfile
+    V = []
+    g = globals()
+    salva = {k: g[k] for k in ("STATE", "DATA", "send_github_issue", "chiudi_superate")}
+    argv_salva = sys.argv
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            g["STATE"] = Path(td) / "alert_state.json"
+            g["DATA"] = Path(td) / "data.json"
+            g["chiudi_superate"] = lambda *a, **k: None
+            sys.argv = ["notify_alerts.py"]
+            # ramo 1: nessuna novita' (data vuota, nessun alert corrente)
+            g["STATE"].write_text(json.dumps({"last_custom": "2026-12-20|redteam",
+                                              "last_alerted": {}, "updated": "x"}))
+            g["DATA"].write_text(json.dumps({"updated_at": "2026-12-20T00:00:00Z"}))
+            main()
+            s1 = json.loads(g["STATE"].read_text())
+            V.append(("main senza novita': last_custom preservato in STATE",
+                      s1.get("last_custom") == "2026-12-20|redteam" and "last_alerted" in s1,
+                      str(sorted(s1))))
+            # ramo 2: alert nuovo e invio riuscito (issue finta, nessuna rete)
+            g["send_github_issue"] = lambda msg, label="alert-data-quality": 123
+            g["STATE"].write_text(json.dumps({"last_custom": "2026-12-20|redteam",
+                                              "last_alerted": {}, "updated": "x"}))
+            g["DATA"].write_text(json.dumps({"updated_at": "2026-12-20T01:00:00Z",
+                                             "data_quality": {"alerts": ["prezzi_seduta: stale"]}}))
+            main()
+            s2 = json.loads(g["STATE"].read_text())
+            V.append(("main con alert inviato: last_custom preservato in STATE",
+                      s2.get("last_custom") == "2026-12-20|redteam"
+                      and s2.get("last_alerted", {}).get("dq") == ["prezzi_seduta"],
+                      str(sorted(s2))))
+    finally:
+        g.update(salva)
+        sys.argv = argv_salva
+    return V
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "--verifiche":
+        ok = True
+        for nome, esito, dettaglio in verifiche():
+            print(("PASS  " if esito else "FAIL  ") + nome + (f" — {dettaglio}" if dettaglio else ""))
+            ok &= bool(esito)
+        if not ok:
+            raise SystemExit(1)
+        return
     if len(sys.argv) >= 2 and sys.argv[1] == "--test":
         send_test()
         return
@@ -235,8 +285,10 @@ def main():
     if not msg:
         # niente novità: aggiorna stato; se una famiglia e' rientrata, chiudi le sue
         # issue superate. Le storiche label=alert vengono ripulite alla prima famiglia attiva/rientrata.
-        STATE.write_text(json.dumps({"last_alerted": current,
-                                     "updated": data.get("updated_at")}, indent=1))
+        # v568 (BUG-09): preserva le chiavi esistenti (last_custom di send_custom):
+        # riscrivere STATE con sole last_alerted/updated cancellava il dedup custom.
+        state.update({"last_alerted": current, "updated": data.get("updated_at")})
+        STATE.write_text(json.dumps(state, indent=1))
         for chiave, label in FAMIGLIE.items():
             if chiave in current and not current.get(chiave):
                 chiudi_superate(label)
@@ -252,8 +304,10 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"!! notify: {e}", file=sys.stderr)
     if sent:
-        STATE.write_text(json.dumps({"last_alerted": current,
-                                     "updated": data.get("updated_at")}, indent=1))
+        # v568 (BUG-09): preserva le chiavi esistenti (last_custom di send_custom):
+        # riscrivere STATE con sole last_alerted/updated cancellava il dedup custom.
+        state.update({"last_alerted": current, "updated": data.get("updated_at")})
+        STATE.write_text(json.dumps(state, indent=1))
     else:
         print("!! notify: Issue non creata — si ritenta al prossimo run", file=sys.stderr)
 

@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "567";
+const BUILD_VERSION = "568";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -2186,12 +2186,18 @@ function sedutePrezzi() {
     if (n > quante || (n === quante && d > vinta)) { vinta = d; quante = n; }
   }
   const piuFresche = [...conta.entries()].filter(([d]) => d > vinta);
+  /* v568 (BUG-05): anche le quotazioni PIU' VECCHIE della maggioranza sono un
+     disallineamento (book prezzato a sedute diverse): prima disallineoSedute taceva
+     quando la minoranza era indietro, e il controllo C13 non poteva vederlo. */
+  const piuVecchie = [...conta.entries()].filter(([d]) => d < vinta);
   return {
     maggioranza: vinta,
     quante,
     totale: date.length,
     piuFresche: piuFresche.sort((a, b) => (a[0] < b[0] ? -1 : 1)),
     quanteFresche: piuFresche.reduce((s, x) => s + x[1], 0),
+    piuVecchie: piuVecchie.sort((a, b) => (a[0] < b[0] ? -1 : 1)),
+    quanteVecchie: piuVecchie.reduce((s, x) => s + x[1], 0),
   };
 }
 
@@ -2215,11 +2221,15 @@ function asofBlocco(blocco) {
    sedute coincidono non dice niente — una riga che avvisa sempre non avvisa. */
 function disallineoSedute() {
   const s = sedutePrezzi();
-  if (!s || !s.piuFresche.length) return "";
-  return ` ⚠ MA NON TUTTE: ${s.quanteFresche} quotazioni su ${s.totale} hanno gia' la barra di `
-    + `${s.piuFresche.map(x => x[0]).join(" e ")}, perche' le barre arrivano a scaglioni. Le righe che `
-    + `la portano sono piu' fresche di questa data, e ciascuna dichiara la propria: fra loro NON sono `
-    + `prezzate allo stesso istante.`;
+  if (!s || (!s.piuFresche.length && !s.piuVecchie.length)) return "";
+  const pezzi = [];
+  if (s.piuFresche.length) pezzi.push(`${s.quanteFresche} quotazioni su ${s.totale} hanno gia' la barra di `
+    + `${s.piuFresche.map(x => x[0]).join(" e ")}`);
+  if (s.piuVecchie.length) pezzi.push(`${s.quanteVecchie} quotazioni su ${s.totale} sono ancora alla barra di `
+    + `${s.piuVecchie.map(x => x[0]).join(" e ")}`);
+  return ` ⚠ MA NON TUTTE: ${pezzi.join("; ")}, perche' le barre arrivano a scaglioni. `
+    + `Ciascuna riga dichiara la propria data: fra loro NON sono prezzate allo stesso istante `
+    + `(PREZZI DA SEDUTE DIVERSE negli aggregati che le sommano).`;
 }
 
 function rigaFreschezzaMercato(blocco) {
@@ -4364,7 +4374,7 @@ const REGISTRO_BLOCCHI = {
   fedwatch: ["Tassi e banche centrali", "scheda", "Attese sui tassi (FedWatch)"],
   proiezioni_fomc: ["Tassi e banche centrali", "pacchetto", "Proiezioni FOMC (dot plot)"],
   curve_history: ["Tassi e banche centrali", "serie", "Storia curva 10A-2A (serie della scheda curva)"],
-  yield_recession: ["Tassi e banche centrali", "fusa", "Curva vs recessione (fusa nella scheda curva)"],
+  yield_recession: ["Tassi e banche centrali", "fusa", "Curva vs recessione (fusa nella scheda curva)", "in:curve"],
   benchmarks: ["Contesto", "contesto", "Benchmark di seduta (S&P/NDX/SOX)"],
   indicators: ["Macro reale e tassi", "sotto-indicatori", "Serie ufficiali (CPI, PCE, PIL, lavoro, curva, tassi)"],
   markets: ["Mercati", "sotto-indicatori", "Mercati (Treasury 10A, EUR/USD, EUR/JPY)"],
@@ -4383,12 +4393,16 @@ const REGISTRO_BLOCCHI = {
   tilt: ["Rotazione", "scheda+sotto", "Rotazione settoriale/tematica (ETF)"],
   witching: ["Contesto", "pacchetto", "Prossima scadenza tecnica (witching)"],
   banche_centrali: ["Tassi e banche centrali", "contesto", "Calendari BCE/BoE/BoJ"],
-  credit: ["Credito e debito", "fusa", "Spread HY OAS (scheda Stress del credito)"],
+  /* v568 (BUG-08): "Stress del credito" NON e' fra le schede visibili (indicatoriClassifica
+     non crea mai la tessera credit/systemic_risk: la fusione dichiarata non scatta e HY OAS
+     vive solo nel pacchetto). Marcarla "fusa" verso una scheda inesistente era falso:
+     stato onesto "pacchetto" finche' una scheda non la mostra davvero. */
+  credit: ["Credito e debito", "pacchetto", "Spread HY OAS (solo pacchetto: nessuna scheda lo mostra)"],
   credit_ccc: ["Credito e debito", "pacchetto", "Spread CCC (debito peggiore)"],
   credito_banche: ["Credito e debito", "pacchetto", "Standard di credito SLOOS e condizioni NFCI"],
   bce: ["Tassi e banche centrali", "pacchetto", "Tasso BCE di rifinanziamento"],
-  systemic_risk: ["Credito e debito", "fusa", "Rischio sistemico credito (fuso in Stress del credito)"],
-  decouple: ["Valutazione", "fusa", "Borsa vs PIL (fuso in Borsa vs economia reale)"],
+  systemic_risk: ["Credito e debito", "pacchetto", "Rischio sistemico credito HY/IG (solo pacchetto: nessuna scheda lo mostra)"],
+  decouple: ["Valutazione", "fusa", "Borsa vs PIL (fuso in Borsa vs economia reale)", "corp_profit"],
   corp_profit: ["Valutazione", "scheda", "Borsa vs profitti/economia reale"],
   fed_market: ["Tassi e banche centrali", "scheda", "Tasso Fed Funds (EFFR)"],
   smart_money: ["Compositi", "escluso", "Istituzionali vs retail (composito: componenti gia' in scheda)"],
@@ -4402,7 +4416,7 @@ const REGISTRO_BLOCCHI = {
   breadth: ["Ampiezza e momentum", "scheda", "Ampiezza SPY vs RSP"],
   margin_debt: ["Liquidita' e leva", "pacchetto", "Leva operatori (debito a margine FINRA)"],
   sp500_pe: ["Valutazione", "scheda", "Valutazione S&P trailing/forward"],
-  forward_pe: ["Valutazione", "fusa", "P/E forward S&P (fuso nella scheda valutazione)"],
+  forward_pe: ["Valutazione", "fusa", "P/E forward S&P (fuso nella scheda valutazione)", "sp500_pe"],
   backup_primarie: ["Fonti", "non indicatore", "Registro fonti primarie/backup"],
   posizioni: ["Contesto", "non indicatore", "Provenienza posizioni del libro"],
   cds: ["Credito e debito", "pacchetto", "CDS 5 anni ICE (indici e singoli nomi)"],
@@ -4428,11 +4442,19 @@ function registroIndicatori() {
     punteggio_lettura: x.score ?? null, mossa_relativa: x.mossa ?? null,
     cadenza: x.cadenza || null, stato: "scheda visibile",
   }));
+  const chiaviSchede = new Set(schede.map(s => s.chiave));
   const blocchi = Object.keys(m).map(k => {
     const c = REGISTRO_BLOCCHI[k];
+    /* v568 (BUG-08): una "fusa" deve puntare a una scheda visibile ESISTENTE in questo
+       snapshot (target_chiave). Se la scheda ospite manca (dato assente quel run), lo
+       stato scende a "pacchetto" con la ragione: mai una fusione verso il vuoto. */
+    const target = c && c[3] ? c[3] : null;
+    const fusaValida = c && c[1] === "fusa" && target && chiaviSchede.has(target);
     return {
       chiave: k, nome: c ? c[2] : k, famiglia: c ? c[0] : "Da classificare",
-      stato: c ? c[1] : "da classificare",
+      stato: !c ? "da classificare" : (c[1] === "fusa" && !fusaValida ? "pacchetto" : c[1]),
+      ...(c && c[1] === "fusa" ? { target_chiave: target,
+        ...(fusaValida ? {} : { nota_stato: `scheda ospite ${target || "non dichiarata"} assente in questo snapshot: dato solo nel pacchetto` }) } : {}),
       valore: k === "margin_debt" && m[k] && m[k].value != null
         ? `${Math.round(m[k].value / 1000)} mld $ (${m[k].pct_of_peak}% del massimo)`
         : k === "credito_banche" && m[k]
@@ -13853,16 +13875,25 @@ function buildCIOTextBreve() {
   const dq=(DATA.data_quality||{}); const alerts=dq.alerts||[];
   const fonti={}; for(const r of [...(DATA.watchlist||[]),...(DATA.portfolio||[])]) fonti[r.price_src||"n.d."]=(fonti[r.price_src||"n.d."]||0)+1;
   const shock=((DATA.macro||{}).shock_alert||{});
-  const L=[`PACCHETTO BREVE DECISIONALE v558 — snapshot ${DATA.updated_at||"n.d."}; appendice completa: data/macro_pack.txt`,
+  const L=[`PACCHETTO BREVE DECISIONALE v${BUILD_VERSION} — snapshot ${DATA.updated_at||"n.d."}; appendice completa: data/macro_pack.txt`,
     "Uso: sintesi per decidere cosa approfondire; fatti/misure/opinioni separati, nessuna regola imposta, ANT come le altre posizioni, per ora niente rotazioni in perdita come piano operativo, fisco amministrato e minus assenti dichiarati.",
     `DENOMINATORI: azionario €${fmtNum.format(Math.round(den.azionarioEur||0))}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(Math.round(den.btpEur))}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(Math.round(den.cashEur))}; patrimonio €${den.patrimonioEur==null?"n.d.":fmtNum.format(Math.round(den.patrimonioEur))} (azionario+BTP+cash). Contributo rischio: sottoinsieme storia sufficiente, esclusi nella pipeline.`,
     `FONTI PREZZI operative nello snapshot: ${Object.entries(fonti).map(([k,v])=>`${k} ${v}`).join(" · ")||"n.d."}. Se Twelve Data/Tiingo sono 0, nessuna primaria e' operativa: Yahoo resta fallback dichiarato; Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.`,
-    shock.active?`SHOCK MACRO attivo: ${JSON.stringify(shock.sources||[])} — evidenza da confermare, nessuna azione imposta.`:"SHOCK MACRO: nessun alert attivo nello snapshot.",
+    shock.active?`SHOCK MACRO attivo: ${(shock.sources||[]).map(s=>typeof s==="object"&&s?`${s.src||"?"} ${s.chg!=null?s.chg+"%":""}`.trim():String(s)).join(" · ")||"fonti n.d."} — evidenza da confermare, nessuna azione imposta.`:"SHOCK MACRO: nessun alert attivo nello snapshot.",
     alerts.length?`DATA QUALITY ALERT: ${alerts.join(" | ")}`:"DATA QUALITY: nessun alert bloccante dichiarato nello snapshot (controlli completi in appendice).",
     "POSIZIONI (peso patrimonio / peso azionario / contributo rischio sottoinsieme):"];
-  for(const r of righe) L.push(`- ${r.tk}: €${fmtNum.format(Math.round(r.v))}; ${seniorFmt(r.pesoPatr,"% patr.")}; ${seniorFmt(r.pesoAz,"% az.")}; rischio ${seniorFmt(r.rischio,"%")}; beta NDX ${seniorFmt(r.beta)}; corr ${seniorFmt(r.corr)}; ±10% ±€${fmtNum.format(Math.round(r.imp10))}; rev EPS 90g/7g ${seniorFmt(r.rev90,"%")}/${seniorFmt(r.rev7,"%")} (${Number.isFinite(r.epsN)?r.epsN:"n.d."} analisti); target ${seniorFmt(r.target)} vs ${seniorFmt(r.prezzo)}; short ${seniorFmt(r.shortPct,"%")} al ${r.shortData||"n.d."}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" FLAG: "+r.flagAffidabilita.join(" "):""}`);
+  for(const r of righe) L.push(`- ${r.tk}: €${fmtNum.format(Math.round(r.v))}; ${seniorFmt(r.pesoPatr,"% patr.")}; ${seniorFmt(r.pesoAz,"% az.")}; rischio ${seniorFmt(r.rischio,"%")}; beta NDX ${seniorFmt(r.beta)}; corr ${seniorFmt(r.corr)}; ±10% ±€${fmtNum.format(Math.round(r.imp10))}; rev EPS 90g/7g ${seniorFmt(r.rev90,"%")}/${seniorFmt(r.rev7,"%")} (${Number.isFinite(r.epsN)?r.epsN:"n.d."} analisti); target ${seniorFmt(r.target)} vs ${seniorFmt(r.prezzo)}; short ${seniorFmt(r.shortPct,"%")} al ${r.shortData||"n.d."}; ${seniorEbitdaTxt(r)}${r.contoAl?" conto al "+r.contoAl:""}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" FLAG: "+r.flagAffidabilita.join(" "):""}`);
   const macro=DATA.macro||{};
-  L.push(`MACRO snapshot: regime/indicatori completi in appendice; shock=${shock.active?"attivo":"non attivo"}; banche centrali/calendario=${JSON.stringify(macro.banche_centrali||macro.calendar||"n.d. in breve, appendice")}. Lettura richiesta: incrociare macro, tecnica e fattore comune prima di giudicare il singolo nome; correlazioni/beta sopra sono misure storiche, non previsioni.`);
+  /* v568 (BUG-05): niente JSON grezzo nel breve — le prossime decisioni in testo leggibile,
+     il calendario completo resta in appendice. */
+  const bc=macro.banche_centrali||{};
+  const prossimeBc=Object.entries(bc).map(([nome,v])=>{
+    const dec=(v&&Array.isArray(v.decisioni))?v.decisioni:[];
+    const snap=String(DATA.updated_at||"").slice(0,10);
+    const prossime=dec.filter(d=>!snap||String(d)>=snap).slice(0,2);
+    return prossime.length?`${nome.toUpperCase()} ${prossime.join(", ")}`:null;
+  }).filter(Boolean);
+  L.push(`MACRO snapshot: regime/indicatori completi in appendice; shock ${shock.active?"attivo":"non attivo"}; prossime decisioni banche centrali: ${prossimeBc.join(" · ")||"n.d. in breve, calendario completo in appendice"}. Lettura richiesta: incrociare macro, tecnica e fattore comune prima di giudicare il singolo nome; correlazioni/beta sopra sono misure storiche, non previsioni.`);
   const topRischio=[...righe].filter(r=>Number.isFinite(r.rischio)).sort((a,b)=>b.rischio-a.rischio).slice(0,5);
   if(topRischio.length) L.push(`CONCENTRAZIONE RISCHIO sottoinsieme: ${topRischio.map(r=>`${r.tk} ${seniorFmt(r.rischio,"%")}`).join(" · ")}. Esclusi dal sottoinsieme: nomi senza storia sufficiente dichiarati in pipeline/libro; non sommare contributo rischio e peso patrimonio (denominatori diversi).`);
   L.push("DOMANDE DECISIONALI aperte: quale tesi/KPI cambia con il prossimo evento? quale alternativa (QQQ/SMH/BTP/cash/non fare nulla) domina per euro a rischio e costo fiscale? cosa invalida la tesi in fatti osservabili? Registrare anche la non-decisione.");

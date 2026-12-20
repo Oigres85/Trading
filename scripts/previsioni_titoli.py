@@ -403,7 +403,7 @@ def calibrazione(B, passo=PASSO, veicoli=None, adesso=None, percorso=CACHE, usa_
         try:
             c = json.load(open(percorso, encoding="utf-8"))
             eta = (adesso - datetime.fromisoformat(c["scritto"])).total_seconds() / 3600
-            fresca = 0 <= eta < VALIDITA_ORE and c.get("universo") == chiave_dati
+            fresca = 0 <= eta < VALIDITA_ORE and c.get("impronta_dati") == chiave_dati
             if c.get("convenzioni") == _convenzioni() and c.get("passo") == passo and (fresca or tieni):
                 c["riusata"] = True
                 c["tenuta"] = not fresca       # v547: riusata oltre la sua validita' (la pagina non ricalibra)
@@ -439,7 +439,10 @@ def calibrazione(B, passo=PASSO, veicoli=None, adesso=None, percorso=CACHE, usa_
             pf[et] = {k: v[k] for k in ("n", "avverate", "brier", "brier_base", "abilita", "ece")}
         per_fascia[g] = pf
     out = {"scritto": adesso.isoformat(timespec="seconds"), "passo": passo, "convenzioni": _convenzioni(),
-           "universo": chiave_dati,
+           # v568 (BUG-07): la chiave "universo" era scritta due volte (hash, poi lista):
+           # in Python vince l'ultima, quindi il confronto cache lista==hash era sempre
+           # falso e la cache 24h non veniva mai riusata. Hash e lista ora hanno nomi diversi.
+           "impronta_dati": chiave_dati,
            "metodo": METODO, "universo": sorted(U.titoli), "non_letti": sorted(U.non_letti),
            "dal": min(date) if date else None, "al": max(date) if date else None,
            "fino_al": max((T.t[-1] for T in U.titoli.values()), default=None),
@@ -715,6 +718,20 @@ def verifiche():
     V.append(("calibrazione walk-forward: una valutazione per tipo e orizzonte, con la base del solo passato",
               g.get("n", 0) > 50 and g.get("base_dichiarata", "").startswith("la base di ogni previsione")
               and "tocca_su|252" in cal["valutazioni"], f"{cal['previsioni']} previsioni, gruppi {len(cal['valutazioni'])}"))
+
+    # v568 (BUG-07): la cache calibrazione si riusa davvero. Prima la chiave "universo" era
+    # scritta due volte (hash poi lista) e il confronto lista==hash era sempre falso.
+    import tempfile
+    with tempfile.TemporaryDirectory() as _td:
+        _percorso = os.path.join(_td, "cal.json")
+        _c1 = calibrazione(B, passo=40, veicoli={}, percorso=_percorso, usa_cache=True)
+        _salvata = json.load(open(_percorso, encoding="utf-8"))
+        _c2 = calibrazione(B, passo=40, veicoli={}, percorso=_percorso, usa_cache=True)
+        V.append(("cache calibrazione: impronta_dati=hash, universo=lista, seconda chiamata riusata",
+                  isinstance(_salvata.get("impronta_dati"), str) and len(_salvata["impronta_dati"]) == 64
+                  and _salvata.get("universo") == sorted(_c1["universo"])
+                  and _c2.get("riusata") is True and not _c2.get("tenuta"),
+                  f"riusata {_c2.get('riusata')}, universo {len(_salvata.get('universo') or [])} nomi"))
 
     # la resa: virgola decimale, le assenze dette, la riga di affidabilita'
     L = resa(pv, cal)
