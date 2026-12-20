@@ -578,7 +578,94 @@ function c15_numeriNellaTestata(t, ctx) {
   } else ok("C15 la testata non contiene cifre di dato: istruzioni e numeri restano separati");
 }
 
+/* ═══════════ C18 — CONTRIBUTO RISCHIO: libro.json vs data.json/pacchetto (v571) ═══════════
+   Due motori misurano lo stesso contributo: analisi_libro (NAV quote costanti,
+   prezzi Yahoo indipendenti) pubblica data/libro.json; update_data (stesso
+   metodo NAV, Twelve Data primaria) pubblica risk_contrib_pct in data.json e
+   da li' nel pacchetto macro. Metodo unificato v571: oltre 0,1pp di scarto
+   per titolo non e' arrotondamento (data 1 decimale + libro 4 = max 0,055pp)
+   ma divergenza vera di pannello/fonti/esclusioni — fallisce, dichiarato.
+   File assenti = SKIP DICHIARATO (non verde per assenza, non flag: libro.json
+   puo' mancare in un checkout parziale; il workflow lo genera prima di qui).
+   Fixture: --solo-c18 [--c18-libro=path] [--c18-data=path] [--c18-pack=path]. */
+function c18_contributoLibroVsData() {
+  const argPath = (nome, def) => {
+    const a = process.argv.find(x => x.startsWith(nome + "="));
+    return a ? a.slice(nome.length + 1) : join(ROOT, def);
+  };
+  const leggiJson = (path) => {
+    try { return JSON.parse(readFileSync(path, "utf8").replace(/\bNaN\b/g, "null")); }
+    catch { return null; }
+  };
+  const libro = leggiJson(argPath("--c18-libro", "data/libro.json"));
+  const data = leggiJson(argPath("--c18-data", "data/data.json"));
+  if (libro && libro.contributo_rischio && !libro.metodo_rischio) {
+    ok("C18 skip dichiarato: libro.json pre-v571 senza metodo_rischio (snapshot precedente "
+      + "al metodo NAV unificato): confronto attivo dal primo run v571");
+    return;
+  }
+  if (!libro || !libro.contributo_rischio || !data) {
+    ok("C18 skip dichiarato: data/libro.json o data/data.json assenti/illeggibili, "
+      + "contributo rischio non confrontabile in questo checkout");
+    return;
+  }
+  const daData = new Map();
+  for (const r of [...(data.watchlist || []), ...(data.portfolio || [])]) {
+    if (r && r.ticker && typeof r.risk_contrib_pct === "number")
+      daData.set(r.ticker, r.risk_contrib_pct);
+  }
+  // pacchetto macro: riga CONTRIBUTO AL RISCHIO «TK peso x% → rischio y%»
+  const daPack = new Map();
+  try {
+    const pack = readFileSync(argPath("--c18-pack", "data/macro_pack.txt"), "utf8");
+    const riga = pack.split("\n").find(l => l.startsWith("CONTRIBUTO AL RISCHIO"));
+    if (riga) for (const m of riga.matchAll(/([A-Z][A-Z0-9.\-=^]*) peso [\d,]+% → rischio ([\d,]+)%/g))
+      daPack.set(m[1], num(m[2]));
+  } catch { /* pacchetto assente: si confronta data.json, dichiarato sotto */ }
+  const divergenti = [];
+  let confronti = 0;
+  for (const [tk, fraz] of Object.entries(libro.contributo_rischio)) {
+    if (typeof fraz !== "number") continue;
+    const libroPct = fraz * 100;
+    for (const [dove, mappa] of [["data.json", daData], ["pacchetto", daPack]]) {
+      if (!mappa.has(tk)) continue;
+      confronti++;
+      const scarto = Math.abs(libroPct - mappa.get(tk));
+      if (scarto > 0.1)
+        divergenti.push(`${tk}: libro.json ${libroPct.toFixed(2)}% vs ${dove} `
+          + `${mappa.get(tk).toFixed(2)}% (scarto ${scarto.toFixed(2)}pp > 0,1pp)`);
+    }
+  }
+  // titoli con contributo in data ma non nel libro (esclusioni diverse)
+  for (const tk of daData.keys())
+    if (!(tk in libro.contributo_rischio))
+      divergenti.push(`${tk}: contributo in data.json (${daData.get(tk)}%) ma assente in libro.json (esclusioni diverse)`);
+  if (!confronti) {
+    flag("C18", "nessun titolo confrontabile fra libro.json e data.json/pacchetto: "
+      + "detector muto, non una conferma");
+    return;
+  }
+  if (divergenti.length)
+    flag("C18 contributo rischio divergente libro vs data/pacchetto",
+      divergenti.join(" · ") + ` — metodo NAV quote costanti unificato (v571), `
+      + `libro al ${libro.al || "n.d."} (${libro.sedute || "?"} sedute): scarto oltre `
+      + `arrotondamento = pannello/fonti/esclusioni divergenti, da riconciliare`);
+  else ok(`C18 contributo rischio libro.json vs data.json${daPack.size ? "/pacchetto" : " (pacchetto assente, dichiarato)"}: `
+    + `${confronti} confronti entro 0,1pp`);
+}
+
 /* ---------------------------------- esecuzione ---------------------------------- */
+if (process.argv.includes("--solo-c18")) {
+  c18_contributoLibroVsData();
+  if (VERBOSE) PASSATI.forEach(p => console.log(`  ok   ${p}`));
+  if (PROBLEMI.length) {
+    console.log(`\nINCOERENZE TROVATE: ${PROBLEMI.length}\n`);
+    PROBLEMI.forEach((p, i) => console.log(`  ${i + 1}. [${p.classe}] ${p.msg}\n`));
+    process.exit(1);
+  }
+  console.log(`COERENZA C18: ${PASSATI.length} controlli superati`);
+  process.exit(0);
+}
 const { testo, altri, ctx } = generaPayload();
 c1_valoriRipetuti(testo);
 c2_freschezza(testo);
@@ -597,6 +684,7 @@ c14_codaAZero(testo);
 c15_numeriNellaTestata(testo, ctx);
 c16_stessoIntervalloDueVolte(testo);
 c17_verdettiSenzaRegola(testo);
+c18_contributoLibroVsData();
 
 /* ---------- C16: la STESSA grandezza scritta con due valori diversi ----------
    ⚠⚠ Classe trovata sul campo, non teorizzata: il CEO incolla un pacchetto e dentro c'e' il
@@ -764,4 +852,4 @@ if (PROBLEMI.length) {
   PROBLEMI.forEach((p, i) => console.log(`  ${i + 1}. [${p.classe}] ${p.msg}\n`));
   process.exit(1);
 }
-console.log(`COERENZA PAYLOAD: ${PASSATI.length} controlli superati su 17 classi, su ${1 + (altri || []).length} pacchetti — nessuna incoerenza interna`);
+console.log(`COERENZA PAYLOAD: ${PASSATI.length} controlli superati su 18 classi, su ${1 + (altri || []).length} pacchetti — nessuna incoerenza interna`);

@@ -41,6 +41,7 @@ Uso:
   python3 scripts/previsioni_opzioni.py                 le verifiche (fixture sintetiche, senza rete)
   python3 scripts/previsioni_opzioni.py oggi [--barre FILE] [--senza-rete]   e le previsioni di oggi
 """
+import hashlib
 import json
 import math
 import os
@@ -74,7 +75,7 @@ MIN_DATE_BASE = 20                # sotto 20 date di risoluzione nell'universo l
 ORE_CALIBRAZIONE = 24
 TOLLERANZA_PENDENZA = 0.10        # pendenza di calibrazione entro 1 ± 0,10: «calibrata nella pendenza» (convenzione)
 MIN_FASCE_PENDENZA = 3            # sotto tre fasce misurabili la pendenza di calibrazione non si legge (convenzione)
-VERSIONE = 4  # v570 N_eff orizzonti sovrapposti;                      # cambia con le convenzioni: una cache scritta con altre regole non si riusa
+VERSIONE = 5  # v571 cluster date/passo/rho + impronta_dati cache;                      # cambia con le convenzioni: una cache scritta con altre regole non si riusa
 
 FAMIGLIE_CAL = {                  # nome → (tipo, orizzonte, distanze della soglia dal prezzo)
     "chiude_sopra_20": ("chiude_sopra", 20, (0.0,)),
@@ -386,10 +387,12 @@ def verso_di(pendenza):
     return "sovraconfidente (probabilita' troppo estreme)" if pendenza < 1 else "sottoconfidente (probabilita' troppo timide)"
 
 
-def misura(righe, orizzonte=None):
+def misura(righe, orizzonte=None, passo=PASSO):
     ps = [r["p"] for r in righe]
     ys = [r["y"] for r in righe]
-    v = A.valuta(ps, ys, basi=[r["base"] for r in righe], orizzonte=orizzonte)  # v570 N_eff
+    # v571 cluster: date reali delle prove, passo reale, rho stimata intra-data (o dichiarata 0,57)
+    v = A.valuta(ps, ys, basi=[r["base"] for r in righe], orizzonte=orizzonte, passo=passo,
+                 date=[r["t"] for r in righe])
     # una pendenza si legge solo se le probabilita' dette si allargano su almeno MIN_FASCE_PENDENZA fasce misurabili:
     #   «sopra il prezzo di oggi» col lognormale a deriva zero sta tutto fra 40 e 50% (N(-s/2)), e la regressione
     #   su una nuvola senza ampiezza da' un numero qualsiasi (misurato: -0,52 a 60 sedute)
@@ -423,28 +426,43 @@ def serie_universo(B, veicoli, adesso, escludi=(S.RIFERIMENTO,)):
             if b and tk not in escludi}
 
 
+def impronta_dati(B, veicoli=None):
+    """v571: hash di barre + universo + veicoli: cambiare una chiusura (o un veicolo) invalida la cache."""
+    h = hashlib.sha256()
+    h.update(json.dumps(veicoli or {}, sort_keys=True, default=str).encode())
+    for tk in sorted(B or {}):
+        h.update(tk.encode())
+        for x in B.get(tk) or []:
+            h.update(repr((str(x.get("t"))[:10], x.get("c"), x.get("h"), x.get("l"), x.get("a"))).encode())
+    return h.hexdigest()
+
+
 def calibrazione_lognormale(B, veicoli=None, adesso=None, usa_cache=True, percorso=CACHE_CAL, tieni=False):
     """La calibrazione walk-forward del lognormale su B ({ticker: barre}), famiglia per famiglia, misurata con
-    affidabilita.valuta. Riusata dalla cache se ha meno di 24 ore ed e' dello stesso universo e delle stesse regole."""
+    affidabilita.valuta. Riusata dalla cache solo se impronta_dati (barre+universo+veicoli) e regole coincidono."""
     adesso = adesso or datetime.now(timezone.utc)
     universo = sorted(tk for tk, b in B.items() if b and tk != S.RIFERIMENTO)
+    if veicoli is None:
+        veicoli = veicoli_pipeline(universo)
+    imp = impronta_dati(B, veicoli)
     if usa_cache:
         try:
             c = json.load(open(percorso, encoding="utf-8"))
             eta = (adesso - datetime.fromisoformat(c["scritto"])).total_seconds() / 3600
             fresca = 0 <= eta < ORE_CALIBRAZIONE and c.get("universo") == universo
-            if c.get("versione") == VERSIONE and (fresca or tieni):
+            # v571: fresca solo a impronta uguale; tieni=True riusa la scaduta marcata tenuta/impronta diversa
+            if c.get("versione") == VERSIONE and ((fresca and c.get("impronta_dati") == imp) or tieni):
                 c["da_cache"] = True
-                c["tenuta"] = not fresca       # v547: riusata oltre la sua validita' (la pagina non ricalibra)
+                c["tenuta"] = not fresca or c.get("impronta_dati") != imp
+                c["impronta_diversa"] = c.get("impronta_dati") != imp
                 return c
         except Exception:
             pass
-    if veicoli is None:
-        veicoli = veicoli_pipeline(universo)
     letti = bool(veicoli)
     Bs = serie_universo(B, veicoli, adesso)
     prove = _calibra(Bs)
     out = {"scritto": adesso.isoformat(timespec="minutes"), "versione": VERSIONE, "universo": universo,
+           "impronta_dati": imp, "declassata": "descrittiva (v571): bande lognormali/opzioni, predittivo direzionale spento",
            "fino": max((b[-1]["t"][:10] for b in Bs.values() if b), default=None),
            "veicoli": "letti dal registro SEC della pipeline" if letti else
            "NON letti: i periodi dei veicoli di quotazione restano nella serie",
@@ -643,23 +661,27 @@ def righe_calibrazione(cal):
     if not cal or not cal.get("famiglie"):
         return ["  calibrazione del lognormale: NON disponibile"]
     L = [f"  calibrazione walk-forward del lognormale (al {P._gma(cal.get('fino'))}, {len(cal['universo'])} nomi, "
-         f"veicoli {cal.get('veicoli')}): ⚠ i nomi sono quelli seguiti OGGI, cioe' anche sopravvissuti; le prove dello "
-         f"stesso giorno si muovono insieme, e gli intervalli che le trattano come indipendenti sono troppo stretti"]
+         f"veicoli {cal.get('veicoli')}): ⚠ i nomi sono quelli seguiti OGGI (sopravvissuti) e il taglio "
+         f"spin-off/veicolo di questa calibrazione NON e' point-in-time (declassata descrittiva v571); "
+         f"N_eff a cluster per data"]
     for f, m in cal["famiglie"].items():
         v = m["valutazione"]
         if not v["n"]:
             L.append(f"    {NOMI_FAMIGLIE[f]}: nessuna prova")
             continue
         L.append(f"    {NOMI_FAMIGLIE[f]}: Brier {S._n(v['brier'], 3)} (base {S._n(v['brier_base'], 3)}) · abilita' "
-                 f"{S._n(v['abilita'], 3, True)} · ECE {S._n(v['ece'], 3)} · detto in media {_pc(m['media_p'])}, "
-                 f"avverato {_pc(m['frequenza'])} · pendenza {S._n(m['pendenza'], 2)}: {m['verso']} · {v['n']} prove")
+                 f"{S._n(v['abilita'], 3, True)} · log-loss {S._n(v.get('log_loss'), 3)}/"
+                 f"{S._n(v.get('log_loss_base'), 3)} skill {S._n(v.get('log_loss_skill'), 2, True)} · "
+                 f"ECE {S._n(v['ece'], 3)} · detto in media {_pc(m['media_p'])}, "
+                 f"avverato {_pc(m['frequenza'])} · pendenza {S._n(m['pendenza'], 2)}: {m['verso']} · "
+                 f"N_eff {S._n(v.get('n_eff', v['n']), 1)} (n grezzo {v['n']}, rho {S._n(v.get('rho'), 2)})")
     return L
 
 
 def resa(previsioni, calibrazione, assenze=None):
     """Righe brevi: le convenzioni, la calibrazione, e per ogni evento i due metodi AFFIANCATI con la base."""
-    L = ["PREVISIONI DI PREZZO — probabilita', non fatti (eccezione misurata del 03/11/2026): due metodi affiancati, "
-         "mai mediati (v200)",
+    L = ["BANDE DI PREZZO DESCRITTIVE — predittivo direzionale SPENTO/DECLASSATO (v571): restano le bande "
+         "lognormali a deriva zero e i prezzi delle opzioni, non una previsione direzionale; metodi affiancati, mai mediati",
          f"  lognormale: volatilita' realizzata delle ultime {FINESTRA} sedute, deriva zero (nessuna tendenza "
          "proiettata); «tocca» dal principio di riflessione, circa 2 × «finisce oltre» (approssimazione: i salti la violano)",
          "  opzioni: probabilita' NEUTRALE AL RISCHIO dalla volatilita' implicita CBOE (scadenza che copre l'orizzonte, "
@@ -688,8 +710,11 @@ def resa(previsioni, calibrazione, assenze=None):
             if lg:
                 iv = lg.get("intervallo")
                 f_ = A.fascia_di(lg["probabilita"], (fam.get(lg["extra"]["famiglia_calibrazione"]) or {}).get("valutazione"))
-                aff = (f"; detto {_pc(f_['da'])}-{_pc(f_['a'])} → avverato {_pc(f_['frequenza'])} su {f_['n']}"
-                       if f_ and f_["misurabile"] else "; fascia non misurabile")
+                aff = (f"; detto {_pc(f_['da'])}-{_pc(f_['a'])} → avverato {_pc(f_['frequenza'])} su N_eff "
+                       f"{S._n(f_.get('n_eff', f_['n']), 1)} (n grezzo {f_['n']})"
+                       if f_ and f_["misurabile"] else
+                       f"; fascia non misurabile (N_eff {S._n(f_.get('n_eff', f_['n']), 1)})" if f_
+                       else "; fascia non misurabile")
                 r.append(f"lognormale {_pc(lg['probabilita'])}" + (f" [{_pc(iv[0])}-{_pc(iv[1])}, solo l'incertezza della volatilita']" if iv else "") + aff)
             if op:
                 e = op["extra"]
@@ -868,6 +893,24 @@ def verifiche():
                  and e["contratto"] == ("call" if vicino >= S0 else "put"))
     V.append(("opzioni: stessa formula del lognormale con la volatilita' implicita, strike piu' vicino, fuori dal "
               "denaro, scadenza che copre", f_ok, f"{len(op)} previsioni dalle opzioni"))
+    # v571 cache impronta: una chiusura cambiata invalida; cluster nella misura
+    import copy as _copy
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _td:
+        _percorso = os.path.join(_td, "cal.json")
+        _Bcal = {f"U{k}": _fixture(20 + k, n=400, inizio="2023-01-02") for k in range(2)}
+        _c1 = calibrazione_lognormale(_Bcal, veicoli={}, adesso=adesso, percorso=_percorso)
+        _c2 = calibrazione_lognormale(_Bcal, veicoli={}, adesso=adesso, percorso=_percorso)
+        _Bmod = _copy.deepcopy(_Bcal)
+        _Bmod["U0"][-1]["c"] *= 1.05
+        _c3 = calibrazione_lognormale(_Bmod, veicoli={}, adesso=adesso, percorso=_percorso)
+        _fam = (_c1.get("famiglie") or {}).get("chiude_sopra_60", {}).get("valutazione") or {}
+        V.append(("v571 cache impronta_dati opzioni: riusa a parita', una chiusura cambiata invalida; cluster dichiarato",
+                  _c2.get("da_cache") is True and not _c3.get("da_cache")
+                  and _c1["impronta_dati"] != _c3["impronta_dati"]
+                  and _fam.get("rho") is not None and _fam.get("log_loss_skill") is not None,
+                  f"impronte {_c1['impronta_dati'][:8]} vs {_c3['impronta_dati'][:8]}; "
+                  f"chiude60 N_eff {S._n(_fam.get('n_eff'), 1)}/{_fam.get('n')} rho {S._n(_fam.get('rho'), 2)}"))
     return V
 
 

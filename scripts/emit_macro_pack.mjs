@@ -100,6 +100,46 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
     process.exit(1);
   }
 }
+/* v571 — coerenza date/periodi/eventi chiusi fra registro, breve e appendice.
+   Il testo lo genera app.js (una derivazione sola): qui si verifica che le
+   correzioni arrivino davvero nei file pubblicati, o non si scrive niente.
+   - cadenza fed_market: data EFFR (effr.data), non rate_date mensile;
+   - nessun implied move su trimestrali chiuse (eventoChiuso);
+   - EV/EBITDA con deposito SEC piu' recente del conto: "periodo diverso"
+     marcato in breve e appendice. */
+{
+  const datiObj = JSON.parse(dati);
+  const effrData = datiObj.macro?.fedwatch?.effr?.data || null;
+  const rateDate = datiObj.macro?.fed_market?.rate_date || null;
+  const it = (d) => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : null;
+  const schedaFed = (registroObj.schede_visibili || []).find(x => x.chiave === "fed_market");
+  if (effrData && schedaFed) {
+    if (!String(schedaFed.cadenza || "").includes(it(effrData))) {
+      console.error(`✗ cadenza fed_market senza data EFFR ${it(effrData)}: ${schedaFed.cadenza}`);
+      process.exit(1);
+    }
+    if (rateDate && rateDate !== effrData && String(schedaFed.cadenza || "").includes(it(rateDate))) {
+      console.error(`✗ cadenza fed_market con rate_date mensile ${it(rateDate)} sotto valore EFFR`);
+      process.exit(1);
+    }
+  }
+  const perdite = JSON.parse(vm.runInContext(
+    "JSON.stringify(seniorRighe().filter(r => r.eventoChiuso && r.implied).map(r => r.tk))", ctx));
+  if (perdite.length) {
+    console.error(`✗ implied move su eventi chiusi: ${perdite.join(", ")}`);
+    process.exit(1);
+  }
+  const evDiversi = JSON.parse(vm.runInContext(
+    "JSON.stringify(seniorRighe().filter(r => r.evPeriodoDiverso && Number.isFinite(r.evEbitda)).map(r => r.tk))", ctx));
+  for (const tk of evDiversi) {
+    const rigaBreve = pacchettoBreve.split("\n").find(x => x.startsWith(`- ${tk}:`)) || "";
+    const rigaAppendice = pacchetto.split("\n").find(x => x.startsWith(`${tk}: €`)) || "";
+    if (!rigaBreve.includes("periodo diverso") || !rigaAppendice.includes("periodo diverso")) {
+      console.error(`✗ EV/EBITDA periodo diverso non marcato per ${tk} (breve/appendice)`);
+      process.exit(1);
+    }
+  }
+}
 writeFileSync(join(ROOT, "data", "indicatori.json"), registro + "\n");
 console.log(`✓ data/indicatori.json — ${registroObj.denominatori.schede_visibili} schede visibili, `
   + `${registroObj.denominatori.blocchi_macro} blocchi macro, `

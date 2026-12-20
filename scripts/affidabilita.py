@@ -22,12 +22,15 @@ si dichiara: si misura, nello stesso modo per ogni metodo (v161, una grandezza u
   volte su 100?
 - l'ERRORE DI CALIBRAZIONE (ECE): la distanza media, pesata per numerosita', fra le probabilita' dette e le frequenze
   avverate, fascia per fascia;
-- v570 ORIZZONTI SOVRAPPOSTI: previsioni giornaliere con orizzonte h condividono h-1 giorni di esito, quindi
-  N casi NON sono N prove indipendenti (pseudo-replicazione): gli intervalli di Wilson su N sono ottimisti.
-  Passando `orizzonte=h` a valuta() si dichiara N_eff ≈ N/h (blocchi non sovrapposti) e ogni fascia porta
-  anche l'intervallo Wilson su N_eff (basso_eff/alto_eff), piu' largo e onesto; `misurabile` richiede
-  N_eff >= MIN_VALUTAZIONE, non N. Senza orizzonte dichiarato N_eff = N e lo si dice (sovrapposizione
-  non dichiarata = intervalli da leggere come limite inferiore dell'incertezza);
+- v570/v571 ORIZZONTI SOVRAPPOSTI E CLUSTER: N casi NON sono N prove indipendenti. valuta(orizzonte=h,
+  passo=PASSO, date=..., rho=...): per ogni data con M previsioni M_eff = M/(1+(M-1)rho) (rho = correlazione
+  intra-data degli esiti, stimata con stima_rho o dichiarata RHO_DICHIARATA=0,57 dove non misurabile), poi
+  N_eff = somma(M_eff)/max(1, h/passo). Retrocompatibile: senza date/passo/rho resta N_eff = N/h (h=1: N).
+  Intervalli di fascia anche su N_eff (basso_eff/alto_eff); `misurabile` richiede N_eff >= MIN_VALUTAZIONE.
+  ECE v571: fasce EQUIPOPOLATE (numero di fasce dal N_eff, mai tagliando p uguali), perche' l'ECE a fasce
+  fisse con N_eff piccolo e' distorto verso l'alto dal rumore; l'ECE grezzo a fasce fisse resta in ece_grezzo.
+  PREDITTIVO DIREZIONALE SPENTO/DECLASSATO (v571): queste misure sono descrittive, non validano una
+  previsione direzionale; restano prezzi di mercato, bande opzioni e bootstrap a deriva zero descrittivo;
 - su n previsioni insieme: quante se ne attendono (la somma delle p) e la probabilita' che se ne avverino almeno k
   (Poisson-binomiale: vale se gli eventi fossero indipendenti — non lo sono del tutto, e lo si dice).
 
@@ -46,6 +49,7 @@ LARGHEZZA_FASCIA = 0.10      # le fasce di calibrazione: 0-10%, 10-20%, … 90-1
 Z = 1.96                     # intervallo di Wilson al 95%
 MIN_FASCIA = 20              # sotto, la frequenza di una fascia non si legge: «non misurabile»
 MIN_VALUTAZIONE = 100        # sotto, l'affidabilita' di un metodo non e' ancora misurabile, e lo si dice
+RHO_DICHIARATA = 0.57        # v571: correlazione intra-data dichiarata dove non stimabile (mai nascosta: rho_nota)
 SOGLIA_ABILITA = 0.02        # v537: un'abilita' dentro ±0,02 non distingue il metodo dalla base (v405: l'etichetta non
                              #   afferma piu' del dato)
 
@@ -128,28 +132,99 @@ def fascia(p, larghezza=LARGHEZZA_FASCIA):
     return min(k, int(round(1 / larghezza)) - 1)
 
 
+
+def stima_rho(ys, date):
+    """(rho, nota): correlazione intra-data (ICC a una via) degli esiti binari raggruppati per data.
+    Non misurabile (meno di 2 date con almeno 2 casi, o varianza nulla) -> (RHO_DICHIARATA, nota dichiarata).
+    rho negativa si tronca a 0: un cluster non puo' valere piu' dei suoi casi in questa misura prudenziale."""
+    ys = _esiti(ys)
+    gruppi = {}
+    for y, d in zip(ys, date or []):
+        gruppi.setdefault(str(d)[:10], []).append(y)
+    multi = {d: g for d, g in gruppi.items() if len(g) >= 2}
+    if len(multi) < 2:
+        return RHO_DICHIARATA, f"rho non stimabile (date con almeno 2 casi: {len(multi)}): dichiarata {RHO_DICHIARATA}"
+    tutti = [y for g in multi.values() for y in g]
+    n, k = len(tutti), len(multi)
+    media = sum(tutti) / n
+    ss_tra = sum(len(g) * (sum(g) / len(g) - media) ** 2 for g in multi.values())
+    ss_dentro = sum(sum((y - sum(g) / len(g)) ** 2 for y in g) for g in multi.values())
+    if ss_dentro <= 0 and ss_tra > 0:
+        return 1.0, f"rho stimata = 1 (esiti identici dentro ogni data, {k} date)"
+    if ss_dentro <= 0 or n <= k:
+        return RHO_DICHIARATA, f"rho non stimabile (varianza nulla): dichiarata {RHO_DICHIARATA}"
+    ms_tra, ms_dentro = ss_tra / (k - 1), ss_dentro / (n - k)
+    m0 = (n - sum(len(g) ** 2 for g in multi.values()) / n) / (k - 1)
+    if m0 <= 0 or ms_tra + (m0 - 1) * ms_dentro <= 0:
+        return RHO_DICHIARATA, f"rho non stimabile (gruppi degeneri): dichiarata {RHO_DICHIARATA}"
+    rho = (ms_tra - ms_dentro) / (ms_tra + (m0 - 1) * ms_dentro)
+    return min(1.0, max(0.0, rho)), f"rho stimata (ICC intra-data su {k} date, {n} casi)"
+
+
+def _m_eff(date_sel, rho):
+    """Somma sulle date di M/(1+(M-1)rho): i casi effettivi prima del divisore di sovrapposizione temporale."""
+    conteggi = {}
+    for d in date_sel:
+        conteggi[str(d)[:10]] = conteggi.get(str(d)[:10], 0) + 1
+    return sum(m / (1 + (m - 1) * rho) for m in conteggi.values()), len(conteggi)
+
+
 def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA, min_valutazione=MIN_VALUTAZIONE,
-           orizzonte=None):
-    """La misura dell'affidabilita' di un metodo su previsioni RISOLTE.
+           orizzonte=None, passo=None, date=None, rho=None):
+    """La misura dell'affidabilita' di un metodo su previsioni RISOLTE (descrittiva: predittivo direzionale
+    spento/declassato v571).
     ps: le probabilita' dette; ys: gli esiti (vero/falso); basi: la base AL MOMENTO di ogni previsione (senza futuro).
-    Senza basi la base e' la frequenza delle stesse previsioni (in-campione): lo si dichiara nel campo 'base_dichiarata'.
-    {'n', 'n_eff', 'orizzonte', 'sovrapposizione', 'avverate', 'brier', 'brier_base', 'abilita', 'log_loss',
-    'log_loss_base', 'ece', 'fasce': [{da, a, n, n_eff, p_media, frequenza, basso, alto, basso_eff, alto_eff,
-    misurabile}], 'misurabile', 'base_dichiarata'}.
-    v570: orizzonte=h (sedute) dichiara la sovrapposizione: N_eff = N/h blocchi non sovrapposti circa,
-    intervalli di fascia anche su N_eff, misurabile su N_eff. orizzonte None/1: N_eff = N, dichiarato."""
+    Senza basi la base e' la frequenza delle stesse previsioni (in-campione): lo si dichiara in 'base_dichiarata'.
+    v571 cluster: date = data di ogni previsione (cluster dello stesso giorno), passo = sedute fra due date
+    della griglia, rho = correlazione intra-data (None con date: stimata da stima_rho, o dichiarata 0,57).
+    N_eff = [somma_date M/(1+(M-1)rho)] / max(1, orizzonte/passo). Senza date/passo/rho: retrocompatibile
+    N_eff = N/orizzonte (orizzonte assente/1: N_eff = N, dichiarato).
+    {'n','n_eff','orizzonte','passo','rho','rho_nota','date_cluster','divisore','sovrapposizione','avverate',
+    'brier','brier_base','abilita','log_loss','log_loss_base','log_loss_skill','ece','ece_grezzo','ece_metodo',
+    'fasce':[{da,a,n,n_eff,p_media,frequenza,basso,alto,basso_eff,alto_eff,misurabile}],'misurabile',
+    'base_dichiarata','declassata'}."""
     ps, ys, basi = _valida(ps, ys, basi)
     n = len(ps)
+    if date is not None:
+        date = list(date)
+        if len(date) != n:
+            raise ValueError(f"date di lunghezza diversa: {len(date)} date, {n} previsioni")
+    if rho is not None and not 0.0 <= float(rho) <= 1.0:
+        raise ValueError(f"rho fuori da [0, 1]: {rho}")
     h = max(1, int(orizzonte)) if orizzonte else 1
-    n_eff = n / h
-    out = {"n": n, "n_eff": n_eff, "orizzonte": h,
-           "sovrapposizione": (f"orizzonte {h} sedute: casi sovrapposti, N_eff circa {n_eff:.0f} blocchi "
-                               f"non sovrapposti su N={n}; intervalli su N ottimisti, leggere basso_eff/alto_eff"
-                               if h > 1 else "orizzonte non dichiarato o 1 seduta: N_eff = N, intervalli "
-                                             "Wilson come limite inferiore dell'incertezza se i casi si sovrappongono"),
+    cluster = date is not None or passo is not None or rho is not None
+    if cluster:
+        passo_eff = max(1.0, float(passo)) if passo else 1.0
+        divisore = max(1.0, h / passo_eff)
+        if date is not None:
+            if rho is None:
+                rho_eff, rho_nota = stima_rho(ys, date)
+            else:
+                rho_eff, rho_nota = float(rho), "rho passata dal chiamante (stimata o dichiarata li')"
+            m_eff, n_date = _m_eff(date, rho_eff)
+        else:
+            rho_eff = float(rho) if rho is not None else RHO_DICHIARATA
+            rho_nota = "date non passate: nessun cluster per data, solo divisore temporale"
+            m_eff, n_date = float(n), None
+        n_eff = m_eff / divisore
+        sovr = (f"cluster per data: {n_date if n_date is not None else 'n.d.'} date, rho {rho_eff:.2f} "
+                f"({rho_nota}); M_eff per data M/(1+(M-1)rho), divisore sovrapposizione "
+                f"max(1, {h}/{passo_eff:g}) = {divisore:.2f}: N_eff circa {n_eff:.1f} su N={n}; "
+                "intervalli su N ottimisti, leggere basso_eff/alto_eff")
+    else:
+        passo_eff, divisore, rho_eff, rho_nota, n_date = None, float(h), None, "cluster non dichiarato", None
+        n_eff = n / h
+        sovr = (f"orizzonte {h} sedute: casi sovrapposti, N_eff circa {n_eff:.0f} blocchi "
+                f"non sovrapposti su N={n}; intervalli su N ottimisti, leggere basso_eff/alto_eff"
+                if h > 1 else "orizzonte non dichiarato o 1 seduta: N_eff = N, intervalli "
+                              "Wilson come limite inferiore dell'incertezza se i casi si sovrappongono")
+    out = {"n": n, "n_eff": n_eff, "orizzonte": h, "passo": passo_eff, "rho": rho_eff, "rho_nota": rho_nota,
+           "date_cluster": n_date, "divisore": divisore, "sovrapposizione": sovr,
            "avverate": int(sum(ys)), "brier": brier(ps, ys), "brier_base": None, "abilita": None,
-           "log_loss": log_loss(ps, ys), "log_loss_base": None, "ece": None,
+           "log_loss": log_loss(ps, ys), "log_loss_base": None, "log_loss_skill": None,
+           "ece": None, "ece_grezzo": None, "ece_metodo": None,
            "fasce": [], "misurabile": n_eff >= min_valutazione,
+           "declassata": "descrittiva (v571): predittivo direzionale spento/declassato, non una validazione",
            "base_dichiarata": "la base di ogni previsione, calcolata col solo passato" if basi is not None
            else "la frequenza delle stesse previsioni (in campione)"}
     if not n:
@@ -161,26 +236,55 @@ def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA,
     out["log_loss_base"] = log_loss(basi, ys)
     if out["brier_base"]:
         out["abilita"] = 1 - out["brier"] / out["brier_base"]
+    if out["log_loss_base"]:
+        out["log_loss_skill"] = 1 - out["log_loss"] / out["log_loss_base"]
     gruppi = {}
-    for p, y in zip(ps, ys):
-        gruppi.setdefault(fascia(p, larghezza), []).append((p, y))
-    ece = 0.0
+    for j, (p, y) in enumerate(zip(ps, ys)):
+        gruppi.setdefault(fascia(p, larghezza), []).append(j)
+    ece_grezzo = 0.0
     for k in sorted(gruppi):
-        g = gruppi[k]
-        m = len(g)
-        avv = sum(y for _, y in g)
-        pm = sum(p for p, _ in g) / m
+        idx = gruppi[k]
+        m = len(idx)
+        avv = sum(ys[j] for j in idx)
+        pm = sum(ps[j] for j in idx) / m
         fr = avv / m
         lo, hi = wilson(avv, m)
-        m_eff = m / h
+        if cluster and date is not None:
+            m_eff = _m_eff([date[j] for j in idx], rho_eff)[0] / divisore
+        elif cluster:
+            m_eff = m / divisore
+        else:
+            m_eff = m / h
         lo_e, hi_e = wilson(fr * m_eff, m_eff) if m_eff else (None, None)
         out["fasce"].append({"da": round(k * larghezza, 10), "a": round((k + 1) * larghezza, 10), "n": m,
                              "n_eff": m_eff, "p_media": pm, "frequenza": fr, "basso": lo, "alto": hi,
                              "basso_eff": lo_e, "alto_eff": hi_e, "misurabile": m_eff >= min_fascia})
+        ece_grezzo += m / n * abs(pm - fr)
+    out["ece_grezzo"] = ece_grezzo
+    # v571 ECE equipopolata: fasce di uguale numerosita' (p uguali mai separate), numero di fasce dal N_eff:
+    # con N_eff piccolo poche fasce, cosi' il rumore di una fascia sottile non si traveste da miscalibrazione.
+    n_fasce_ece = min(10, max(1, int(n_eff // 10)))
+    per_p = {}
+    for p, y in zip(ps, ys):
+        per_p.setdefault(p, []).append(y)
+    blocchi, corrente, obiettivo = [], [], n / n_fasce_ece
+    for p in sorted(per_p):
+        corrente.append((p, per_p[p]))
+        if sum(len(g) for _, g in corrente) >= obiettivo and len(blocchi) < n_fasce_ece - 1:
+            blocchi.append(corrente)
+            corrente = []
+    if corrente:
+        blocchi.append(corrente)
+    ece = 0.0
+    for blocco in blocchi:
+        m = sum(len(g) for _, g in blocco)
+        pm = sum(p * len(g) for p, g in blocco) / m
+        fr = sum(sum(g) for _, g in blocco) / m
         ece += m / n * abs(pm - fr)
     out["ece"] = ece
+    out["ece_metodo"] = (f"equipopolata su {len(blocchi)} fasce (N_eff circa {n_eff:.1f}: "
+                         f"{n_fasce_ece} fasce al massimo, p uguali mai separate); grezza a fasce fisse in ece_grezzo")
     return out
-
 
 def fascia_di(p, valutazione):
     """La fascia di calibrazione in cui cade una previsione nuova, dalla valutazione del suo metodo; None se il metodo
@@ -285,21 +389,28 @@ def riga_affidabilita(p, valutazione, metodo=None):
     if not f:
         testo = f"nella fascia {_p(fascia(p) * LARGHEZZA_FASCIA)}-{_p((fascia(p) + 1) * LARGHEZZA_FASCIA)} il metodo non ha previsioni risolte"
     elif not f["misurabile"]:
-        testo = f"nella fascia {_p(f['da'])}-{_p(f['a'])} solo {f['n']} previsioni risolte: non misurabile"
+        # v571 (fix bug testo): il numero che decide e' N_eff, non il n grezzo
+        from statistica import _n as _nn
+        testo = (f"nella fascia {_p(f['da'])}-{_p(f['a'])} N_eff circa {_nn(f.get('n_eff', f['n']), 1)} "
+                 f"(n grezzo {f['n']}): non misurabile")
     else:
-        _eff = valutazione.get("orizzonte", 1) > 1 and f.get("basso_eff") is not None
+        _eff = f.get("basso_eff") is not None and abs(f.get("n_eff", f["n"]) - f["n"]) > 0.05
         testo = (f"quando {nome} ha detto {_p(f['da'])}-{_p(f['a'])}, e' successo nel {_p(f['frequenza'])} dei casi "
-                 f"({f['n']} casi" + (f", N_eff circa {f['n_eff']:.0f} per orizzonte {valutazione['orizzonte']} sedute "
-                                      f"sovrapposto, fra {_p(f['basso_eff'])} e {_p(f['alto_eff'])})" if _eff
-                                     else f", fra {_p(f['basso'])} e {_p(f['alto'])})"))
+                 f"(N_eff circa {__import__('statistica')._n(f.get('n_eff', f['n']), 1)}, n grezzo {f['n']}"
+                 + (f", fra {_p(f['basso_eff'])} e {_p(f['alto_eff'])} su N_eff)" if _eff
+                    else f", fra {_p(f['basso'])} e {_p(f['alto'])})"))
     from statistica import _n
     ab = valutazione.get("abilita")
     sk = ("" if ab is None else f" · contro la base: abilita' {_n(ab, 2, True)} "
           f"({'sa qualcosa in piu' if ab > SOGLIA_ABILITA else ('non si distingue' if ab >= -SOGLIA_ABILITA else 'fa peggio')} della base)")
+    ll, llb, lls = valutazione.get("log_loss"), valutazione.get("log_loss_base"), valutazione.get("log_loss_skill")
+    if ll is not None:
+        sk += (f" · log-loss {_n(ll, 3)} (base {_n(llb, 3)}, skill {_n(lls, 2, True)})" if llb is not None
+               else f" · log-loss {_n(ll, 3)}")
     if not valutazione.get("misurabile"):
-        sk += (f" · ⚠ {valutazione['n']} previsioni risolte (N_eff circa {valutazione.get('n_eff', valutazione['n']):.0f}), "
+        sk += (f" · ⚠ N_eff circa {_n(valutazione.get('n_eff', valutazione['n']), 1)} (n grezzo {valutazione['n']}), "
                f"sotto le {MIN_VALUTAZIONE} effettive: affidabilita' non ancora solida")
-    return testo + sk
+    return testo + sk + " · descrittiva: predittivo direzionale spento/declassato (v571)"
 
 
 def verifiche():
@@ -357,6 +468,32 @@ def verifiche():
     V.append(("v570 senza orizzonte: N_eff = N dichiarato, non nascosto",
               valuta([0.5] * 10, [1, 0] * 5)["n_eff"] == 10
               and "N_eff = N" in valuta([0.5] * 10, [1, 0] * 5)["sovrapposizione"], ""))
+    # v571 accettazione cluster: 1 titolo, 50 prove, passo 20, h 20 -> N_eff 50 (nessuna sovrapposizione residua)
+    from datetime import date as _date, timedelta as _td
+    _d50 = [str(_date(2020, 1, 1) + _td(days=20 * i)) for i in range(50)]
+    _v1 = valuta([0.6] * 50, [i % 2 for i in range(50)], orizzonte=20, passo=20, date=_d50, rho=0.57)
+    V.append(("v571 cluster: 1 titolo 50 prove passo 20 h 20 -> N_eff = 50", abs(_v1["n_eff"] - 50) < 1e-9,
+              f"N_eff {_v1['n_eff']:.2f}"))
+    # 25 titoli rho=1, 50 date, h 60 passo 20 -> 50 date effettive / 3 = 16,7
+    _ps, _ys, _dd = [], [], []
+    for _j in range(50):
+        for _t in range(25):
+            _ps.append(0.6); _ys.append(_j % 2); _dd.append(_d50[_j])
+    _v2 = valuta(_ps, _ys, orizzonte=60, passo=20, date=_dd, rho=1.0)
+    V.append(("v571 cluster: 25 titoli rho=1, 50 date, h 60 passo 20 -> N_eff circa 16,7",
+              abs(_v2["n_eff"] - 50 / 3) < 1e-9 and _v2["date_cluster"] == 50, f"N_eff {_v2['n_eff']:.2f}"))
+    _rho_st, _nota_st = stima_rho(_ys, _dd)
+    V.append(("v571 rho stimata: esiti identici dentro la data -> rho = 1; una data sola -> dichiarata 0,57",
+              _rho_st == 1.0 and stima_rho([1, 0], ["2020-01-01"] * 2)[0] == RHO_DICHIARATA, _nota_st))
+    _v_ll = valuta([0.9] * 100 + [0.1] * 100, [1] * 90 + [0] * 10 + [1] * 10 + [0] * 90, basi=[0.5] * 200)
+    V.append(("v571 log-loss skill ed ECE equipopolata dichiarata",
+              _v_ll["log_loss_skill"] is not None and _v_ll["log_loss_skill"] > 0
+              and "equipopolata" in _v_ll["ece_metodo"] and _v_ll["ece"] < 0.05,
+              f"log-loss {_v_ll['log_loss']:.3f} base {_v_ll['log_loss_base']:.3f} skill {_v_ll['log_loss_skill']:.3f} "
+              f"ECE {_v_ll['ece']:.3f} grezza {_v_ll['ece_grezzo']:.3f}"))
+    _riga = riga_affidabilita(0.6, _v2, "casi_simili")
+    V.append(("v571 riga_affidabilita mostra N_eff (non il n grezzo come numero decisivo) e log-loss",
+              "N_eff" in _riga and "log-loss" in _riga and "1250 casi" not in _riga, _riga[:120]))
     q = quante_si_avverano([0.5, 0.5])
     V.append(("quante_si_avverano: due monete — attese 1, almeno una 75%, entrambe 25%",
               abs(q["attese"] - 1) < 1e-12 and abs(q["almeno"][1] - 0.75) < 1e-12 and abs(q["almeno"][2] - 0.25) < 1e-12, ""))

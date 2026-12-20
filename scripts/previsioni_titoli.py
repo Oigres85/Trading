@@ -23,9 +23,11 @@ entro `fino`, per DATA, v207). La calibrazione walk-forward rifa' cosi' le previ
 affidabilita.valuta, per tipo di evento e orizzonte: e' la «% di affidabilita'».
 
 ⚠ L'universo sono i nomi seguiti OGGI: anche perche' sopravvissuti (la statistica pende verso chi e' andato bene,
-di piu' nelle discese profonde). I casi dello stesso giorno si muovono insieme e, oltre 20 sedute, le finestre di due
-casi dello stesso titolo si sovrappongono: l'intervallo di Wilson suppone casi indipendenti ed e' piu' stretto del
-vero. Probabilita', non fatti: stanno separate dai fatti e non si mediano mai con altri metodi (v200).
+di piu' nelle discese profonde). v571: taglio spin-off/veicolo POINT-IN-TIME (prevedi e calibrazione costruiscono
+l'universo con le sole barre fino alla data della previsione: uno scorporo futuro non cancella la storia passata);
+l'universo di oggi resta non point-in-time (survivorship, dichiarato). Affidabilita' a CLUSTER per data
+(affidabilita.valuta con date/passo/rho stimata). PREDITTIVO DIREZIONALE SPENTO/DECLASSATO (v571): probabilita'
+descrittive, non una previsione direzionale validata; stanno separate dai fatti e non si mediano mai (v200).
 
 Uso:
   python3 scripts/previsioni_titoli.py                       le verifiche (fixture sintetiche, senza rete)
@@ -84,7 +86,8 @@ def _convenzioni():
             "orizzonte_tocca": ORIZZONTE_TOCCA, "media": MEDIA, "orizzonti_media": list(ORIZZONTI_MEDIA),
             "orizzonti_carico": list(ORIZZONTI_CARICO), "salite_calibrazione": list(SALITE_CALIBRAZIONE),
             "fasce_soglia": list(FASCE_SOGLIA), "distanza": DISTANZA, "min_casi": MIN_CASI,
-            "riscaldamento": RISCALDAMENTO, "stato": "statistica.chiave / chiave_larga"}
+            "riscaldamento": RISCALDAMENTO, "stato": "statistica.chiave / chiave_larga",
+            "v571": "point-in-time spin-off/veicolo, griglia comune, cluster date/passo/rho, ECE equipopolata"}
 
 
 def fascia_soglia(z):
@@ -173,12 +176,12 @@ def _dirada(idx):
 
 
 class _Universo:
-    def __init__(self, B, veicoli):
+    def __init__(self, B, veicoli, fino=None):
         self.codici = {}
         self.titoli = {}
         self.non_letti = []
         for tk, b in B.items():
-            s = S.serie(b, (veicoli or {}).get(tk)) if b else []
+            s = S.serie(b, (veicoli or {}).get(tk), fino=fino) if b else []
             if len(s) < 2:
                 self.non_letti.append(tk)
                 continue
@@ -238,13 +241,13 @@ def _impronta(B, veicoli):
             json.dumps(veicoli or {}, sort_keys=True, default=str))
 
 
-def prepara(B, veicoli=None):
-    """L'universo in array, una volta per insieme di barre (memoria per impronta: titoli, lunghezze, prima e ultima
-    seduta, ultima chiusura, veicoli)."""
-    k = _impronta(B, veicoli)
+def prepara(B, veicoli=None, fino=None):
+    """L'universo in array, una volta per insieme di barre (memoria per impronta). v571: con `fino` l'universo e'
+    point-in-time a quella data (barre e taglio societario solo fino a li')."""
+    k = (_impronta(B, veicoli), str(fino)[:10] if fino else None)
     if k not in _PREP:
         _PREP.clear()
-        _PREP[k] = _Universo(B, veicoli)
+        _PREP[k] = _Universo(B, veicoli, fino=fino)
     return _PREP[k]
 
 
@@ -332,12 +335,14 @@ def prevedi(tk, evento, B, fino=None, veicoli=None):
     `fino` oltre `dal` non si usa: tra i casi noti dopo `dal` ci sarebbe l'evento stesso.
     → {'p', 'k', 'n', 'base', 'n_base', 'intervallo', 'stato', 'largo', 'z', 'fascia_soglia', ...}
       oppure con 'non_disponibile' e il perche'."""
-    U = prepara(B, veicoli)
+    dal = evento.get("dal") or (str(B[tk][-1]["t"])[:10] if B.get(tk) else None)
+    if dal is None:
+        return {"tk": tk, "non_disponibile": "storico NON letto: senza barre non c'e' statistica"}
+    lim = min(str(fino)[:10], dal) if fino else dal
+    U = prepara(B, veicoli, fino=lim)   # v571 point-in-time: spin-off/veicolo futuri non entrano
     T = U.titoli.get(tk)
     if T is None:
         return {"tk": tk, "non_disponibile": "storico NON letto: senza barre non c'e' statistica"}
-    dal = evento.get("dal") or T.t[-1]
-    lim = min(str(fino)[:10], dal) if fino else dal
     t = T.indice(lim)
     if t is None:
         return {"tk": tk, "non_disponibile": f"nessuna seduta entro il {lim}"}
@@ -411,34 +416,52 @@ def calibrazione(B, passo=PASSO, veicoli=None, adesso=None, percorso=CACHE, usa_
         except Exception:
             pass
     t0 = time.time()
-    U = prepara(B, veicoli)
+    # v571 POINT-IN-TIME + CLUSTER: griglia di date COMUNE (calendario del titolo piu' lungo, o QQQ), una data
+    # ogni `passo` sedute dopo il riscaldamento; a ogni data l'universo si ricostruisce con le sole barre fino a
+    # quella data (taglio spin-off/veicolo noto solo fino a li': niente leakage retroattivo). L'esito vero si
+    # legge dalle barre grezze future (e' l'etichetta, non un input). Le date comuni sono i cluster di valuta().
+    ref_tk = "QQQ" if B.get("QQQ") else max(B, key=lambda k: len(B.get(k) or []), default=None)
+    ref_date = [str(x["t"])[:10] for x in (B.get(ref_tk) or [])]
+    griglia = ref_date[RISCALDAMENTO::passo]
+    grezze = {tk: {str(x["t"])[:10]: i for i, x in enumerate(b or [])} for tk, b in B.items()}
     acc, nd, date = {}, {}, []
-    for T in U.titoli.values():
-        for t in range(RISCALDAMENTO, T.n, passo):
-            fino = int(T.d[t])
+    universo_oggi = prepara(B, veicoli)
+    for D in griglia:
+        U = prepara(B, veicoli, fino=D)
+        for tk, T in U.titoli.items():
+            t = T.indice(D)
+            if t is None or T.t[t] != D:
+                continue
+            raw_idx = grezze.get(tk, {}).get(D)
+            if raw_idx is None:
+                continue
             for tipo, h, soglia in _eventi_storici(T, t):
-                y = _esito(T, t, tipo, soglia, h)
+                y = _esito_scalare(B[tk], raw_idx, {"tipo": tipo, "soglia": soglia, "sedute": h, "media": MEDIA})
                 if y is None:
                     continue
                 g = f"{tipo}|{h}"
-                r = _prevedi_indice(U, T, t, tipo, soglia, h, fino)
-                if r.get("non_disponibile"):
+                r = _prevedi_indice(U, T, t, tipo, soglia, h, _giorno(D))
+                if r.get("non_disponibile") or r.get("base") is None:
                     nd[g] = nd.get(g, 0) + 1
                     continue
-                a = acc.setdefault(g, {"ps": [], "ys": [], "basi": [], "fz": []})
+                a = acc.setdefault(g, {"ps": [], "ys": [], "basi": [], "fz": [], "date": []})
                 a["ps"].append(r["p"]); a["ys"].append(y); a["basi"].append(r["base"])
-                a["fz"].append(fascia_soglia(r["z"])[1])
-                date.append(T.t[t])
+                a["fz"].append(fascia_soglia(r["z"])[1]); a["date"].append(D)
+                date.append(D)
     val, per_fascia = {}, {}
     for g, a in sorted(acc.items()):
-        val[g] = A.valuta(a["ps"], a["ys"], a["basi"], orizzonte=int(g.rsplit("|", 1)[1]))  # v570 N_eff
+        h_g = int(g.rsplit("|", 1)[1])
+        # v571: date cluster + passo reali, rho stimata intra-data (o dichiarata 0,57 se non stimabile)
+        val[g] = A.valuta(a["ps"], a["ys"], a["basi"], orizzonte=h_g, passo=passo, date=a["date"])
         pf = {}
         for et in sorted(set(a["fz"])):
             sel = [j for j, x in enumerate(a["fz"]) if x == et]
             v = A.valuta([a["ps"][j] for j in sel], [a["ys"][j] for j in sel], [a["basi"][j] for j in sel],
-                         orizzonte=int(g.rsplit("|", 1)[1]))  # v570 N_eff
-            pf[et] = {k: v[k] for k in ("n", "n_eff", "avverate", "brier", "brier_base", "abilita", "ece")}
+                         orizzonte=h_g, passo=passo, date=[a["date"][j] for j in sel])
+            pf[et] = {k: v[k] for k in ("n", "n_eff", "avverate", "brier", "brier_base", "abilita",
+                                        "log_loss", "log_loss_base", "log_loss_skill", "ece", "rho", "rho_nota")}
         per_fascia[g] = pf
+    U = universo_oggi
     out = {"scritto": adesso.isoformat(timespec="seconds"), "passo": passo, "convenzioni": _convenzioni(),
            # v568 (BUG-07): la chiave "universo" era scritta due volte (hash, poi lista):
            # in Python vince l'ultima, quindi il confronto cache lista==hash era sempre
@@ -448,6 +471,8 @@ def calibrazione(B, passo=PASSO, veicoli=None, adesso=None, percorso=CACHE, usa_
            "dal": min(date) if date else None, "al": max(date) if date else None,
            "fino_al": max((T.t[-1] for T in U.titoli.values()), default=None),
            "previsioni": sum(v["n"] for v in val.values()), "non_disponibili": nd, "valutazioni": val,
+           "declassata": "descrittiva (v571): predittivo direzionale spento/declassato; universo di oggi "
+                         "(survivorship) non point-in-time, taglio societario point-in-time",
            "per_fascia_soglia": per_fascia, "durata_s": round(time.time() - t0, 1), "riusata": False}
     if percorso:
         try:
@@ -567,7 +592,8 @@ def resa(previsioni, calibrazione):
     fascia (la riga_affidabilita in breve) — e in fondo l'abilita' contro la base per tipo di evento."""
     cal = calibrazione or {}
     val = cal.get("valutazioni") or {}
-    L = [f"PREVISIONI DI PREZZO — metodo dei casi simili: PROBABILITA', non fatti (l'eccezione misurata alla regola n.1)."
+    L = [f"PREVISIONI DI PREZZO — metodo dei casi simili: DESCRITTIVE, predittivo direzionale SPENTO/DECLASSATO "
+         f"(v571), non fatti e non una previsione direzionale validata."
          f" Affidabilita' misurata senza futuro su {cal.get('previsioni', 'n.d.')} previsioni storiche"
          + (f" dal {_data_it(cal['dal'])} al {_data_it(cal['al'])}" if cal.get("dal") else "")
          + (f", calibrazione del {_data_it(cal['scritto'][:10])}" if cal.get("scritto") else ""),
@@ -585,9 +611,10 @@ def resa(previsioni, calibrazione):
         for p in pp:
             f = A.fascia_di(p["probabilita"], val.get(p["extra"]["gruppo"]))
             aff.append(f"{_breve(p)}: " + ("non misurata" if not f else
-                                           f"{_pc(f['da'])}-{_pc(f['a'])} → {_pc(f['frequenza'])} su {f['n']}"
+                                           f"{_pc(f['da'])}-{_pc(f['a'])} → {_pc(f['frequenza'])} su N_eff "
+                                           f"{_n(f.get('n_eff', f['n']), 1)} (n grezzo {f['n']})"
                                            + ("" if f["misurabile"] else " (non misurabile)")))
-        L.append("        affidabilita' misurata (detto quella fascia → successo): " + " · ".join(aff))
+        L.append("        affidabilita' descrittiva (detto quella fascia → successo, N_eff a cluster): " + " · ".join(aff))
     gruppi = {}
     for a in getattr(previsioni, "assenze", ()):
         ev = a["evento"].split(" ", 1)[1] if a["evento"].startswith(a["soggetto"] + " ") else a["evento"]
@@ -595,10 +622,13 @@ def resa(previsioni, calibrazione):
     for (tk, perche), evv in gruppi.items():
         L.append(f"  {tk:5} non disponibile — {'; '.join(evv)}: {perche}")
     if val:
-        L.append("  abilita' contro la base per evento (1 - Brier/Brier della base: sotto zero il metodo NON fa meglio della "
-                 "base; ECE = distanza media fra detto e successo): "
-                 + " · ".join(f"{NOMI_GRUPPO[g.split('|')[0]].format(h=g.split('|')[1])} {_n(v['abilita'], 3, True)}, "
-                              f"ECE {_n(v['ece'], 3)} ({v['n']})" for g, v in sorted(val.items(), key=lambda kv: (
+        L.append("  abilita' descrittiva contro la base per evento (Brier skill; log-loss/base/skill; ECE equipopolata; "
+                 "N_eff a cluster per data con rho stimata o dichiarata): "
+                 + " · ".join(f"{NOMI_GRUPPO[g.split('|')[0]].format(h=g.split('|')[1])} abilita' {_n(v['abilita'], 3, True)}, "
+                              f"log-loss {_n(v.get('log_loss'), 3)}/{_n(v.get('log_loss_base'), 3)} "
+                              f"skill {_n(v.get('log_loss_skill'), 2, True)}, ECE {_n(v['ece'], 3)}, "
+                              f"N_eff {_n(v.get('n_eff', v['n']), 1)} (n grezzo {v['n']}, rho {_n(v.get('rho'), 2)})"
+                              for g, v in sorted(val.items(), key=lambda kv: (
                                   TIPI.index(kv[0].split('|')[0]), int(kv[0].split('|')[1])))))
     else:
         L.append("  affidabilita': calibrazione NON disponibile — le probabilita' qui sopra non hanno ancora la loro misura")
@@ -647,14 +677,15 @@ def verifiche():
     ok, det = senza_futuro()
     V.append(("(a) nessun futuro: una previsione con `fino` non cambia se dopo `fino` si aggiungono barre (tutti x3)", ok, det))
 
-    # (c) la prova morde: tolto il vincolo `fino` (in memoria), la stessa prova (a) deve CADERE
-    vero = globals()["_taglio"]
+    # (c) la prova morde: tolti taglio `fino` E troncamento point-in-time (v571), la prova (a) deve CADERE
+    vero, vero_prep = globals()["_taglio"], globals()["prepara"]
     globals()["_taglio"] = lambda noto, fino: len(noto)
+    globals()["prepara"] = lambda B_, veicoli=None, fino=None: vero_prep(B_, veicoli, fino=None)
     _PREP.clear()
     try:
         cade, det2 = senza_futuro()
     finally:
-        globals()["_taglio"] = vero
+        globals()["_taglio"], globals()["prepara"] = vero, vero_prep
         _PREP.clear()
     V.append(("(c) la prova (a) CADE se si toglie il vincolo `fino` (iniezione in memoria, poi ripristino)", not cade, det2))
 
@@ -734,12 +765,30 @@ def verifiche():
                   and _c2.get("riusata") is True and not _c2.get("tenuta"),
                   f"riusata {_c2.get('riusata')}, universo {len(_salvata.get('universo') or [])} nomi"))
 
+    # v571 spin-off point-in-time: uno scorporo DOPO fino (salto a/c) non cambia la previsione a fino
+    Bsp = {k: [dict(x) for x in b] for k, b in B.items()}
+    for b in Bsp.values():
+        for x in b[700:]:
+            x["a"] = x["c"] * 0.5
+    _ev_sp = A.evento_prezzo(tk, "chiude_sopra", B[tk][600]["c"], giorno, 20)
+    _r_sp1 = prevedi(tk, _ev_sp, B, fino=giorno, veicoli={})
+    _r_sp2 = prevedi(tk, _ev_sp, Bsp, fino=giorno, veicoli={})
+    V.append(("v571 spin-off point-in-time: uno scorporo futuro non cambia la previsione passata (future-perturbation)",
+              _r_sp1.get("p") == _r_sp2.get("p") and _r_sp1.get("n") == _r_sp2.get("n") and bool(_r_sp1.get("n")),
+              f"p {_r_sp1.get('p')} vs {_r_sp2.get('p')}, n {_r_sp1.get('n')}"))
+    _g60 = cal["valutazioni"].get("chiude_sopra|60") or {}
+    V.append(("v571 calibrazione a cluster: N_eff < n grezzo a h=60, rho e log-loss skill dichiarati",
+              _g60.get("n_eff", 9e9) < _g60.get("n", 0) and _g60.get("rho") is not None
+              and _g60.get("log_loss_skill") is not None and "rho" in (_g60.get("rho_nota") or ""),
+              f"n {_g60.get('n')} N_eff {_n(_g60.get('n_eff'), 1)} rho {_n(_g60.get('rho'), 2)} "
+              f"log-loss {_n(_g60.get('log_loss'), 3)}/{_n(_g60.get('log_loss_base'), 3)}"))
     # la resa: virgola decimale, le assenze dette, la riga di affidabilita'
     L = resa(pv, cal)
     testo = "\n".join(L)
     import re
     V.append(("resa: virgola decimale, assenze «non disponibile», affidabilita' per fascia", bool(re.search(r"\d,\d", testo))
               and not re.search(r"\d\.\d", testo) and "non disponibile" in testo and "→" in testo
+              and "DECLASSATO" in testo and "log-loss" in testo and "N_eff" in testo
               and A.riga_affidabilita(pv[0]["probabilita"], cal["valutazioni"].get(pv[0]["extra"]["gruppo"]), METODO)
               == riga(pv[0], cal), f"{len(L)} righe"))
     dur = time.time() - t0

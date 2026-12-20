@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 MIN_SEDUTE = 60          # sotto questa soglia un nome non entra nella matrice, e si dichiara
-FINESTRA = "9mo"
+FINESTRA = "1y"   # v571: stessa finestra del pannello update_data (12M/252 sedute), era 9mo
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -80,9 +80,24 @@ def stato_patrimoniale():
 
 
 def misura(tickers, prezzi, pesi, bench="^NDX"):
+    """v571 — RISCHIO UNIFICATO col pannello di update_data.compute_risk_metrics:
+    stessi log-rendimenti giornalieri, stessa intersezione di sedute (rendimenti
+    prima, dropna dopo: la prima seduta comune porta il rendimento dalla
+    chiusura precedente, come _ret_series), stessa esclusione <60 sedute a
+    monte. Contributo/vol/drawdown dal NAV a QUOTE COSTANTI
+    NAV_t = Σ q_i·P_i,t — niente pesi finali applicati a tutta la storia
+    (il vecchio (R*w).cumprod ribilanciava ogni giorno ai pesi di oggi:
+    un libro mai esistito). Dai pesi finali w_i le quote si ricavano a meno
+    di scala, q_i ∝ w_i/P_i,T, quindi la firma non cambia e NAV_t ∝
+    Σ w_i·P_i,t/P_i,T. Contributo Euler: Cov(c_i, r_NAV)/Var(r_NAV) con
+    c_i,t = q_i(P_i,t-P_i,t-1)/NAV_{t-1}; somma esattamente 1.
+    Differenza residua dichiarata: le FONTI prezzo (qui Yahoo indipendente
+    dalla pipeline per scelta, là Twelve Data primaria) — la divergenza del
+    contributo vs data.json la sorveglia coherence_check C18 (>0,1pp)."""
+    import numpy as np
     import yfinance as yf
     grezzo = prezzi[tickers]
-    R = grezzo.pct_change().dropna()
+    R = np.log(grezzo / grezzo.shift(1)).replace([np.inf, -np.inf], np.nan).dropna()
     k = len(tickers)
     # ⚠⚠ IL dropna() SCARTA ANCHE L'ULTIMA SEDUTA se un solo nome non ha ancora pubblicato la
     #   barra — e succede spesso a mercato appena chiuso o nel fine settimana. L'analisi finiva
@@ -96,19 +111,32 @@ def misura(tickers, prezzi, pesi, bench="^NDX"):
         senza[str(d.date())] = [t for t in tickers if grezzo.loc[d, t] != grezzo.loc[d, t]]
     sd = {t: R[t].std() * math.sqrt(252) for t in tickers}
     C = R.corr()
-    var = sum(pesi[a] * pesi[b] * sd[a] * sd[b] * C.loc[a, b] for a in tickers for b in tickers)
-    contrib = {t: pesi[t] * sum(pesi[b] * sd[t] * sd[b] * C.loc[t, b] for b in tickers) / var
+    # NAV a quote costanti: livelli di prezzo dalla seduta PRIMA della prima
+    # del pannello (base del primo rendimento) all'ultima del pannello.
+    pos0 = grezzo.index.get_loc(R.index[0])
+    date_nav = grezzo.index[max(0, pos0 - 1):pos0] .append(R.index) if pos0 > 0 else R.index
+    P = grezzo.loc[date_nav, tickers]
+    p_fin = P.iloc[-1]
+    quote = {t: pesi[t] / float(p_fin[t]) for t in tickers}   # q_i a meno di scala
+    H = P * [quote[t] for t in tickers]                        # controvalori h_i,t
+    nav = H.sum(axis=1)
+    comp = H.diff().iloc[1:].div(nav.shift(1).iloc[1:], axis=0)  # c_i,t, date = R.index
+    r_nav = comp.sum(axis=1)
+    var = float(r_nav.var(ddof=1))
+    contrib = {t: float(comp[t].cov(r_nav, ddof=1)) / var if var > 0 else 0.0
                for t in tickers}
     rho = sum(C.loc[a, b] for a in tickers for b in tickers if a != b) / (k * (k - 1))
-    hh = sum(pesi[t] ** 2 for t in tickers)
+    # scommesse effettive sui pesi MEDI della finestra (i pesi veri del NAV
+    # giorno per giorno), non sui soli pesi finali: dichiarati in pesi_medi.
+    pesi_medi = {t: float((H[t] / nav).mean()) for t in tickers}
+    hh = sum(pesi_medi[t] ** 2 for t in tickers)
     eff = 1 / ((1 - rho) * hh + rho)
-    serie = (R * [pesi[t] for t in tickers]).sum(axis=1).add(1).cumprod()
-    dd = serie / serie.cummax() - 1
+    dd = nav / nav.cummax() - 1
     fuori = {"eff_giu": None, "rho_giu": None, "sedute_giu": 0}
     try:
         b = yf.download(bench, period=FINESTRA, interval="1d", auto_adjust=True,
                         progress=False)["Close"].squeeze()
-        rb = b.pct_change().reindex(R.index).dropna()
+        rb = np.log(b / b.shift(1)).reindex(R.index).dropna()   # log, come R (v571)
         q = max(3 * k, int(len(rb) * 0.25))          # ⚠ n > 3k, altrimenti degenere
         if len(rb) >= q:
             g = R.loc[rb.nsmallest(q).index]
@@ -117,7 +145,11 @@ def misura(tickers, prezzi, pesi, bench="^NDX"):
             fuori = {"eff_giu": 1 / ((1 - rg) * hh + rg), "rho_giu": rg, "sedute_giu": len(g)}
     except Exception:
         pass
-    return {"sedute": len(R), "al": str(R.index[-1].date()), "sedute_scartate": senza, "vol": math.sqrt(var),
+    return {"sedute": len(R), "al": str(R.index[-1].date()),
+            "da": str(R.index[0].date()), "sedute_scartate": senza,
+            "metodo": "NAV quote costanti Σq_i·P_i,t; log-rendimenti intersezione sedute "
+                      "come update_data; fonti Yahoo indipendenti (là Twelve Data primaria)",
+            "pesi_medi": pesi_medi, "vol": math.sqrt(var * 252),
             "dd_max": float(dd.min()), "dd_oggi": float(dd.iloc[-1]), "rho": rho,
             "eff": eff, "contrib": contrib, "vol_nome": sd,
             "corr": {t: {u: float(C.loc[t, u]) for u in tickers} for t in tickers}, **fuori}
@@ -264,7 +296,9 @@ def compatto(a):
     chat qualunque puo' scaricare e leggere. Deve restare piccolo per essere utile."""
     m = a["m"]
     return {
-        "al": m["al"], "sedute": m["sedute"], "generato": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "al": m["al"], "sedute": m["sedute"], "finestra_da": m.get("da"),
+        "metodo_rischio": m.get("metodo"),
+        "generato": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "quota_azionaria": _n(a["quota_az"]) if a["quota_az"] else None,
         "posizioni_al": a.get("posizioni_al"), "posizioni_giorni": a.get("posizioni_giorni"),
         "sedute_scartate": {g: len(v) for g, v in (m.get("sedute_scartate") or {}).items()},
@@ -277,6 +311,7 @@ def compatto(a):
         "correlazione_ribassi": _n(m["rho_giu"], 3),
         "sedute_ribassi": m["sedute_giu"],
         "pesi": {t: _n(w) for t, w in a["pesi"].items()},
+        "pesi_medi_finestra": {t: _n(w) for t, w in (m.get("pesi_medi") or {}).items()},
         "contributo_rischio": {t: _n(c) for t, c in m["contrib"].items()},
         "volatilita_nome": {t: _n(v, 3) for t, v in m["vol_nome"].items()},
         "correlazioni": {t: {u: _n(c, 2) for u, c in r.items()} for t, r in m["corr"].items()},

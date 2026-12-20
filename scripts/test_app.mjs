@@ -11264,6 +11264,146 @@ check("v570 denominatori: pacchetto breve riconcilia al centesimo con lo snapsho
   return riga.indexOf(atteso) >= 0 && riga.indexOf("al centesimo") >= 0
     ? true : "riga=" + riga + " atteso patrimonio " + atteso;`));
 
+/* v571 — cadenza fed_market dalla stessa fonte del valore: EFFR del giorno
+   (effr.data), non la rate_date della media mensile FEDFUNDS */
+check("v571 fed_market: cadenza con data EFFR, non 01/11 mensile", suVeriEsito(`
+  const m = DATA.macro;
+  const salva = { effr: m.fedwatch && m.fedwatch.effr,
+                  rate: m.fed_market && m.fed_market.rate_date,
+                  cur: m.fed_market && m.fed_market.current_rate };
+  try {
+    m.fedwatch = m.fedwatch || {}; m.fed_market = m.fed_market || {};
+    m.fedwatch.effr = { valore: 4.14, data: "2026-12-17", fonte: "NY Fed" };
+    m.fed_market.rate_date = "2026-11-01"; m.fed_market.current_rate = 3.88;
+    const scheda = indicatoriClassifica().find(x => x.k === "fed_market");
+    if (!scheda) return "scheda fed_market assente";
+    const guai = [];
+    if (scheda.cadenza.indexOf("17/12/2026") < 0) guai.push("cadenza senza data EFFR: " + scheda.cadenza);
+    if (scheda.cadenza.indexOf("01/11") >= 0) guai.push("cadenza con rate_date mensile: " + scheda.cadenza);
+    const reg = registroIndicatori().schede_visibili.find(x => x.chiave === "fed_market");
+    if (!reg || reg.cadenza.indexOf("17/12/2026") < 0 || reg.cadenza.indexOf("01/11") >= 0)
+      guai.push("registro fed_market: " + (reg && reg.cadenza));
+    return guai.length ? guai.join(" · ") : true;
+  } finally {
+    if (salva.effr === undefined) delete m.fedwatch.effr; else m.fedwatch.effr = salva.effr;
+    m.fed_market.rate_date = salva.rate; m.fed_market.current_rate = salva.cur;
+  }`));
+
+/* v571 — date separate CPI/PCE e TIPS/breakeven; asof reali momentum/froth/
+   mat:sox; putcall senza asof = ND dichiarato, niente timbro dedotto */
+check("v571 date registro: CPI/PCE separate, TIPS/breakeven diverse, asof reali, putcall ND", suVeriEsito(`
+  const m = DATA.macro;
+  const ind = (k) => (m.indicators || []).find(i => i.key === k);
+  const salva = { cpi: ind("cpi") && ind("cpi").date, pce: ind("pce") && ind("pce").date,
+    real: ind("real10") && ind("real10").date, be: ind("breakeven") && ind("breakeven").date,
+    moS: m.momentum.sp500.asof, moN: m.momentum.ndx.asof,
+    frS: m.froth.soxl.asof, frT: m.froth.tqqq.asof,
+    sox: m.materie.sox.asof, pc: m.putcall.asof };
+  try {
+    ind("cpi").date = "2026-11-01"; ind("pce").date = "2026-10-01";
+    ind("real10").date = "2026-12-17"; ind("breakeven").date = "2026-12-18";
+    m.momentum.sp500.asof = "2026-12-10"; m.momentum.ndx.asof = "2026-12-10";
+    m.froth.soxl.asof = "2026-12-10"; m.froth.tqqq.asof = "2026-12-10";
+    m.materie.sox.asof = "2026-12-10";
+    delete m.putcall.asof; delete m.putcall.data; delete m.putcall.date;
+    const schede = indicatoriClassifica();
+    const per = (k) => schede.find(x => x.k === k);
+    const guai = [];
+    const cpi = per("in:cpi");
+    if (!cpi || cpi.cadenza.indexOf("CPI:") < 0 || cpi.cadenza.indexOf("PCE:") < 0
+        || cpi.cadenza.indexOf("novembre 2026") < 0 || cpi.cadenza.indexOf("ottobre 2026") < 0)
+      guai.push("in:cpi cadenza=" + (cpi && cpi.cadenza));
+    const real = per("in:real10");
+    if (!real || real.cadenza.indexOf("date diverse") < 0
+        || real.cadenza.indexOf("17/12/2026") < 0 || real.cadenza.indexOf("18/12/2026") < 0)
+      guai.push("in:real10 cadenza=" + (real && real.cadenza));
+    for (const k of ["momentum", "froth", "mat:sox"]) {
+      const sc = per(k);
+      if (!sc || sc.cadenza.indexOf("asof reale 10/12/2026") < 0 || sc.cadenza.indexOf("dedotta") >= 0)
+        guai.push(k + " cadenza=" + (sc && sc.cadenza));
+    }
+    const pc = per("putcall");
+    if (!pc || pc.cadenza.indexOf("ND") < 0 || pc.cadenza.indexOf("CHIUSURA DEL") >= 0)
+      guai.push("putcall cadenza=" + (pc && pc.cadenza));
+    return guai.length ? guai.join(" · ") : true;
+  } finally {
+    ind("cpi").date = salva.cpi; ind("pce").date = salva.pce;
+    ind("real10").date = salva.real; ind("breakeven").date = salva.be;
+    m.momentum.sp500.asof = salva.moS; m.momentum.ndx.asof = salva.moN;
+    m.froth.soxl.asof = salva.frS; m.froth.tqqq.asof = salva.frT;
+    if (salva.sox === undefined) delete m.materie.sox.asof; else m.materie.sox.asof = salva.sox;
+    if (salva.pc === undefined) delete m.putcall.asof; else m.putcall.asof = salva.pc;
+  }`));
+
+/* v571 — evento chiuso (pubblicata_ex_post): implied move nascosto in senior,
+   schede evento, pacchetto breve e appendice titolo; evento aperto lo mostra */
+check("v571 evento chiuso: niente implied move, aperto lo mostra", suVeriEsito(`
+  const riga = (DATA.watchlist || []).find(r => r.ticker === "MU" && numero(r.qta) > 0);
+  if (!riga) return "MU assente dalla watchlist: il check non misura niente";
+  const salva = { date: riga.earnings_date, stato: riga.earnings_stato,
+                  opz: DATA.options && DATA.options.MU };
+  const iso = (gg) => new Date(Date.now() + gg * 86400000).toISOString().slice(0, 10);
+  try {
+    DATA.options = DATA.options || {};
+    DATA.options.MU = { spot: 100, expiries: [{ date: iso(7),
+      calls: [{ strike: 100, bid: 4, ask: 6, oi: 10, vol: 1 }],
+      puts: [{ strike: 100, bid: 3, ask: 5, oi: 10, vol: 1 }] }] };
+    riga.earnings_date = iso(-2); riga.earnings_stato = "pubblicata_ex_post";
+    const chiusa = seniorRighe().find(r => r.tk === "MU");
+    const guai = [];
+    if (!chiusa.eventoChiuso) guai.push("eventoChiuso falso su pubblicata_ex_post");
+    if (chiusa.implied !== null) guai.push("implied presente su evento chiuso");
+    const scheda = schedeEventoTesto([chiusa]);
+    if (scheda.indexOf("implied move") >= 0) guai.push("scheda evento con implied: " + scheda.slice(0, 200));
+    const lineaSenior = seniorTesto().split(String.fromCharCode(10)).find(x => x.indexOf("MU: €") === 0) || "";
+    if (lineaSenior.indexOf("implied move") >= 0) guai.push("senior con implied su chiuso");
+    const lineaBreve = buildCIOTextBreve().split(String.fromCharCode(10)).find(x => x.indexOf("- MU:") === 0) || "";
+    if (lineaBreve.indexOf("implied") >= 0) guai.push("breve con implied su chiuso");
+    const appendice = datiNostriDelTitolo("MU") || "";
+    if (appendice.indexOf("MOVIMENTO IMPLICITO DALLE OPZIONI") >= 0)
+      guai.push("appendice titolo con movimento implicito su chiuso");
+    riga.earnings_date = iso(10); riga.earnings_stato = "attesa";
+    const aperta = seniorRighe().find(r => r.tk === "MU");
+    if (aperta.eventoChiuso || !aperta.implied) guai.push("evento aperto senza implied");
+    return guai.length ? guai.join(" · ") : true;
+  } finally {
+    riga.earnings_date = salva.date; riga.earnings_stato = salva.stato;
+    if (salva.opz === undefined) delete DATA.options.MU; else DATA.options.MU = salva.opz;
+  }`));
+
+/* v571 — EV/EBITDA marcato periodo diverso quando il deposito SEC in
+   debito_sec e' piu' recente di credito.conto_al; allineato = nessun marcatore */
+check("v571 EV/EBITDA: periodo diverso marcato in senior e breve, allineato no", suVeriEsito(`
+  const riga = (DATA.watchlist || []).find(r => r.ticker === "MU" && numero(r.qta) > 0);
+  if (!riga || !riga.credito || !riga.stats) return "MU senza credito/stats: il check non misura niente";
+  const per = DATA.macro.debito_sec.per_titolo;
+  const salva = { conto: riga.credito.conto_al, ev: riga.stats.ev_ebitda,
+                  dep: per.MU ? JSON.parse(JSON.stringify(per.MU)) : undefined };
+  try {
+    riga.credito.conto_al = "2026-08-31"; riga.stats.ev_ebitda = 5.4;
+    per.MU = Object.assign({}, per.MU || {}, { deposito:
+      { forma: "10-Q", periodo: "2026-12-03", data: "2026-12-18" } });
+    const diversa = seniorRighe().find(r => r.tk === "MU");
+    const guai = [];
+    if (!diversa.evPeriodoDiverso || diversa.evPeriodoDiverso.indexOf("periodo diverso") < 0
+        || diversa.evPeriodoDiverso.indexOf("2026-12-03") < 0)
+      guai.push("marcatore assente: " + diversa.evPeriodoDiverso);
+    if (seniorEbitdaTxt(diversa).indexOf("periodo diverso") < 0)
+      guai.push("seniorEbitdaTxt senza marcatore");
+    const lineaBreve = buildCIOTextBreve().split(String.fromCharCode(10)).find(x => x.indexOf("- MU:") === 0) || "";
+    if (lineaBreve.indexOf("periodo diverso") < 0) guai.push("breve senza marcatore EV");
+    const lineaSenior = seniorTesto().split(String.fromCharCode(10)).find(x => x.indexOf("MU: €") === 0) || "";
+    if (lineaSenior.indexOf("periodo diverso") < 0) guai.push("appendice senior senza marcatore EV");
+    per.MU.deposito.periodo = "2026-08-31";
+    const allineata = seniorRighe().find(r => r.tk === "MU");
+    if (allineata.evPeriodoDiverso !== null)
+      guai.push("marcatore su periodo allineato: " + allineata.evPeriodoDiverso);
+    return guai.length ? guai.join(" · ") : true;
+  } finally {
+    riga.credito.conto_al = salva.conto; riga.stats.ev_ebitda = salva.ev;
+    if (salva.dep === undefined) delete per.MU; else per.MU = salva.dep;
+  }`));
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;

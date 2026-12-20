@@ -4189,26 +4189,34 @@ try:
           and ud.ultima_seduta_memoria(_p569 + ".inesistente") is None)
 finally:
     _os569.unlink(_p569)
-check("v569 parita lotti: MSTR 263 vs 318 mismatch, allineati vuoto, parziali ignorati",
-      ud.parita_lotti({"MSTR": 318, "ANT": 150},
+check("v571 parita lotti senza righe: registro lotti vs posizioni bidirezionale qty",
+      ud.parita_lotti({"MSTR": 318, "ANT": 150, "CRWV": 325},
                       {"incrementi_da_documentare": [
                           {"ticker": "MSTR", "qty_totale": 263},
                           {"ticker": "ANT", "qty_totale": 150},
-                          {"ticker": "CRWV", "qty_totale": 325}]}) == [("MSTR", 263, 318)])
+                          {"ticker": "CRWV", "qty_totale": 325}]}) == [("MSTR", "qty", 263, 318)])
 _dq569 = {c["key"]: c for c in ud.validate_macro({}, righe=[{"ticker": "MSTR", "qta": 318}])["checks"]}
 check("v569 validate: cboe_putcall_memoria e lotti_fiscali dichiarati (stale/disallineato)",
-      _dq569["cboe_putcall_memoria"]["status"] in ("stale", "ok", "missing")
+      _dq569["cboe_putcall_memoria"]["status"] in ("stale", "ok", "missing", "parziale")
       and _dq569["cboe_putcall_memoria"]["date"] == ud.ultima_seduta_memoria(
           ud.ROOT / "memoria" / "cboe_putcall.jsonl")
       and _dq569["lotti_fiscali"]["status"] == "disallineato"
-      and "MSTR: lotti 263 vs posizioni 318" in _dq569["lotti_fiscali"]["note"])
+      and "MSTR qty: registro 263 vs righe 318" in _dq569["lotti_fiscali"]["note"])
 import merge_alert_state as _mas569
 _u569 = _mas569.unisci(
     {"last_alerted": {"a": [1], "b": [2]}, "updated": "2026-12-20T08:00", "last_custom": "x"},
     {"last_alerted": {"b": [2, 3], "c": [4]}, "updated": "2026-12-20T09:00"})
-check("v569 merge_alert_state: unione per chiave, updated max, last_custom preservato",
-      _u569["last_alerted"] == {"a": [1], "b": [2, 3], "c": [4]}
+check("v571 merge_alert_state: updated diverso vince il piu' recente intero, last_custom preservato",
+      _u569["last_alerted"] == {"b": [2, 3], "c": [4]}
       and _u569["updated"] == "2026-12-20T09:00" and _u569["last_custom"] == "x")
+check("v571 merge_alert_state: ours T1 dq=[x] theirs T2 dq=[] -> [] (rientro non resuscitato)",
+      _mas569.unisci({"last_alerted": {"dq": ["x"]}, "updated": "2026-12-20T08:00"},
+                     {"last_alerted": {"dq": []}, "updated": "2026-12-20T09:00"}
+                     )["last_alerted"] == {"dq": []})
+check("v571 merge_alert_state: pari updated unione per chiave",
+      _mas569.unisci({"last_alerted": {"dq": ["x"]}, "updated": "2026-12-20T09:00"},
+                     {"last_alerted": {"dq": ["y"], "shock": ["K"]}, "updated": "2026-12-20T09:00"}
+                     )["last_alerted"] == {"dq": ["x", "y"], "shock": ["K"]})
 
 # v570: writer CBOE condiviso pipeline/analisi, fixture senza rete
 import cboe_putcall as _pc570
@@ -4220,6 +4228,133 @@ check("v570 affidabilita N_eff: orizzonte 20 su N=400 → N_eff 20, non misurabi
       _v570["n_eff"] == 20 and not _v570["misurabile"]
       and (_v570["fasce"][0]["alto_eff"] - _v570["fasce"][0]["basso_eff"])
           > (_v570["fasce"][0]["alto"] - _v570["fasce"][0]["basso"]))
+
+# ── v571 gruppo B ─────────────────────────────────────────────────────────────
+# 1) rischio NAV quote costanti: equivalenza numerica con la formula indipendente
+import numpy as _np571
+_rng571 = _np571.random.default_rng(11)
+_date571 = pd.bdate_range("2025-07-01", periods=253)
+_px571 = {t: 100 * _np571.cumprod(1 + _rng571.normal(0, sig, 253))
+          for t, sig in zip("ABC", (0.03, 0.02, 0.05))}
+_q571 = {"A": 70, "B": 100, "C": 318}
+_val571 = {t: _q571[t] * _px571[t][-1] for t in "ABC"}
+_panel571 = []
+for t in "ABC":
+    _r571 = _np571.log(_px571[t][1:] / _px571[t][:-1])
+    _panel571.append({"ticker": t, "qta": _q571[t], "value": float(_val571[t]),
+                      "_ret_series": [float(x) for x in _r571],
+                      "_ret_dates": [d.strftime("%Y-%m-%d") for d in _date571[1:]]})
+_risk571 = ud.compute_risk_metrics(_panel571, []) or {}
+_nav571 = sum(_q571[t] * _px571[t] for t in "ABC")
+_comp571 = {t: _q571[t] * _np571.diff(_px571[t]) / _nav571[:-1] for t in "ABC"}
+_rnav571 = sum(_comp571.values())
+_att571 = {t: float(_np571.cov(_comp571[t], _rnav571, ddof=1)[0, 1]
+                    / _np571.var(_rnav571, ddof=1) * 100) for t in "ABC"}
+check("v571 rischio NAV quote costanti: MCR Euler = Cov(c_i,r_NAV)/Var(r_NAV) indipendente",
+      all(abs(r["risk_contrib_pct"] - _att571[r["ticker"]]) <= 0.05 for r in _panel571)
+      and "NAV quote costanti" in (_risk571.get("metodo_rischio") or ""),
+      )
+# 6) credito: bilancio_al != data_ebitda -> leva assente, date esposte
+_bs571_old = pd.DataFrame({pd.Timestamp("2026-06-30"): {
+    "Current Debt": 200.0, "Long Term Debt": 800.0,
+    "Cash And Cash Equivalents": 300.0, "Other Short Term Investments": 100.0}})
+_cr571 = ud.credito(_T566(_inc566, _bs571_old))
+_cr571b = ud.credito(_T566(_inc566, _bs566), {"debito_netto": 600.0, "bilancio_al": "2026-06-30"})
+check("v571 credito: bilancio_al != data_ebitda -> debito_netto_ebitda assente, date esposte",
+      "debito_netto_ebitda" not in _cr571 and _cr571.get("bilancio_al") == "2026-06-30"
+      and _cr571.get("ebitda_al") == "2026-09-30" and _cr571.get("debito_netto") == 600.0
+      and "debito_netto_ebitda" not in _cr571b and _cr571b.get("bilancio_al") == "2026-06-30")
+# 7) Twelve gate + fonti_prezzi degraded 1/63
+from datetime import datetime as _dt571
+from zoneinfo import ZoneInfo as _ZI571
+_et571 = _ZI571("America/New_York")
+_prev571 = {"watchlist": [{"ticker": "MU", "price_asof": "2026-12-18"}]}
+check("v571 td gate: intraday con chiusura in PREV_DATA risparmia, senza chiama, post-chiusura chiama",
+      ud.td_gate_intraday("MU", _dt571(2026, 12, 21, 11, 0, tzinfo=_et571), _prev571)[0] is False
+      and ud.td_gate_intraday("AMD", _dt571(2026, 12, 21, 11, 0, tzinfo=_et571), _prev571)[0] is True
+      and ud.td_gate_intraday("MU", _dt571(2026, 12, 21, 16, 30, tzinfo=_et571), _prev571)[0] is True
+      and ud.td_gate_intraday("MU", _dt571(2026, 12, 20, 11, 0, tzinfo=_et571), _prev571)[0] is True)
+_righe571 = [{"ticker": f"T{i}", "currency": "USD", "price_asof": "2026-12-18",
+              "price_src": "twelvedata" if i == 0 else "yahoo", "qta": 1, "pmc": 1}
+             for i in range(63)]
+_dq571 = ud.validate_macro({"fonti_operative": {
+    "twelvedata_configurata": True, "twelvedata_chiamate": 63,
+    "twelvedata_successi": 1, "twelvedata_fallimenti": 62}}, righe=_righe571)
+_fp571 = {c["key"]: c for c in _dq571["checks"]}["fonti_prezzi"]
+check("v571 fonti_prezzi: 1 successo 62 fallimenti (copertura 1/63 <80%) -> degraded + alert",
+      _fp571["status"] == "degraded" and "1/63" in _fp571["note"]
+      and any(a.startswith("fonti_prezzi: degraded") for a in _dq571["alerts"]))
+_dq571b = ud.validate_macro({"fonti_operative": {
+    "twelvedata_configurata": True, "twelvedata_chiamate": 0, "twelvedata_successi": 0,
+    "twelvedata_fallimenti": 0, "twelvedata_risparmiate_gate_intraday": 63}}, righe=_righe571)
+check("v571 fonti_prezzi: risparmio gate intraday dichiarato -> ok, non degraded",
+      {c["key"]: c for c in _dq571b["checks"]}["fonti_prezzi"]["status"] == "ok")
+# 3) CBOE completezza: ultima riga reale o fixture parziale dichiarata
+_riga571 = ud.ultima_riga_memoria(ud.ROOT / "memoria" / "cboe_putcall.jsonl")
+check("v571 cboe ultima_riga_memoria: riga utile intera con data",
+      isinstance(_riga571, dict) and bool(_riga571.get("data"))
+      and ud.ultima_riga_memoria("/inesistente.jsonl") is None)
+# 8) parita 13 posizioni: variazione fuori dai 4 -> disallineato; PMC incluso
+import json as _json571
+_pos571 = {r["ticker"]: {"qta": r["qta"], "pmc": r["pmc"]}
+           for r in _json571.loads((ud.ROOT / "config" / "posizioni.json").read_text())["posizioni"]
+           if not str(r["ticker"]).startswith(("BTP", "BOT", "CCT"))}
+_lotti571 = _json571.loads((ud.ROOT / "config" / "lotti_fiscali.json").read_text())
+_righe_pos571 = [{"ticker": k, "qta": v["qta"], "pmc": v["pmc"]} for k, v in _pos571.items()]
+_mm571 = ud.parita_lotti(_pos571, _lotti571, righe=_righe_pos571)
+_righe_mu571 = [dict(r, qta=r["qta"] + 1) if r["ticker"] == "MU" else dict(r)
+                for r in _righe_pos571]
+_mm_mu571 = ud.parita_lotti(_pos571, _lotti571, righe=_righe_mu571)
+_righe_pmc571 = [dict(r, pmc=r["pmc"] + 1) if r["ticker"] == "NVDA" else dict(r)
+                 for r in _righe_pos571]
+check("v571 parita 13 posizioni qty+PMC bidirezionale: reale solo MSTR, MU fuori dai 4 varia -> disallineato",
+      len(_pos571) == 13 and sorted(_mm571) == [("MSTR", "pmc", 138.72308, 124.98984),
+                                                ("MSTR", "qty", 263, 318)]
+      and ("MU", "qty", _pos571["MU"]["qta"], _pos571["MU"]["qta"] + 1) in _mm_mu571
+      and any(tk == "NVDA" and campo == "pmc"
+              for tk, campo, _, _ in ud.parita_lotti(_pos571, _lotti571, righe=_righe_pmc571))
+      and any(campo == "presenza" for _, campo, _, _ in
+              ud.parita_lotti(_pos571, _lotti571, righe=_righe_pos571[:-1])))
+# 2) merge_jsonl + rebase simulato date diverse entrambe presenti
+import merge_jsonl as _mj571
+check("v571 merge_jsonl verifiche modulo", all(e for _, e, _ in _mj571.verifiche()))
+import subprocess as _sp571, tempfile as _tf571b
+with _tf571b.TemporaryDirectory() as _td571:
+    def _git571(*a):
+        return _sp571.run(["git", "-C", _td571, *a], capture_output=True, text=True)
+    _git571("init", "-q", "-b", "main")
+    _git571("config", "user.email", "t@t.t"); _git571("config", "user.name", "t")
+    _p571 = Path(_td571) / "memoria"; _p571.mkdir()
+    (_p571 / "x.jsonl").write_text('{"data": "2026-12-16", "v": 1}\n')
+    _git571("add", "-A"); _git571("commit", "-qm", "base")
+    _git571("checkout", "-qb", "fresco")
+    (_p571 / "x.jsonl").write_text('{"data": "2026-12-16", "v": 1}\n{"data": "2026-12-18", "v": 3}')
+    _git571("add", "-A"); _git571("commit", "-qm", "fresco 18 senza newline")
+    _git571("checkout", "-q", "main")
+    (_p571 / "x.jsonl").write_text('{"data": "2026-12-16", "v": 1}\n{"data": "2026-12-17", "v": 2}\n')
+    _git571("add", "-A"); _git571("commit", "-qm", "main 17")
+    _git571("checkout", "-q", "fresco")
+    _rb571 = _git571("rebase", "main")
+    _conflitto571 = _rb571.returncode != 0
+    if _conflitto571:
+        _ours571 = _sp571.run(["git", "-C", _td571, "show", ":2:memoria/x.jsonl"],
+                              capture_output=True, text=True).stdout
+        _theirs571 = _sp571.run(["git", "-C", _td571, "show", ":3:memoria/x.jsonl"],
+                                capture_output=True, text=True).stdout
+        Path(_td571, "ours.jsonl").write_text(_ours571)
+        Path(_td571, "theirs.jsonl").write_text(_theirs571)
+        _sp571.run([sys.executable, str(Path(__file__).parent / "merge_jsonl.py"),
+                    f"{_td571}/ours.jsonl", f"{_td571}/theirs.jsonl",
+                    f"{_td571}/memoria/x.jsonl"], check=True)
+        _git571("add", "memoria/x.jsonl")
+        _env571 = dict(__import__("os").environ, GIT_EDITOR="true")
+        _sp571.run(["git", "-C", _td571, "rebase", "--continue"],
+                   capture_output=True, text=True, env=_env571)
+    _finale571 = (_p571 / "x.jsonl").read_text()
+    _date571b = [_json571.loads(r)["data"] for r in _finale571.splitlines()]
+check("v571 rebase simulato memoria jsonl: conflitto risolto merge_jsonl, date 16/17/18 tutte presenti",
+      _conflitto571 and _date571b == ["2026-12-16", "2026-12-17", "2026-12-18"]
+      and _finale571.endswith("\n"))
 
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,

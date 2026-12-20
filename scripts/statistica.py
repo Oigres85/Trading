@@ -133,12 +133,19 @@ def leggi_barre(nomi, adesso=None, rete=True):
     return B
 
 
-def serie(barre, veicolo=None):
+def serie(barre, veicolo=None, fino=None):
     """La serie della societa' di oggi: dall'ultima operazione societaria e dalla fine del veicolo di quotazione
-    (rotazione.serie_della_societa, v492). Una regola sola per pavimenti, lettura a 5 anni e statistica (v161)."""
+    (rotazione.serie_della_societa, v492). Una regola sola per pavimenti, lettura a 5 anni e statistica (v161).
+    v571 POINT-IN-TIME: con `fino` le barre si tagliano a `fino` PRIMA del taglio societario/veicolo, cosi' uno
+    spin-off (o la fine di un veicolo) DOPO `fino` — non noto a quella data — non cancella retroattivamente la
+    storia usata in una prova/calibratura a quella data (leakage). Senza `fino` e' la serie di oggi, dichiarata
+    non point-in-time per le date passate."""
     if not barre:
         return []
-    s, _, _ = R.serie_della_societa(barre, veicolo)
+    b = [x for x in barre if str(x.get("t"))[:10] <= str(fino)[:10]] if fino else barre
+    if not b:
+        return []
+    s, _, _ = R.serie_della_societa(b, veicolo)
     return s
 
 
@@ -492,9 +499,12 @@ def prova(tk, prezzo=None, data=None, B=None, veicolo=None, adesso=None):
     B = B if B is not None else leggi_barre(nomi, adesso)
     if not B.get(tk):
         return {"tk": tk, "errore": "storico NON letto: senza le barre non c'e' statistica, e non e' 'nessun segnale'"}
-    Bs = {t: serie(b, veicolo if t == tk else None) for t, b in B.items() if b}
+    # v571: l'universo dei casi e' point-in-time alla data della prova (taglio societario noto solo fino a li');
+    # la serie piena del titolo serve solo a raccontare cosa e' successo DOPO, mai a scegliere i casi.
+    b_piena = serie(B[tk], veicolo)
+    fino = data or b_piena[-1]["t"][:10]
+    Bs = {t: serie(b, veicolo if t == tk else None, fino=fino) for t, b in B.items() if b}
     b = Bs[tk]
-    fino = data or b[-1]["t"][:10]
     idx = max((i for i, x in enumerate(b) if x["t"][:10] <= fino), default=None)
     if idx is None or idx < 200:
         return {"tk": tk, "errore": f"meno di 200 sedute fino al {fino}: la tendenza non si misura"}
@@ -514,10 +524,11 @@ def prova(tk, prezzo=None, data=None, B=None, veicolo=None, adesso=None):
         largo = riassunto(casi(Bu, chiave_larga(k), g["ks"], g["kt"], fino=fino, rif=rif, limiti=lims))
     base = riassunto(casi(Bu, None, g["ks"], g["kt"], fino=fino, rif=rif))
     dopo = None
-    if idx < len(b) - 1:
-        fine = b[-1]
-        dopo = {"fino_al": fine["t"][:10], "sedute": len(b) - 1 - idx, "rendimento": (fine["c"] / px - 1) * 100,
-                "minimo": min(x["l"] for x in b[idx + 1:]), "massimo": max(x["h"] for x in b[idx + 1:])}
+    if data and fino < b_piena[-1]["t"][:10]:
+        fine = b_piena[-1]
+        future = [x for x in b_piena if x["t"][:10] > fino]
+        dopo = {"fino_al": fine["t"][:10], "sedute": len(future), "rendimento": (fine["c"] / px - 1) * 100,
+                "minimo": min(x["l"] for x in future), "massimo": max(x["h"] for x in future)}
     return {"tk": tk, "data": b[idx]["t"][:10], "prezzo": px, "chiusura": b[idx]["c"], "atr": atr, "oggi": oggi,
             "chiave": k, "geometria": g, "pieno": pieno, "largo": largo, "base": base, "dopo": dopo,
             "universo": len(Bu), "non_letti": sorted(t for t in nomi if not B.get(t))}
@@ -606,6 +617,8 @@ def resa_prova(p):
                  f"dal prezzo d'ingresso · minimo {_n(d['minimo'], 2)} · massimo {_n(d['massimo'], 2)} · stop "
                  + ("TOCCATO" if d["minimo"] <= g["stop"] else "non toccato")
                  + " · obiettivo " + ("TOCCATO" if d["massimo"] >= g["obiettivo"] else "non toccato"))
+    L.append("  ⚠ descrittiva, non predittiva direzionale (v571: predittivo direzionale spento/declassato); "
+             "taglio societario/veicolo point-in-time alla data della prova, universo di oggi non point-in-time")
     L.append(f"  ⚠ universo: i {p['universo']} nomi seguiti oggi (posizioni e sorvegliati, 5 anni) — scelti perche' "
              "interessanti adesso, cioe' anche sopravvissuti: la statistica pende verso chi e' andato bene"
              + (f" · non letti: {', '.join(p['non_letti'])}" if p["non_letti"] else ""))
@@ -646,7 +659,8 @@ def resa_pagina(pg):
     L = [f"PAGINA STATISTICA (v528) — per ogni posizione: lo stato di oggi e cosa e' successo nei casi simili dei "
          f"{pg['universo']} nomi seguiti (5 anni, un caso al piu' ogni {DISTANZA} sedute per titolo), contro la BASE di "
          f"tutti i giorni: a {h} sedute mediana {_n(bs.get('mediana'), 1, True)}%, positivi {_n(bs.get('positivi'), 0)}%",
-         "  ⚠ e' cio' che e' successo, non una previsione; l'universo pende verso chi e' sopravvissuto"]
+         "  ⚠ descrittiva, predittivo direzionale spento/declassato (v571): e' cio' che e' successo, non una "
+         "previsione; l'universo pende verso chi e' sopravvissuto"]
     for r in pg["righe"]:
         if r.get("errore"):
             L.append(f"  {r['tk']:5} {r['errore']}")
@@ -779,7 +793,36 @@ def resa_bilancio(bl):
     return L
 
 
+def verifiche():
+    """(nome, esito, dettaglio) — fixture sintetiche, senza rete."""
+    V = []
+    # spin-off futuro: dopo il 2026-01-10 il rapporto a/c salta (scorporo). Point-in-time al 2026-01-10 la serie
+    # non deve cambiare se il futuro viene perturbato; senza `fino` il taglio retroattivo la accorcia (leakage).
+    def barre(futuro_a):
+        out = []
+        for i in range(1, 21):
+            d = f"2026-01-{i:02d}"
+            a = 100.0 if i <= 10 else futuro_a
+            out.append({"t": d, "c": 100.0, "h": 101.0, "l": 99.0, "v": 1000, "a": a})
+        return out
+    base = serie(barre(50.0), fino="2026-01-10")
+    pert = serie(barre(10.0), fino="2026-01-10")
+    piena = serie(barre(50.0))
+    V.append(("v571 spin-off point-in-time: perturbare il futuro non cambia serie(fino); senza fino il taglio "
+              "retroattivo accorcia la serie (leakage dichiarato)",
+              [x["t"] for x in base] == [x["t"] for x in pert] and len(base) == 10 and len(piena) == 10
+              and piena[0]["t"] == "2026-01-11",
+              f"point-in-time {len(base)} barre dal {base[0]['t']}; piena {len(piena)} dal {piena[0]['t']}"))
+    return V
+
+
 def main(argv):
+    if argv[:1] == ["verifiche"]:
+        ok = True
+        for nome, esito, dettaglio in verifiche():
+            print(("PASS  " if esito else "FAIL  ") + nome + (f" — {dettaglio}" if dettaglio else ""))
+            ok &= bool(esito)
+        return 0 if ok else 1
     if not argv or argv[0] not in ("ingresso", "uscita", "pagina", "bilancio"):
         print(__doc__)
         return 2

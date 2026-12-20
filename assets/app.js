@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "570";
+const BUILD_VERSION = "571";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -3932,6 +3932,101 @@ function mossaRelativa(k) {
   return Math.round(Math.abs(d[d.length - 1] - media) / sd * 10) / 10;
 }
 
+
+/* v571 — DATE REALI DELLE SCHEDE, PERIODO EV/EBITDA, EVENTO CHIUSO.
+   Tre disallineamenti della stessa classe (il numero e la sua data/periodo non
+   descrivono la stessa cosa): la cadenza fed_market timbrava l'EFFR del giorno
+   con la data della media mensile FEDFUNDS; momentum/froth/mat:sox avevano un
+   asof vero nei sotto-blocchi ma la scheda lo deduceva dalle barre dei titoli;
+   EV/EBITDA dell'aggregatore restava nudo quando il deposito SEC (debito_sec)
+   era piu' recente del conto economico usato per EBITDA/credito. E l'implied
+   move usciva anche su trimestrali gia' pubblicate (earnings_stato ex post). */
+function _isoGiorno(v) {
+  const x = String(v || "").slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null;
+}
+function asofRealeScheda(k, m) {
+  if (!m || typeof m !== "object") return null;
+  const daCampi = (o) => {
+    if (!o || typeof o !== "object") return null;
+    for (const f of ["asof", "observation_date", "data", "date", "seduta", "price_asof"]) {
+      const d = _isoGiorno(o[f]); if (d) return d;
+    }
+    return null;
+  };
+  if (k === "putcall") {
+    for (const b of [m.putcall, m.cboe_putcall, m.putcall_cboe]) {
+      const d = daCampi(b); if (d) return { data: d, dettaglio: null };
+    }
+    return null;   // nessun asof nel blocco: ND dichiarato, niente timbro dedotto
+  }
+  if (k === "momentum") {
+    const mo = m.momentum || {};
+    const d = daCampi(mo) || daCampi(mo.sp500);
+    if (!d) return null;
+    const ndx = daCampi(mo.ndx);
+    return { data: d, dettaglio: ndx && ndx !== d ? `S&P 500 al ${dataIt(d)}, Nasdaq 100 al ${dataIt(ndx)}` : null };
+  }
+  if (k === "froth") {
+    const fr = m.froth || {};
+    const d0 = daCampi(fr); if (d0) return { data: d0, dettaglio: null };
+    const soxl = daCampi(fr.soxl), tqqq = daCampi(fr.tqqq);
+    const ds = [soxl, tqqq].filter(Boolean).sort();
+    if (!ds.length) return null;
+    return { data: ds[0], dettaglio: soxl && tqqq && soxl !== tqqq
+      ? `SOXL al ${dataIt(soxl)}, TQQQ al ${dataIt(tqqq)}` : null };
+  }
+  if (String(k).startsWith("mat:")) {
+    const d = (m.materie || {})[String(k).slice(4)] || {};
+    const diretta = daCampi(d);
+    if (diretta) return { data: diretta, dettaglio: null };
+    const h = Array.isArray(d.history) ? d.history : [];
+    const ultima = h.length ? _isoGiorno(h[h.length - 1] && h[h.length - 1].d) : null;
+    return ultima ? { data: ultima, dettaglio: "ultima barra della serie stessa" } : null;
+  }
+  return null;
+}
+function cadenzaDateSeparate(k, m) {
+  const ind = (key) => (m.indicators || []).find(i => i && i.key === key) || {};
+  if (k === "in:cpi") {
+    const c = ind("cpi"), p = ind("pce");
+    const pc = c.date ? rigaCadenza("cpi", c.date) : "data di riferimento CPI non dichiarata (ND)";
+    const pp = p.date ? rigaCadenza("pce", p.date) : "data di riferimento PCE non dichiarata (ND)";
+    return `CPI: ${pc} · PCE: ${pp} — date di riferimento separate: i due valori `
+      + `non descrivono necessariamente lo stesso mese`;
+  }
+  const r = ind("real10"), b = ind("breakeven");
+  const pr = r.date ? rigaCadenza("real10", r.date) : "data TIPS non dichiarata (ND)";
+  const pb = b.date ? rigaCadenza("breakeven", b.date) : "data breakeven non dichiarata (ND)";
+  const confronto = (r.date && b.date)
+    ? (String(r.date).slice(0, 10) === String(b.date).slice(0, 10)
+        ? `stessa data di osservazione (${dataIt(r.date)})`
+        : `⚠ date diverse: TIPS al ${dataIt(r.date)}, breakeven al ${dataIt(b.date)} `
+          + `— la loro somma col rendimento nominale mescola due sedute`)
+    : "confronto delle date non possibile: una delle due manca (ND)";
+  return `TIPS reale: ${pr} · breakeven: ${pb} · ${confronto}`;
+}
+function eventoTrimestraleChiuso(r) {
+  if (!r) return false;
+  const stato = String(r.earnings_stato || "").toLowerCase();
+  if (/pubblicata|ex_post|chius|passata|reported|closed/.test(stato)) return true;
+  const d = _isoGiorno(r.earnings_date);
+  const snap = _isoGiorno(DATA && DATA.updated_at);
+  return !!(d && snap && d < snap);
+}
+function evEbitdaPeriodoDiverso(tk, contoAl) {
+  const conto = _isoGiorno(contoAl);
+  if (!conto) return null;
+  const per = ((((DATA || {}).macro || {}).debito_sec || {}).per_titolo || {})
+    [String(tk || "").toUpperCase()] || {};
+  const dep = per.deposito || {};
+  const periodo = _isoGiorno(dep.periodo || dep.period || per.periodo);
+  if (!periodo || periodo <= conto) return null;
+  const forma = dep.forma || dep.form || "10-Q";
+  return `periodo diverso: ${forma} al ${periodo} piu' recente del conto economico `
+    + `al ${conto}, EV/EBITDA dell'aggregatore non allineato a quel conto`;
+}
+
 /* v569 (BUG-08a) — la data di OSSERVAZIONE di una scheda, dalla sua serie vera.
    Prima la map finale cercava m[chiave_scheda]: per tassi10/liquidity/rotazione la
    chiave scheda != chiave blocco (tassi/liquidity_split/tilt), il blocco era null e
@@ -3957,7 +4052,10 @@ function dataOsservazioneScheda(k, m) {
     return obs(pr.length ? pr[pr.length - 1].d : null);
   }
   if (k === "fedwatch") return obs(((m.fedwatch || {}).effr || {}).data);
-  if (k === "fed_market") return obs((m.fed_market || {}).rate_date);
+  /* v571: stessa fonte del valore mostrato (tassoEffettivoFed): EFFR del giorno
+     con la sua effr.data, media mensile solo in ripiego. Prima la cadenza usava
+     sempre rate_date mensile (01/11) sotto un EFFR del 17/12. */
+  if (k === "fed_market") { const te = tassoEffettivoFed(m); return te ? obs(te.data) : null; }
   if (k === "sp500_pe" || k === "forward_pe") {
     const d = iso((m[k] || {}).fetched_at);
     return d ? { data: d, tipo: "acquisizione" } : null;
@@ -3971,6 +4069,16 @@ function dataOsservazioneScheda(k, m) {
   return null;
 }
 function cadenzaScheda(k, m) {
+  /* v571: le schede fuse portano le date dei DUE componenti, separate */
+  if (k === "in:cpi" || k === "in:real10") return cadenzaDateSeparate(k, m);
+  /* v571: asof reale del blocco (sotto-blocchi inclusi), mai dedotto dalle barre
+     dei titoli; se il blocco non dichiara una data, ND dichiarato. */
+  if (k === "putcall" || k === "momentum" || k === "froth" || String(k).startsWith("mat:")) {
+    const a = asofRealeScheda(k, m);
+    if (!a) return "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli";
+    return rigaFreschezzaMercato({ asof: a.data })
+      + ` · asof reale ${dataIt(a.data)}${a.dettaglio ? ` (${a.dettaglio})` : ""} · data dichiarata dal blocco`;
+  }
   const MERCATO = /^(putcall|breadth|momentum|froth|vix|fear_greed|futures)$|^(mat:|mk:)/;
   const chiave = String(k || "").replace(/^(in:|fg:)/, "");
   if (MERCATO.test(k) || MERCATO.test(chiave)) {
@@ -4251,6 +4359,8 @@ function indicatoriClassifica() {
     const A = out[ip], B = out[is];
     A.nome = f.nome;
     try { A.sub = f.sub(A, B); } catch { /* sub assente: si tiene quello originale */ }
+    /* v571: la fusione non deve far sparire la data del secondo componente */
+    if (f.p === "in:cpi" || f.p === "in:real10") A.cadenza = cadenzaScheda(f.p, m);
     /* ⚠⚠ v321 — LA FUSIONE TENEVA IL PUNTEGGIO DI A E BUTTAVA QUELLO DI B. Misurato:
        "Mercato del lavoro 76/100" — cioe' molto favorevole — nasceva dalla disoccupazione al
        76 mentre i nuovi posti stavano a 19, con "-23K" stampato due centimetri sotto. Il
@@ -4524,7 +4634,8 @@ function registroIndicatori() {
   Object.entries(m.materie || {}).forEach(([k, d]) => aggiungi("Materie e semiconduttori",
     "mat:" + k, (d && d.label) || k, d && d.value,
     { variazione_1a_pct: (d && (d.var_1y ?? d.pct_1y)) ?? null,
-      posizione_range_1a_pct: (d && d.pos_range_1y) ?? null }));
+      posizione_range_1a_pct: (d && d.pos_range_1y) ?? null,
+      data: (asofRealeScheda("mat:" + k, m) || {}).data || null }));
   (m.tilt || []).forEach(t => aggiungi("Rotazione ETF", "tilt:" + t.ticker,
     `${t.name} (${t.ticker})`, t.m1 ?? null, { gruppo: t.group || null, variazione_3m_pct: t.m3 ?? null }));
   ((m.fear_greed || {}).components || []).forEach(c => aggiungi("Componenti Fear & Greed",
@@ -6045,6 +6156,7 @@ function renderCredito() {
       margNs: r.credito.margine_ebitda_ns, ebitdaFonte: r.credito.ebitda_fonte,
       copEbitda: r.credito.copertura_ebitda, dnEbitda: r.credito.debito_netto_ebitda,
       evEbitda: (r.stats || {}).ev_ebitda,
+      evPeriodoDiverso: evEbitdaPeriodoDiverso(r.ticker, r.credito.conto_al),
       var4: r.credito.oneri_var_4trim_pct,
       corrente: r.credito.debito_corrente,
       /* v476 — il debito che scade si confronta con la LIQUIDITA' (cassa e titoli a breve),
@@ -6117,7 +6229,7 @@ function renderCredito() {
         <td>${M(r.oneri)}${r.val && r.val !== "USD" ? ` <span class="neg">${esc(r.val)}</span>` : ""}</td>
         <td class="${r.var4 != null && r.var4 >= 25 && r.conta ? "neg" : ""}">${r.var4 == null || r.var4 <= -100 ? "—" : signTxt(r.var4)}</td>
         <td class="${r.ebitda != null && r.ebitda <= 0 ? "neg" : ""}">${r.ebitda == null ? "—" : r.ebitda <= 0 ? "negativo" : M(r.ebitda)}${r.margNs ? `<span class="muted"> · margine n.s.</span>` : r.margEbitda != null ? `<span class="muted"> · ${pct1(r.margEbitda)}%</span>` : ""}${r.ebitdaFonte && r.ebitdaFonte !== "EBITDA" ? `<span class="muted"> [${esc(r.ebitdaFonte)}]</span>` : ""}${r.copEbitda != null ? `<span class="muted"> · ${pct1(r.copEbitda)}×</span>` : ""}${r.val && r.val !== "USD" && r.ebitda != null && r.ebitda > 0 ? ` <span class="neg">${esc(r.val)}</span>` : ""}</td>
-        <td class="${r.dnEbitda != null && r.dnEbitda > 4 ? "neg" : ""}">${r.dnEbitda == null ? (r.ebitda != null && r.ebitda <= 0 ? `<span class="muted">n.s.</span>` : "—") : `${pct1(r.dnEbitda)}×`}${r.evEbitda != null && r.evEbitda > 0 ? `<span class="muted"> · EV ${pct1(r.evEbitda)}×</span>` : ""}</td>
+        <td class="${r.dnEbitda != null && r.dnEbitda > 4 ? "neg" : ""}">${r.dnEbitda == null ? (r.ebitda != null && r.ebitda <= 0 ? `<span class="muted">n.s.</span>` : "—") : `${pct1(r.dnEbitda)}×`}${r.evEbitda != null && r.evEbitda > 0 ? `<span class="muted"> · EV ${pct1(r.evEbitda)}×</span>${r.evPeriodoDiverso ? ` <span class="neg" title="${esc(r.evPeriodoDiverso)}">periodo diverso</span>` : ""}` : ""}</td>
         <td class="${r.corrente != null && r.liq && r.liq.v < r.corrente ? "neg" : ""}">${M(r.corrente)}<span class="muted"> vs ${M(r.liq ? r.liq.v : null)}</span>${r.val && r.val !== "USD" ? ` <span class="neg">${esc(r.val)}</span>` : ""}</td>
         <td>${!r.cds ? `<span class="muted">n.d.</span>` : r.cds.stato === "quotato" ? `${pbTxt(r.cds.pb)} pb${r.cds.data && r.cds.data !== ((((DATA && DATA.macro) || {}).cds) || {}).data ? `<span class="muted"> · al ${dataBreveCds(r.cds.data)}</span>` : ""}${(r.cds.var || {})["5"] && r.cds.var["5"].pb != null ? `<span class="muted"> · ${r.cds.var["5"].pb > 0 ? "+" : ""}${pbTxt(r.cds.var["5"].pb)} in 5 giorni</span>` : ""}` : r.cds.stato === "assente" ? `<span class="muted">nessun CDS</span>` : `<span class="muted">${esc(r.cds.stato)}</span>`}</td>
       </tr>`).join("")
@@ -6272,9 +6384,13 @@ function seniorRighe(){
       ebitdaTrim:numero(cr.ebitda_trimestri),ebitdaVal:cr.valuta||null,
       copEbitda:numero(cr.copertura_ebitda),dnEbitda:numero(cr.debito_netto_ebitda),
       evEbitda:numero((r.stats||{}).ev_ebitda),
+      evPeriodoDiverso:evEbitdaPeriodoDiverso(r.ticker,cr.conto_al),
       debitoLungo:numero(cr.debito_lungo),contoAl:cr.conto_al||null,
       shortPct,shortGiorni:numero(si.giorni),shortData:si.data||null,
-      earnings:r.earnings_date||null,earningsSrc:r.earnings_src||null,implied:seniorImpliedMove(r.ticker,r.earnings_date)};
+      earnings:r.earnings_date||null,earningsSrc:r.earnings_src||null,
+      earningsStato:r.earnings_stato||null,eventoChiuso:eventoTrimestraleChiuso(r),
+      /* v571: niente implied move su un evento gia' chiuso (ex post) */
+      implied:eventoTrimestraleChiuso(r)?null:seniorImpliedMove(r.ticker,r.earnings_date)};
   }).sort((a,b)=>b.v-a.v);
   /* v570: denominatori dallo snapshot (totals.denominatori, al centesimo), non ricalcolati
      per riga: il ricalcolo perdeva ~1 € contro data.json e il pacchetto non riconciliava. */
@@ -6293,7 +6409,7 @@ function seniorEbitdaTxt(r){
   const dn=Number.isFinite(r.dnEbitda)?seniorFmt(r.dnEbitda,"x"):(Number.isFinite(r.ebitda)&&r.ebitda<=0?"n.s.":"n.d.");
   const trim=Number.isFinite(r.ebitdaTrim)&&r.ebitdaTrim<4?` su ${r.ebitdaTrim} trimestri`:"";
   const fonte=r.ebitdaFonte&&r.ebitdaFonte!=="EBITDA"?` [${r.ebitdaFonte}]`:"";
-  return `EBITDA TTM ${eb}${trim}${fonte} margine ${marg} cop. EBITDA/oneri ${seniorFmt(r.copEbitda,"x")} debito netto/EBITDA ${dn} EV/EBITDA ${seniorFmt(r.evEbitda,"x")}`;
+  return `EBITDA TTM ${eb}${trim}${fonte} margine ${marg} cop. EBITDA/oneri ${seniorFmt(r.copEbitda,"x")} debito netto/EBITDA ${dn} EV/EBITDA ${seniorFmt(r.evEbitda,"x")}${r.evPeriodoDiverso&&Number.isFinite(r.evEbitda)?` (${r.evPeriodoDiverso})`:""}`;
 }
 function seniorImpliedMove(tk,earnings){
   const o=DATA&&DATA.options&&DATA.options[tk]; if(!o||!Array.isArray(o.expiries)||!o.expiries.length) return null;
@@ -6325,10 +6441,12 @@ function schedeEventoTesto(righe) {
   const L=["SCHEDE EVENTO (misure e opzioni, nessuna prescrizione):"];
   for (const r of eventi) {
     const t=tesi[r.tk]||{}; const kpi=Array.isArray(t.kpi)?t.kpi.join("; "):"n.d. in config";
-    const move=r.implied?`implied move opzioni ${seniorFmt(r.implied.pct,"%")} (scadenza ${r.implied.scadenza}, strike ${seniorFmt(r.implied.strike)}, straddle ATM/spot)`
+    const move=r.eventoChiuso?"evento chiuso: lettura ex post, nessuna attesa da prezzare"
+      :r.implied?`implied move opzioni ${seniorFmt(r.implied.pct,"%")} (scadenza ${r.implied.scadenza}, strike ${seniorFmt(r.implied.strike)}, straddle ATM/spot)`
       :`implied move n.d. (chain gratuita assente/incompleta); proxy separato ATR giornaliero ${seniorFmt(r.atrPct,"%")} — non e' implied move`;
-    const shock=r.implied?r.implied.pct:(Number.isFinite(r.atrPct)?r.atrPct:null);
-    const imp=shock==null?"impatto evento n.d.":`un movimento ±${seniorFmt(shock,"%")} vale circa ±€${fmtNum.format(Math.round(r.v*shock/100))} sulla posizione`;
+    const shock=r.eventoChiuso?null:(r.implied?r.implied.pct:(Number.isFinite(r.atrPct)?r.atrPct:null));
+    const imp=r.eventoChiuso?"impatto ex post da leggere sul prezzo, non su un'attesa"
+      :shock==null?"impatto evento n.d.":`un movimento ±${seniorFmt(shock,"%")} vale circa ±€${fmtNum.format(Math.round(r.v*shock/100))} sulla posizione`;
     L.push(`- ${r.tk}: ${testoTrimestrale(r.earnings)}${r.earningsSrc?` [${r.earningsSrc}]`:""}; esposizione €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}; ${move}; ${imp}; ±10% ≈ ±€${fmtNum.format(Math.round(r.imp10))}, ±20% ≈ ±€${fmtNum.format(Math.round(r.imp20))}. KPI tesi: ${kpi}. Capitale alternativo: liquidita' dichiarata, nuovo capitale, BTP, alleggerimenti in guadagno decisi dal CEO; costo fiscale condizionale finche' i lotti incompleti non sono documentati. Alternative da confrontare: QQQ, SMH, BTP, liquidita', non fare nulla.`);
   }
   return L.join("\n");
@@ -6345,7 +6463,7 @@ function renderSeniorAnalyst(){
       +`<div class="disc-riga"><span class="disc-et">dimensione</span><span class="disc-mis">€${fmtNum.format(Math.round(r.v))} · ${seniorFmt(r.pesoPatr,"% patrimonio")} · ${seniorFmt(r.pesoAz,"% azionario")} · contributo rischio ${seniorFmt(r.rischio,"%")} · beta NDX ${seniorFmt(r.beta)} · corr. media ${seniorFmt(r.corr)} · ±10% ≈ ±€${fmtNum.format(Math.round(r.imp10))} · ±20% ≈ ±€${fmtNum.format(Math.round(r.imp20))}</span></div>`
       +`<div class="disc-spiega">Revisioni EPS consenso (opinion terzi): 90g ${seniorFmt(r.rev90,"%")}, 7g ${seniorFmt(r.rev7,"%")}, su/giù 30g ${r.su??"n.d."}/${r.giu??"n.d."}; target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)}. `
       +`Debito/credito: CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}, ${seniorEbitdaTxt(r)}${r.contoAl?` (conto al ${esc(r.contoAl)})`:""}; scadenze/covenant/FCF dopo capex da filing EDGAR, n.d. in questo blocco se non presenti. `
-      +`Posizionamento: short ${seniorFmt(r.shortPct,"% flottante")}, ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?` al ${esc(r.shortData)}`:""}; implied move opzioni ${r.implied?`${seniorFmt(r.implied.pct,"%")} (scadenza ${esc(r.implied.scadenza)}, strike ${seniorFmt(r.implied.strike)})`:"n.d."}; ${esc(testoTrimestrale(r.earnings))}; insider/flussi ETF n.d. senza fonte affidabile in snapshot. ${(r.flagAffidabilita||[]).map(esc).join(" ")} `
+      +`Posizionamento: short ${seniorFmt(r.shortPct,"% flottante")}, ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?` al ${esc(r.shortData)}`:""}; ${r.eventoChiuso?"":`implied move opzioni ${r.implied?`${seniorFmt(r.implied.pct,"%")} (scadenza ${esc(r.implied.scadenza)}, strike ${seniorFmt(r.implied.strike)})`:"n.d."}; `}${esc(testoTrimestrale(r.earnings))}; insider/flussi ETF n.d. senza fonte affidabile in snapshot. ${(r.flagAffidabilita||[]).map(esc).join(" ")} `
       +`${kpi?`KPI tesi: ${esc(kpi)}. `:""}${t.tesi?`Tesi falsificabile: ${esc(t.tesi)}`:""}</div></div>`;
   }).join("");
   box.innerHTML=`<div class="disc-sommario"><b>Senior analyst, misure nude.</b> Tesi falsificabili e KPI in <code>config/senior_analyst.json</code>, processo in <code>memoria/SENIOR_ANALYST.md</code>. Variant perception e probabilità scenari restano da dichiarare in analisi: nessun valore atteso inventato. Capitale: liquidità, nuovo capitale, BTP o guadagni decisi dal CEO; per ora niente rotazioni in perdita. Gemini avversario pronto come workflow, API non attiva senza chiave sicura a Muse. Alert solo materiali: guidance, revisioni, debito/CDS, KPI tesi, macro. Attribuzione mensile vs QQQ/SMH/non fare nulla e revisione capitale trimestrale nei registri memoria.</div>`+righeHtml;
@@ -6365,7 +6483,7 @@ function seniorTesto(){
   L.push(`DENOMINATORI (al centesimo, da totals.denominatori dello snapshot): azionario €${fmtNum.format(den.azionarioEur||0)}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(den.btpEur)}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(den.cashEur)}; patrimonio €${den.patrimonioEur==null?"n.d. (cash/BTP non noti: pesi patrimonio n.d.)":fmtNum.format(den.patrimonioEur)}. ${den.definizione||""}`);
   const schede=schedeEventoTesto(righe); if(schede) L.push(schede);
   for(const r of righe){
-    L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}, ${seniorEbitdaTxt(r)}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; ${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" AFFIDABILITA': "+r.flagAffidabilita.join(" "):""}`);
+    L.push(`${r.tk}: €${fmtNum.format(Math.round(r.v))}, ${seniorFmt(r.pesoPatr,"% patrimonio")}, ${seniorFmt(r.pesoAz,"% azionario")}, contributo rischio ${seniorFmt(r.rischio,"%")}, beta NDX ${seniorFmt(r.beta)}, corr media ${seniorFmt(r.corr)}, +/-10% circa +/-€${fmtNum.format(Math.round(r.imp10))}, +/-20% circa +/-€${fmtNum.format(Math.round(r.imp20))}; revisioni EPS 90g ${seniorFmt(r.rev90,"%")} 7g ${seniorFmt(r.rev7,"%")} su/giu 30g ${r.su??"n.d."}/${r.giu??"n.d."}, target mediana ${seniorFmt(r.target)} vs prezzo ${seniorFmt(r.prezzo)} (opinion terzi); CDS ${r.cdsPb!=null?seniorFmt(r.cdsPb," bp"):"assente/non quotato"}, copertura EBIT/oneri ${seniorFmt(r.copertura,"x")}, ${seniorEbitdaTxt(r)}${r.contoAl?" conto al "+r.contoAl:""}; short ${seniorFmt(r.shortPct,"% flottante")} ${seniorFmt(r.shortGiorni," giorni")}${r.shortData?" al "+r.shortData:""}; ${r.eventoChiuso?"":`implied move ${r.implied?seniorFmt(r.implied.pct,"%")+" scadenza "+r.implied.scadenza:"n.d."}; `}${testoTrimestrale(r.earnings)}.${(r.flagAffidabilita||[]).length?" AFFIDABILITA': "+r.flagAffidabilita.join(" "):""}`);
   }
   return L.join("\n");
 }
@@ -7497,7 +7615,9 @@ function openStockDetail(ticker) {
   const fund = [
     row("P/E", st.pe_ttm || r.pe ? fmtNum.format(Math.round((st.pe_ttm || r.pe) * 10) / 10) + "×" : "—"),
     row("P/FCF", fcf ? fmtNum.format(fcf) + "×" : "—"),
-    row("EV/EBITDA", st.ev_ebitda ? fmtNum.format(Math.round(st.ev_ebitda * 10) / 10) + "×" : "—"),
+    row("EV/EBITDA", st.ev_ebitda ? fmtNum.format(Math.round(st.ev_ebitda * 10) / 10) + "×"
+      + (evEbitdaPeriodoDiverso(r.ticker, (r.credito || {}).conto_al)
+          ? ` <span class="neg">(${esc(evEbitdaPeriodoDiverso(r.ticker, (r.credito || {}).conto_al))})</span>` : "") : "—"),
     row("ROE", st.roe != null ? pct(st.roe) + (st.roe > 0.15 ? " <span class='pos'>[premium]</span>" : st.roe < 0 ? " <span class='neg'>[zombie]</span>" : "") : "—"),
     row("Margine netto", st.profit_margin != null ? pct(st.profit_margin) : "—"),
     row("Crescita ricavi", st.revenue_growth != null ? pct(st.revenue_growth) : "—"),
@@ -9133,7 +9253,7 @@ function openEarningsInfo(ticker) {
   const expHtml = exp.length ? `<h4 style="margin:12px 0 4px">Valori attesi</h4>
     <table class="info-table"><tbody>${exp.join("")}</tbody></table>` : "";
   openInfoModal(`${r.name} (${ticker}) — Trimestrale`, `
-    <div class="info-line"><b>Data attesa:</b> ${r.earnings_date ? new Date(r.earnings_date).toLocaleDateString("it-IT", { day: "2-digit", month: "long", year: "numeric" }) : "n/d"} ${days != null ? `(tra ${days} gg)` : ""}</div>
+    <div class="info-line"><b>${eventoTrimestraleChiuso(r) ? "Trimestrale pubblicata (evento chiuso, ex post):" : "Data attesa:"}</b> ${r.earnings_date ? new Date(r.earnings_date).toLocaleDateString("it-IT", { day: "2-digit", month: "long", year: "numeric" }) : "n/d"} ${days != null && !eventoTrimestraleChiuso(r) ? `(tra ${days} gg)` : ""}</div>
     ${consensoHtml}
     ${expHtml}
     <div class="info-line muted" style="margin:10px 0 12px">EPS e stime si aggiornano dopo ogni trimestrale. Target = media analisti coverage; crescita attesa e P/E prospettico dal consenso (fonte: yfinance).</div>`);
@@ -9823,7 +9943,9 @@ function buildPrompt(opz) {
        ⚠ E si dichiara anche cosa manca: senza una distribuzione, "estremo" non e'
        collocabile. Inventare un percentile sarebbe peggio di non averlo (v396). */
     const bias = r > 1.1 ? "prevalgono le PUT = copertura/pessimismo" : r < 0.7 ? "prevalgono le CALL = euforia" : "zona centrale, nessuno dei due prevale";
-    lines.push(`- Put/Call ${m.putcall.symbol} (${m.putcall.name}): ${fmtNum.format(r)} — ${bias} (put ${m.putcall.puts}, call ${m.putcall.calls}). `
+    const _pcAsof = asofRealeScheda("putcall", m);
+    lines.push(`- Put/Call ${m.putcall.symbol} (${m.putcall.name}): ${fmtNum.format(r)} — ${bias} (put ${m.putcall.puts}, call ${m.putcall.calls})`
+      + `${_pcAsof ? `, asof reale ${dataIt(_pcAsof.data)}` : ", data di osservazione non dichiarata dalla pipeline (ND): nessun timbro dedotto dalle barre dei titoli"}. `
       + `BANDE DI SOLA LETTURA, convenzione del mestiere e non un dato di questo file: sopra 1,1 `
       + `prevalgono le put, sotto 0,7 le call, in mezzo e' zona centrale. ⚠ Il sistema NON ha lo `
       + `storico di questa serie, quindi non puo' dire a quale percentile stia il valore di oggi: `
@@ -9870,7 +9992,8 @@ function buildPrompt(opz) {
     const mo = m.momentum;
     const part = (k, lab) => mo[k] ? `${lab} ${fmtNum.format(mo[k].price)} vs SMA125 ${fmtNum.format(mo[k].sma125)} (${signTxt(mo[k].dist_pct)})` : null;
     const ps = [part("sp500", "S&P 500"), part("ndx", "Nasdaq 100")].filter(Boolean);
-    if (ps.length) lines.push(`- Momentum strutturale (prezzo vs SMA125 ≈ 6 mesi): ${ps.join(" · ")} — sopra = trend primario integro, sotto = deterioramento.`);
+    const _moAsof = asofRealeScheda("momentum", m);
+    if (ps.length) lines.push(`- Momentum strutturale (prezzo vs SMA125 ≈ 6 mesi)${_moAsof ? `, asof reale ${dataIt(_moAsof.data)}${_moAsof.dettaglio ? ` (${_moAsof.dettaglio})` : ""}` : ", data di osservazione non dichiarata (ND)"}: ${ps.join(" · ")} — sopra = trend primario integro, sotto = deterioramento.`);
   }
   // FUTURES USA LIVE (v125): leading indicator prima dell'apertura di Wall Street
   if (m.futures) {
@@ -9915,10 +10038,12 @@ function buildPrompt(opz) {
     const fr = m.froth;
     const fbit = (k, lab) => fr[k] ? `${lab} RVol ${fmtNum.format(fr[k].rvol)}×${fr[k].chg_5d_pct != null ? ` (${signTxt(fr[k].chg_5d_pct)} 5g)` : ""}` : null;
     const fbits = [fbit("soxl", "SOXL 3x semi"), fbit("tqqq", "TQQQ 3x NDX")].filter(Boolean);
+    const _frAsof = asofRealeScheda("froth", m);
+    const _frData = _frAsof ? `, asof reale ${dataIt(_frAsof.data)}${_frAsof.dettaglio ? ` (${_frAsof.dettaglio})` : ""}` : ", data di osservazione non dichiarata (ND)";
     if (fr.alert) {
-      lines.push(`- ⚠ [SPECULATIVE FROTH ALERT] Schiuma speculativa sugli ETF a leva: ${fbits.join(" · ")}. ${fr.note || ""} ⚠ COSA MISURA: il volume sugli ETF a leva 3× e' un proxy dell'euforia retail, e a questi livelli e' un'anomalia di posizionamento, non un segnale direzionale: dice che c'e' molta leva dalla stessa parte, non da quale parte andra' il prezzo. Storicamente e' uno stato che precede movimenti ampi in ENTRAMBE le direzioni.`);
+      lines.push(`- ⚠ [SPECULATIVE FROTH ALERT] Schiuma speculativa sugli ETF a leva${_frData}: ${fbits.join(" · ")}. ${fr.note || ""} ⚠ COSA MISURA: il volume sugli ETF a leva 3× e' un proxy dell'euforia retail, e a questi livelli e' un'anomalia di posizionamento, non un segnale direzionale: dice che c'e' molta leva dalla stessa parte, non da quale parte andra' il prezzo. Storicamente e' uno stato che precede movimenti ampi in ENTRAMBE le direzioni.`);
     } else if (fbits.length) {
-      lines.push(`- Schiuma speculativa ETF leva 3x (proxy euforia retail): ${fbits.join(" · ")} — entro la norma (alert a RVol ≥ 2,5× con prezzo in salita a 5 sedute).`);
+      lines.push(`- Schiuma speculativa ETF leva 3x (proxy euforia retail)${_frData}: ${fbits.join(" · ")} — entro la norma (alert a RVol ≥ 2,5× con prezzo in salita a 5 sedute).`);
     }
   }
   // PROXY AMPIEZZA DI MERCATO v126 (SPY vs RSP): un rally retto da poche megacap è la
@@ -10074,7 +10199,13 @@ function buildPrompt(opz) {
     const p2 = (m.indicators || []).find(i => i.key === "pce");
     const fl = [c2, p2].filter(Boolean).map(i => dqV.flags[i.key]).filter(Boolean).join(" ");
     if (c2 && p2) lines.push(`- Inflazione (a/a): CPI ${c2.value} · PCE ${p2.value} — due misure della STESSA grandezza, non due segnali: la Fed guarda il PCE. Rilevazioni: CPI ${rigaCadenza("cpi", c2.date) || c2.date} · PCE ${rigaCadenza("pce", p2.date) || p2.date}.${fl ? " " + fl : ""}`);
-    else if (c2 || p2) {
+    { const r10 = (m.indicators || []).find(i => i.key === "real10");
+      const be10 = (m.indicators || []).find(i => i.key === "breakeven");
+      if (r10 && be10 && r10.date && be10.date)
+        lines.push(String(r10.date).slice(0, 10) === String(be10.date).slice(0, 10)
+          ? `- Tasso reale TIPS e breakeven: stessa data di osservazione (${dataIt(r10.date)}).`
+          : `- ⚠ Tasso reale TIPS e breakeven a date diverse: TIPS al ${dataIt(r10.date)}, breakeven al ${dataIt(be10.date)} — la loro somma col rendimento nominale a 10 anni mescola due sedute.`); }
+    if (!(c2 && p2) && (c2 || p2)) {
       const u = c2 || p2;
       /* v250 — la riga di cadenza sostituisce il generico "normale ritardo di pubblicazione":
          dice QUANDO è stato rilevato, quanti giorni ha, e QUANDO ne arriva uno nuovo. È la
@@ -10177,7 +10308,8 @@ function buildPrompt(opz) {
          mille volte, e non si autodenuncia perche' anche l'intervallo "4.409–6.703" e'
          internamente coerente con la lettura sbagliata. Una convenzione decimale sola in tutto
          il pacchetto, ed e' quella italiana che il resto usa gia'. */
-      pezzi.push(`${v.label || k} ${fmtNum.format(v.value)}${v.unita ? " " + v.unita : ""}`
+      const _matAsof = asofRealeScheda("mat:" + k, m);
+      pezzi.push(`${v.label || k} ${fmtNum.format(v.value)}${v.unita ? " " + v.unita : ""}${_matAsof ? ` (asof reale ${dataIt(_matAsof.data)})` : " (data ND)"}`
         + (v.change_pct != null ? ` (${signTxt(v.change_pct)} nell'ultima seduta)` : "")   // v416: vedi la nota sugli indicatori
         + (varAnno != null ? ` — ${signTxt(Math.round(varAnno * 10) / 10)} in un anno` : "")
         + (pos != null && v.min_1y != null && v.max_1y != null
@@ -13380,6 +13512,9 @@ function fattiTitolo(tk) {
                       ultimoTrim: (((riga.tv || {}).conto_trim) || [])[0]
                         ? String((((riga.tv || {}).conto_trim) || [])[0].trim || "").slice(0, 10) || null : null,
                       evEbitda: numero((riga.stats || {}).ev_ebitda),
+                      evPeriodoDiverso: evEbitdaPeriodoDiverso(riga.ticker, (riga.credito || {}).conto_al),
+                      eventoChiuso: eventoTrimestraleChiuso(riga),
+                      earningsStato: riga.earnings_stato || null,
                       ps: numero((riga.stats || {}).ps),
                       evS: numero((riga.stats || {}).ev_s),
                       comb: riga.combustione || null,
@@ -14583,7 +14718,9 @@ function datiNostriDelTitolo(tk) {
        il mercato si aspetta che il titolo si muova. Su una trimestrale e' LA misura, perche' e'
        la sola che colloca i livelli tecnici gia' pubblicati: una resistenza a una sigma
        implicita e una a tre sigma non sono lo stesso oggetto. */
-    if (!t.evento && t.opzioniPresenti) {
+    if (t.eventoChiuso) {
+      L.push(`- MOVIMENTO IMPLICITO: evento trimestrale chiuso (${t.prossimaTrimestrale || "data n.d."}, ex post) — implied move nascosto: non si pubblica un'attesa su un evento gia' avvenuto.`);
+    } else if (!t.evento && t.opzioniPresenti) {
       /* ⚠ v400 — DUE OROLOGI, E LA RIGA NE AFFERMAVA UNO PER L'ALTRO. Diceva "succede a mercato
          chiuso" mentre il CONTESTO DI SESSIONE, poche righe piu' in la', dichiarava la sessione
          USA APERTA: le due frasi si leggono come una contraddizione e il collaudo di congruita'
@@ -14599,7 +14736,7 @@ function datiNostriDelTitolo(tk) {
         + `una contraddizione, sono due orologi. ⚠ NON significa che il mercato non prezzi l'evento: significa `
         + `che quando la pipeline ha guardato, le opzioni non erano quotate.`);
     }
-    if (t.evento && t.evento.scadenze && t.evento.scadenze.length) {
+    if (!t.eventoChiuso && t.evento && t.evento.scadenze && t.evento.scadenze.length) {
       const sc = t.evento.scadenze;
       const rif = sc.find(x => x.pct >= 3) || sc[sc.length - 1];
       L.push(`- ⚡ MOVIMENTO IMPLICITO DALLE OPZIONI (quanto il mercato si aspetta che si muova, non in che direzione):`
@@ -14868,7 +15005,7 @@ function datiNostriDelTitolo(tk) {
                 + `trimestri e' incompleta, o l'aggregatore misura un periodo diverso. NON usare i due numeri `
                 + `insieme senza aver verificato quale copre cosa`);
       })() : null,
-      Number.isFinite(numero(t.evEbitda)) ? (numero(t.evEbitda) > 0 ? `EV/EBITDA ${fmtNum.format(numero(t.evEbitda))}×` : `EV/EBITDA NON SIGNIFICATIVO (${fmtNum.format(numero(t.evEbitda))}×): l'EBITDA e' negativo, e il rapporto cambia segno invece di misurare quanto e' cara la societa'`) : null,
+      Number.isFinite(numero(t.evEbitda)) ? (numero(t.evEbitda) > 0 ? `EV/EBITDA ${fmtNum.format(numero(t.evEbitda))}×${t.evPeriodoDiverso ? ` (${t.evPeriodoDiverso})` : ""}` : `EV/EBITDA NON SIGNIFICATIVO (${fmtNum.format(numero(t.evEbitda))}×): l'EBITDA e' negativo, e il rapporto cambia segno invece di misurare quanto e' cara la societa'${t.evPeriodoDiverso ? `; ${t.evPeriodoDiverso}` : ""}`) : null,
       Number.isFinite(t.ps) ? `P/S ${fmtNum.format(t.ps)}×` : null,
       Number.isFinite(t.evS) ? `EV/ricavi ${fmtNum.format(t.evS)}×` : null,
       Number.isFinite(numero(t.debtEquity))

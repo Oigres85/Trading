@@ -77,14 +77,16 @@ PREZZO_MIN_OGGI, PREZZO_MAX_OGGI = 0.03, 0.97   # fuori, il mercato ha gia' deci
 MAX_PER_EVENTO_OGGI = 6      # le scale di soglie di un evento: al piu' 6 mercati, i piu' liquidi
 ANTICIPI = (1, 7, 30)        # giorni prima della scadenza dichiarata
 MAX_CAMPIONE = 400           # mercati chiusi del campione di calibrazione
-MAX_PER_EVENTO = 4           # al piu' 4 mercati per evento (i piu' scambiati): sono legati fra loro
-PAGINE_CAMPIONE = 3          # pagine da 100 eventi chiusi per etichetta, i piu' scambiati per primi
-VOLUME_MIN_CAMPIONE = 10_000  # $: sotto, il prezzo storico non e' un mercato
+MAX_PER_EVENTO = 4           # al piu' 4 mercati per evento (ordine deterministico per scadenza/id, v571): legati fra loro
+PAGINE_CAMPIONE = 3          # pagine da 100 eventi chiusi per etichetta, per scadenza (v571: mai volume finale)
+VOLUME_MIN_CAMPIONE = 0       # v571: NON usato — il volume finale non era noto all'anticipo (leakage di selezione)
+MIN_BASE_CAUSALE = 20         # v571: mercati gia' risolti prima dell'anticipo per calcolare la base causale
 ANTICIPO_MAX_GIORNI = 45      # v537: oltre, la misura «a 30 giorni» non descrive il mercato (convenzione, v240)
-# v537 (revisore, rilievo 2): il campione e' scelto per volume FINALE, che 1, 7 o 30 giorni prima non era noto: pende
-#   verso i mercati piu' seguiti, che possono essere i meglio calibrati. Si dichiara accanto alla misura.
-AVVERTENZA_CAMPIONE = ("campione scelto fra i mercati piu' scambiati per volume FINALE (non noto all'anticipo): pende "
-                       "verso i mercati piu' seguiti; misure solo nella banda di prezzo 3-97%, come i mercati mostrati")
+# v571: selezione SENZA volume finale (non noto all'anticipo: leakage) — per scadenza/id deterministici, nessuna
+#   soglia di volume; base CAUSALE (solo mercati risolti prima dell'anticipo). Resta il survivorship delle etichette.
+AVVERTENZA_CAMPIONE = ("campione scelto per scadenza/id SENZA volume finale (v571); base causale dai soli mercati "
+                       "risolti prima dell'anticipo; misure solo nella banda di prezzo 3-97%, come i mercati mostrati; "
+                       "prezzi di mercato descrittivi, predittivo direzionale spento/declassato")
 FIDELITY_MINUTI = 60         # lo storico dei prezzi a passo di un'ora, in una finestra che FINISCE all'istante
 TOLLERANZA_ORE = 48          # il prezzo di un anticipo e' l'ultimo punto non successivo, al piu' 48 ore prima
 MARGINE_CHIUSURA_ORE = 1     # un anticipo vale solo se il mercato era aperto almeno un'ora dopo
@@ -599,8 +601,7 @@ def idoneo(m, adesso_ts):
         return "non binario"
     if re.search(r"up or down", m.get("question") or "", re.I):
         return "moneta lanciata a breve (up or down)"
-    if (_num(m.get("volumeNum")) or 0) < VOLUME_MIN_CAMPIONE:
-        return "volume sotto la soglia"
+    # v571: nessuna soglia sul volume FINALE (non noto all'anticipo)
     if esito_finale(m, esito) is None:
         return "non risolto con 1/0"
     if not token_esito(m, esito):
@@ -616,9 +617,9 @@ def idoneo(m, adesso_ts):
 
 
 def campione_chiusi(get, adesso, campione=MAX_CAMPIONE, scarti=None):
-    """[(evento, mercato)]: per ogni etichetta di TAG_CAMPIONE gli eventi chiusi PIU' SCAMBIATI, al piu' MAX_PER_EVENTO
-    mercati ciascuno (i piu' scambiati), fino a una quota uguale per etichetta. Per volume e non per data: misurato il
-    06/11/2026, i piu' recenti per scadenza sono scale mensili nate meno di 30 giorni prima (10 casi a 30 giorni su 140)."""
+    """[(evento, mercato)]: per ogni etichetta gli eventi chiusi per SCADENZA (v571: mai volume finale, che
+    all'anticipo non era noto), al piu' MAX_PER_EVENTO mercati per evento in ordine deterministico
+    (scadenza, id), fino a una quota uguale per etichetta."""
     scarti = {} if scarti is None else scarti
     quota = math.ceil(campione / len(TAG_CAMPIONE))
     ts = adesso.timestamp()
@@ -627,7 +628,7 @@ def campione_chiusi(get, adesso, campione=MAX_CAMPIONE, scarti=None):
         presi = 0
         for pg in range(PAGINE_CAMPIONE):
             js = get(f"{GAMMA}/events?tag_slug={slug}&closed=true&limit=100&offset={pg * 100}"
-                     f"&order=volume&ascending=false") or []
+                     f"&order=endDate&ascending=false") or []
             for e in js:
                 tags = {t.get("slug") for t in e.get("tags") or [] if isinstance(t, dict)}
                 if tags & TAG_ESCLUSI:
@@ -641,7 +642,7 @@ def campione_chiusi(get, adesso, campione=MAX_CAMPIONE, scarti=None):
                         scarti[mot] = scarti.get(mot, 0) + 1
                     else:
                         cand.append(m)
-                cand.sort(key=lambda m: -(_num(m.get("volumeNum")) or 0))
+                cand.sort(key=lambda m: (str(m.get("endDate") or ""), str(m.get("id"))))  # v571: mai volume finale
                 for m in cand[:MAX_PER_EVENTO]:
                     visti.add(str(m.get("id")))
                     scelti.append((e, m))
@@ -696,22 +697,42 @@ def storia_prezzi(get, token, fine, chiuso):
 
 
 def calibra(righe):
-    """Per ogni anticipo: affidabilita.valuta con la base = frequenza del SI' nello stesso campione (in campione,
-    come valuta dichiara) e, accanto, l'abilita' contro chi dice sempre 50%."""
+    """Per ogni anticipo: affidabilita.valuta con base CAUSALE (v571): per ogni mercato la frequenza del SI'
+    fra i mercati del campione gia' RISOLTI (chiuso) prima dell'istante dell'anticipo (scadenza - k giorni);
+    sotto MIN_BASE_CAUSALE risolti prima, il caso si esclude e si conta. Cluster per data di scadenza.
+    Accanto, l'abilita' contro chi dice sempre 50%."""
+    import bisect as _bisect
+    risolti = sorted((_istante(r.get("chiuso")), bool(r["avverato"])) for r in righe
+                     if r.get("avverato") is not None and _istante(r.get("chiuso")) is not None)
+    chiusi_ts = [x[0] for x in risolti]
+    cum = [0]
+    for _, y in risolti:
+        cum.append(cum[-1] + (1 if y else 0))
     out = {}
     for k in ANTICIPI:
-        # v537 (revisore, rilievo 2): solo i prezzi nella banda dei mercati mostrati dal vivo (PREZZO_MIN/MAX_OGGI):
-        #   a un giorno la maggioranza dei mercati era gia' decisa (0-3%, 97-100%) e gonfiava abilita' ed ECE
-        coppie = [(r["p"][str(k)], r["avverato"]) for r in righe
-                  if r.get("p", {}).get(str(k)) is not None and r.get("avverato") is not None
-                  and PREZZO_MIN_OGGI <= float(r["p"][str(k)]) <= PREZZO_MAX_OGGI]
-        ps, ys = [p for p, _ in coppie], [y for _, y in coppie]
-        v = af.valuta(ps, ys)
+        ps, ys, basi, date, senza_base = [], [], [], [], 0
+        for r in righe:
+            p = (r.get("p") or {}).get(str(k))
+            if p is None or r.get("avverato") is None or not (PREZZO_MIN_OGGI <= float(p) <= PREZZO_MAX_OGGI):
+                continue
+            fine = _istante(r.get("scadenza"))
+            if fine is None:
+                senza_base += 1
+                continue
+            anticipo_ts = fine - k * 86400
+            m = _bisect.bisect_left(chiusi_ts, anticipo_ts)  # risolti strettamente prima dell'anticipo
+            if m < MIN_BASE_CAUSALE:
+                senza_base += 1
+                continue
+            ps.append(float(p)); ys.append(bool(r["avverato"])); basi.append(cum[m] / m)
+            date.append(str(r.get("scadenza"))[:10])
+        v = af.valuta(ps, ys, basi=basi if ps else None, orizzonte=k, passo=k, date=date if ps else None)
         v50 = af.valuta(ps, ys, basi=[0.5] * len(ps)) if ps else {}
         out[str(k)] = {"anticipo_giorni": k, "valutazione": v, "abilita_contro_50": v50.get("abilita"),
-                       "frequenza_si": (v["avverate"] / v["n"]) if v["n"] else None}
+                       "frequenza_si": (v["avverate"] / v["n"]) if v["n"] else None,
+                       "senza_base_causale": senza_base,
+                       "base": "causale: frequenza del SI' fra i mercati risolti prima dell'anticipo (v571)"}
     return out
-
 
 def calibrazione(rete=True, adesso=None, forza=False, percorso=CACHE_CAL, get=None, campione=MAX_CAMPIONE,
                  tieni=False):
@@ -749,13 +770,13 @@ def calibrazione(rete=True, adesso=None, forza=False, percorso=CACHE_CAL, get=No
     out = {"letto": adesso.isoformat(), "esito": "letto",
            "fonte": "Polymarket: gamma-api (mercati chiusi) e clob prices-history (storico dei prezzi)",
            "campione": {"dichiarato": (
-               f"mercati chiusi delle etichette {', '.join(TAG_CAMPIONE)}, i piu' scambiati, quota uguale per "
-               f"etichetta (al piu' {MAX_CAMPIONE}); binari, risolti 1/0, volume di almeno {VOLUME_MIN_CAMPIONE} $, "
+               f"mercati chiusi delle etichette {', '.join(TAG_CAMPIONE)}, per scadenza senza volume finale "
+               f"(v571), quota uguale per etichetta (al piu' {MAX_CAMPIONE}); binari, risolti 1/0, nessuna soglia di volume, "
                f"esclusi gli «up or down» e le combinazioni; al piu' {MAX_PER_EVENTO} per evento; l'esito «Yes» (o il "
                f"primo dichiarato); prezzo a passo di {FIDELITY_MINUTI} minuti, l'ultimo non successivo all'istante "
                f"(al piu' {TOLLERANZA_ORE} ore prima), a scadenza dichiarata − 1, 7, 30 giorni, solo a mercato aperto"),
                "scelti": len(scelti), "con_storico": len(righe), "senza_storico": senza_storia, "scarti": scarti},
-           "base": "frequenza del SI' nello stesso campione (in campione); accanto l'abilita' contro il 50%",
+           "base": "causale (v571): frequenza del SI' fra i mercati risolti prima dell'anticipo; accanto il 50%",
            "anticipi": calibra(righe), "righe": righe}
     out["campione"]["avvertenza"] = AVVERTENZA_CAMPIONE
     if percorso:
@@ -884,12 +905,16 @@ def riassunto_calibrazione(cal):
             out.append(f"  a {k} g: nessun mercato misurabile")
             continue
         fasce = [f for f in v["fasce"] if f["misurabile"] and 0.1 <= f["da"] < 0.9]
-        ft = "; ".join(f"detto {af._p(f['da'])}-{af._p(f['a'])} → avverato {af._p(f['frequenza'])} su {f['n']}" for f in fasce)
+        ft = "; ".join(f"detto {af._p(f['da'])}-{af._p(f['a'])} → avverato {af._p(f['frequenza'])} su N_eff "
+                       f"{_n(f.get('n_eff', f['n']), 1)} (n grezzo {f['n']})" for f in fasce)
         ab = a.get("abilita_contro_50")
-        out.append(f"  a {k} g: n {v['n']}, Brier {_n(v['brier'], 3)} (base {_n(v['brier_base'], 3)}), abilità "
-                   f"{_n(v['abilita'], 2)} (contro il 50%: {_n(ab, 2) if ab is not None else 'n.d.'}), ECE "
-                   f"{_n(v['ece'], 3)}" + (f" · {ft}" if ft else " · nessuna fascia di mezzo misurabile")
-                   + ("" if v.get("misurabile") else " · ⚠ sotto i 100 casi"))
+        out.append(f"  a {k} g: N_eff {_n(v.get('n_eff', v['n']), 1)} (n grezzo {v['n']}, rho {_n(v.get('rho'), 2)}), "
+                   f"Brier {_n(v['brier'], 3)} (base causale {_n(v['brier_base'], 3)}), abilità "
+                   f"{_n(v['abilita'], 2)} (contro il 50%: {_n(ab, 2) if ab is not None else 'n.d.'}), "
+                   f"log-loss {_n(v.get('log_loss'), 3)}/{_n(v.get('log_loss_base'), 3)} "
+                   f"skill {_n(v.get('log_loss_skill'), 2)}, ECE {_n(v['ece'], 3)}"
+                   + (f" · {ft}" if ft else " · nessuna fascia di mezzo misurabile")
+                   + ("" if v.get("misurabile") else " · ⚠ N_eff sotto i 100"))
     return out
 
 
@@ -898,7 +923,8 @@ def resa(previsioni, calibrazione=None, limite=12, adesso=None):
     tema e liquidita', ognuno con quanto paga, la liquidita', la scadenza e l'affidabilita' misurata."""
     adesso = adesso or datetime.now(timezone.utc)
     recs = list(previsioni or [])
-    out = ["MERCATI DI PREVISIONE — prezzi, non fatti: quanto paga chi scommette, con la sua affidabilità misurata; "
+    out = ["MERCATI DI PREVISIONE — PREZZI DI MERCATO descrittivi (predittivo direzionale spento/declassato v571; "
+           "i prezzi restano, non sono fatti ne' una previsione nostra): quanto paga chi scommette; "
            "dove piu' metodi prezzano lo stesso evento stanno affiancati, mai mediati"]
     if not recs:
         return out + ["nessun mercato pertinente letto (vedi gli esiti delle fonti)"] + riassunto_calibrazione(calibrazione)
@@ -1113,12 +1139,25 @@ def verifiche():
               str(riga["p"])))
 
     # 9. calibra: valuta per anticipo, con la base dichiarata e l'abilita' contro il 50%
-    righe_c = [{"p": {"1": 0.9, "7": 0.8, "30": None}, "avverato": True}] * 60 + [{"p": {"1": 0.1, "7": 0.3, "30": None}, "avverato": False}] * 60
+    from datetime import date as _date, timedelta as _td
+    righe_c = []
+    for i in range(120):
+        _scad = _date(2025, 1, 1) + _td(days=i * 10)
+        _si = i % 2 == 0
+        righe_c.append({"p": {"1": 0.9 if _si else 0.1, "7": 0.8 if _si else 0.3, "30": None},
+                        "avverato": _si, "scadenza": _scad.isoformat() + "T00:00:00Z",
+                        "chiuso": (_scad - _td(days=1)).isoformat() + "T00:00:00Z", "volume": 1})
     cc = calibra(righe_c)
-    V.append(("calibra: Brier e abilita' per anticipo; a 30 g nessun caso e lo si dice",
-              cc["1"]["valutazione"]["n"] == 120 and abs(cc["1"]["valutazione"]["brier"] - 0.01) < 1e-9
-              and cc["1"]["abilita_contro_50"] > 0.9 and cc["30"]["valutazione"]["n"] == 0,
-              f"brier 1g {cc['1']['valutazione']['brier']:.3f}"))
+    V.append(("v571 calibra: base causale (primi casi senza base esclusi), Brier/log-loss per anticipo; a 30 g nessun caso",
+              cc["1"]["valutazione"]["n"] == 100 and cc["1"]["senza_base_causale"] == 20
+              and abs(cc["1"]["valutazione"]["brier"] - 0.01) < 1e-9
+              and cc["1"]["valutazione"]["log_loss_skill"] is not None
+              and "causale" in cc["1"]["base"] and cc["30"]["valutazione"]["n"] == 0,
+              f"n {cc['1']['valutazione']['n']} senza_base {cc['1']['senza_base_causale']} "
+              f"brier {cc['1']['valutazione']['brier']:.3f} log-loss {cc['1']['valutazione']['log_loss']:.3f}/"
+              f"{cc['1']['valutazione']['log_loss_base']:.3f}"))
+    V.append(("v571 selezione senza volume finale: idoneo non scarta per volume basso",
+              idoneo(dict(mk_chiuso, volumeNum=1), adesso.timestamp()) is None, ""))
 
     # 10. risolvi_esterno: l'esito dichiarato; aperto o annullato → None; la Fed dalla fascia della NY Fed
     g10 = _get_fixture([
