@@ -86,6 +86,27 @@ jobs:
       # incoerenti) bloccano il commit dei dati; i degradi di mercato sono solo warning
       - run: python scripts/audit_data.py data/data.json
 
+      # v569 (BUG-01): era if: always() — se l'audit bocciava data.json girava sul
+      # dato bocciato, ma Commit (success() implicito) era skipped e il libro non
+      # veniva mai committato: scopo mancato e misure su dati non approvati.
+      # v571: PRIMA di emit/coherence — coherence C18 confronta libro.json
+      # fresco con data.json/pacchetto dello stesso run; dopo emit il confronto
+      # sarebbe col libro del run precedente (divergenza da calendario).
+      - name: Misure del libro (data/libro.json)
+        if: success()
+        run: |
+          set +e
+          python scripts/analisi_libro.py --compatto > /tmp/libro.json 2>/tmp/libro.err
+          if [ -s /tmp/libro.json ] && python -c "import json,sys; json.load(open('/tmp/libro.json'))"; then
+            mv /tmp/libro.json data/libro.json
+            echo "libro.json aggiornato ($(wc -c < data/libro.json) byte)"
+          else
+            echo "misure del libro non calcolabili in questo run — il file precedente resta"
+            cat /tmp/libro.err | tail -5
+          fi
+          exit 0
+
+
       # ⚠ v342 — IL PACCHETTO MACRO COME FILE PUBBLICO. Il CEO lavora con un assistente che
       # non puo' aprire la pagina: se il quadro macro esiste come file nel repo pubblico, se
       # lo scarica da solo a ogni conversazione e resta fresco perche' questa pipeline gira
@@ -94,8 +115,42 @@ jobs:
       # i prezzi devono comunque arrivare. Un file macro vecchio si riconosce dalla data che
       # porta in testa; dati di mercato mancanti no.
       - name: Genera pacchetti macro breve+completo (data/macro_pack_breve.txt + data/macro_pack.txt)
+        id: emitpack
         run: node scripts/emit_macro_pack.mjs
         continue-on-error: true
+      # v571: continue-on-error NON piu' muto — se emit cade, allarme Issue
+      # (come red team): un pacchetto vecchio in silenzio e' la classe v390.
+      # I dati committano comunque: il guasto e' nel generatore, non nei prezzi.
+      - name: Allarme pacchetto macro non generato
+        if: steps.emitpack.outcome == 'failure'
+        run: >-
+          python scripts/notify_alerts.py --custom
+          "EMIT MACRO PACK FALLITO sul run dati — data/macro_pack.txt NON e'
+          stato rigenerato e resta quello del run precedente. I dati sono
+          freschi, il pacchetto no: controllare la tab Actions."
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # v571: coerenza payload incl. C18 (contributo rischio libro.json vs
+      # data.json/pacchetto >0,1pp). Dopo libro+emit dello stesso run.
+      # Fallimento = allarme, non blocco commit (divergenza da riconciliare,
+      # i prezzi restano validi) — ma mai in silenzio.
+      - name: Coerenza payload (coherence_check, incl. C18 libro vs data)
+        id: coherence
+        run: node scripts/coherence_check.mjs
+        continue-on-error: true
+      - name: Allarme coerenza payload
+        if: steps.coherence.outcome == 'failure'
+        run: >-
+          python scripts/notify_alerts.py --custom
+          "COHERENCE CHECK FALLITO sul run dati — il payload si contraddice
+          (possibile C18: contributo rischio libro.json vs data/pacchetto
+          oltre 0,1pp). Vedere il log dello step Coerenza in Actions prima
+          di usare pacchetto e misure del libro."
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # ⚠ v390 — IL PASSO "Log verdetti e track record" E' STATO RITIRATO.
       # `log_verdict.mjs` chiamava `decisionVerdict()` e `marketLinkText()`, rimosse con il
@@ -142,23 +197,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # v569 (BUG-01): era if: always() — se l'audit bocciava data.json girava sul
-      # dato bocciato, ma Commit (success() implicito) era skipped e il libro non
-      # veniva mai committato: scopo mancato e misure su dati non approvati.
-      - name: Misure del libro (data/libro.json)
-        if: success()
-        run: |
-          set +e
-          python scripts/analisi_libro.py --compatto > /tmp/libro.json 2>/tmp/libro.err
-          if [ -s /tmp/libro.json ] && python -c "import json,sys; json.load(open('/tmp/libro.json'))"; then
-            mv /tmp/libro.json data/libro.json
-            echo "libro.json aggiornato ($(wc -c < data/libro.json) byte)"
-          else
-            echo "misure del libro non calcolabili in questo run — il file precedente resta"
-            cat /tmp/libro.err | tail -5
-          fi
-          exit 0
-
       - name: Commit dati aggiornati
         run: |
           git config user.name "github-actions[bot]"
@@ -179,8 +217,9 @@ jobs:
             # v569 (BUG-01): in rebase ours/theirs sono INVERTITI (ours=origin/main,
             # theirs=questo commit fresco): `-X ours` scartava i dati freschi in
             # conflitto su data/*. Risoluzione per-path sui soli file in conflitto:
-            # data/* fresco locale, alert_state unione (entrambi gli alert inviati),
-            # verdict_history unione righe, resto remoto.
+            # data/* fresco locale, alert_state unione (v571: dal piu' recente),
+            # memoria/*.jsonl + verdict_history unione per data/date (merge_jsonl.py),
+            # resto remoto.
             if ! git rebase origin/main; then
               for f in $(git diff --name-only --diff-filter=U); do
                 case "$f" in
@@ -190,9 +229,15 @@ jobs:
                     git show ":3:$f" > /tmp/as_theirs.json
                     python3 scripts/merge_alert_state.py /tmp/as_ours.json /tmp/as_theirs.json "$f" \
                       || git checkout --ours -- "$f" ;;
-                  config/verdict_history.jsonl)
-                    { git show ":2:$f"; git show ":3:$f"; } | sort -u > /tmp/vh.jsonl \
-                      && mv /tmp/vh.jsonl "$f" ;;
+                  memoria/*.jsonl|config/verdict_history.jsonl)
+                    # v571: unione JSONL per chiave data/date con newline
+                    # garantita (merge_jsonl.py) — il vecchio sort -u saldava
+                    # le righe se mancava la newline finale e teneva entrambe
+                    # le righe della stessa data. Fallback dichiarato: ours.
+                    git show ":2:$f" > /tmp/jl_ours.jsonl
+                    git show ":3:$f" > /tmp/jl_theirs.jsonl
+                    python3 scripts/merge_jsonl.py /tmp/jl_ours.jsonl /tmp/jl_theirs.jsonl "$f" \
+                      || git checkout --ours -- "$f" ;;
                   *) git checkout --ours -- "$f" ;;
                 esac
               done
