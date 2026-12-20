@@ -2,16 +2,14 @@
  "last_alerted": {
   "stops": [],
   "dq": [
-   "cboe_putcall_memoria",
    "lotti_fiscali"
   ],
   "dq_dettaglio": [
-   "cboe_putcall_memoria: stale \u2014 memoria CBOE aggiornata solo dal giro analisi (posizionamento.py), non dalla pipeline giornaliera: percentile put/call fermo a questa seduta",
    "lotti_fiscali: disallineato \u2014 MSTR: lotti 263 vs posizioni 318 \u2014 tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
   ],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-20T15:09:34Z"
+ "updated": "2026-12-20T17:04:55Z"
 }
