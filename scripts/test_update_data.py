@@ -4178,6 +4178,38 @@ _cr567c = ud.credito(_T566(_inc567c, _bs566))
 check("v567 EBITDA su 3 trimestri: niente leva su flusso parziale",
       _cr567c.get("ebitda_trimestri") == 3 and "debito_netto_ebitda" not in _cr567c)
 
+# v569 (BUG-08b/c + BUG-01 merge alert): helper puri e check dichiarati
+import tempfile as _tf569, os as _os569
+with _tf569.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as _f569:
+    _f569.write('{"azioni": 0.6, "data": "2026-11-20"}\n{"assente": 403, "data": "2026-12-25"}\n')
+    _p569 = _f569.name
+try:
+    check("v569 cboe memoria: ultima seduta vera, righe assente escluse",
+          ud.ultima_seduta_memoria(_p569) == "2026-11-20"
+          and ud.ultima_seduta_memoria(_p569 + ".inesistente") is None)
+finally:
+    _os569.unlink(_p569)
+check("v569 parita lotti: MSTR 263 vs 318 mismatch, allineati vuoto, parziali ignorati",
+      ud.parita_lotti({"MSTR": 318, "ANT": 150},
+                      {"incrementi_da_documentare": [
+                          {"ticker": "MSTR", "qty_totale": 263},
+                          {"ticker": "ANT", "qty_totale": 150},
+                          {"ticker": "CRWV", "qty_totale": 325}]}) == [("MSTR", 263, 318)])
+_dq569 = {c["key"]: c for c in ud.validate_macro({}, righe=[{"ticker": "MSTR", "qta": 318}])["checks"]}
+check("v569 validate: cboe_putcall_memoria e lotti_fiscali dichiarati (stale/disallineato)",
+      _dq569["cboe_putcall_memoria"]["status"] in ("stale", "ok", "missing")
+      and _dq569["cboe_putcall_memoria"]["date"] == ud.ultima_seduta_memoria(
+          ud.ROOT / "memoria" / "cboe_putcall.jsonl")
+      and _dq569["lotti_fiscali"]["status"] == "disallineato"
+      and "MSTR: lotti 263 vs posizioni 318" in _dq569["lotti_fiscali"]["note"])
+import merge_alert_state as _mas569
+_u569 = _mas569.unisci(
+    {"last_alerted": {"a": [1], "b": [2]}, "updated": "2026-12-20T08:00", "last_custom": "x"},
+    {"last_alerted": {"b": [2, 3], "c": [4]}, "updated": "2026-12-20T09:00"})
+check("v569 merge_alert_state: unione per chiave, updated max, last_custom preservato",
+      _u569["last_alerted"] == {"a": [1], "b": [2, 3], "c": [4]}
+      and _u569["updated"] == "2026-12-20T09:00" and _u569["last_custom"] == "x")
+
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)
