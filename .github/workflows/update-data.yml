@@ -167,6 +167,8 @@ jobs:
           # file di stato best-effort: possono non esistere ai primi run
           git add config/verdict_history.jsonl 2>/dev/null || true
           git add config/alert_state.json 2>/dev/null || true
+          # v570: la pipeline aggiorna la memoria CBOE put/call (cboe_putcall.py)
+          git add memoria/cboe_putcall.jsonl 2>/dev/null || true
           git diff --cached --quiet && echo "nessuna variazione" && exit 0
           git commit -m "Aggiornamento dati $(date -u +'%Y-%m-%d %H:%M UTC')"
           # push robusto: riprova con rebase se il remote è avanzato
