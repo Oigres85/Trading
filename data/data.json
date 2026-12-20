@@ -12,7 +12,7 @@
    "at": ""
   }
  },
- "updated_at": "2026-12-20T19:09:43Z",
+ "updated_at": "2026-12-20T19:59:54Z",
  "eurusd": 1.0669,
  "totals": {
   "usd_value": 276473.38,
@@ -500,7 +500,7 @@
      33.88,
      30.71,
      34.61,
-     44.63,
+     44.62,
      33.36,
      40.49,
      44.24,
@@ -18672,11 +18672,11 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 46838.43,
+   "price": 46864.65,
    "price_asof": "2026-12-20",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -0.44,
+   "change_pct": -0.39,
    "pe": null,
    "ath": 126198.07,
    "ath_dist_pct": -62.9,
@@ -18689,8 +18689,8 @@
    "day_low": 46065.48,
    "support": 40863.93,
    "resistance": 61417.12,
-   "rsi": 37.4,
-   "volume": 15333053440,
+   "rsi": 37.5,
+   "volume": 15195162624,
    "vol_ratio": 0.47,
    "atr_14": 2833.33,
    "atr_pct": 6.05,
@@ -18700,7 +18700,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46838.43
+     46864.65
     ],
     "m6": [
      64506.25,
@@ -18828,7 +18828,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46838.43
+     46864.65
     ],
     "all": [
      386.94,
@@ -18978,7 +18978,7 @@
      83553.85,
      77434.75,
      59535.66,
-     46838.43
+     46864.65
     ],
     "m1": [
      59959.48,
@@ -19002,7 +19002,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46838.43
+     46864.65
     ],
     "m3": [
      81500.8,
@@ -19070,7 +19070,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46838.43
+     46864.65
     ],
     "y1": [
      88344.0,
@@ -19146,7 +19146,7 @@
      43018.34,
      46876.63,
      44234.39,
-     46838.43
+     46864.65
     ],
     "d1": [
      46873.67,
@@ -19262,7 +19262,12 @@
      46720.33,
      46693.81,
      46721.2,
-     46871.87
+     46871.87,
+     46824.82,
+     46828.9,
+     46802.19,
+     46803.02,
+     46868.96
     ]
    },
    "earnings_date": null,
@@ -19277,7 +19282,7 @@
    "sharpe_6m": -1.31,
    "sortino_6m": -1.64,
    "prepost": null,
-   "prezzo_limite_aggiustato": 46838.43,
+   "prezzo_limite_aggiustato": 46864.65,
    "risk_reward": "1:2.6",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -19293,22 +19298,22 @@
     "w1": {
      "support": 42477.93,
      "resistance": 47420.43,
-     "change_pct": 6.48
+     "change_pct": 6.54
     },
     "m1": {
      "support": 40863.93,
      "resistance": 61417.12,
-     "change_pct": -21.88
+     "change_pct": -21.84
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -42.53
+     "change_pct": -42.5
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -37.12
+     "change_pct": -37.08
     }
    },
    "financials": [],
@@ -19334,74 +19339,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 46838.43,
+     "prezzo": 46864.65,
      "medie": {
       "sma10": {
-       "liv": 46039.85,
-       "dist_pct": 1.73
+       "liv": 46042.47,
+       "dist_pct": 1.79
       },
       "ema10": {
-       "liv": 46555.13,
-       "dist_pct": 0.61
+       "liv": 46559.9,
+       "dist_pct": 0.65
       },
       "sma20": {
-       "liv": 47921.61,
-       "dist_pct": -2.26
+       "liv": 47922.92,
+       "dist_pct": -2.21
       },
       "ema20": {
-       "liv": 49047.67,
-       "dist_pct": -4.5
+       "liv": 49050.17,
+       "dist_pct": -4.46
       },
       "sma30": {
-       "liv": 52006.76,
-       "dist_pct": -9.94
+       "liv": 52007.64,
+       "dist_pct": -9.89
       },
       "ema30": {
-       "liv": 52118.44,
-       "dist_pct": -10.13
+       "liv": 52120.14,
+       "dist_pct": -10.08
       },
       "sma50": {
-       "liv": 59605.42,
-       "dist_pct": -21.42
+       "liv": 59605.95,
+       "dist_pct": -21.38
       },
       "ema50": {
-       "liv": 57425.77,
-       "dist_pct": -18.44
+       "liv": 57426.8,
+       "dist_pct": -18.39
       },
       "sma100": {
-       "liv": 70750.89,
-       "dist_pct": -33.8
+       "liv": 70751.15,
+       "dist_pct": -33.76
       },
       "ema100": {
-       "liv": 64330.24,
-       "dist_pct": -27.19
+       "liv": 64330.76,
+       "dist_pct": -27.15
       },
       "sma200": {
-       "liv": 68812.13,
-       "dist_pct": -31.93
+       "liv": 68812.26,
+       "dist_pct": -31.89
       },
       "ema200": {
-       "liv": 68829.89,
-       "dist_pct": -31.95
+       "liv": 68830.15,
+       "dist_pct": -31.91
       }
      },
      "medie_battute": 2,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 37.4,
+      "rsi14": 37.5,
       "macd": {
-       "linea": -3963.1,
-       "segnale": -4692.37,
-       "istogramma": 729.28
+       "linea": -3961.01,
+       "segnale": -4691.96,
+       "istogramma": 730.95
       },
-      "stoch_k": 51.0,
-      "stoch_d": 50.7,
-      "williams_r": -49.0,
-      "cci20": -13.2,
+      "stoch_k": 51.3,
+      "stoch_d": 50.8,
+      "williams_r": -48.7,
+      "cci20": -13.1,
       "adx14": 44.7,
       "di_su": 16.4,
       "di_giu": 30.8,
-      "momentum10": -38.2
+      "momentum10": -11.98
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19894,19 +19899,19 @@
       "o": 47038.07,
       "h": 47361.46,
       "l": 46065.48,
-      "c": 46838.43
+      "c": 46864.65
      }
     ],
     "performance": {
-     "s1": 5.89,
-     "m1": -21.04,
-     "m3": -42.98,
-     "m6": -25.44,
-     "a1": -33.8,
-     "ytd": -47.21,
-     "a3": 10.82,
-     "a5": 1.15,
-     "a10": 4760.05
+     "s1": 5.95,
+     "m1": -21.0,
+     "m3": -42.95,
+     "m6": -25.4,
+     "a1": -33.76,
+     "ytd": -47.18,
+     "a3": 10.88,
+     "a5": 1.21,
+     "a10": 4762.77
     },
     "stagionalita": [
      {
@@ -20019,7 +20024,7 @@
      }
     ]
    },
-   "rs_1m": -21.6,
+   "rs_1m": -21.5,
    "rs_bench": "sp500",
    "rs_ndx_1m": -24.5,
    "beta_ndx": 0.64,
@@ -37555,7 +37560,7 @@
      98.35,
      84.39,
      94.22,
-     99.64,
+     99.65,
      83.74,
      89.74,
      116.26,
@@ -48692,7 +48697,7 @@
       "positivi_pct": 60,
       "campione": 42,
       "peggio": -45.3,
-      "meglio": 24.5
+      "meglio": 24.6
      },
      {
       "mese": 11,
@@ -72879,7 +72884,7 @@
      89.67,
      84.81,
      81.51,
-     76.13,
+     76.14,
      71.27,
      77.61,
      69.12,
@@ -77441,8 +77446,8 @@
    "rating": {
     "key": "buy",
     "n": 8,
-    "target": 113.63,
-    "upside_pct": 67.6
+    "target": 113.58,
+    "upside_pct": 67.5
    },
    "analisti": {
     "eps_ora": 2.3542,
@@ -77456,9 +77461,9 @@
     "eps_min": 1.48,
     "eps_max": 3.86,
     "eps_n": 18,
-    "target_min": 81.28,
-    "target_max": 167.11,
-    "target_mediana": 117.59,
+    "target_min": 81.25,
+    "target_max": 167.04,
+    "target_mediana": 117.54,
     "affidabilita": []
    },
    "eps": 0.66,
@@ -77495,7 +77500,7 @@
     "debt_to_equity": 13.949,
     "dividend_yield": 0.0025,
     "price_to_book": null,
-    "target_mean": 113.6265,
+    "target_mean": 113.5792,
     "fcf": null,
     "gross_margin": 0.3383,
     "enterprise_value": null,
@@ -96078,7 +96083,7 @@
      123.58,
      115.79,
      115.57,
-     127.35,
+     127.36,
      140.21,
      140.59,
      129.75,
@@ -102547,7 +102552,7 @@
      284.33,
      290.47,
      309.08,
-     312.51,
+     312.5,
      301.63,
      299.71,
      266.92,
@@ -104482,7 +104487,7 @@
      223.31,
      213.76,
      219.13,
-     226.19,
+     226.2,
      215.24,
      231.26,
      231.51,
@@ -106348,7 +106353,7 @@
      344.76,
      305.88,
      342.21,
-     344.33,
+     344.34,
      369.93,
      349.13,
      353.5,
@@ -110367,7 +110372,7 @@
      324.5,
      348.61,
      345.54,
-     336.45,
+     336.46,
      329.49,
      337.78,
      353.14,
@@ -111610,7 +111615,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 55,
+      "positivi_pct": 57,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -116833,7 +116838,7 @@
      198.48,
      203.34,
      209.18,
-     219.97,
+     219.96,
      216.5,
      207.38,
      196.24,
@@ -120932,7 +120937,7 @@
      92.55,
      88.23,
      93.48,
-     103.24,
+     103.23,
      98.0,
      96.6,
      92.52,
@@ -121061,7 +121066,7 @@
      338.05,
      334.1,
      356.49,
-     375.41,
+     375.42,
      399.62,
      411.66,
      450.2,
@@ -134241,7 +134246,7 @@
      {
       "mese": 5,
       "media": 2.24,
-      "mediana": 2.14,
+      "mediana": 2.15,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -11.1,
@@ -154348,7 +154353,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 45
+     "score": 46
     },
     {
      "label": "Treasury 10A",
@@ -159915,18 +159920,25 @@
     ],
     "ANT": [
      {
+      "titolo": "Daniela Amodei’s Anthropic stake hits $37 billion before Dec. 21 - Yahoo Finance",
+      "riassunto": "Daniela Amodei’s Anthropic stake hits $37 billion before Dec. 21 Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-20T17:33:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdm1yYUNaUDhDdkNMYXJqcmtVSE9SUkJSMjdMUGR0Z0pLcHRFTUlBeVRXMGc0SGhYQVd5R2NQWF9NazYtRUJmQUtiQ1ZNN2RKOUVqVFBsQ0hWNFplOHVLMVNkS2dhNThmdVNqZGlXOVFfSVd0U1ZGdTdGRmxPVWMtZC1lTGZ2N0lRcmxYa2hibm5feURXdURJREpkTEQ1RXJBY1E?oc=5"
+     },
+     {
+      "titolo": "Amazon and Google Now Own About $575 Billion of Anthropic Stock - The Globe and Mail",
+      "riassunto": "Amazon and Google Now Own About $575 Billion of Anthropic Stock The Globe and Mail",
+      "fonte": "Google News",
+      "quando": "2026-12-20T16:05:07Z",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOQ0RMVm1TNWJtWXd1VTBkUDZwbWZvdkJfU2JxZlZKX1lNUFNWQ3FEQnNkMEFkSHVyZnd5dEZvVWhLWFEtNG9lYkFMY00xMTg3aV9NYTd5VEJPdmlOODdGQUJOV2tPeXozOEt2LWUtRDByRlJKS2NrVGFaaTRiTHlFMTRmTUFINkhucHdIME05d1h3T0FucC1Ya0ZtblgyaGtYRE1jMUxQZloyeGNLOUI0UmJvX0V6dVlHYVRfYzRIR1NWdE14Y0ZNQTNlcGZhUmNFXzhuWDEwTzZkUGJzTnF3?oc=5"
+     },
+     {
       "titolo": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. - Nasdaq",
       "riassunto": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. Nasdaq",
       "fonte": "Google News",
       "quando": "2026-12-20T16:03:00Z",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNN1lIdDJaSFhPbTFXNUFLTWZtbDVkUlJienB3T0V1RnJ1MDNRV0VqbDEzbUM4dU1BMnk0LXJzWDJEdlVGci1wVlhuZGN3cnJxRVNzeGlPUUg1a0Jfb2hDVDVoSVdZOFF3ak9CM2dBMmlnZG5rVmlwNGpDTTRLdWxHbFl5ZjhvRG54eExPTzVXX2hITzBIeFp6RFRMMWpQVHlVVzMxeXF2YVpRSlFDNkhjR0psVHVfOEJVZnc?oc=5"
-     },
-     {
-      "titolo": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. - The Motley Fool",
-      "riassunto": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. The Motley Fool",
-      "fonte": "Google News",
-      "quando": "2026-12-20T15:43:01Z",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOSktBcUp5RXRCUHhSRi1rTVdCS0tHaGhjcGw1R3l6WUJjREJuaVFLRGlBQzVJZDFwRDdvY1NSMzMzb09ESkRoZVNNc3VaNnJyLXdRZElVN1QtREstSzV1dDhCekNXU0pJRmpfWlhqbEtJU0x0RWoxTmU1WENLR3gyWG9ldDdpOEdSNFdmVDFCT0pSdW5hMjBQTUI0R2dENWhwTW1oS3Zib3lQY3RaM1VRRk9xbHU5MHd2dWVCbl95Y3hMaG1aS1Z0aTVnN0kzWlVNNldPY2Y0WmZ0eVk1YklDbWRDZ1JadGtBRmVaeW1yTDM?oc=5"
      },
      {
       "titolo": "Amazon and Google Now Own About $575 Billion of Anthropic Stock - Yahoo Finance",
@@ -159948,13 +159960,6 @@
       "fonte": "Google News",
       "quando": "2026-12-20T15:23:00Z",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPV1JsZnM0Slk3SjZnMUJRZ0dBSERocjBaTHNBLWE3aXBGVWgyWjVEZGF1WWFpdmkyNGxiU0V0M2tYYnlxZnNlcXFSSi1xaXRtaE5IazRBeVJIVWJ1dVg4YklzRk44TUI3TEs4eFE2Wm9TX2FiSEpxWkhjQUs0bW1nei05b0RGTmhBSkVzM1lIdzhxV0E1VWRsdUd0eHFBOTg3T3pORjdrdmVkcTNCMy1sUGxWbHIzU0lBVVBaenZlaE4yWnZna3BfbHBwUQ?oc=5"
-     },
-     {
-      "titolo": "Anthropic Stock: Why Nasdaq 100 Boost Could Fade As More Shares Unlock - Investor's Business Daily",
-      "riassunto": "Anthropic Stock: Why Nasdaq 100 Boost Could Fade As More Shares Unlock Investor's Business Daily",
-      "fonte": "Google News",
-      "quando": "2026-12-20T14:05:00Z",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT3dEWE5YVk9paTRDUmJkRXhuU19jcVM2X2U3a0FtRzY2MVZwbDZrVk1jbjJhMlRwNGNVMDBOMGpMdkJGNW5rbWZZMjJWOEJwUEVBTGNLOWRRUTlaU011dWg1NmxsbWtjbG9lNW15TU9RMmJSVm9OSTBZc0Z3UUlSYkw4TW9pVmxiM2pPN1Nn?oc=5"
      }
     ],
     "BE": [
@@ -160054,13 +160059,6 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQLUFFMVlLYXM2UVFnSkJqcy1pNlViYUY4LS1jMWpvcmllYTh3OUtCRGFxVFJoNDY3b3Nmd2NKRTdLWmt0MFBqeFUwWm1pQ25CTlczUTR5a0FqSVI1cVhoNkExazBNbXR0cXFyQ3hLbWFac3lwS2ZCYXViUlJaYzF6dlMwWm5PVlFZdFUyUVQwbGhheWozazVsZElBb25pM3hZZVVVSDZxbmF4S2l2a0dGcno3LWF4NTRxaVJR?oc=5"
      },
      {
-      "titolo": "Marvell Technology CEO Matthew Murphy sells $1.14M in stock - Investing.com",
-      "riassunto": "Marvell Technology CEO Matthew Murphy sells $1.14M in stock Investing.com",
-      "fonte": "Google News",
-      "quando": "2026-12-20T04:06:35Z",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNlg0Wlllak5meW1qQVZsX19aNzhLOEFMQWRIelFUSUtCR1gxeGJqN1RnNzQ0YlNCZ09JZlpHV092UWtCUnY3dk1jMGsyWHpVWmFHdTdEYmlJaV85bWFkeXpWcllvZ0gwLWlpSTl3bnBRZ2U1MFd1RFdqdWZleHJiRjRsb1hJOWpobldBdjFvVURUR1laZ3JXTmE4N1RkUWZJckdVcXpReVhETWNaTVhkS3QyUmdIUlV1cWlLVGYwaw?oc=5"
-     },
-     {
       "titolo": "Lumentum Soars 20% in a Week, Marvell Up 18%, as China Says Trump Is “Willing to Export More Chips” - TIKR.com",
       "riassunto": "Lumentum Soars 20% in a Week, Marvell Up 18%, as China Says Trump Is “Willing to Export More Chips” TIKR.com",
       "fonte": "Google News",
@@ -160087,6 +160085,13 @@
       "fonte": "Google News",
       "quando": "2026-12-18T15:21:19Z",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTUdZbXRSWkRrNFZMM1Y4Y3h3cDIyRFFxc000T2ZkZGs5V1MxSGlkaVlaVVB6Wk5oN2E1VGJ1UnVGak5EX1N3Z2MxcEFPTFBCUlNXQWVjMW9Ka0FvN3BPcnRWT0F6R3BlTnZxb3VWaDBCOFo2NUxDNEpuV21HOGlvZHlhbUNJMFN3SFVsV3I3YXY1aFFnQlE?oc=5"
+     },
+     {
+      "titolo": "Is Marvell Stock Stronger Than It Looks? - Trefis",
+      "riassunto": "Is Marvell Stock Stronger Than It Looks? Trefis",
+      "fonte": "Google News",
+      "quando": "2026-12-18T14:52:16Z",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWEVLRXRhMi1JVVR4eGFQdmU4Nkk0cHFUNTgzSE8tUThKSUxRV1NXUENLV2NxTU9iRUMtSTBtdzBobEdrNWtHVnNpODR1QnVPN3JJWFI3NlRybnpMWkpfSTM2clRzSTRPbmwxVS0tOUdHUGxRTE9NTzBXSi05c3NRUHJmdVd1VGhaSzNkdFNfN3pjZnRFTFhBWGZ6dDhXaWQtbEE?oc=5"
      }
     ],
     "MSTR": [
@@ -160105,11 +160110,11 @@
       "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPN1RlYWw0TEhVWkJwcDVnVFdNQ2E4b29saElGdEpYUWF4WGZXdGtnLU1jQ201c2swUDJKT0ZpOE84cktmcE1NWmhHSzRaN09QcE1IWGJxY21ORFJPM2FmZ05CQ3VwaXJtaXVhRmJ6cFFQSmlVdm5hZUxGWkFKTWx2c3FEY0dxNFJvam1URGctMzdtMTluYkVtMjg2V2RiOExFQTZmdVR6VjZIQzY0Qi1PQ1hBbWYwV0dFNU16RUtteTVMZFRUSFV6bHNIYUl4eW1MbUlpazNvbDhjMDJYN04ybEdPODhsZ1liUE5NUk12TWlFcGU1REt6OW81cXFrY2Z1bGdDRE11ME91Q3V"
      },
      {
-      "titolo": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? - 24/7 Wall St.",
-      "riassunto": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? 24/7 Wall St.",
+      "titolo": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? - Yahoo Finance",
+      "riassunto": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? Yahoo Finance",
       "fonte": "Google News",
-      "quando": "2026-12-20T17:29:00Z",
-      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOTEZpTDBZQ2hpVTR3a2VnRmU3b2p6QVNPS3dUMUhncThMT3JZemFzWENya09ZaEhOWEZyQldUUFdmOWMyRkVrOWVnZGNibVZFM1ZyZUdzdFJSTWZic0ZOcHNyWTZwUDI5N1d1MXRKZ0hXcXVNRUdkblRRMEQ3Nm9rckcxM1htX09OQ0hacHNCZG1YNUl5WlAtMWpmbVBqQ3lmUnZyR2U5SWRCUzREVG1aRlRjRUdyRDZybXBSb3NOVTZrTEc5czlFdFY4dDhobE5taG9BUFQyLVpzOWptYU84cFJvUURhOVNRTkFjVkZtTFFtWHhXTm4yRg?oc=5"
+      "quando": "2026-12-20T17:29:03Z",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRkVyQ2FyLTJyWnZSU3JHeUd6N1N5aHowemo0aVJIOEdNRWhhRGFBc2xGWE9CeEZLTXpkRlE5U0lVZXhldXdZRUczaVFsZWh4czlfeUM0RkU0bGZyMmFYWTN0ZEItcllJNmJBWHFXb0NNYVFOUDBHRmVjOE16ZnhzRXJQNVlCenhMLTdjUEdIRU9tbllweWE5eDlB?oc=5"
      },
      {
       "titolo": "Strategy Stock Is at the Whim of Bitcoin and 2027 Could Get Ugly - Barron's",
@@ -160171,7 +160176,7 @@
      },
      {
       "titolo": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day - Yahoo Finance",
-      "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceMicron beats on earnings as revenue more than quadruples. Stock still drops CNBCMicron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley FoolWhy Micron Stock Is Tumbling After Its Big E",
+      "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sMicron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley FoolMicron Slides After Sales Outlook Fails to Impress Inv",
       "fonte": "Google News",
       "quando": "2026-12-19T14:00:00Z",
       "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQQnZxV0FvOXZoWVdvVGpseFhPUnIwbTEtYVhDdzBic2djWlhuODg2clktT2d1WmpiUFpWOF9QWGMweTkxQzhQSUc2ZW95clNyRG9qQzJUcEhXUVg4SGM2MUE1TFlPVkpET3Jxc1l1Y2lhNHkyN2IzSlBFeDRqSERxSVNzLUthX0J2RjZoeUFBRG8tMmUyOVhjVHB5M2QxRXllZXhtQXM5Q3lTRUFQTXNZZU05SG9OaFRyM19xN05jMWNZY1lONU9iR3ZBZlhDN2FqTjlfM2NFRzMwYnNqOG5LY283cUU4LVNUS0lvbA?oc=5"
@@ -160179,18 +160184,18 @@
     ],
     "NVDA": [
      {
-      "titolo": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 - The Motley Fool",
-      "riassunto": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 The Motley Fool",
+      "titolo": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 - Nasdaq",
+      "riassunto": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 Nasdaq",
       "fonte": "Google News",
-      "quando": "2026-12-20T18:45:01Z",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMkVna3NnRzVuY3YwV3VSWmxFUGp6NmRwZUFrR3llY1o2QVI2WEVxZkJOQXhza0luZFotdV8wQmUxRnNKYkZuSVVaODJiaFA3Z0NZODJvUmJRSFBtY0hpTmlzNDdYcnFEbDBsLS1PS19hbUIzb3hneDdUdk8ydEJIQnBPWkdGbWFSS0tZLWZVYWFzT21TbnlzbkpCRXNYdC1jN29HTG1IMjJ0WFFH?oc=5"
+      "quando": "2026-12-20T19:05:00Z",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaWRiRlk0NEdWM0lGWmNXZWpJOGdtZ1poMTBvLXY1UE45YTlpZUJ4UHZsNXlIQWVaU2FWNzRaYk5wdlNjZ3IyQVFQcnZwWDZXV1E3Tk9Za24zenZzSlFLNjV2MXZXb3Y1eDZaN1had0E1THZTOFFjeEdBRE91Z1E0TEdBX0xXczRETlJyWVZUYw?oc=5"
      },
      {
-      "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - Nasdaq",
-      "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? Nasdaq",
+      "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - The Motley Fool",
+      "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? The Motley Fool",
       "fonte": "Google News",
-      "quando": "2026-12-20T17:50:00Z",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTVRDdC1MMl8tcXJReEpKR3RSczNNcUVmTVR5VlFVQzc3N1p4c1BrWFl6RzNiZ2s2RXZkRTl4ZkJzaEIyY1VWUGRCalNweUt6ZlZRQ01iZ1M5ZEJtbkM5RzdPTHRaRVl0bEtiVWtMb2FHQkZBUVRzR0RLRFlkN19VQWg5eG9EeGxPVDVYV0s3Y2JpODBzQjR5bmZmXzUzc3A1cU8wN1o5WnY4blhWUjFEODF6Z2QxVXpxcUxpQg?oc=5"
+      "quando": "2026-12-20T17:30:01Z",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTGJyV1UwV3RlYzZlZUpidFZ0b2NULTlFMUQxWlVjOTEwQUhMZHJ2eVRWUGtsM1pUWkViMGdpcHhMNk5OOTZQb09vWHNkb3RiMzJaVHRhbGowT2VFOXpDLXh6cFNTaWRFb3R0V1B4LWRVRDNBakxGVkRUWHlUMkNKbWZGSVZqaV9TVEVXWXB3ZVlJMXlKZFVBT3F4S0FpZC11enMtYVFKbjhXT3lLRmJUenFiWkM2OWtUYk5wV3ZYUGdyb3VRSElhNQ?oc=5"
      },
      {
       "titolo": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) - The Motley Fool",
@@ -160223,13 +160228,6 @@
     ],
     "ORCL": [
      {
-      "titolo": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) - Seeking Alpha",
-      "riassunto": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) Seeking Alpha",
-      "fonte": "Google News",
-      "quando": "2026-12-20T19:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRjg0RzNTa0l4NXFJUDFlYnFhOG5Od3N2TjlZZ1FXLTF2V0ZUeC10MEVfY3NFcWhoTnRuTGNFem0xNUx6OWtERVVZQzIxVEdoem1mNzdGZm15OVN1RThwbG1raGxCelhLZFVzODhhSnFERDhhM1k3RnRPR1JFUGl0cG9fWVdRZjRYWC1ZVlFveFJXT1AwV1FrVlFoT1EwdWZnb1o5SjBNRFJSTjQ1cTJqZHBBaTNJRm8?oc=5"
-     },
-     {
       "titolo": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool",
       "riassunto": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy The Motley Fool",
       "fonte": "Google News",
@@ -160251,11 +160249,11 @@
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1vZWlXUTBxSlFnd1huZ0I1T1ZMZUl4NGhnNUp1MFc5NzJ1RnFncVMxLVpfcFFoTEVNVzM5QkxsRjVyQjIzTG9ZZWl4R21nMnpPSTdiZFlEWE42M0FqOU5ORjh4WTJSYzVhZVljOVRFVmZjTGZKc3NXZkFibUo?oc=5"
      },
      {
-      "titolo": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - The Motley Fool",
-      "riassunto": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? The Motley Fool",
+      "titolo": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” - TIKR.com",
+      "riassunto": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” TIKR.com",
       "fonte": "Google News",
-      "quando": "2026-12-19T18:33:01Z",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUWdXS21VMWtHQ1R4LWxrQjI1bXZrVjhteXJRX1J1aUtlSEU2TFRUMVIzelFSMEtyZ193NVVDdkpsdzhWYkJhMHFLQ0pYSHBEdk5salMtVGJidWlDdGJZWnp6WmFmaEhGSXBLZFZWazgwQi1oLVZYTFJjN1RVZnF3WGFFVWJUUVdFTEVXVVlyX2pmQkVtQmt6dS11SUk?oc=5"
+      "quando": "2026-12-19T14:26:15Z",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcHp1RWd6X0hpVzllYWtvM2FPTXZMRGNPV0VFYWtfaEpwamNmTE51ZUlzUWdIbllaZXJLMzlRbUtmWFMxN2tiTFdNb05waFpTOWRaT1ZLRUZKRUJKTzExNXQzaGJfWC0xTVFxXzh0Zm4zRkNtMWN1VnZlOTJ1Ynl0V0xadUdGRkVyTktySXNSUnpJSnlzNWJDMU5WZ2lLWHVaZ1VKN0FR?oc=5"
      },
      {
       "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
@@ -160263,6 +160261,13 @@
       "fonte": "Google News",
       "quando": "2026-12-19T14:06:56Z",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
+     },
+     {
+      "titolo": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center - 24/7 Wall St.",
+      "riassunto": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center 24/7 Wall St.",
+      "fonte": "Google News",
+      "quando": "2026-12-18T19:02:00Z",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZl9UUy0ycl9GYThNTzVBZDJidjB0RmNJeDR1bHVzLXdtTUNVd0VmTkQxdXY3S3htM3BSMWY3Xzd3QUxvNXljS2xXMzE1YzUwTWlla2pZREU0QTVGX2pjNjN3UXhsYTdBMXZ4UVczMmRzRjE0dWlOZGpWOU5RVFJvaU5SbTZ5RWxzbmZkUUstTERBTFJHb1hoaW0wUjR0RDg3elB0cEsyVEx4VWYtRlRvWFVLOUhheU1yRHZURjd3?oc=5"
      }
     ],
     "PLTR": [
@@ -160420,6 +160425,13 @@
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcWx4UUFXX05xa0I2WEl2QndZZzlqOTlGY3dENzdBM3NpYnNwYXRTWmY1d2tYQnhIOF9LOXAxb2VldU1RMFJhMFZ2OTNHYWE3ZHh5RE1YUjBvY0xWYnVQNXZjOENYNmEyYUVLbDZpTUJ2TzJQdUR4dWNWbFlITl9rY29GUVo4MVJFQVk3dHRiM3EzX0hjRDBPQzI1bXA3YzV3MHUtMC1zZUZnZ1dnRnNyTU1VRllQSWpoUGh3SDBWZnE1dDJFX0tKZUU4d0ZoTzFLa0dGd2pJN1o?oc=5"
      },
      {
+      "titolo": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning - The Globe and Mail",
+      "riassunto": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning The Globe and Mail",
+      "fonte": "Google News",
+      "quando": "2026-12-18T18:17:19Z",
+      "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNUm0wVFJ2cmpVeWp6cmhZQ25HcktDbFBhcGFrRWNQcFJ0Zk4wRWhvZDhzSGdObmpRNlhxczZ5ZS1oaWZsSExwNTVBdDlkckNRdGllaTBXUG1nQ1RsSnZOM09LaFNabzNKbGp4VV9OcV9oT0xrLVAyVGFSaV9TRW03Q1RtR1hVWTBxZFYxcVp6bVJOQXBxZzZ0RzBnY3pCTXN5MkRKNHVqOFVpSGVlTWNjcW80TjlXVjlBMGNpa1lNaUxicmdoMFl3clExU0V1Vmkyei1uOS02aEtRZ3cwSG92TUFHZ1BVUlFZcFBzd19Od3JhT2tvVlAtaVFVRnZ6VmJZUzNycURtZ21TZi1"
+     },
+     {
       "titolo": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It's Sliding 5% on Micron's Demand Warning - 24/7 Wall St.",
       "riassunto": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It's Sliding 5% on Micron's Demand Warning 24/7 Wall St.",
       "fonte": "Google News",
@@ -160432,13 +160444,6 @@
       "fonte": "Google News",
       "quando": "2026-12-18T17:37:00Z",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOd2ZvbHJLakdsTXFvQUpsN3I1VmRhTDZEOWdSalNTRW8zLU1qRUtxZ2I1R1FQRE9kQWtvRF81M096MkZaV0M3YzBRREVNZEVxS2NKbFg2MU9PMnBzaVhHT1NvdGZxU3JYSnRmd1kyNTlickxnRXlYeV9PVHJXUFc2QkJWXy1hSUpzQk9CTGt5TmFHb3FLa3NBTHU4NGhRVGRiSlZhcVBjbmE0UGlTME9oLTZXWQ?oc=5"
-     },
-     {
-      "titolo": "America's Greatest Opportunities: How Western Digital Stock Flagged Its Top - Investor's Business Daily",
-      "riassunto": "America's Greatest Opportunities: How Western Digital Stock Flagged Its Top Investor's Business Daily",
-      "fonte": "Google News",
-      "quando": "2026-12-18T17:08:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdWFXSEVmR1BtajRZR2FVWE1EN1RTdVhaUkhJVXJfODBTQThERFRod0J4dmM0blUwelVyZ2pPVWZITXZxemxwN1JTbzEtQ1pOaEU5OTByeGhBZVFCemlaWER6VVdCU1NMWlk4cmJ1b0JOUlRSV3NKN1V3amVkMlRXU3JIMmR3V25EcjZwT3ZPM0t0VG9jRzQ0YVV6MXNaV3ZrT0hz?oc=5"
      }
     ]
    },
@@ -160465,7 +160470,7 @@
     "Google News"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-20T19:09:43Z"
+   "letto_il": "2026-12-20T19:59:53Z"
   },
   "fonti_operative": {
    "twelvedata_configurata": true,
@@ -160482,17 +160487,17 @@
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-20T19:09:43Z"
+    "letto_il": "2026-12-20T19:59:54Z"
    },
    "predictions": {
     "presente": true,
-    "conteggio": 4,
-    "letto_il": "2026-12-20T19:09:43Z"
+    "conteggio": 5,
+    "letto_il": "2026-12-20T19:59:54Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-20T19:09:43Z"
+    "letto_il": "2026-12-20T19:59:54Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -160546,18 +160551,25 @@
    ],
    "ANT": [
     {
+     "titolo": "Daniela Amodei’s Anthropic stake hits $37 billion before Dec. 21 - Yahoo Finance",
+     "riassunto": "Daniela Amodei’s Anthropic stake hits $37 billion before Dec. 21 Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-20T17:33:00Z",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPdm1yYUNaUDhDdkNMYXJqcmtVSE9SUkJSMjdMUGR0Z0pLcHRFTUlBeVRXMGc0SGhYQVd5R2NQWF9NazYtRUJmQUtiQ1ZNN2RKOUVqVFBsQ0hWNFplOHVLMVNkS2dhNThmdVNqZGlXOVFfSVd0U1ZGdTdGRmxPVWMtZC1lTGZ2N0lRcmxYa2hibm5feURXdURJREpkTEQ1RXJBY1E?oc=5"
+    },
+    {
+     "titolo": "Amazon and Google Now Own About $575 Billion of Anthropic Stock - The Globe and Mail",
+     "riassunto": "Amazon and Google Now Own About $575 Billion of Anthropic Stock The Globe and Mail",
+     "fonte": "Google News",
+     "quando": "2026-12-20T16:05:07Z",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOQ0RMVm1TNWJtWXd1VTBkUDZwbWZvdkJfU2JxZlZKX1lNUFNWQ3FEQnNkMEFkSHVyZnd5dEZvVWhLWFEtNG9lYkFMY00xMTg3aV9NYTd5VEJPdmlOODdGQUJOV2tPeXozOEt2LWUtRDByRlJKS2NrVGFaaTRiTHlFMTRmTUFINkhucHdIME05d1h3T0FucC1Ya0ZtblgyaGtYRE1jMUxQZloyeGNLOUI0UmJvX0V6dVlHYVRfYzRIR1NWdE14Y0ZNQTNlcGZhUmNFXzhuWDEwTzZkUGJzTnF3?oc=5"
+    },
+    {
      "titolo": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. - Nasdaq",
      "riassunto": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. Nasdaq",
      "fonte": "Google News",
      "quando": "2026-12-20T16:03:00Z",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNN1lIdDJaSFhPbTFXNUFLTWZtbDVkUlJienB3T0V1RnJ1MDNRV0VqbDEzbUM4dU1BMnk0LXJzWDJEdlVGci1wVlhuZGN3cnJxRVNzeGlPUUg1a0Jfb2hDVDVoSVdZOFF3ak9CM2dBMmlnZG5rVmlwNGpDTTRLdWxHbFl5ZjhvRG54eExPTzVXX2hITzBIeFp6RFRMMWpQVHlVVzMxeXF2YVpRSlFDNkhjR0psVHVfOEJVZnc?oc=5"
-    },
-    {
-     "titolo": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. - The Motley Fool",
-     "riassunto": "Didn't Get Anthropic Shares at $74? 3 Industrial Stocks That Get Paid Every Time It Spends a Dollar on Data Centers. The Motley Fool",
-     "fonte": "Google News",
-     "quando": "2026-12-20T15:43:01Z",
-     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOSktBcUp5RXRCUHhSRi1rTVdCS0tHaGhjcGw1R3l6WUJjREJuaVFLRGlBQzVJZDFwRDdvY1NSMzMzb09ESkRoZVNNc3VaNnJyLXdRZElVN1QtREstSzV1dDhCekNXU0pJRmpfWlhqbEtJU0x0RWoxTmU1WENLR3gyWG9ldDdpOEdSNFdmVDFCT0pSdW5hMjBQTUI0R2dENWhwTW1oS3Zib3lQY3RaM1VRRk9xbHU5MHd2dWVCbl95Y3hMaG1aS1Z0aTVnN0kzWlVNNldPY2Y0WmZ0eVk1YklDbWRDZ1JadGtBRmVaeW1yTDM?oc=5"
     },
     {
      "titolo": "Amazon and Google Now Own About $575 Billion of Anthropic Stock - Yahoo Finance",
@@ -160579,13 +160591,6 @@
      "fonte": "Google News",
      "quando": "2026-12-20T15:23:00Z",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPV1JsZnM0Slk3SjZnMUJRZ0dBSERocjBaTHNBLWE3aXBGVWgyWjVEZGF1WWFpdmkyNGxiU0V0M2tYYnlxZnNlcXFSSi1xaXRtaE5IazRBeVJIVWJ1dVg4YklzRk44TUI3TEs4eFE2Wm9TX2FiSEpxWkhjQUs0bW1nei05b0RGTmhBSkVzM1lIdzhxV0E1VWRsdUd0eHFBOTg3T3pORjdrdmVkcTNCMy1sUGxWbHIzU0lBVVBaenZlaE4yWnZna3BfbHBwUQ?oc=5"
-    },
-    {
-     "titolo": "Anthropic Stock: Why Nasdaq 100 Boost Could Fade As More Shares Unlock - Investor's Business Daily",
-     "riassunto": "Anthropic Stock: Why Nasdaq 100 Boost Could Fade As More Shares Unlock Investor's Business Daily",
-     "fonte": "Google News",
-     "quando": "2026-12-20T14:05:00Z",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT3dEWE5YVk9paTRDUmJkRXhuU19jcVM2X2U3a0FtRzY2MVZwbDZrVk1jbjJhMlRwNGNVMDBOMGpMdkJGNW5rbWZZMjJWOEJwUEVBTGNLOWRRUTlaU011dWg1NmxsbWtjbG9lNW15TU9RMmJSVm9OSTBZc0Z3UUlSYkw4TW9pVmxiM2pPN1Nn?oc=5"
     }
    ],
    "BE": [
@@ -160685,13 +160690,6 @@
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQLUFFMVlLYXM2UVFnSkJqcy1pNlViYUY4LS1jMWpvcmllYTh3OUtCRGFxVFJoNDY3b3Nmd2NKRTdLWmt0MFBqeFUwWm1pQ25CTlczUTR5a0FqSVI1cVhoNkExazBNbXR0cXFyQ3hLbWFac3lwS2ZCYXViUlJaYzF6dlMwWm5PVlFZdFUyUVQwbGhheWozazVsZElBb25pM3hZZVVVSDZxbmF4S2l2a0dGcno3LWF4NTRxaVJR?oc=5"
     },
     {
-     "titolo": "Marvell Technology CEO Matthew Murphy sells $1.14M in stock - Investing.com",
-     "riassunto": "Marvell Technology CEO Matthew Murphy sells $1.14M in stock Investing.com",
-     "fonte": "Google News",
-     "quando": "2026-12-20T04:06:35Z",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNlg0Wlllak5meW1qQVZsX19aNzhLOEFMQWRIelFUSUtCR1gxeGJqN1RnNzQ0YlNCZ09JZlpHV092UWtCUnY3dk1jMGsyWHpVWmFHdTdEYmlJaV85bWFkeXpWcllvZ0gwLWlpSTl3bnBRZ2U1MFd1RFdqdWZleHJiRjRsb1hJOWpobldBdjFvVURUR1laZ3JXTmE4N1RkUWZJckdVcXpReVhETWNaTVhkS3QyUmdIUlV1cWlLVGYwaw?oc=5"
-    },
-    {
      "titolo": "Lumentum Soars 20% in a Week, Marvell Up 18%, as China Says Trump Is “Willing to Export More Chips” - TIKR.com",
      "riassunto": "Lumentum Soars 20% in a Week, Marvell Up 18%, as China Says Trump Is “Willing to Export More Chips” TIKR.com",
      "fonte": "Google News",
@@ -160718,6 +160716,13 @@
      "fonte": "Google News",
      "quando": "2026-12-18T15:21:19Z",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTUdZbXRSWkRrNFZMM1Y4Y3h3cDIyRFFxc000T2ZkZGs5V1MxSGlkaVlaVVB6Wk5oN2E1VGJ1UnVGak5EX1N3Z2MxcEFPTFBCUlNXQWVjMW9Ka0FvN3BPcnRWT0F6R3BlTnZxb3VWaDBCOFo2NUxDNEpuV21HOGlvZHlhbUNJMFN3SFVsV3I3YXY1aFFnQlE?oc=5"
+    },
+    {
+     "titolo": "Is Marvell Stock Stronger Than It Looks? - Trefis",
+     "riassunto": "Is Marvell Stock Stronger Than It Looks? Trefis",
+     "fonte": "Google News",
+     "quando": "2026-12-18T14:52:16Z",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWEVLRXRhMi1JVVR4eGFQdmU4Nkk0cHFUNTgzSE8tUThKSUxRV1NXUENLV2NxTU9iRUMtSTBtdzBobEdrNWtHVnNpODR1QnVPN3JJWFI3NlRybnpMWkpfSTM2clRzSTRPbmwxVS0tOUdHUGxRTE9NTzBXSi05c3NRUHJmdVd1VGhaSzNkdFNfN3pjZnRFTFhBWGZ6dDhXaWQtbEE?oc=5"
     }
    ],
    "MSTR": [
@@ -160736,11 +160741,11 @@
      "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPN1RlYWw0TEhVWkJwcDVnVFdNQ2E4b29saElGdEpYUWF4WGZXdGtnLU1jQ201c2swUDJKT0ZpOE84cktmcE1NWmhHSzRaN09QcE1IWGJxY21ORFJPM2FmZ05CQ3VwaXJtaXVhRmJ6cFFQSmlVdm5hZUxGWkFKTWx2c3FEY0dxNFJvam1URGctMzdtMTluYkVtMjg2V2RiOExFQTZmdVR6VjZIQzY0Qi1PQ1hBbWYwV0dFNU16RUtteTVMZFRUSFV6bHNIYUl4eW1MbUlpazNvbDhjMDJYN04ybEdPODhsZ1liUE5NUk12TWlFcGU1REt6OW81cXFrY2Z1bGdDRE11ME91Q3V"
     },
     {
-     "titolo": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? - 24/7 Wall St.",
-     "riassunto": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? 24/7 Wall St.",
+     "titolo": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? - Yahoo Finance",
+     "riassunto": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk? Yahoo Finance",
      "fonte": "Google News",
-     "quando": "2026-12-20T17:29:00Z",
-     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOTEZpTDBZQ2hpVTR3a2VnRmU3b2p6QVNPS3dUMUhncThMT3JZemFzWENya09ZaEhOWEZyQldUUFdmOWMyRkVrOWVnZGNibVZFM1ZyZUdzdFJSTWZic0ZOcHNyWTZwUDI5N1d1MXRKZ0hXcXVNRUdkblRRMEQ3Nm9rckcxM1htX09OQ0hacHNCZG1YNUl5WlAtMWpmbVBqQ3lmUnZyR2U5SWRCUzREVG1aRlRjRUdyRDZybXBSb3NOVTZrTEc5czlFdFY4dDhobE5taG9BUFQyLVpzOWptYU84cFJvUURhOVNRTkFjVkZtTFFtWHhXTm4yRg?oc=5"
+     "quando": "2026-12-20T17:29:03Z",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRkVyQ2FyLTJyWnZSU3JHeUd6N1N5aHowemo0aVJIOEdNRWhhRGFBc2xGWE9CeEZLTXpkRlE5U0lVZXhldXdZRUczaVFsZWh4czlfeUM0RkU0bGZyMmFYWTN0ZEItcllJNmJBWHFXb0NNYVFOUDBHRmVjOE16ZnhzRXJQNVlCenhMLTdjUEdIRU9tbllweWE5eDlB?oc=5"
     },
     {
      "titolo": "Strategy Stock Is at the Whim of Bitcoin and 2027 Could Get Ugly - Barron's",
@@ -160802,7 +160807,7 @@
     },
     {
      "titolo": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day - Yahoo Finance",
-     "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceMicron beats on earnings as revenue more than quadruples. Stock still drops CNBCMicron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley FoolWhy Micron Stock Is Tumbling After Its Big E",
+     "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sMicron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley FoolMicron Slides After Sales Outlook Fails to Impress Inv",
      "fonte": "Google News",
      "quando": "2026-12-19T14:00:00Z",
      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQQnZxV0FvOXZoWVdvVGpseFhPUnIwbTEtYVhDdzBic2djWlhuODg2clktT2d1WmpiUFpWOF9QWGMweTkxQzhQSUc2ZW95clNyRG9qQzJUcEhXUVg4SGM2MUE1TFlPVkpET3Jxc1l1Y2lhNHkyN2IzSlBFeDRqSERxSVNzLUthX0J2RjZoeUFBRG8tMmUyOVhjVHB5M2QxRXllZXhtQXM5Q3lTRUFQTXNZZU05SG9OaFRyM19xN05jMWNZY1lONU9iR3ZBZlhDN2FqTjlfM2NFRzMwYnNqOG5LY283cUU4LVNUS0lvbA?oc=5"
@@ -160810,18 +160815,18 @@
    ],
    "NVDA": [
     {
-     "titolo": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 - The Motley Fool",
-     "riassunto": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 The Motley Fool",
+     "titolo": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 - Nasdaq",
+     "riassunto": "3 Things That Will Determine What Happens to Nvidia Stock in 2027 Nasdaq",
      "fonte": "Google News",
-     "quando": "2026-12-20T18:45:01Z",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMkVna3NnRzVuY3YwV3VSWmxFUGp6NmRwZUFrR3llY1o2QVI2WEVxZkJOQXhza0luZFotdV8wQmUxRnNKYkZuSVVaODJiaFA3Z0NZODJvUmJRSFBtY0hpTmlzNDdYcnFEbDBsLS1PS19hbUIzb3hneDdUdk8ydEJIQnBPWkdGbWFSS0tZLWZVYWFzT21TbnlzbkpCRXNYdC1jN29HTG1IMjJ0WFFH?oc=5"
+     "quando": "2026-12-20T19:05:00Z",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaWRiRlk0NEdWM0lGWmNXZWpJOGdtZ1poMTBvLXY1UE45YTlpZUJ4UHZsNXlIQWVaU2FWNzRaYk5wdlNjZ3IyQVFQcnZwWDZXV1E3Tk9Za24zenZzSlFLNjV2MXZXb3Y1eDZaN1had0E1THZTOFFjeEdBRE91Z1E0TEdBX0xXczRETlJyWVZUYw?oc=5"
     },
     {
-     "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - Nasdaq",
-     "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? Nasdaq",
+     "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - The Motley Fool",
+     "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? The Motley Fool",
      "fonte": "Google News",
-     "quando": "2026-12-20T17:50:00Z",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTVRDdC1MMl8tcXJReEpKR3RSczNNcUVmTVR5VlFVQzc3N1p4c1BrWFl6RzNiZ2s2RXZkRTl4ZkJzaEIyY1VWUGRCalNweUt6ZlZRQ01iZ1M5ZEJtbkM5RzdPTHRaRVl0bEtiVWtMb2FHQkZBUVRzR0RLRFlkN19VQWg5eG9EeGxPVDVYV0s3Y2JpODBzQjR5bmZmXzUzc3A1cU8wN1o5WnY4blhWUjFEODF6Z2QxVXpxcUxpQg?oc=5"
+     "quando": "2026-12-20T17:30:01Z",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTGJyV1UwV3RlYzZlZUpidFZ0b2NULTlFMUQxWlVjOTEwQUhMZHJ2eVRWUGtsM1pUWkViMGdpcHhMNk5OOTZQb09vWHNkb3RiMzJaVHRhbGowT2VFOXpDLXh6cFNTaWRFb3R0V1B4LWRVRDNBakxGVkRUWHlUMkNKbWZGSVZqaV9TVEVXWXB3ZVlJMXlKZFVBT3F4S0FpZC11enMtYVFKbjhXT3lLRmJUenFiWkM2OWtUYk5wV3ZYUGdyb3VRSElhNQ?oc=5"
     },
     {
      "titolo": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) - The Motley Fool",
@@ -160854,13 +160859,6 @@
    ],
    "ORCL": [
     {
-     "titolo": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) - Seeking Alpha",
-     "riassunto": "Oracle: Buy Fully Funded Disbelief (NYSE:ORCL) Seeking Alpha",
-     "fonte": "Google News",
-     "quando": "2026-12-20T19:00:00Z",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRjg0RzNTa0l4NXFJUDFlYnFhOG5Od3N2TjlZZ1FXLTF2V0ZUeC10MEVfY3NFcWhoTnRuTGNFem0xNUx6OWtERVVZQzIxVEdoem1mNzdGZm15OVN1RThwbG1raGxCelhLZFVzODhhSnFERDhhM1k3RnRPR1JFUGl0cG9fWVdRZjRYWC1ZVlFveFJXT1AwV1FrVlFoT1EwdWZnb1o5SjBNRFJSTjQ1cTJqZHBBaTNJRm8?oc=5"
-    },
-    {
      "titolo": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool",
      "riassunto": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy The Motley Fool",
      "fonte": "Google News",
@@ -160882,11 +160880,11 @@
      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1vZWlXUTBxSlFnd1huZ0I1T1ZMZUl4NGhnNUp1MFc5NzJ1RnFncVMxLVpfcFFoTEVNVzM5QkxsRjVyQjIzTG9ZZWl4R21nMnpPSTdiZFlEWE42M0FqOU5ORjh4WTJSYzVhZVljOVRFVmZjTGZKc3NXZkFibUo?oc=5"
     },
     {
-     "titolo": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - The Motley Fool",
-     "riassunto": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? The Motley Fool",
+     "titolo": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” - TIKR.com",
+     "riassunto": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” TIKR.com",
      "fonte": "Google News",
-     "quando": "2026-12-19T18:33:01Z",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUWdXS21VMWtHQ1R4LWxrQjI1bXZrVjhteXJRX1J1aUtlSEU2TFRUMVIzelFSMEtyZ193NVVDdkpsdzhWYkJhMHFLQ0pYSHBEdk5salMtVGJidWlDdGJZWnp6WmFmaEhGSXBLZFZWazgwQi1oLVZYTFJjN1RVZnF3WGFFVWJUUVdFTEVXVVlyX2pmQkVtQmt6dS11SUk?oc=5"
+     "quando": "2026-12-19T14:26:15Z",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcHp1RWd6X0hpVzllYWtvM2FPTXZMRGNPV0VFYWtfaEpwamNmTE51ZUlzUWdIbllaZXJLMzlRbUtmWFMxN2tiTFdNb05waFpTOWRaT1ZLRUZKRUJKTzExNXQzaGJfWC0xTVFxXzh0Zm4zRkNtMWN1VnZlOTJ1Ynl0V0xadUdGRkVyTktySXNSUnpJSnlzNWJDMU5WZ2lLWHVaZ1VKN0FR?oc=5"
     },
     {
      "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
@@ -160894,6 +160892,13 @@
      "fonte": "Google News",
      "quando": "2026-12-19T14:06:56Z",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
+    },
+    {
+     "titolo": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center - 24/7 Wall St.",
+     "riassunto": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center 24/7 Wall St.",
+     "fonte": "Google News",
+     "quando": "2026-12-18T19:02:00Z",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZl9UUy0ycl9GYThNTzVBZDJidjB0RmNJeDR1bHVzLXdtTUNVd0VmTkQxdXY3S3htM3BSMWY3Xzd3QUxvNXljS2xXMzE1YzUwTWlla2pZREU0QTVGX2pjNjN3UXhsYTdBMXZ4UVczMmRzRjE0dWlOZGpWOU5RVFJvaU5SbTZ5RWxzbmZkUUstTERBTFJHb1hoaW0wUjR0RDg3elB0cEsyVEx4VWYtRlRvWFVLOUhheU1yRHZURjd3?oc=5"
     }
    ],
    "PLTR": [
@@ -161051,6 +161056,13 @@
      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcWx4UUFXX05xa0I2WEl2QndZZzlqOTlGY3dENzdBM3NpYnNwYXRTWmY1d2tYQnhIOF9LOXAxb2VldU1RMFJhMFZ2OTNHYWE3ZHh5RE1YUjBvY0xWYnVQNXZjOENYNmEyYUVLbDZpTUJ2TzJQdUR4dWNWbFlITl9rY29GUVo4MVJFQVk3dHRiM3EzX0hjRDBPQzI1bXA3YzV3MHUtMC1zZUZnZ1dnRnNyTU1VRllQSWpoUGh3SDBWZnE1dDJFX0tKZUU4d0ZoTzFLa0dGd2pJN1o?oc=5"
     },
     {
+     "titolo": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning - The Globe and Mail",
+     "riassunto": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It’s Sliding 5% on Micron’s Demand Warning The Globe and Mail",
+     "fonte": "Google News",
+     "quando": "2026-12-18T18:17:19Z",
+     "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNUm0wVFJ2cmpVeWp6cmhZQ25HcktDbFBhcGFrRWNQcFJ0Zk4wRWhvZDhzSGdObmpRNlhxczZ5ZS1oaWZsSExwNTVBdDlkckNRdGllaTBXUG1nQ1RsSnZOM09LaFNabzNKbGp4VV9OcV9oT0xrLVAyVGFSaV9TRW03Q1RtR1hVWTBxZFYxcVp6bVJOQXBxZzZ0RzBnY3pCTXN5MkRKNHVqOFVpSGVlTWNjcW80TjlXVjlBMGNpa1lNaUxicmdoMFl3clExU0V1Vmkyei1uOS02aEtRZ3cwSG92TUFHZ1BVUlFZcFBzd19Od3JhT2tvVlAtaVFVRnZ6VmJZUzNycURtZ21TZi1"
+    },
+    {
      "titolo": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It's Sliding 5% on Micron's Demand Warning - 24/7 Wall St.",
      "riassunto": "Stanley Druckenmiller Opened a New Western Digital Stake in the Third Quarter. Today It's Sliding 5% on Micron's Demand Warning 24/7 Wall St.",
      "fonte": "Google News",
@@ -161063,13 +161075,6 @@
      "fonte": "Google News",
      "quando": "2026-12-18T17:37:00Z",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOd2ZvbHJLakdsTXFvQUpsN3I1VmRhTDZEOWdSalNTRW8zLU1qRUtxZ2I1R1FQRE9kQWtvRF81M096MkZaV0M3YzBRREVNZEVxS2NKbFg2MU9PMnBzaVhHT1NvdGZxU3JYSnRmd1kyNTlickxnRXlYeV9PVHJXUFc2QkJWXy1hSUpzQk9CTGt5TmFHb3FLa3NBTHU4NGhRVGRiSlZhcVBjbmE0UGlTME9oLTZXWQ?oc=5"
-    },
-    {
-     "titolo": "America's Greatest Opportunities: How Western Digital Stock Flagged Its Top - Investor's Business Daily",
-     "riassunto": "America's Greatest Opportunities: How Western Digital Stock Flagged Its Top Investor's Business Daily",
-     "fonte": "Google News",
-     "quando": "2026-12-18T17:08:00Z",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdWFXSEVmR1BtajRZR2FVWE1EN1RTdVhaUkhJVXJfODBTQThERFRod0J4dmM0blUwelVyZ2pPVWZITXZxemxwN1JTbzEtQ1pOaEU5OTByeGhBZVFCemlaWER6VVdCU1NMWlk4cmJ1b0JOUlRSV3NKN1V3amVkMlRXU3JIMmR3V25EcjZwT3ZPM0t0VG9jRzQ0YVV6MXNaV3ZrT0hz?oc=5"
     }
    ]
   },
@@ -161096,7 +161101,7 @@
    "Google News"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-20T19:09:43Z"
+  "letto_il": "2026-12-20T19:59:53Z"
  },
  "predictions": [
   {
@@ -161111,13 +161116,18 @@
   },
   {
    "question": "Will Bitcoin reach $48,000 December 14-20?",
-   "yes": 31,
+   "yes": 30,
    "link": "https://polymarket.com/event/will-bitcoin-reach-48k-december-14-20-2026"
   },
   {
    "question": "Will Bitcoin dip to $44,000 December 14-20?",
    "yes": 3,
    "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-14-20-2026-from-december-18"
+  },
+  {
+   "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
+   "yes": 15,
+   "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-by-june-30-2027"
   }
  ],
  "options": {
@@ -241502,7 +241512,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 2 ore"
+    "note": "18 voci, la piu' recente di 3 ore"
    },
    {
     "key": "sec_calendario",
@@ -241614,7 +241624,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-20T19:09:43Z"
+    "note": "64 elementi letti il 2026-12-20T19:59:54Z"
    },
    {
     "key": "blocco_predictions",
@@ -241622,7 +241632,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "4 elementi letti il 2026-12-20T19:09:43Z"
+    "note": "5 elementi letti il 2026-12-20T19:59:54Z"
    },
    {
     "key": "blocco_futures",
@@ -241630,7 +241640,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-20T19:09:43Z"
+    "note": "2 elementi letti il 2026-12-20T19:59:54Z"
    },
    {
     "key": "snapshot_eta",
@@ -241660,6 +241670,6 @@
   "alerts": [
    "lotti_fiscali: disallineato — MSTR: lotti 263 vs posizioni 318 — tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
   ],
-  "generated_at": "2026-12-20T19:09:43Z"
+  "generated_at": "2026-12-20T19:59:54Z"
  }
 }
