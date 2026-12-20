@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
- "build": "565",
- "snapshot": "2026-12-19T23:55:58Z",
+ "build": "566",
+ "snapshot": "2026-12-20T07:47:38Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 51,
@@ -17,7 +17,7 @@
    "valore": "reale 2.86% · attesa 2.14% — sommati danno il rendimento nominale a 10 anni · ⚠ i due componenti non concordano (4 e 96): vale il peggiore",
    "punteggio_lettura": 4,
    "mossa_relativa": 1.2,
-   "cadenza": "riferito al 17/12/2026 · acquisito il 19/12/2026 · ultima uscita 18/12/2026 (ieri) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero",
+   "cadenza": "riferito al 17/12/2026 · acquisito il 20/12/2026 · ultima uscita 18/12/2026 (2 giorni fa) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero",
    "stato": "scheda visibile"
   },
   {
@@ -26,7 +26,7 @@
    "valore": "17,39 (-14,67% oggi)",
    "punteggio_lettura": 65,
    "mossa_relativa": 0.9,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -35,7 +35,7 @@
    "valore": "disoccupazione 4.0% · nuovi posti -6K — lo ZERO sui nuovi posti e' il confine: sopra si assume, sotto si licenzia · ⚠ i due componenti non concordano (80 e 24): vale il peggiore",
    "punteggio_lettura": 24,
    "mossa_relativa": 0.9,
-   "cadenza": "riferito a novembre 2026 · acquisito il 19/12/2026 · ultima uscita 04/12/2026 (15 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile",
+   "cadenza": "riferito a novembre 2026 · acquisito il 20/12/2026 · ultima uscita 04/12/2026 (16 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile",
    "stato": "scheda visibile"
   },
   {
@@ -44,7 +44,7 @@
    "valore": "10A-2A +0.17 · 10A-3M +0.56 — due tratti della STESSA curva, non due segnali",
    "punteggio_lettura": 57,
    "mossa_relativa": 0.3,
-   "cadenza": "riferito al 18/12/2026 · acquisito il 19/12/2026 · ultima uscita 18/12/2026 (ieri) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
+   "cadenza": "riferito al 18/12/2026 · acquisito il 20/12/2026 · ultima uscita 18/12/2026 (2 giorni fa) · prossimo aggiornamento 21/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
    "stato": "scheda visibile"
   },
   {
@@ -53,7 +53,7 @@
    "valore": "+2.3 · 2026-12-01",
    "punteggio_lettura": 52,
    "mossa_relativa": 0.3,
-   "cadenza": "riferito a dicembre 2026 · acquisito il 19/12/2026 · ultima uscita 17/12/2026 (2 giorni fa) · prossimo aggiornamento dato non disponibile · Philadelphia Fed, mensile",
+   "cadenza": "riferito a dicembre 2026 · acquisito il 20/12/2026 · ultima uscita 17/12/2026 (3 giorni fa) · prossimo aggiornamento dato non disponibile · Philadelphia Fed, mensile",
    "stato": "scheda visibile"
   },
   {
@@ -62,7 +62,7 @@
    "valore": "CPI 3.7% · PCE 3.8% — due misure della stessa cosa, la Fed guarda il PCE",
    "punteggio_lettura": 46,
    "mossa_relativa": 0,
-   "cadenza": "riferito a novembre 2026 · acquisito il 19/12/2026 · ultima uscita 10/12/2026 (9 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile",
+   "cadenza": "riferito a novembre 2026 · acquisito il 20/12/2026 · ultima uscita 10/12/2026 (10 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile",
    "stato": "scheda visibile"
   },
   {
@@ -71,7 +71,7 @@
    "valore": "+0,12 pp a 1 mese",
    "punteggio_lettura": 50,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -80,7 +80,7 @@
    "valore": "rialzo 84% · invariato 16% · taglio 0%",
    "punteggio_lettura": 8,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -89,7 +89,7 @@
    "valore": "Tensione moderata (driver: NDX) · e contro il PIL: gap +68 pp su 2,8 anni — cumulato, cresce con la finestra — NON due prove, la stessa su due denominatori",
    "punteggio_lettura": 39,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -98,7 +98,7 @@
    "valore": "spread 2,28 pp · USD/JPY 161,5",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -107,7 +107,7 @@
    "valore": "fear",
    "punteggio_lettura": 40,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -116,7 +116,7 @@
    "valore": "fondi monetari $3046 mld · YoY +4,3%",
    "punteggio_lettura": 79,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -125,7 +125,7 @@
    "valore": "0,76 — sopra 1 più copertura che scommessa",
    "punteggio_lettura": 28,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -134,7 +134,7 @@
    "valore": "12 settori su 21 in positivo a 1 mese",
    "punteggio_lettura": 57,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -143,7 +143,7 @@
    "valore": "-3,23%",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -152,7 +152,7 @@
    "valore": "volumi normali (RVol max 0,77×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "10.194 · +44,2% in 12 mesi",
    "punteggio_lettura": 41,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -170,7 +170,7 @@
    "valore": "dic: -1,19% negli anni di midterm (10 casi)",
    "punteggio_lettura": 50,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -179,7 +179,7 @@
    "valore": "4,14% (EFFR del giorno)",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -188,7 +188,7 @@
    "valore": "4,99% · osservazione 2026-12-17",
    "punteggio_lettura": 11,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -197,7 +197,7 @@
    "valore": "Valutazione elevata · forward 18,7× sugli utili attesi a 12 mesi — media storica della stessa fonte non nei dati",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (ieri) · il run delle 23:55 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (2 giorni fa) · il run delle 07:47 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · data dedotta dalle barre dei titoli",
    "stato": "scheda visibile"
   }
  ],
@@ -333,7 +333,7 @@
    "nome": "Sentiment globale (composito: componenti gia' in scheda)",
    "famiglia": "Compositi",
    "stato": "escluso",
-   "valore": 62
+   "valore": 58
   },
   {
    "chiave": "buffett",
@@ -361,7 +361,7 @@
    "nome": "Prossima scadenza tecnica (witching)",
    "famiglia": "Contesto",
    "stato": "pacchetto",
-   "valore": 89
+   "valore": 88
   },
   {
    "chiave": "banche_centrali",
@@ -698,24 +698,24 @@
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:rame",
    "nome": "Rame",
-   "valore": 5.383,
-   "variazione_1a_pct": -1,
-   "posizione_range_1a_pct": 10.2
+   "valore": 5.45,
+   "variazione_1a_pct": 0.2,
+   "posizione_range_1a_pct": 14.4
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:petrolio",
    "nome": "Petrolio WTI",
-   "valore": 81.25,
-   "variazione_1a_pct": 43.4,
-   "posizione_range_1a_pct": 44.3
+   "valore": 80.69,
+   "variazione_1a_pct": 39.1,
+   "posizione_range_1a_pct": 43.4
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:oro",
    "nome": "Oro",
    "valore": 3678,
-   "variazione_1a_pct": -16.2,
+   "variazione_1a_pct": -17.7,
    "posizione_range_1a_pct": 9
   },
   {
