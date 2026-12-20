@@ -166,6 +166,9 @@ aggiorna"*. In concreto:
 - **`scripts/notify_alerts.py` non si esegue**: apre una Issue sul repo, cioè scrive fuori.
 - **`scripts/log_verdict.mjs` non si esegue**: modifica `data/data.json`, e questo comando legge
   i dati, non li cambia.
+- **`scripts/merge_alert_state.py` resta fuori** (v569): è l'unione di `config/alert_state.json`
+  che il workflow `update-data.yml` usa in caso di conflitto di rebase (BUG-01) — strumento
+  della pipeline, non un passo di questo comando, che legge e non scrive.
 
 Gli strumenti per un nome solo — `soglie.py TICKER`, `analisi_libro.py TICKER`,
 `pacchetto_verdetto.py TICKER` — restano fuori per costruzione: qui l'oggetto è il libro.
