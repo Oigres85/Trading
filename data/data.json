@@ -12,7 +12,7 @@
    "at": ""
   }
  },
- "updated_at": "2026-12-20T19:59:54Z",
+ "updated_at": "2026-12-20T21:01:24Z",
  "eurusd": 1.0669,
  "totals": {
   "usd_value": 276473.38,
@@ -30,22 +30,23 @@
   "eur_gain_pct": 37.08,
   "tax_est": 20993.66,
   "eur_gain_net": 60122.94,
-  "portfolio_sharpe_ratio": -0.69,
-  "portfolio_sortino_ratio": -0.94,
+  "portfolio_sharpe_ratio": -0.45,
+  "portfolio_sortino_ratio": -0.64,
   "risk_free_rate": 0.0363,
   "portfolio_beta_ndx": 2.31,
   "finestra_sedute": 113,
   "finestra_da": "2026-07-13",
   "finestra_a": "2026-12-18",
+  "metodo_rischio": "NAV quote costanti Σq_i·P_i,t; log-rendimenti intersezione sedute; fonti Twelve Data primaria/Yahoo fallback (analisi_libro: Yahoo indipendente, C18 >0,1pp)",
   "avg_pairwise_corr": 0.58,
-  "var95_1d_pct": 7.24,
-  "es95_1d_pct": 9.08,
-  "var95_1d_eur": 18762,
-  "es95_1d_eur": 23530,
-  "var95_hist_pct": 6.39,
-  "es95_hist_pct": 9.65,
-  "var95_hist_eur": 16559,
-  "es95_hist_eur": 25007
+  "var95_1d_pct": 7.11,
+  "es95_1d_pct": 8.92,
+  "var95_1d_eur": 18425,
+  "es95_1d_eur": 23115,
+  "var95_hist_pct": 6.15,
+  "es95_hist_pct": 8.96,
+  "var95_hist_eur": 15937,
+  "es95_hist_eur": 23219
  },
  "portfolio": [
   {
@@ -500,7 +501,7 @@
      33.88,
      30.71,
      34.61,
-     44.62,
+     44.63,
      33.36,
      40.49,
      44.24,
@@ -965,7 +966,7 @@
      780.92,
      773.86,
      772.47,
-     776.67,
+     776.65,
      766.91,
      772.95,
      778.34,
@@ -1117,9 +1118,11 @@
     "ebitda_ttm": 109280000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-08-31",
     "ricavi_ttm": 133188000000.0,
     "margine_ebitda_pct": 82.0,
     "copertura_ebitda": 1030.94,
+    "bilancio_al": "2026-08-31",
     "debito_netto": -38255000000.0,
     "debito_netto_ebitda": -0.35,
     "valuta": "USD"
@@ -1994,7 +1997,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -2301,7 +2304,7 @@
    "avg_corr": 0.67,
    "max_corr": 0.86,
    "max_corr_with": "SKHY",
-   "risk_contrib_pct": 26.6
+   "risk_contrib_pct": 24.9
   },
   {
    "ticker": "AMD",
@@ -3209,9 +3212,9 @@
     "float_pct": 98.6,
     "avg_volume_30d": 30428987.0,
     "pe_ttm": 109.5812,
-    "forward_pe": 29.0715,
+    "forward_pe": 29.1285,
     "eps_ttm": 4.68,
-    "eps_forward": 17.6406,
+    "eps_forward": 17.6061,
     "revenue_fy": 45435998208.0,
     "net_income_fy": 7725000192.0,
     "revenue_growth": 0.447,
@@ -3278,9 +3281,11 @@
     "ebitda_ttm": 11315000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 45436000000.0,
     "margine_ebitda_pct": 24.9,
     "copertura_ebitda": 65.78,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -6860000000.0,
     "debito_netto_ebitda": -0.61,
     "valuta": "USD"
@@ -4535,7 +4540,7 @@
    "avg_corr": 0.64,
    "max_corr": 0.81,
    "max_corr_with": "MRVL",
-   "risk_contrib_pct": 21.9
+   "risk_contrib_pct": 19.2
   },
   {
    "ticker": "NVDA",
@@ -5186,7 +5191,7 @@
      123.62
     ],
     "d1": [
-     135.99,
+     135.95,
      136.34,
      135.52,
      135.51,
@@ -5345,9 +5350,11 @@
     "ebitda_ttm": 226123000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-07-31",
     "ricavi_ttm": 302969000000.0,
     "margine_ebitda_pct": 74.6,
     "copertura_ebitda": 488.39,
+    "bilancio_al": "2026-07-31",
     "debito_netto": -24118000000.0,
     "debito_netto_ebitda": -0.11,
     "valuta": "USD"
@@ -6604,7 +6611,7 @@
    "avg_corr": 0.55,
    "max_corr": 0.65,
    "max_corr_with": "MU",
-   "risk_contrib_pct": 11.0
+   "risk_contrib_pct": 13.6
   },
   {
    "ticker": "PLTR",
@@ -6617,7 +6624,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 4.86,
-   "pe": 134.4,
+   "pe": 137.1,
    "ath": 212.94,
    "ath_dist_pct": -4.1,
    "sma200_dist_pct": 29.4,
@@ -7062,7 +7069,7 @@
     "target_mediana": 235.0,
     "affidabilita": []
    },
-   "eps": 1.52,
+   "eps": 1.49,
    "beta": 1.64,
    "sharpe_1y": 0.13,
    "sortino_1y": 0.2,
@@ -7083,10 +7090,10 @@
     "float_shares": 2115032788.0,
     "float_pct": 91.7,
     "avg_volume_30d": 22693756.0,
-    "pe_ttm": 134.3816,
-    "forward_pe": 79.5978,
-    "eps_ttm": 1.52,
-    "eps_forward": 2.5661,
+    "pe_ttm": 137.0873,
+    "forward_pe": 80.2625,
+    "eps_ttm": 1.49,
+    "eps_forward": 2.5449,
     "revenue_fy": 7288260096.0,
     "net_income_fy": 3669104896.0,
     "revenue_growth": 0.959,
@@ -7143,8 +7150,10 @@
     "ebitda_ttm": 3355290000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 7288260000.0,
     "margine_ebitda_pct": 46.0,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -10336264000.0,
     "debito_netto_ebitda": -3.08,
     "valuta": "USD"
@@ -8202,7 +8211,7 @@
    "avg_corr": 0.41,
    "max_corr": 0.52,
    "max_corr_with": "RGTI",
-   "risk_contrib_pct": 4.3
+   "risk_contrib_pct": 3.3
   },
   {
    "ticker": "MRVL",
@@ -8215,7 +8224,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -0.84,
-   "pe": 54.4,
+   "pe": 109.5,
    "ath": 329.73,
    "ath_dist_pct": -46.9,
    "sma200_dist_pct": -10.3,
@@ -8903,7 +8912,7 @@
     "target_mediana": 250.0,
     "affidabilita": []
    },
-   "eps": 3.22,
+   "eps": 1.6,
    "beta": 2.4,
    "sharpe_1y": 0.68,
    "sortino_1y": 0.99,
@@ -8924,10 +8933,10 @@
     "float_shares": 875170210.0,
     "float_pct": 99.7,
     "avg_volume_30d": 26504757.0,
-    "pe_ttm": 54.4099,
-    "forward_pe": 20.0164,
-    "eps_ttm": 3.22,
-    "eps_forward": 8.7528,
+    "pe_ttm": 109.5,
+    "forward_pe": 20.2465,
+    "eps_ttm": 1.6,
+    "eps_forward": 8.6533,
     "revenue_fy": 10531000320.0,
     "net_income_fy": 1431699968.0,
     "revenue_growth": 0.521,
@@ -8936,7 +8945,7 @@
     "roe": 0.0864,
     "debt_to_equity": 27.78,
     "dividend_yield": 0.0014,
-    "price_to_book": 10.3748,
+    "price_to_book": 8.0685,
     "target_mean": 254.8569,
     "fcf": 1574537472.0,
     "gross_margin": 0.5253,
@@ -8997,9 +9006,11 @@
     "ebitda_ttm": 4786600000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-07-31",
     "ricavi_ttm": 9450300000.0,
     "margine_ebitda_pct": 50.7,
     "copertura_ebitda": 10.89,
+    "bilancio_al": "2026-07-31",
     "debito_netto": 1353300000.0,
     "debito_netto_ebitda": 0.28,
     "valuta": "USD"
@@ -10180,7 +10191,7 @@
    "avg_corr": 0.67,
    "max_corr": 0.84,
    "max_corr_with": "MU",
-   "risk_contrib_pct": 5.1
+   "risk_contrib_pct": 4.8
   },
   {
    "ticker": "RGTI",
@@ -10626,7 +10637,7 @@
     "target_mediana": 20.0,
     "affidabilita": []
    },
-   "eps": -0.29,
+   "eps": -0.26,
    "beta": 2.23,
    "sharpe_1y": -0.8,
    "sortino_1y": -1.18,
@@ -10649,7 +10660,7 @@
     "avg_volume_30d": 18655781.0,
     "pe_ttm": null,
     "forward_pe": -60.3196,
-    "eps_ttm": -0.29,
+    "eps_ttm": -0.26,
     "eps_forward": -0.219,
     "revenue_fy": 12817000.0,
     "net_income_fy": -40841000.0,
@@ -10717,8 +10728,10 @@
     "ebitda_ttm": -141810000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 12817000.0,
     "margine_ebitda_ns": "poste non operative o ricavi pre-scala: margine non significativo",
+    "bilancio_al": "2026-09-30",
     "debito_netto": -376097000.0,
     "valuta": "USD"
    },
@@ -11766,7 +11779,7 @@
    "avg_corr": 0.54,
    "max_corr": 0.66,
    "max_corr_with": "AMD",
-   "risk_contrib_pct": 3.4
+   "risk_contrib_pct": 2.8
   },
   {
    "ticker": "BE",
@@ -11779,7 +11792,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.31,
-   "pe": 129.0,
+   "pe": 128.2,
    "ath": 351.28,
    "ath_dist_pct": -39.4,
    "sma200_dist_pct": -6.3,
@@ -12221,7 +12234,7 @@
      211.94,
      212.81,
      213.08,
-     213.3
+     213.31
     ]
    },
    "earnings_date": "2027-02-04",
@@ -12250,7 +12263,7 @@
     "target_mediana": 290.5,
     "affidabilita": []
    },
-   "eps": 1.65,
+   "eps": 1.66,
    "beta": 3.62,
    "sharpe_1y": 0.53,
    "sortino_1y": 0.78,
@@ -12271,9 +12284,9 @@
     "float_shares": 290305303.0,
     "float_pct": 98.2,
     "avg_volume_30d": 15982204.0,
-    "pe_ttm": 129.0121,
+    "pe_ttm": 128.2349,
     "forward_pe": 39.5314,
-    "eps_ttm": 1.65,
+    "eps_ttm": 1.66,
     "eps_forward": 5.3848,
     "revenue_fy": 3829938944.0,
     "net_income_fy": 518305984.0,
@@ -12343,9 +12356,11 @@
     "ebitda_ttm": 682480000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 3829939000.0,
     "margine_ebitda_pct": 17.8,
     "copertura_ebitda": 19.13,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 296660000.0,
     "debito_netto_ebitda": 0.43,
     "valuta": "USD"
@@ -13522,7 +13537,7 @@
    "avg_corr": 0.63,
    "max_corr": 0.77,
    "max_corr_with": "CRWV",
-   "risk_contrib_pct": 4.5
+   "risk_contrib_pct": 4.0
   },
   {
    "ticker": "SKHY",
@@ -13966,9 +13981,11 @@
     "ebitda_ttm": 235125522000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 269337169000000.0,
     "margine_ebitda_pct": 87.3,
     "copertura_ebitda": 362.72,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -96337190000000.0,
     "debito_netto_ebitda": -0.41,
     "valuta": "KRW"
@@ -15873,8 +15890,10 @@
     "ebitda_ttm": 14509168000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 495083000.0,
     "margine_ebitda_ns": "poste non operative o ricavi pre-scala: margine non significativo",
+    "bilancio_al": "2026-09-30",
     "debito_netto": 870314000.0,
     "debito_netto_ebitda": 0.06,
     "valuta": "USD"
@@ -17040,7 +17059,7 @@
    "avg_corr": 0.4,
    "max_corr": 0.49,
    "max_corr_with": "NVDA",
-   "risk_contrib_pct": 5.1
+   "risk_contrib_pct": 9.1
   },
   {
    "ticker": "CRWV",
@@ -17540,9 +17559,11 @@
     "ebitda_ttm": 5346167000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 9886000000.0,
     "margine_ebitda_pct": 54.1,
     "copertura_ebitda": 2.22,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 62035000000.0,
     "debito_netto_ebitda": 11.6,
     "valuta": "USD"
@@ -18664,7 +18685,7 @@
    "avg_corr": 0.63,
    "max_corr": 0.77,
    "max_corr_with": "BE",
-   "risk_contrib_pct": 9.7
+   "risk_contrib_pct": 10.0
   },
   {
    "ticker": "BTC-USD",
@@ -18672,35 +18693,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 46864.65,
+   "price": 46682.36,
    "price_asof": "2026-12-20",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": -0.39,
+   "change_pct": -0.77,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -62.9,
-   "sma200_dist_pct": -31.9,
-   "sma50_dist_pct": -21.4,
+   "ath_dist_pct": -63.0,
+   "sma200_dist_pct": -32.2,
+   "sma50_dist_pct": -21.7,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -52.1,
+   "w52_dist_pct": -52.3,
    "day_high": 47361.46,
    "day_low": 46065.48,
    "support": 40863.93,
    "resistance": 61417.12,
-   "rsi": 37.5,
-   "volume": 15195162624,
+   "rsi": 37.1,
+   "volume": 15174627328,
    "vol_ratio": 0.47,
    "atr_14": 2833.33,
-   "atr_pct": 6.05,
+   "atr_pct": 6.07,
    "sparks": {
     "w1": [
      43988.54,
      44772.54,
      45702.83,
      47046.84,
-     46864.65
+     46682.36
     ],
     "m6": [
      64506.25,
@@ -18828,7 +18849,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46864.65
+     46682.36
     ],
     "all": [
      386.94,
@@ -18978,7 +18999,7 @@
      83553.85,
      77434.75,
      59535.66,
-     46864.65
+     46682.36
     ],
     "m1": [
      59959.48,
@@ -19002,7 +19023,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46864.65
+     46682.36
     ],
     "m3": [
      81500.8,
@@ -19070,7 +19091,7 @@
      44772.54,
      45702.83,
      47046.84,
-     46864.65
+     46682.36
     ],
     "y1": [
      88344.0,
@@ -19146,128 +19167,135 @@
      43018.34,
      46876.63,
      44234.39,
-     46864.65
+     46682.36
     ],
     "d1": [
      46873.67,
-     46898.52,
+     46903.9,
      46866.64,
-     46945.35,
-     46971.76,
-     46926.4,
-     46968.48,
-     47011.77,
+     46947.03,
+     46968.89,
+     46927.66,
+     46965.62,
+     47015.4,
      46926.25,
-     46986.92,
+     46987.51,
      46920.01,
-     47013.59,
-     46883.71,
-     46775.35,
-     46712.66,
-     46714.57,
-     46689.7,
-     46584.81,
-     46371.54,
-     46317.62,
-     46283.54,
-     46479.55,
-     46373.5,
-     46397.34,
+     47017.02,
+     46886.84,
+     46771.86,
+     46713.55,
+     46710.96,
+     46686.46,
+     46581.22,
+     46369.84,
+     46319.03,
+     46284.95,
+     46474.27,
+     46370.1,
+     46400.46,
      46396.17,
-     46414.61,
+     46414.6,
      46433.05,
      46419.23,
-     46376.16,
-     46369.48,
-     46310.88,
+     46376.17,
+     46369.2,
+     46314.02,
      46381.17,
-     46280.37,
+     46285.84,
      46336.05,
      46385.36,
-     46404.86,
-     46542.81,
-     46622.23,
+     46404.87,
+     46539.2,
+     46621.55,
      46597.63,
-     46628.45,
+     46632.21,
      46580.82,
-     46521.28,
+     46521.27,
      46401.22,
-     46434.39,
+     46434.38,
      46410.31,
-     46433.36,
+     46433.37,
      46525.96,
      46526.86,
-     46502.96,
-     46631.68,
+     46503.7,
+     46624.3,
      46505.24,
-     46587.28,
+     46588.02,
      46530.79,
      46558.85,
      46537.78,
      46385.75,
-     46444.87,
-     46490.47,
+     46445.11,
+     46490.48,
      46527.14,
-     46494.17,
-     46429.55,
+     46493.19,
+     46428.59,
      46369.07,
-     46302.13,
-     46335.96,
-     46362.72,
+     46300.59,
+     46335.95,
+     46362.71,
      46326.99,
      46355.04,
      46396.51,
-     46437.4,
-     46486.04,
-     46510.32,
-     46480.61,
-     46459.95,
-     46409.96,
+     46439.74,
+     46486.03,
+     46515.32,
+     46480.6,
+     46463.15,
+     46409.64,
      46516.17,
-     46532.14,
-     46476.23,
-     46496.54,
-     46531.74,
-     47059.91,
-     47145.98,
-     47280.14,
-     47144.36,
-     47178.03,
-     46538.06,
-     46502.53,
-     46468.54,
-     46194.2,
-     46259.61,
-     46077.29,
-     46230.93,
-     46201.85,
-     46294.94,
-     46374.88,
+     46532.13,
+     46479.05,
+     46496.81,
+     46536.78,
+     47060.94,
+     47127.97,
+     47280.68,
+     47144.37,
+     47178.96,
+     46535.21,
+     46484.44,
+     46476.55,
+     46152.91,
+     46257.0,
+     46078.29,
+     46235.08,
+     46208.06,
+     46294.95,
+     46375.57,
      46307.84,
-     46379.03,
+     46378.35,
      46364.82,
-     46510.3,
-     46461.91,
-     46435.38,
-     46532.22,
-     46704.56,
+     46512.51,
+     46464.27,
+     46432.52,
+     46529.22,
+     46698.66,
      46774.07,
-     46795.54,
+     46801.18,
      46735.86,
      46758.35,
      46769.97,
-     46705.06,
+     46712.96,
      46663.46,
-     46755.56,
-     46720.33,
-     46693.81,
+     46754.88,
+     46719.56,
+     46691.67,
      46721.2,
      46871.87,
      46824.82,
-     46828.9,
+     46829.79,
      46802.19,
-     46803.02,
-     46868.96
+     46803.01,
+     46866.59,
+     46895.2,
+     46825.11,
+     46856.12,
+     46841.5,
+     46698.26,
+     46732.69,
+     46682.36
     ]
    },
    "earnings_date": null,
@@ -19277,12 +19305,12 @@
    "analisti": null,
    "eps": null,
    "beta": null,
-   "sharpe_1y": -1.15,
-   "sortino_1y": -1.48,
-   "sharpe_6m": -1.31,
-   "sortino_6m": -1.64,
+   "sharpe_1y": -1.16,
+   "sortino_1y": -1.49,
+   "sharpe_6m": -1.32,
+   "sortino_6m": -1.66,
    "prepost": null,
-   "prezzo_limite_aggiustato": 46864.65,
+   "prezzo_limite_aggiustato": 46682.36,
    "risk_reward": "1:2.6",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -19298,22 +19326,22 @@
     "w1": {
      "support": 42477.93,
      "resistance": 47420.43,
-     "change_pct": 6.54
+     "change_pct": 6.12
     },
     "m1": {
      "support": 40863.93,
      "resistance": 61417.12,
-     "change_pct": -21.84
+     "change_pct": -22.14
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -42.5
+     "change_pct": -42.72
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -37.08
+     "change_pct": -37.33
     }
    },
    "financials": [],
@@ -19339,74 +19367,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 46864.65,
+     "prezzo": 46682.36,
      "medie": {
       "sma10": {
-       "liv": 46042.47,
-       "dist_pct": 1.79
+       "liv": 46024.24,
+       "dist_pct": 1.43
       },
       "ema10": {
-       "liv": 46559.9,
-       "dist_pct": 0.65
+       "liv": 46526.76,
+       "dist_pct": 0.33
       },
       "sma20": {
-       "liv": 47922.92,
-       "dist_pct": -2.21
+       "liv": 47913.81,
+       "dist_pct": -2.57
       },
       "ema20": {
-       "liv": 49050.17,
-       "dist_pct": -4.46
+       "liv": 49032.81,
+       "dist_pct": -4.79
       },
       "sma30": {
-       "liv": 52007.64,
-       "dist_pct": -9.89
+       "liv": 52001.56,
+       "dist_pct": -10.23
       },
       "ema30": {
-       "liv": 52120.14,
-       "dist_pct": -10.08
+       "liv": 52108.37,
+       "dist_pct": -10.41
       },
       "sma50": {
-       "liv": 59605.95,
-       "dist_pct": -21.38
+       "liv": 59602.3,
+       "dist_pct": -21.68
       },
       "ema50": {
-       "liv": 57426.8,
-       "dist_pct": -18.39
+       "liv": 57419.65,
+       "dist_pct": -18.7
       },
       "sma100": {
-       "liv": 70751.15,
-       "dist_pct": -33.76
+       "liv": 70749.33,
+       "dist_pct": -34.02
       },
       "ema100": {
-       "liv": 64330.76,
-       "dist_pct": -27.15
+       "liv": 64327.15,
+       "dist_pct": -27.43
       },
       "sma200": {
-       "liv": 68812.26,
-       "dist_pct": -31.89
+       "liv": 68811.35,
+       "dist_pct": -32.16
       },
       "ema200": {
-       "liv": 68830.15,
-       "dist_pct": -31.91
+       "liv": 68828.34,
+       "dist_pct": -32.18
       }
      },
      "medie_battute": 2,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 37.5,
+      "rsi14": 37.1,
       "macd": {
-       "linea": -3961.01,
-       "segnale": -4691.96,
-       "istogramma": 730.95
+       "linea": -3975.55,
+       "segnale": -4694.86,
+       "istogramma": 719.32
       },
-      "stoch_k": 51.3,
-      "stoch_d": 50.8,
-      "williams_r": -48.7,
-      "cci20": -13.1,
+      "stoch_k": 49.2,
+      "stoch_d": 50.1,
+      "williams_r": -50.8,
+      "cci20": -13.7,
       "adx14": 44.7,
       "di_su": 16.4,
       "di_giu": 30.8,
-      "momentum10": -11.98
+      "momentum10": -194.27
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -19899,19 +19927,19 @@
       "o": 47038.07,
       "h": 47361.46,
       "l": 46065.48,
-      "c": 46864.65
+      "c": 46682.36
      }
     ],
     "performance": {
-     "s1": 5.95,
-     "m1": -21.0,
-     "m3": -42.95,
-     "m6": -25.4,
-     "a1": -33.76,
-     "ytd": -47.18,
-     "a3": 10.88,
-     "a5": 1.21,
-     "a10": 4762.77
+     "s1": 5.53,
+     "m1": -21.31,
+     "m3": -43.17,
+     "m6": -25.69,
+     "a1": -34.02,
+     "ytd": -47.39,
+     "a3": 10.45,
+     "a5": 0.81,
+     "a10": 4743.86
     },
     "stagionalita": [
      {
@@ -20024,9 +20052,9 @@
      }
     ]
    },
-   "rs_1m": -21.5,
+   "rs_1m": -21.8,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -24.5,
+   "rs_ndx_1m": -24.8,
    "beta_ndx": 0.64,
    "avg_corr": 0.34,
    "max_corr": 0.75,
@@ -31727,7 +31755,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 2.44,
-   "pe": 5.7,
+   "pe": 5.5,
    "ath": 122.9,
    "ath_dist_pct": -78.8,
    "sma200_dist_pct": -17.5,
@@ -32329,7 +32357,7 @@
     "target_mediana": 45.0,
     "affidabilita": []
    },
-   "eps": 4.59,
+   "eps": 4.74,
    "beta": 2.27,
    "sharpe_1y": -0.34,
    "sortino_1y": -0.46,
@@ -32350,9 +32378,9 @@
     "float_shares": 560316893.0,
     "float_pct": 85.0,
     "avg_volume_30d": 39266185.0,
-    "pe_ttm": 5.6776,
+    "pe_ttm": 5.4979,
     "forward_pe": 3.7523,
-    "eps_ttm": 4.59,
+    "eps_ttm": 4.74,
     "eps_forward": 6.9451,
     "revenue_fy": 53991112704.0,
     "net_income_fy": 3294405120.0,
@@ -32425,9 +32453,11 @@
     "ebitda_ttm": 4962060000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 53991114000.0,
     "margine_ebitda_pct": 9.2,
     "copertura_ebitda": 19.68,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 1791491000.0,
     "debito_netto_ebitda": 0.36,
     "valuta": "USD"
@@ -34073,9 +34103,9 @@
     "float_pct": 88.8,
     "avg_volume_30d": 9509253.0,
     "pe_ttm": null,
-    "forward_pe": -19.2616,
+    "forward_pe": -18.8157,
     "eps_ttm": -0.96,
-    "eps_forward": -1.1365,
+    "eps_forward": -1.1634,
     "revenue_fy": 3071000.0,
     "net_income_fy": -164792992.0,
     "revenue_growth": null,
@@ -34125,6 +34155,8 @@
     "ebitda_ttm": -276112000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
+    "bilancio_al": "2026-09-30",
     "debito_netto": -2497612000.0,
     "valuta": "USD"
    },
@@ -35927,9 +35959,11 @@
     "ebitda_ttm": 174952000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 777018000000.0,
     "margine_ebitda_pct": 22.5,
     "copertura_ebitda": 47.18,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 157723000000.0,
     "debito_netto_ebitda": 0.9,
     "valuta": "USD"
@@ -37820,9 +37854,9 @@
     "float_pct": 99.7,
     "avg_volume_30d": 4985270.0,
     "pe_ttm": 32.1746,
-    "forward_pe": 9.3902,
+    "forward_pe": 9.5583,
     "eps_ttm": 19.07,
-    "eps_forward": 65.3416,
+    "eps_forward": 64.1925,
     "revenue_fy": 13799000064.0,
     "net_income_fy": 4396000256.0,
     "revenue_growth": 0.61,
@@ -37889,9 +37923,11 @@
     "ebitda_ttm": 5895000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 13799000000.0,
     "margine_ebitda_pct": 42.7,
     "copertura_ebitda": 24.06,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 1414000000.0,
     "debito_netto_ebitda": 0.24,
     "valuta": "USD"
@@ -39798,9 +39834,11 @@
     "ebitda_ttm": 189655000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 471098000000.0,
     "margine_ebitda_pct": 40.3,
     "copertura_ebitda": 61.66,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -123181000000.0,
     "debito_netto_ebitda": -0.65,
     "valuta": "USD"
@@ -42096,9 +42134,11 @@
     "ebitda_ttm": 5347000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 14482000000.0,
     "margine_ebitda_pct": 36.9,
     "copertura_ebitda": 45.7,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -525000000.0,
     "debito_netto_ebitda": -0.1,
     "valuta": "USD"
@@ -43280,7 +43320,7 @@
    "avg_corr": 0.59,
    "max_corr": 0.81,
    "max_corr_with": "MU",
-   "risk_contrib_pct": 3.5
+   "risk_contrib_pct": 3.4
   },
   {
    "ticker": "TSM",
@@ -44109,9 +44149,11 @@
     "ebitda_ttm": 3745169024000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 4944817423000.0,
     "margine_ebitda_pct": 75.7,
     "copertura_ebitda": 311.96,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -3028664402000.0,
     "debito_netto_ebitda": -0.81,
     "valuta": "TWD"
@@ -45726,7 +45768,7 @@
     "target_mediana": 197.5,
     "affidabilita": []
    },
-   "eps": -5.2,
+   "eps": -5.17,
    "beta": null,
    "sharpe_1y": -1.12,
    "sortino_1y": -1.58,
@@ -45748,9 +45790,9 @@
     "float_pct": 95.4,
     "avg_volume_30d": 11315840.0,
     "pe_ttm": null,
-    "forward_pe": 76.0322,
-    "eps_ttm": -5.2,
-    "eps_forward": 1.8745,
+    "forward_pe": 76.2743,
+    "eps_ttm": -5.17,
+    "eps_forward": 1.8685,
     "revenue_fy": 755766976.0,
     "net_income_fy": -639561984.0,
     "revenue_growth": 0.553,
@@ -45819,8 +45861,10 @@
     "ebitda_ttm": -891159000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 755768000.0,
     "margine_ebitda_pct": -117.9,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -5910557000.0,
     "valuta": "USD"
    },
@@ -47760,9 +47804,11 @@
     "ebitda_ttm": 20453000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 59892000000.0,
     "margine_ebitda_pct": 34.1,
     "copertura_ebitda": 17.16,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -3871000000.0,
     "debito_netto_ebitda": -0.19,
     "valuta": "USD"
@@ -49309,7 +49355,7 @@
      147.21
     ],
     "d1": [
-     152.58,
+     152.56,
      152.33,
      151.42,
      149.8,
@@ -49400,9 +49446,9 @@
     "float_pct": 56.7,
     "avg_volume_30d": 103852735.0,
     "pe_ttm": 641.6667,
-    "forward_pe": 56.1566,
+    "forward_pe": 52.8403,
     "eps_ttm": 0.24,
-    "eps_forward": 2.7423,
+    "eps_forward": 2.9144,
     "revenue_fy": 32042999808.0,
     "net_income_fy": -3431000064.0,
     "revenue_growth": 1.614,
@@ -49471,9 +49517,11 @@
     "ebitda_ttm": 10293000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 32043000000.0,
     "margine_ebitda_pct": 32.1,
     "copertura_ebitda": 4.05,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -50637000000.0,
     "debito_netto_ebitda": -4.92,
     "valuta": "USD"
@@ -50545,7 +50593,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 4.6,
-   "pe": 437.0,
+   "pe": 414.0,
    "ath": 498.83,
    "ath_dist_pct": -21.1,
    "sma200_dist_pct": 3.8,
@@ -51113,7 +51161,7 @@
     "target_mediana": 430.0,
     "affidabilita": []
    },
-   "eps": 0.9,
+   "eps": 0.95,
    "beta": 1.71,
    "sharpe_1y": -0.29,
    "sortino_1y": -0.39,
@@ -51134,10 +51182,10 @@
     "float_shares": 2822387756.0,
     "float_pct": 71.4,
     "avg_volume_30d": 36500976.0,
-    "pe_ttm": 437.0333,
-    "forward_pe": 181.6775,
-    "eps_ttm": 0.9,
-    "eps_forward": 2.165,
+    "pe_ttm": 414.0316,
+    "forward_pe": 182.5824,
+    "eps_ttm": 0.95,
+    "eps_forward": 2.1543,
     "revenue_fy": 103569997824.0,
     "net_income_fy": 3220000000.0,
     "revenue_growth": -0.002,
@@ -51205,9 +51253,11 @@
     "ebitda_ttm": 11428000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 103570000000.0,
     "margine_ebitda_pct": 11.0,
     "copertura_ebitda": 32.84,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -28771000000.0,
     "debito_netto_ebitda": -2.52,
     "valuta": "USD"
@@ -52917,9 +52967,9 @@
     "float_pct": 99.7,
     "avg_volume_30d": 4027448.0,
     "pe_ttm": 21.9992,
-    "forward_pe": 20.4217,
+    "forward_pe": 20.4531,
     "eps_ttm": 12.44,
-    "eps_forward": 13.4009,
+    "eps_forward": 13.3804,
     "revenue_fy": 34250000384.0,
     "net_income_fy": 4369999872.0,
     "revenue_growth": 0.454,
@@ -52987,8 +53037,10 @@
     "ebitda_ttm": 8122000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 34250000000.0,
     "margine_ebitda_pct": 23.7,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 22784000000.0,
     "debito_netto_ebitda": 2.81,
     "valuta": "USD"
@@ -54892,9 +54944,11 @@
     "ebitda_ttm": 36478263000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 49734633000.0,
     "margine_ebitda_pct": 73.3,
     "copertura_ebitda": 42.57,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 6909441000.0,
     "debito_netto_ebitda": 0.19,
     "valuta": "USD"
@@ -57029,9 +57083,9 @@
     "float_pct": 99.9,
     "avg_volume_30d": 26306145.0,
     "pe_ttm": 23.5986,
-    "forward_pe": 18.681,
+    "forward_pe": 18.6624,
     "eps_ttm": 19.16,
-    "eps_forward": 24.2038,
+    "eps_forward": 24.2278,
     "revenue_fy": 346444988416.0,
     "net_income_fy": 142630993920.0,
     "revenue_growth": 0.188,
@@ -57099,9 +57153,11 @@
     "ebitda_ttm": 218318000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 346445000000.0,
     "margine_ebitda_pct": 63.0,
     "copertura_ebitda": 67.74,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -7094000000.0,
     "debito_netto_ebitda": -0.03,
     "valuta": "USD"
@@ -57148,7 +57204,7 @@
      },
      {
       "trim": "2026-06-30",
-      "azioni": 7428434704
+      "azioni": 7427000000
      },
      {
       "trim": "2026-03-31",
@@ -57171,7 +57227,7 @@
     },
     "var_trim": {
      "da": "2026-06-30",
-     "pct": -0.02
+     "pct": 0.0
     },
     "rotazione": {
      "pct": 0.35,
@@ -58983,7 +59039,7 @@
      187.52,
      190.07,
      182.04,
-     178.67,
+     178.66,
      169.5,
      168.37,
      190.29,
@@ -59316,8 +59372,10 @@
     "ebitda_ttm": 171486000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 478834000000.0,
     "margine_ebitda_pct": 35.8,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 23389000000.0,
     "debito_netto_ebitda": 0.14,
     "valuta": "USD"
@@ -61220,9 +61278,11 @@
     "ebitda_ttm": 108020000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 241606000000.0,
     "margine_ebitda_pct": 44.7,
     "copertura_ebitda": 38.88,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 32393000000.0,
     "debito_netto_ebitda": 0.3,
     "valuta": "USD"
@@ -63140,9 +63200,9 @@
     "float_pct": 96.8,
     "avg_volume_30d": 8729445.0,
     "pe_ttm": 14.0517,
-    "forward_pe": 9.7905,
+    "forward_pe": 9.7927,
     "eps_ttm": 11.22,
-    "eps_forward": 16.1033,
+    "eps_forward": 16.0997,
     "revenue_fy": 45309001728.0,
     "net_income_fy": 9610000384.0,
     "revenue_growth": 0.134,
@@ -63209,8 +63269,10 @@
     "ebitda_ttm": 13063000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-07-31",
     "ricavi_ttm": 43938000000.0,
     "margine_ebitda_pct": 29.7,
+    "bilancio_al": "2026-07-31",
     "debito_netto": 30340000000.0,
     "debito_netto_ebitda": 2.32,
     "valuta": "USD"
@@ -64957,9 +65019,9 @@
     "float_pct": 99.7,
     "avg_volume_30d": 16884073.0,
     "pe_ttm": 57.187,
-    "forward_pe": 16.5425,
+    "forward_pe": 16.6078,
     "eps_ttm": 1.39,
-    "eps_forward": 4.8052,
+    "eps_forward": 4.7863,
     "revenue_fy": 15431000064.0,
     "net_income_fy": 1444999936.0,
     "revenue_growth": 0.205,
@@ -65027,9 +65089,11 @@
     "ebitda_ttm": 3447000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 15431000000.0,
     "margine_ebitda_pct": 22.3,
     "copertura_ebitda": 21.82,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 3808000000.0,
     "debito_netto_ebitda": 1.1,
     "valuta": "USD"
@@ -66883,9 +66947,11 @@
     "ebitda_ttm": 52789000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-07-31",
     "ricavi_ttm": 89104000000.0,
     "margine_ebitda_pct": 59.2,
     "copertura_ebitda": 16.94,
+    "bilancio_al": "2026-07-31",
     "debito_netto": 35444000000.0,
     "debito_netto_ebitda": 0.67,
     "valuta": "USD"
@@ -68639,7 +68705,7 @@
      702.69,
      704.46,
      696.35,
-     643.46,
+     643.47,
      573.45,
      583.34,
      667.8,
@@ -68981,8 +69047,10 @@
     "ebitda_ttm": 16242200000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 39473500000.0,
     "margine_ebitda_pct": 41.1,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -10772100000.0,
     "debito_netto_ebitda": -0.66,
     "valuta": "EUR"
@@ -69872,7 +69940,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.64,
+      "mediana": 1.63,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -70154,7 +70222,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -6.65,
-   "pe": 17.8,
+   "pe": 15.3,
    "ath": 161.57,
    "ath_dist_pct": -80.3,
    "sma200_dist_pct": -21.9,
@@ -71027,7 +71095,7 @@
     "target_mediana": 34.4,
     "affidabilita": []
    },
-   "eps": 1.78,
+   "eps": 2.08,
    "beta": 1.03,
    "sharpe_1y": -1.74,
    "sortino_1y": -2.13,
@@ -71048,10 +71116,10 @@
     "float_shares": 1179701460.0,
     "float_pct": 98.0,
     "avg_volume_30d": 31787795.0,
-    "pe_ttm": 17.8371,
-    "forward_pe": 24.6623,
-    "eps_ttm": 1.78,
-    "eps_forward": 1.2874,
+    "pe_ttm": 15.2644,
+    "forward_pe": 23.1733,
+    "eps_ttm": 2.08,
+    "eps_forward": 1.3701,
     "revenue_fy": 44487000064.0,
     "net_income_fy": 2844000000.0,
     "revenue_growth": -0.113,
@@ -71060,7 +71128,7 @@
     "roe": 0.1919,
     "debt_to_equity": 63.566,
     "dividend_yield": 0.0517,
-    "price_to_book": 3.0345,
+    "price_to_book": 3.0936,
     "target_mean": 35.9868,
     "fcf": null,
     "gross_margin": 0.4355,
@@ -71110,8 +71178,10 @@
     "ebitda_ttm": 4559000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-08-31",
     "ricavi_ttm": 45891000000.0,
     "margine_ebitda_pct": 9.9,
+    "bilancio_al": "2026-08-31",
     "debito_netto": 2704000000.0,
     "debito_netto_ebitda": 0.59,
     "valuta": "USD"
@@ -71990,7 +72060,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.42,
+      "mediana": 1.43,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -72884,7 +72954,7 @@
      89.67,
      84.81,
      81.51,
-     76.14,
+     76.13,
      71.27,
      77.61,
      69.12,
@@ -73252,9 +73322,11 @@
     "ebitda_ttm": 36435000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-08-31",
     "ricavi_ttm": 71777000000.0,
     "margine_ebitda_pct": 50.8,
     "copertura_ebitda": 7.14,
+    "bilancio_al": "2026-08-31",
     "debito_netto": 118854000000.0,
     "debito_netto_ebitda": 3.26,
     "valuta": "USD"
@@ -74503,7 +74575,7 @@
    "avg_corr": 0.57,
    "max_corr": 0.75,
    "max_corr_with": "CRWV",
-   "risk_contrib_pct": 2.0
+   "risk_contrib_pct": 1.9
   },
   {
    "ticker": "MCD",
@@ -75480,9 +75552,11 @@
     "ebitda_ttm": 15340000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 27782000000.0,
     "margine_ebitda_pct": 55.2,
     "copertura_ebitda": 9.43,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 53342000000.0,
     "debito_netto_ebitda": 3.48,
     "valuta": "USD"
@@ -77512,7 +77586,7 @@
     "cross_currency": true,
     "ps": null,
     "ev_s": null,
-    "altman_z": 4.86,
+    "altman_z": 4.88,
     "altman_missing": 0,
     "altman_model": "Z''",
     "altman_al": "2026-09-30",
@@ -77520,7 +77594,7 @@
     "altman_x": [
      0.1332,
      0.3669,
-     0.0561,
+     0.059,
      2.3011
     ]
    },
@@ -77532,36 +77606,38 @@
     "debito": 996952000.0,
     "patrimonio": 7233845000.0,
     "bilancio_al": "2026-09-30",
-    "ocf_ttm": 814052000.0,
-    "capex_ttm": -416655000.0,
+    "ocf_ttm": 789369000.0,
+    "capex_ttm": -430639000.0,
     "trimestri": 4,
     "cashflow_al": "2026-09-30",
-    "fcf_ttm": 397397000.0,
-    "mesi_capex": 24.8,
+    "fcf_ttm": 358730000.0,
+    "mesi_capex": 24.0,
     "emissione_netta_pct": 0.01,
     "debito_netto": 137132000.0,
     "valuta": "CAD"
    },
    "credito": {
-    "oneri_ttm": 103042000.0,
-    "ebit_ttm": 582567000.0,
+    "oneri_ttm": 102460000.0,
+    "ebit_ttm": 612203000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "copertura": 5.65,
-    "oneri_var_4trim_pct": -0.9,
+    "copertura": 5.98,
+    "oneri_var_4trim_pct": -76.4,
     "oneri_trim": [
-     12985000,
      54438000,
      22754000,
+     12403000,
      12865000
     ],
     "debito_lungo": 996952000.0,
-    "ebitda_ttm": 902805000.0,
+    "ebitda_ttm": 943226000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
-    "ricavi_ttm": 3279914000.0,
-    "margine_ebitda_pct": 27.5,
-    "copertura_ebitda": 8.76,
+    "ebitda_al": "2026-09-30",
+    "ricavi_ttm": 3479131000.0,
+    "margine_ebitda_pct": 27.1,
+    "copertura_ebitda": 9.21,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 137132000.0,
     "debito_netto_ebitda": 0.15,
     "valuta": "CAD"
@@ -77584,9 +77660,9 @@
     },
     "ocf_ultimo_trim": 3287000.0,
     "ocf_ultimo_al": "2026-09-30",
-    "utile_12m": 372393000.0,
+    "utile_12m": 397753000.0,
     "ricavi_12m": 3479131000.0,
-    "var_magazzino_12m": -123189000.0,
+    "var_magazzino_12m": -106596000.0,
     "dividendi_12m": -104480000.0,
     "trimestri": {
      "utile_12m": 4,
@@ -77611,6 +77687,10 @@
       "azioni": 435532979
      },
      {
+      "trim": "2026-06-30",
+      "azioni": 435532978
+     },
+     {
       "trim": "2026-03-31",
       "azioni": 435532978
      },
@@ -77621,10 +77701,6 @@
      {
       "trim": "2025-09-30",
       "azioni": 435407158
-     },
-     {
-      "trim": "2025-06-30",
-      "azioni": 435387448
      }
     ],
     "al": "2026-09-30",
@@ -77632,6 +77708,10 @@
     "var_anno": {
      "da": "2025-09-30",
      "pct": 0.03
+    },
+    "var_trim": {
+     "da": "2026-06-30",
+     "pct": 0.0
     },
     "rotazione": {
      "pct": 0.82,
@@ -77642,7 +77722,52 @@
     },
     "quotata_dal": "1996-03-14"
    },
-   "rendimento": null,
+   "rendimento": {
+    "al": "2026-09-30",
+    "dal": "2025-10-01",
+    "aliquota": 0.2197,
+    "aliquota_base": "effettiva",
+    "roic": 0.0487,
+    "nopat": 389665292.2511933,
+    "capitale_medio": 8003737500.0,
+    "capitale_base": "media",
+    "roe": 0.0568,
+    "utile": 397753000.0,
+    "patrimonio_medio": 7007183500.0,
+    "patrimonio_base": "media",
+    "quota_patrimonio": 0.879,
+    "esercizi": [
+     {
+      "al": "2025-12-31",
+      "roic": 0.0618,
+      "roe": 0.0889,
+      "capitale_base": "media",
+      "patrimonio_base": "media"
+     },
+     {
+      "al": "2024-12-31",
+      "roic": 0.0449,
+      "roe": 0.0276,
+      "capitale_base": "media",
+      "patrimonio_base": "media"
+     },
+     {
+      "al": "2023-12-31",
+      "roic": 0.0287,
+      "roe": 0.0605,
+      "capitale_base": "media",
+      "patrimonio_base": "media"
+     },
+     {
+      "al": "2022-12-31",
+      "roic": 0.0017,
+      "roe": 0.0153,
+      "capitale_base": "fine",
+      "patrimonio_base": "fine"
+     }
+    ],
+    "valuta": "CAD"
+   },
    "fuori_mercato": {
     "settimane": [
      {
@@ -78608,10 +78733,10 @@
      {
       "trim": "2026-06-30",
       "ricavi": 813772000,
-      "utile": null,
-      "operativo": null,
-      "margine": null,
-      "margine_op": null
+      "utile": 25219000,
+      "operativo": 74139000,
+      "margine": 3.1,
+      "margine_op": 9.1
      },
      {
       "trim": "2026-03-31",
@@ -79440,9 +79565,9 @@
     "float_pct": 99.6,
     "avg_volume_30d": 3693801.0,
     "pe_ttm": null,
-    "forward_pe": 20.1778,
+    "forward_pe": 20.1105,
     "eps_ttm": -1.29,
-    "eps_forward": 10.408,
+    "eps_forward": 10.4428,
     "revenue_fy": 6409699840.0,
     "net_income_fy": -240500000.0,
     "revenue_growth": -0.156,
@@ -79494,15 +79619,15 @@
     "valuta": "USD"
    },
    "credito": {
-    "oneri_ttm": 189300000.0,
+    "oneri_ttm": 136900000.0,
     "ebit_ttm": -60700000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "copertura": -0.32,
-    "oneri_var_4trim_pct": -19.3,
+    "copertura": -0.44,
+    "oneri_var_4trim_pct": -22.4,
     "oneri_trim": [
+     38900000,
      37400000,
-     91300000,
      30400000,
      30200000
     ],
@@ -79511,8 +79636,10 @@
     "ebitda_ttm": 1202900000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 6409700000.0,
     "margine_ebitda_pct": 18.8,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 1237800000.0,
     "debito_netto_ebitda": 1.03,
     "valuta": "USD"
@@ -80686,7 +80813,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 2.97,
-   "pe": 58.9,
+   "pe": 60.6,
    "ath": 229.68,
    "ath_dist_pct": -1.5,
    "sma200_dist_pct": 30.0,
@@ -81206,7 +81333,7 @@
     "target_mediana": 245.0,
     "affidabilita": []
    },
-   "eps": 3.84,
+   "eps": 3.73,
    "beta": 1.6,
    "sharpe_1y": 0.85,
    "sortino_1y": 1.2,
@@ -81227,9 +81354,9 @@
     "float_shares": 1057442486.0,
     "float_pct": 83.7,
     "avg_volume_30d": 7338946.0,
-    "pe_ttm": 58.9062,
+    "pe_ttm": 60.6434,
     "forward_pe": 37.2915,
-    "eps_ttm": 3.84,
+    "eps_ttm": 3.73,
     "eps_forward": 6.0657,
     "revenue_fy": 11890100224.0,
     "net_income_fy": 4752000000.0,
@@ -81285,8 +81412,10 @@
     "ebitda_ttm": 5304200000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 11890100000.0,
     "margine_ebitda_pct": 44.6,
+    "bilancio_al": "2026-09-30",
     "valuta": "USD"
    },
    "solidita": {
@@ -83021,9 +83150,11 @@
     "ebitda_ttm": 436857000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-07-31",
     "ricavi_ttm": 5396145000.0,
     "margine_ebitda_pct": 8.1,
     "copertura_ebitda": 16.39,
+    "bilancio_al": "2026-07-31",
     "debito_netto": -4193668000.0,
     "debito_netto_ebitda": -9.6,
     "valuta": "USD"
@@ -84719,8 +84850,10 @@
     "ebitda_ttm": 1281000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-10-31",
     "ricavi_ttm": 12451000000.0,
     "margine_ebitda_pct": 10.3,
+    "bilancio_al": "2026-10-31",
     "debito_netto": -414000000.0,
     "debito_netto_ebitda": -0.32,
     "valuta": "USD"
@@ -86354,7 +86487,7 @@
     "target_mediana": 389.0,
     "affidabilita": []
    },
-   "eps": -0.67,
+   "eps": -0.7,
    "beta": 1.29,
    "sharpe_1y": 0.76,
    "sortino_1y": 1.06,
@@ -86376,9 +86509,9 @@
     "float_pct": 99.3,
     "avg_volume_30d": 4431910.0,
     "pe_ttm": null,
-    "forward_pe": 193.0879,
-    "eps_ttm": -0.67,
-    "eps_forward": 1.9412,
+    "forward_pe": 200.5446,
+    "eps_ttm": -0.7,
+    "eps_forward": 1.8691,
     "revenue_fy": 2732836096.0,
     "net_income_fy": -239050000.0,
     "revenue_growth": 0.392,
@@ -86445,9 +86578,11 @@
     "ebitda_ttm": 189782000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 2732836000.0,
     "margine_ebitda_pct": 6.9,
     "copertura_ebitda": 15.71,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -421235000.0,
     "debito_netto_ebitda": -2.22,
     "valuta": "USD"
@@ -87988,9 +88123,9 @@
     "float_pct": 99.5,
     "avg_volume_30d": 4552520.0,
     "pe_ttm": 282.1111,
-    "forward_pe": 63.5853,
+    "forward_pe": 63.816,
     "eps_ttm": 0.72,
-    "eps_forward": 3.1944,
+    "eps_forward": 3.1829,
     "revenue_fy": 4278163968.0,
     "net_income_fy": 262015008.0,
     "revenue_growth": 0.352,
@@ -88057,9 +88192,11 @@
     "ebitda_ttm": 380293000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 4278164000.0,
     "margine_ebitda_pct": 8.9,
     "copertura_ebitda": 27.92,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -3926353000.0,
     "debito_netto_ebitda": -10.32,
     "valuta": "USD"
@@ -90087,9 +90224,11 @@
     "ebitda_ttm": 86504000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 388232000000.0,
     "margine_ebitda_pct": 22.3,
     "copertura_ebitda": 99.66,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 22097000000.0,
     "debito_netto_ebitda": 0.26,
     "valuta": "USD"
@@ -91790,7 +91929,7 @@
      40.75,
      41.92,
      40.05,
-     36.23,
+     36.22,
      38.7,
      36.23,
      34.54,
@@ -92246,9 +92385,9 @@
     "float_pct": 95.2,
     "avg_volume_30d": 8191910.0,
     "pe_ttm": 14.7261,
-    "forward_pe": 12.3406,
+    "forward_pe": 12.1579,
     "eps_ttm": 13.62,
-    "eps_forward": 16.2529,
+    "eps_forward": 16.497,
     "revenue_fy": 227179003904.0,
     "net_income_fy": 26976000000.0,
     "revenue_growth": 0.348,
@@ -92316,9 +92455,11 @@
     "ebitda_ttm": 64545000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 225779000000.0,
     "margine_ebitda_pct": 28.6,
     "copertura_ebitda": 47.39,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 20730000000.0,
     "debito_netto_ebitda": 0.32,
     "valuta": "USD"
@@ -94548,9 +94689,11 @@
     "ebitda_ttm": 30476000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 67749000000.0,
     "margine_ebitda_pct": 45.0,
     "copertura_ebitda": 27.53,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 13333000000.0,
     "debito_netto_ebitda": 0.44,
     "valuta": "USD"
@@ -96371,9 +96514,9 @@
     "float_pct": 99.8,
     "avg_volume_30d": 5450428.0,
     "pe_ttm": 48.9983,
-    "forward_pe": 17.5775,
+    "forward_pe": 17.5838,
     "eps_ttm": 5.82,
-    "eps_forward": 16.2236,
+    "eps_forward": 16.2177,
     "revenue_fy": 66013999104.0,
     "net_income_fy": 10302999552.0,
     "revenue_growth": 0.103,
@@ -96441,9 +96584,11 @@
     "ebitda_ttm": 25987000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 66014000000.0,
     "margine_ebitda_pct": 39.4,
     "copertura_ebitda": 8.72,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 70129000000.0,
     "debito_netto_ebitda": 2.7,
     "valuta": "USD"
@@ -97698,7 +97843,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -1.36,
-   "pe": 137.4,
+   "pe": 136.0,
    "ath": 155.01,
    "ath_dist_pct": -12.3,
    "sma200_dist_pct": 5.1,
@@ -98571,7 +98716,7 @@
     "target_mediana": 165.0,
     "affidabilita": []
    },
-   "eps": 0.99,
+   "eps": 1.0,
    "beta": 0.14,
    "sharpe_1y": 1.06,
    "sortino_1y": 1.75,
@@ -98592,10 +98737,10 @@
     "float_shares": 2461227338.0,
     "float_pct": 99.8,
     "avg_volume_30d": 10474065.0,
-    "pe_ttm": 137.3939,
-    "forward_pe": 15.2642,
-    "eps_ttm": 0.99,
-    "eps_forward": 8.911,
+    "pe_ttm": 136.02,
+    "forward_pe": 15.1724,
+    "eps_ttm": 1.0,
+    "eps_forward": 8.965,
     "revenue_fy": 67377999872.0,
     "net_income_fy": 2452999936.0,
     "revenue_growth": 0.047,
@@ -98663,9 +98808,11 @@
     "ebitda_ttm": 14431000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 67378000000.0,
     "margine_ebitda_pct": 21.4,
     "copertura_ebitda": 7.36,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 44127000000.0,
     "debito_netto_ebitda": 3.06,
     "valuta": "USD"
@@ -100640,7 +100787,7 @@
     "target_mediana": 182.5,
     "affidabilita": []
    },
-   "eps": -3.13,
+   "eps": -3.1,
    "beta": 0.36,
    "sharpe_1y": 0.88,
    "sortino_1y": 1.39,
@@ -100662,9 +100809,9 @@
     "float_pct": 99.8,
     "avg_volume_30d": 6715182.0,
     "pe_ttm": null,
-    "forward_pe": 15.4598,
-    "eps_ttm": -3.13,
-    "eps_forward": 10.1269,
+    "forward_pe": 15.4655,
+    "eps_ttm": -3.1,
+    "eps_forward": 10.1232,
     "revenue_fy": 30987999232.0,
     "net_income_fy": -3862000128.0,
     "revenue_growth": 0.068,
@@ -100732,9 +100879,11 @@
     "ebitda_ttm": 14781000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 30988000000.0,
     "margine_ebitda_pct": 47.7,
     "copertura_ebitda": 14.62,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 19794000000.0,
     "debito_netto_ebitda": 1.34,
     "valuta": "USD"
@@ -102888,9 +103037,11 @@
     "ebitda_ttm": 18170000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 38903000000.0,
     "margine_ebitda_pct": 46.7,
     "copertura_ebitda": 6.89,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 40817000000.0,
     "debito_netto_ebitda": 2.25,
     "valuta": "USD"
@@ -104152,7 +104303,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 1.08,
-   "pe": 34.8,
+   "pe": 34.4,
    "ath": 442.23,
    "ath_dist_pct": -3.2,
    "sma200_dist_pct": 19.5,
@@ -104718,7 +104869,7 @@
      428.7,
      429.07,
      429.0,
-     428.41
+     428.48
     ]
    },
    "earnings_date": "2027-01-26",
@@ -104747,7 +104898,7 @@
     "target_mediana": 465.0,
     "affidabilita": []
    },
-   "eps": 12.32,
+   "eps": 12.45,
    "beta": 0.77,
    "sharpe_1y": 1.02,
    "sortino_1y": 1.58,
@@ -104768,10 +104919,10 @@
     "float_shares": 1699834616.0,
     "float_pct": 98.7,
     "avg_volume_30d": 6677356.0,
-    "pe_ttm": 34.7573,
-    "forward_pe": 24.9939,
-    "eps_ttm": 12.32,
-    "eps_forward": 17.1326,
+    "pe_ttm": 34.3944,
+    "forward_pe": 24.9676,
+    "eps_ttm": 12.45,
+    "eps_forward": 17.1506,
     "revenue_fy": 45902999552.0,
     "net_income_fy": 23311998976.0,
     "revenue_growth": 0.132,
@@ -104839,9 +104990,11 @@
     "ebitda_ttm": 31277000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 45903000000.0,
     "margine_ebitda_pct": 68.1,
     "copertura_ebitda": 41.26,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 7988000000.0,
     "debito_netto_ebitda": 0.26,
     "valuta": "USD"
@@ -106730,9 +106883,11 @@
     "ebitda_ttm": 23326000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 36288000000.0,
     "margine_ebitda_pct": 64.3,
     "copertura_ebitda": 28.73,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 13474000000.0,
     "debito_netto_ebitda": 0.58,
     "valuta": "USD"
@@ -108600,9 +108755,11 @@
     "ebitda_ttm": 19266000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 43138000000.0,
     "margine_ebitda_pct": 44.7,
     "copertura_ebitda": 12.69,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 40879000000.0,
     "debito_netto_ebitda": 2.12,
     "valuta": "USD"
@@ -110370,9 +110527,9 @@
      250.07,
      268.43,
      324.5,
-     348.61,
+     348.6,
      345.54,
-     336.46,
+     336.45,
      329.49,
      337.78,
      353.14,
@@ -110747,9 +110904,11 @@
     "ebitda_ttm": 11687000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-07-31",
     "ricavi_ttm": 47982000000.0,
     "margine_ebitda_pct": 24.4,
     "copertura_ebitda": 4.03,
+    "bilancio_al": "2026-07-31",
     "debito_netto": 53902000000.0,
     "debito_netto_ebitda": 4.61,
     "valuta": "USD"
@@ -111615,7 +111774,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -112974,7 +113133,9 @@
     "ebitda_ttm": 23179000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "copertura_ebitda": 12.16,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 40639000000.0,
     "debito_netto_ebitda": 1.75,
     "valuta": "USD"
@@ -114233,7 +114394,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": -0.85,
-   "pe": 36.8,
+   "pe": 37.4,
    "ath": 47.09,
    "ath_dist_pct": -45.2,
    "sma200_dist_pct": -2.6,
@@ -115106,7 +115267,7 @@
     "target_mediana": 29.5,
     "affidabilita": []
    },
-   "eps": 0.7,
+   "eps": 0.69,
    "beta": 0.31,
    "sharpe_1y": 0.12,
    "sortino_1y": 0.18,
@@ -115127,10 +115288,10 @@
     "float_shares": 5692557920.0,
     "float_pct": 99.9,
     "avg_volume_30d": 34993157.0,
-    "pe_ttm": 36.8429,
-    "forward_pe": 8.9571,
-    "eps_ttm": 0.7,
-    "eps_forward": 2.8793,
+    "pe_ttm": 37.3768,
+    "forward_pe": 8.7593,
+    "eps_ttm": 0.69,
+    "eps_forward": 2.9443,
     "revenue_fy": 63623999488.0,
     "net_income_fy": 4038000128.0,
     "revenue_growth": -0.004,
@@ -115198,9 +115359,11 @@
     "ebitda_ttm": 25052000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 63625000000.0,
     "margine_ebitda_pct": 39.4,
     "copertura_ebitda": 9.25,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 48399000000.0,
     "debito_netto_ebitda": 1.93,
     "valuta": "USD"
@@ -116838,7 +117001,7 @@
      198.48,
      203.34,
      209.18,
-     219.96,
+     219.97,
      216.5,
      207.38,
      196.24,
@@ -117183,9 +117346,9 @@
     "float_pct": null,
     "avg_volume_30d": 2333759.0,
     "pe_ttm": 11.8321,
-    "forward_pe": 11.0935,
+    "forward_pe": 11.0672,
     "eps_ttm": 69.55,
-    "eps_forward": 74.1803,
+    "eps_forward": 74.3565,
     "revenue_fy": 71036002304.0,
     "net_income_fy": 21241999360.0,
     "revenue_growth": 0.233,
@@ -117226,25 +117389,25 @@
     "debito": 480188000000.0,
     "patrimonio": 124929000000.0,
     "bilancio_al": "2026-09-30",
-    "ocf_ttm": -41283000000.0,
-    "capex_ttm": -2179000000.0,
+    "ocf_ttm": -37858000000.0,
+    "capex_ttm": -2123000000.0,
     "trimestri": 4,
     "cashflow_al": "2026-09-30",
-    "fcf_ttm": -43462000000.0,
-    "mesi_capex": 1113.2,
-    "mesi_operativi": 58.8,
+    "fcf_ttm": -39981000000.0,
+    "mesi_capex": 1142.5,
+    "mesi_operativi": 64.1,
     "debito_netto": 278057000000.0,
     "valuta": "USD"
    },
    "credito": {
-    "oneri_ttm": 69746000000.0,
+    "oneri_ttm": 70869000000.0,
     "trimestri": 4,
     "conto_al": "2026-09-30",
-    "oneri_var_4trim_pct": 12.1,
+    "oneri_var_4trim_pct": 14.1,
     "oneri_trim": [
-     16970000000,
      16671000000,
      17082000000,
+     18093000000,
      19023000000
     ],
     "debito_corrente": 114076000000.0,
@@ -117263,10 +117426,10 @@
     },
     "ocf_ultimo_trim": 4181000000.0,
     "ocf_ultimo_al": "2026-09-30",
-    "utile_12m": 19639000000.0,
+    "utile_12m": 22169000000.0,
     "ricavi_12m": 69698000000.0,
-    "riacquisti_12m": -15200000000.0,
-    "dividendi_12m": -6180000000.0,
+    "riacquisti_12m": -17875000000.0,
+    "dividendi_12m": -6307000000.0,
     "trimestri": {
      "utile_12m": 4,
      "ricavi_12m": 4,
@@ -118333,9 +118496,9 @@
      {
       "trim": "2026-06-30",
       "ricavi": 20338000000,
-      "utile": null,
+      "utile": 6628000000,
       "operativo": null,
-      "margine": null,
+      "margine": 32.6,
       "margine_op": null
      },
      {
@@ -120937,7 +121100,7 @@
      92.55,
      88.23,
      93.48,
-     103.23,
+     103.24,
      98.0,
      96.6,
      92.52,
@@ -121061,7 +121224,7 @@
      303.29,
      302.1,
      302.93,
-     322.37,
+     322.36,
      334.78,
      338.05,
      334.1,
@@ -121334,7 +121497,7 @@
      1106.05,
      1107.81,
      1109.42,
-     1109.86,
+     1109.85,
      1111.9,
      1113.47,
      1114.1,
@@ -121483,9 +121646,11 @@
     "ebitda_ttm": 11684000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 28542000000.0,
     "margine_ebitda_pct": 40.9,
     "copertura_ebitda": 21.56,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -1222000000.0,
     "debito_netto_ebitda": -0.1,
     "valuta": "USD"
@@ -123510,7 +123675,7 @@
      1314.33,
      1316.53,
      1317.06,
-     1316.34
+     1316.29
     ]
    },
    "earnings_date": "2027-02-03",
@@ -123627,8 +123792,10 @@
     "ebitda_ttm": 58512500000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 86462000000.0,
     "margine_ebitda_pct": 67.7,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 44618000000.0,
     "debito_netto_ebitda": 0.76,
     "valuta": "USD"
@@ -125400,8 +125567,10 @@
     "ebitda_ttm": 17934000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-07-31",
     "ricavi_ttm": 151197000000.0,
     "margine_ebitda_pct": 11.9,
+    "bilancio_al": "2026-07-31",
     "debito_netto": 22897000000.0,
     "debito_netto_ebitda": 1.28,
     "valuta": "USD"
@@ -127261,9 +127430,11 @@
     "ebitda_ttm": 1225100000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 3742800000.0,
     "margine_ebitda_pct": 32.7,
     "copertura_ebitda": 66.22,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -549400000.0,
     "debito_netto_ebitda": -0.45,
     "valuta": "USD"
@@ -128446,7 +128617,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 0.78,
-   "pe": 36.3,
+   "pe": 35.9,
    "ath": 379.56,
    "ath_dist_pct": -49.5,
    "sma200_dist_pct": -27.9,
@@ -128916,7 +129087,7 @@
     "target_mediana": 325.0,
     "affidabilita": []
    },
-   "eps": 5.28,
+   "eps": 5.35,
    "beta": 2.16,
    "sharpe_1y": -0.0,
    "sortino_1y": -0.0,
@@ -128937,10 +129108,10 @@
     "float_shares": 383936045.0,
     "float_pct": 99.7,
     "avg_volume_30d": 6517659.0,
-    "pe_ttm": 36.3276,
-    "forward_pe": 19.3487,
-    "eps_ttm": 5.28,
-    "eps_forward": 9.9133,
+    "pe_ttm": 35.8523,
+    "forward_pe": 19.426,
+    "eps_ttm": 5.35,
+    "eps_forward": 9.8739,
     "revenue_fy": 13116600320.0,
     "net_income_fy": 2098000000.0,
     "revenue_growth": 0.612,
@@ -129008,8 +129179,10 @@
     "ebitda_ttm": 3105800000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 13116600000.0,
     "margine_ebitda_pct": 23.7,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -354800000.0,
     "debito_netto_ebitda": -0.11,
     "valuta": "USD"
@@ -131210,9 +131383,11 @@
     "ebitda_ttm": 166701000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 333650000000.0,
     "margine_ebitda_pct": 50.0,
     "copertura_ebitda": 76.82,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 88128000000.0,
     "debito_netto_ebitda": 0.53,
     "valuta": "DKK"
@@ -132397,7 +132572,7 @@
    "price_asof_arretrata_da": null,
    "price_live": false,
    "change_pct": 1.12,
-   "pe": 14.9,
+   "pe": 14.8,
    "ath": 96.59,
    "ath_dist_pct": -14.9,
    "sma200_dist_pct": -3.6,
@@ -133270,7 +133445,7 @@
     "target_mediana": 100.0,
     "affidabilita": []
    },
-   "eps": 5.52,
+   "eps": 5.55,
    "beta": 0.59,
    "sharpe_1y": 0.06,
    "sortino_1y": 0.08,
@@ -133291,10 +133466,10 @@
     "float_shares": 2092712949.0,
     "float_pct": 99.8,
     "avg_volume_30d": 12193392.0,
-    "pe_ttm": 14.8986,
-    "forward_pe": 18.8153,
-    "eps_ttm": 5.52,
-    "eps_forward": 4.3709,
+    "pe_ttm": 14.818,
+    "forward_pe": 18.8209,
+    "eps_ttm": 5.55,
+    "eps_forward": 4.3696,
     "revenue_fy": 28824999936.0,
     "net_income_fy": 11637000192.0,
     "revenue_growth": 0.016,
@@ -133360,13 +133535,15 @@
     ],
     "debito_corrente": 16807000000.0,
     "debito_lungo": 97125000000.0,
-    "ebitda_ttm": 16111000000.0,
+    "ebitda_ttm": 16273000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 28825000000.0,
-    "margine_ebitda_pct": 55.9,
+    "margine_ebitda_pct": 56.5,
+    "bilancio_al": "2026-09-30",
     "debito_netto": 108353000000.0,
-    "debito_netto_ebitda": 6.73,
+    "debito_netto_ebitda": 6.66,
     "valuta": "USD"
    },
    "solidita": {
@@ -135119,9 +135296,9 @@
     "float_pct": 93.3,
     "avg_volume_30d": 14263668.0,
     "pe_ttm": null,
-    "forward_pe": -59.4171,
+    "forward_pe": -57.478,
     "eps_ttm": -7.04,
-    "eps_forward": -4.052,
+    "eps_forward": -4.1887,
     "revenue_fy": 2524999936.0,
     "net_income_fy": -2788999936.0,
     "revenue_growth": 0.292,
@@ -135193,9 +135370,11 @@
     "ebitda_ttm": -2408000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 4,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 2525000000.0,
     "margine_ebitda_pct": -95.4,
     "copertura_ebitda": -40.13,
+    "bilancio_al": "2026-09-30",
     "debito_netto": -942000000.0,
     "valuta": "USD"
    },
@@ -136357,7 +136536,7 @@
   },
   {
    "ticker": "ANT",
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
@@ -136627,8 +136806,10 @@
     "ebitda_ttm": 41930000000.0,
     "ebitda_fonte": "Normalized EBITDA",
     "ebitda_trimestri": 3,
+    "ebitda_al": "2026-09-30",
     "ricavi_ttm": 20378000000.0,
     "margine_ebitda_ns": "poste non operative o ricavi pre-scala: margine non significativo",
+    "bilancio_al": "2026-09-30",
     "debito_netto": 1467000000.0,
     "valuta": "USD"
    },
@@ -137004,7 +137185,7 @@
   },
   {
    "ticker": "ANT",
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "value_eur": 21802.07,
    "sector": "Technology"
   },
@@ -144244,8 +144425,8 @@
    {
     "key": "EURJPY=X",
     "label": "EUR/JPY",
-    "value": "172.35",
-    "change_pct": -0.54,
+    "value": "172.27",
+    "change_pct": -0.59,
     "suffix": "%"
    }
   ],
@@ -146322,6 +146503,13 @@
   "news": {
    "voci": [
     {
+     "titolo": "Bond Traders Look to January Data With 2027 Fed Bets at Stake",
+     "riassunto": "The US Treasuries market is looking past the year-end holidays to fresh inflation and jobs data next month to determine whether 10-year yields remain anchored around 5%, not far below multidecade highs.",
+     "fonte": "Bloomberg",
+     "quando": "2026-12-20T20:00:00Z",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-20/bond-traders-look-to-january-data-with-2027-fed-bets-at-stake"
+    },
+    {
      "titolo": "Treasury Needs Better Leadership, Lutnick ‘Needs to Go,’ says Rep. Ivey",
      "riassunto": "Rep. Glenn Ivey (D-MD) joins Bloomberg This Weekend to call for Commerce Secretary Howard Lutnick’s departure, stronger AI chip export controls and greater corporate accountability amid the Nvidia controversy. Speaking with hosts David Gura and Christina Ruffini, Ivey also calls for congressional oversight of US milita",
      "fonte": "Bloomberg",
@@ -146439,13 +146627,6 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-10T19:51:51Z",
      "url": "https://www.cnbc.com/2026/12/10/us-budget-deficit-jumped-in-november-now-up-28percent-from-a-year-ago-on-debt-financing-burden.html"
-    },
-    {
-     "titolo": "Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
-     "riassunto": "Implan estimates fewer entry-level hires in AI-exposed fields could reduce U.S. GDP by about $11 billion a year.",
-     "fonte": "CNBC Economia",
-     "quando": "2026-12-10T16:51:27Z",
-     "url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html"
     }
    ],
    "fonti": [
@@ -154353,7 +154534,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 46
+     "score": 40
     },
     {
      "label": "Treasury 10A",
@@ -154500,7 +154681,7 @@
       "qqq": 78.1
      }
     },
-    "azioni_in_circolazione": 69700000,
+    "azioni_in_circolazione": null,
     "asof": "2026-12-18",
     "price": 220.73,
     "d1": -0.47,
@@ -155164,7 +155345,7 @@
       "qqq": 78.1
      }
     },
-    "azioni_in_circolazione": 120253000,
+    "azioni_in_circolazione": null,
     "asof": "2026-12-18",
     "price": 117.67,
     "d1": 2.0,
@@ -155247,7 +155428,7 @@
       "qqq": 78.1
      }
     },
-    "azioni_in_circolazione": 197415008,
+    "azioni_in_circolazione": null,
     "asof": "2026-12-18",
     "price": 178.04,
     "d1": 0.13,
@@ -155745,7 +155926,7 @@
       "qqq": 78.1
      }
     },
-    "azioni_in_circolazione": 272056000,
+    "azioni_in_circolazione": null,
     "asof": "2026-12-18",
     "price": 168.27,
     "d1": 1.69,
@@ -155828,7 +156009,7 @@
       "qqq": 78.1
      }
     },
-    "azioni_in_circolazione": 2800000,
+    "azioni_in_circolazione": null,
     "asof": "2026-12-18",
     "price": 78.38,
     "d1": 1.06,
@@ -155994,7 +156175,7 @@
       "qqq": 78.1
      }
     },
-    "azioni_in_circolazione": 11670900,
+    "azioni_in_circolazione": null,
     "asof": "2026-12-18",
     "price": 470.61,
     "d1": 0.5,
@@ -159612,10 +159793,7 @@
     }
    ],
    "treasury_curve": null,
-   "bce_eurusd": {
-    "errore": "HTTPSConnectionPool(host='data-api.ecb.europa.eu', port=443): Read timed out. (read timeout=20)",
-    "fonte": "BCE SDMX"
-   },
+   "bce_eurusd": null,
    "bls": {
     "errore": "Expecting value: line 1 column 1 (char 0)",
     "fonte": "BLS public API v1"
@@ -159964,6 +160142,13 @@
     ],
     "BE": [
      {
+      "titolo": "Oracle’s Jupiter Pipeline Is Three Months Late. Bloom Energy Has Up to 2.45 GW Waiting - TIKR.com",
+      "riassunto": "Oracle’s Jupiter Pipeline Is Three Months Late. Bloom Energy Has Up to 2.45 GW Waiting TIKR.com",
+      "fonte": "Google News",
+      "quando": "2026-12-20T17:15:00Z",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQU21waGxXUmJaYV9XcVczUGxNUDFjeGROUjdQaFRiTmhfWVNYU21qejZjLWdKYlAySnMwSFowUVNSWGNFOVF1NEdMdUVHRk1QTFVwMGdPd2NVVmI3T2JLRU5RU3NzQ0loZ2YxUVQzQ0cxYnpjSXg1N3R0UU1uNEVtbXNfUUJLUEEyOXNISko3UEt4Q1plMUZQVDUzNUdHMkJRdEllUmIzbjN1NFhCTElj?oc=5"
+     },
+     {
       "titolo": "3 Stocks to Buy Before 2027 That Can Power AI Data Centers Without Waiting on the Grid - The Globe and Mail",
       "riassunto": "3 Stocks to Buy Before 2027 That Can Power AI Data Centers Without Waiting on the Grid The Globe and Mail",
       "fonte": "Google News",
@@ -159997,22 +160182,22 @@
       "fonte": "Google News",
       "quando": "2026-12-18T18:56:01Z",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSi01MnowamFPU1NrS1BKd2xWLWJqUld4OEdvOFVtYzZ2Z2ZqTFdCZ3Bmc0FoZUNpbmJRWkk1SEFfNk9GM1U0bHhSc0NfekVDdGtSSnh0alZNWkItTjZJTHNRQWFkdDZ2X0kyU0NsdENGVi1ZTzdhOFpVeUJzb0g3VVRqVk96N2VIeW11Tm9LZEVLTk9N?oc=5"
-     },
-     {
-      "titolo": "Why Did Bloom Energy Stock Jump Again? - Trefis",
-      "riassunto": "Why Did Bloom Energy Stock Jump Again? Trefis",
-      "fonte": "Google News",
-      "quando": "2026-12-18T15:47:56Z",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLVN5Nl8wUExNaEdsRTA4MVlnVG5ycUJGQnZseVppTkZLUkNVSFJUcjFBR1BEMVVNMEdPdTNEbjZEYmN4Ym11WFM4VG9CV3czYzVGLU1aWnhsRzNqR0pjRkkyN1Q2VXNYZUVjMXpib3Zadnh2VVJVQUdrNGpHSlBLRjdpdnlBWEhjUkpDbG9XMXJYQ2VnT3V3b1lwdEo?oc=5"
      }
     ],
     "CRWV": [
      {
-      "titolo": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling - 24/7 Wall St.",
-      "riassunto": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling 24/7 Wall St.",
+      "titolo": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs - Yahoo Finance",
+      "riassunto": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs Yahoo Finance",
       "fonte": "Google News",
-      "quando": "2026-12-20T14:22:00Z",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZXhaemJnOU5WM1N2ZjZkMkU4c0VqQ2ZNMHByMW5TcUFuNTZYR3gwU3RYd3M5dUwybDFMMVJ6RDZJWEptd2dwRVZIeldEWktIRHAxZlFSRmRvQlp3UlA5bXdsUUNKUXZpaFpnYUYwNEo1RjhMYzZSUlhaRE5Sc1J4RlhDNHYxb0dQZk1pd0NVd0lvaTZhWmVlczBjNjFxNkRjcFEtNmhSaWZDSXNSR0hXeA?oc=5"
+      "quando": "2026-12-20T19:21:03Z",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWkhXc1Ruc3lrOUVpZU9YZkVyVzZGaVptTUlKcURWTmd6TlUzX1lPNmdHMWZySEQzT3BaXzd2WEoxMjhtV1NhQ3JjVG5wXzFZTXB6M1lZeDlxMWgwUF9lUllGOXJjaGF2OFRLTlAxYzJTLWNPX2JiX2xjbWxYcHVpNURiZVlucXNVTnRRSHc4TXZtXzFTZXhidWV1NA?oc=5"
+     },
+     {
+      "titolo": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling - Yahoo Finance",
+      "riassunto": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling Yahoo FinanceCoreWeave Soars 36% in a Week as AI Funding Fears Ease. Take Profits, or Buy More? TIKR.comCoreWeave Stock Is Down More Than 50% Since Joining the Nasdaq-100. Index Funds Must Sell It by December 21, But Demand Could Be 10x Supply. Barch",
+      "fonte": "Google News",
+      "quando": "2026-12-20T14:22:37Z",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxON1laRjQzWU1uRnJZMEpoczdTVWdsLVhXN0gxYmgxdmpvVWpmdlZOMnhWc3RkZ2RYX05OY092eHl5anNjTklDb09lQ3lFdzBzc29tdUlkY2VLbnZJcmUwOVdRX3FIdTdlRlE2SFItdnViZTRlMV9SLUxmeGZtVEtaQXZKUG54NVU3WW1hYU9CSExZOTln?oc=5"
      },
      {
       "titolo": "In Spotlight: CoreWeave (CRWV) Gets 36% Boost From This Major Development - Yahoo Finance",
@@ -160020,20 +160205,6 @@
       "fonte": "Google News",
       "quando": "2026-12-20T00:01:00Z",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWE14YWs2UkdxbGd4M2pxVWo1TmhXQ2ljOTNlRTBCUVkzOFJwZjl5WjQ0NVhtTGNlejhyTTNOY3Z5ZFZFZ0tYT2VlV3F6SnNfYll3UlJObW93UEYxaW01RFZxSE9uQ3Z2V1Uzdm03SHF0S1JIenJRTFU3VWJlMDFUUXV6Q3dLbUFiTUZ1S216blZtZU1jTFhUWms4V0g?oc=5"
-     },
-     {
-      "titolo": "CoreWeave Soars 36% in a Week as AI Funding Fears Ease. Take Profits, or Buy More? - TIKR.com",
-      "riassunto": "CoreWeave Soars 36% in a Week as AI Funding Fears Ease. Take Profits, or Buy More? TIKR.comCoreWeave Stocks Soar 11% as AI Cloud Names Lead Thursday's Rebound Yahoo FinanceCoreWeave Stock Is Down More Than 50% Since Joining the Nasdaq-100. Index Funds Must Sell It by December 21, But Demand Could Be 10x Supply. Barchar",
-      "fonte": "Google News",
-      "quando": "2026-12-19T21:43:30Z",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMFMzQWdqR25iQkl3OVNPQUFfV2FfOEstMmszaTBwemp0XzFHSVhwcS0wV1hFcVo0WmhYUHdFQ1lWNTlfZTZ4RC01RWFQMV9xNlJudEtISTkwY19JblNoN01oWEVoSDhQVkZqYTBkM1htY0hfelF6ZEVKT283T240ZzRnNm50VUZReHA3eDdBN28wWHZqYmJQZUNBWUJYa2psdHJBMGdVOA?oc=5"
-     },
-     {
-      "titolo": "Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius - Yahoo Finance",
-      "riassunto": "Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-19T13:36:25Z",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTXUybkRZT1lvQ1NDeGpra3RNRFVKUW1MR1pub1V0V1IxTTVkb2NaM2xfcHZjYlhDVlk0dzlOajhWUjl3akhjM29pM0lobUlVaS1yaGt5MXN6dVJQMlJRUXJub3RCdmxTeU1FVUFvSFRkWmtwb005NHRyX1ZQUTdLM09DZXByT1VYQkFKYy1YZU1YTHJxUWNR?oc=5"
      },
      {
       "titolo": "CoreWeave: Burning Cash But Borrowing Smarter - Seeking Alpha",
@@ -160048,6 +160219,13 @@
       "fonte": "Google News",
       "quando": "2026-12-18T22:22:34Z",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUHpVeHJhclJUWXExd2s0SVgwaV83WWw3VjZ2b3VYakNUcFotWGtxaDFaUjUyWF9NaEFxVmtNdXNNS2FzVHFqNWRkOTlxREMwSWJxcG1wbzl1dTFFcTBBTDkwd0VEcDh5LVZyNDlicU1mR0o0YkZvNm9aRkJHcDFPV1BjdGhmZENQQ094U2k5RzBhZTlMN3pKLUhiT1M2c2twOVlNZ3VyNFA0dzQzLUZ6STdn?oc=5"
+     },
+     {
+      "titolo": "CoreWeave, Inc. Class A Common Stock (CRWV) Stock Price and Data - Business Insider",
+      "riassunto": "CoreWeave, Inc. Class A Common Stock (CRWV) Stock Price and Data Business Insider",
+      "fonte": "Google News",
+      "quando": "2026-12-18T21:38:30Z",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5kQmFUMHFVT1RpWUtaOFM4dVZPLVZoNk5iTF81V19hRkdVTFFCeXVfcFlHZ0dIRmc1eHN5U3R1SnB6dHFnV25FTlMzajJSM3REeExtRWgzclFzNDlCZS1SSUpBTnNqX1Y4?oc=5"
      }
     ],
     "MRVL": [
@@ -160096,6 +160274,13 @@
     ],
     "MSTR": [
      {
+      "titolo": "Bitcoin Price Rebounds 7%: Can Coinbase and Strategy Stocks Recover Ahead of Christmas? - Stocks Down Under",
+      "riassunto": "Bitcoin Price Rebounds 7%: Can Coinbase and Strategy Stocks Recover Ahead of Christmas? Stocks Down Under",
+      "fonte": "Google News",
+      "quando": "2026-12-20T20:29:47Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE84U0UwX1pKUmUxWnBsWDZ3d3JtSjNfRWduekJxU1dheldjTWQtRV9rUDNOblhmdDItWFhTS3pFUzRaVVctQVhvamZGdjlLZ1ZtcS03VGpjVjJSZ19HRjdrTi14Q0Zpam1sdWNBS25kSkthUFBuQ3NidjlubWdvUjQ?oc=5"
+     },
+     {
       "titolo": "Did Price Target Cut Just Shift Strategy (MSTR) Stock's Investment Narrative? - Simply Wall St",
       "riassunto": "Did Price Target Cut Just Shift Strategy (MSTR) Stock's Investment Narrative? Simply Wall St",
       "fonte": "Google News",
@@ -160129,23 +160314,9 @@
       "fonte": "Google News",
       "quando": "2026-12-18T16:17:50Z",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQb3pFNlpWU1dSLUZmckd2UWJfWVNpb1RQeTFTTGUzSERlNUR1Z1NFMURPY05jNnQ4YTQ3N3owUVJwR19WUk16WlR1Q1B4RmdYNF9fWmtlVHpkZmZyZWVld3dBOWVNd1d0cHVWV0xwVnY5aDB4MGhBNzNkTDlFS2s4UXFDM3Y5ZVNScW5wYlp4bEo1UThpZ2x5MEtOdXVRaTBMaUVFbTFGYU1GUkppNFk5VmFPR1o?oc=5"
-     },
-     {
-      "titolo": "Strategy (MSTR) Could Be 57% Undervalued On Bitcoin Price And Financing Risks - Yahoo Finance",
-      "riassunto": "Strategy (MSTR) Could Be 57% Undervalued On Bitcoin Price And Financing Risks Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-18T16:10:59Z",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNajhKT3lhb2lhcjZkT3VCYkhwVjdNeDFzeEkxMHpfNmJUR3Z5SVZuSzJpLVhBM3NVeVNHR05URlUyWm8ySDRaNU5va2RlS2VZT1NEYnVDQmZ6bXU3WDJRM1RaSTlTeEpUbXE5dnJLY21Ebmh1bDcwTm9UU0FEdlE1MWdGZS0yVnlVdGU3dkVHb29ZVWI3cHZseEwxQWxFU1l2?oc=5"
      }
     ],
     "MU": [
-     {
-      "titolo": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? - The Globe and Mail",
-      "riassunto": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? The Globe and Mail",
-      "fonte": "Google News",
-      "quando": "2026-12-20T17:04:48Z",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeDYtdFJtbXF5TENac195dXBoc3RXWndRaFNoNFJUQVQ0cGhvM244UXVDeml4eHdyNHVuUkxPWEVCWVpfaVlSTHdrYWJCWVowYy02RERqUWkxeWxHUVAxNjJmZHQ0enVEOUZxVHJ3SFVObGRwVzJUbE1rVmFLTXZ2UXd1MUh3dWlsZFJ5bE13SjZSb0J2bXc1RWtyRkFHZDhlNlZSbldjNzJxVGZEc2dXanM3SjllU1RBc0dIblZnY0xyX2RhLXNUQ2VQMldPd1dLbWoxelUyZ3J4dw?oc=5"
-     },
      {
       "titolo": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? - Yahoo Finance",
       "riassunto": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? Yahoo Finance",
@@ -160154,11 +160325,18 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUmFNamdFMklKSXNjakN4OWh6cHd4RGxBcjJHdHZWLWRzUjVMT19RdjRRa1FNbUpZY1JTaEprTjY0MFdBQTc4dEk0eExfek9IYUdLWmQzcTM0anJIOTMyUmlkVTdfeFMybm5pUl9HZkVZNGtucmtaSlI2VFF3UGhPbkdhbTB4aG5SVkpXVjRFaVZqbTFWTWM4?oc=5"
      },
      {
-      "titolo": "Should You Buy Micron Technology Stock While It's Below $1,000? - The Motley Fool",
-      "riassunto": "Should You Buy Micron Technology Stock While It's Below $1,000? The Motley Fool",
+      "titolo": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? - 24/7 Wall St.",
+      "riassunto": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? 24/7 Wall St.",
       "fonte": "Google News",
-      "quando": "2026-12-20T09:31:01Z",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdTQ2OHU3SUQ4VEFTd1FRR1hiVXlSUTUxb0hJS3RhcDJaVDMyOXZxbzdFQ0p5S0FKNzJ5MWsxb2hLUk12WF96UDRUUzN2U016dzhxSEIteU4zWVd6MmxMNm1DRTRmMmpjZmhaaUt4VHZVTVdfLVVCUERQdTQwYUxfTE45M2JwckZGRFB0bHZjTGhoYV8zR3JBRW5nQWxFbWVCb1plcg?oc=5"
+      "quando": "2026-12-20T16:57:00Z",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVnU2eWMxVFozczFwaDdpVm9iSVNXWm5VZVVXclNEU2c4RzV0NGNwZ2JpNmhRTkFYQWpJamViNWRMX0pxNFFzZlhibW93WGh3SXNMX3lmODdweVU3WnhWeEFJLXVXT3BycU5EYU9QbEItRndpZDZ4R0FRYWp3UGM0c3Y2d28zQzZ3bmN0V3RlTU80ODJ5QWIzQVg0UXh5ZXZteW5URHJn?oc=5"
+     },
+     {
+      "titolo": "Micron Investors Don't Need To Fear the Memory Cycle. Here's Why. - The Motley Fool",
+      "riassunto": "Micron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley Fool",
+      "fonte": "Google News",
+      "quando": "2026-12-20T16:06:01Z",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPV2JJdGZZTEtwb3FUOWxpc1VSbnRUbWJfYmNHQnNrb0tqMHkwVklHNmszT0lQS056Wi1OTFhJa3B3MzR2aldPcllobkdwM0diYkxPVTFHbHl5X3pjdURKNmlNcXAtRzU4OS1Uel9DVXdsbnlSLXg5aElnMU9ha1pmckFfTHZ0OGV4YjVvaFFiNEdhUnU1LXoxRk9aQWJQRHlsdEJPZnAxT2paZw?oc=5"
      },
      {
       "titolo": "Micron Stock Slides Nearly 7% Overnight: Sanjay Mehrotra Calls Memory Market ‘Totally Undersupplied’ Through 2028 - Yahoo Finance",
@@ -160176,7 +160354,7 @@
      },
      {
       "titolo": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day - Yahoo Finance",
-      "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sMicron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley FoolMicron Slides After Sales Outlook Fails to Impress Inv",
+      "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sShould You Buy Micron Technology Stock While It's Below $1,000? The Motley FoolMicron Slides After Sales Outlook Fails to Impress Inves",
       "fonte": "Google News",
       "quando": "2026-12-19T14:00:00Z",
       "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQQnZxV0FvOXZoWVdvVGpseFhPUnIwbTEtYVhDdzBic2djWlhuODg2clktT2d1WmpiUFpWOF9QWGMweTkxQzhQSUc2ZW95clNyRG9qQzJUcEhXUVg4SGM2MUE1TFlPVkpET3Jxc1l1Y2lhNHkyN2IzSlBFeDRqSERxSVNzLUthX0J2RjZoeUFBRG8tMmUyOVhjVHB5M2QxRXllZXhtQXM5Q3lTRUFQTXNZZU05SG9OaFRyM19xN05jMWNZY1lONU9iR3ZBZlhDN2FqTjlfM2NFRzMwYnNqOG5LY283cUU4LVNUS0lvbA?oc=5"
@@ -160191,11 +160369,18 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaWRiRlk0NEdWM0lGWmNXZWpJOGdtZ1poMTBvLXY1UE45YTlpZUJ4UHZsNXlIQWVaU2FWNzRaYk5wdlNjZ3IyQVFQcnZwWDZXV1E3Tk9Za24zenZzSlFLNjV2MXZXb3Y1eDZaN1had0E1THZTOFFjeEdBRE91Z1E0TEdBX0xXczRETlJyWVZUYw?oc=5"
      },
      {
-      "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - The Motley Fool",
-      "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? The Motley Fool",
+      "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - Nasdaq",
+      "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? Nasdaq",
       "fonte": "Google News",
-      "quando": "2026-12-20T17:30:01Z",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTGJyV1UwV3RlYzZlZUpidFZ0b2NULTlFMUQxWlVjOTEwQUhMZHJ2eVRWUGtsM1pUWkViMGdpcHhMNk5OOTZQb09vWHNkb3RiMzJaVHRhbGowT2VFOXpDLXh6cFNTaWRFb3R0V1B4LWRVRDNBakxGVkRUWHlUMkNKbWZGSVZqaV9TVEVXWXB3ZVlJMXlKZFVBT3F4S0FpZC11enMtYVFKbjhXT3lLRmJUenFiWkM2OWtUYk5wV3ZYUGdyb3VRSElhNQ?oc=5"
+      "quando": "2026-12-20T17:50:00Z",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTVRDdC1MMl8tcXJReEpKR3RSczNNcUVmTVR5VlFVQzc3N1p4c1BrWFl6RzNiZ2s2RXZkRTl4ZkJzaEIyY1VWUGRCalNweUt6ZlZRQ01iZ1M5ZEJtbkM5RzdPTHRaRVl0bEtiVWtMb2FHQkZBUVRzR0RLRFlkN19VQWg5eG9EeGxPVDVYV0s3Y2JpODBzQjR5bmZmXzUzc3A1cU8wN1o5WnY4blhWUjFEODF6Z2QxVXpxcUxpQg?oc=5"
+     },
+     {
+      "titolo": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) - Yahoo Finance",
+      "riassunto": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-20T14:51:02Z",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcGRLNjBTOEp5X1VxbTBWcW41cE1XNVJNLXJLaThrV29BeER2UnVwR0VuZDRSUzgzVUVkQXVvX21lQ0k1WHN0R3NLN3F0T3YxNFF5WWo1SjROa05jeUdhR2VRYXdfdzFKcFQwRDhNUi1aVExJTEFCV0VoNzlkcWR6RDk4VFIyZG9xV284UmRjUFdFQ29tMWZDdVJGZVlNUQ?oc=5"
      },
      {
       "titolo": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) - The Motley Fool",
@@ -160217,57 +160402,6 @@
       "fonte": "Google News",
       "quando": "2026-12-20T13:45:01Z",
       "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNlN5VV8zMVRETTBIbF95NTBHYWR5aDlSSUQxQjhqTjhfX1Jta2NUR1dXU1U2Z0RPb0haTnBNRlhmd3J6c1FWLVlpOUp0bnNzaUpMU0dDLTF2QTVlRS1kcG1hLU91OS1UanRpNGlRT0VVUExMMzBER0V1d1dLTFh6c3I1QWtTTzNCRnExNnMweFRhVzBJSzlNb1BKTHRnQlNOejYzdnljeXdVR3ZhNkVJMXBfeUlqY0RMNHB5THBvNlZISl9QRm1wVFgwS1V0aTJ6aUZPdXRkX0taVExpWnRfSkxmMA?oc=5"
-     },
-     {
-      "titolo": "Here's the Nvidia Stock Price I Expect When 2031 Ends - Nasdaq",
-      "riassunto": "Here's the Nvidia Stock Price I Expect When 2031 Ends Nasdaq",
-      "fonte": "Google News",
-      "quando": "2026-12-20T09:05:00Z",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOS0p4MTA1TGx6Z0pkbmhBdy1FY2piYXpDWm9zOTFJS0lTX3YxT2tZNENBSnNDa1FUNHBmUkdyOUZ1ZmIxXzVnNEJIRHlZZ0xYRlA4Z1gzY3lZeEhqaGkyS1Fzd3lCR0VYdGQ3UGRuMzFXb0V2cUtBZExxdFh2S3N5TUw1SVNhOWs?oc=5"
-     }
-    ],
-    "ORCL": [
-     {
-      "titolo": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool",
-      "riassunto": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy The Motley Fool",
-      "fonte": "Google News",
-      "quando": "2026-12-20T11:36:01Z",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPWFNvQzhEb2pvTFQ4ek04eVZuVXM5SnFvaDRlWDh0THRxV3BmbjhTOWJLb2V4RjVXNkVISDhFMUVXOGp4RFdEY2M2NVV6aTN3bkI0OHVEZnhRY1ZkWHhidmFQSjV6VGNlS3RoQUNIR1RvLXgxMXZtQ3ZWVy1YRnZvRXExYWd6Z0ZqelpwSG90Q2hpQ3FZblo3YU5iUUhmQUJpVm82WWVZbi1pdXR3cmVtNHE3Qm9ROFhKOFlKcVZoVE1oR0w2Z0kxZ1cyMmFXVy1oMlpkQ096RkRodw?oc=5"
-     },
-     {
-      "titolo": "Cramer’s OpenAI warning sends a signal to Oracle stock investors - TheStreet",
-      "riassunto": "Cramer’s OpenAI warning sends a signal to Oracle stock investors TheStreet",
-      "fonte": "Google News",
-      "quando": "2026-12-19T20:07:00Z",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY2VrY050V1lveFJIblE3dTExdktvelIyN3ozaGE0bGQxZ2k3RlFrenA0NEFqSVhhTTJHWE5OdDM5WjVaaFRES0F1bGUwNmNPY3hIM0JoSldNRU1wc2htR0JydktuQWdMcENrcXFyWU8xdGNXWTBqRmQwenJ2Y0hPM3hyNWJfYS12Tzh5Z2QxeXNWYkVxNVdPRlpRQ1pQRkw1WXpGdFlONmp6UQ?oc=5"
-     },
-     {
-      "titolo": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - Nasdaq",
-      "riassunto": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? Nasdaq",
-      "fonte": "Google News",
-      "quando": "2026-12-19T18:53:00Z",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1vZWlXUTBxSlFnd1huZ0I1T1ZMZUl4NGhnNUp1MFc5NzJ1RnFncVMxLVpfcFFoTEVNVzM5QkxsRjVyQjIzTG9ZZWl4R21nMnpPSTdiZFlEWE42M0FqOU5ORjh4WTJSYzVhZVljOVRFVmZjTGZKc3NXZkFibUo?oc=5"
-     },
-     {
-      "titolo": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” - TIKR.com",
-      "riassunto": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” TIKR.com",
-      "fonte": "Google News",
-      "quando": "2026-12-19T14:26:15Z",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcHp1RWd6X0hpVzllYWtvM2FPTXZMRGNPV0VFYWtfaEpwamNmTE51ZUlzUWdIbllaZXJLMzlRbUtmWFMxN2tiTFdNb05waFpTOWRaT1ZLRUZKRUJKTzExNXQzaGJfWC0xTVFxXzh0Zm4zRkNtMWN1VnZlOTJ1Ynl0V0xadUdGRkVyTktySXNSUnpJSnlzNWJDMU5WZ2lLWHVaZ1VKN0FR?oc=5"
-     },
-     {
-      "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
-      "riassunto": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle TIKR.com",
-      "fonte": "Google News",
-      "quando": "2026-12-19T14:06:56Z",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
-     },
-     {
-      "titolo": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center - 24/7 Wall St.",
-      "riassunto": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center 24/7 Wall St.",
-      "fonte": "Google News",
-      "quando": "2026-12-18T19:02:00Z",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZl9UUy0ycl9GYThNTzVBZDJidjB0RmNJeDR1bHVzLXdtTUNVd0VmTkQxdXY3S3htM3BSMWY3Xzd3QUxvNXljS2xXMzE1YzUwTWlla2pZREU0QTVGX2pjNjN3UXhsYTdBMXZ4UVczMmRzRjE0dWlOZGpWOU5RVFJvaU5SbTZ5RWxzbmZkUUstTERBTFJHb1hoaW0wUjR0RDg3elB0cEsyVEx4VWYtRlRvWFVLOUhheU1yRHZURjd3?oc=5"
      }
     ],
     "PLTR": [
@@ -160293,11 +160427,11 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUjJNRkVVUXNpMmpjRGlyQXQzMEo3RkdSbTI2aDdzaEJaV0k2Q0xxZ3ZhdzZuZFlrSFk0OURwa3RPdGpnaURmLVNteGxqMEdQY3Fvem1SQmV6REZoQVo0VlV6S3RsZURSY3N1aVA1VWl3OWNuaGlZNW03bHpHSHllbW9Wa2NXbzlEbnZSSTBDU2NwNHlTYmc?oc=5"
      },
      {
-      "titolo": "Stanley Druckenmiller Hasn’t Returned to Nvidia Yet. But He Just Opened a Position in This High-Growth AI Big Spender. - The Globe and Mail",
-      "riassunto": "Stanley Druckenmiller Hasn’t Returned to Nvidia Yet. But He Just Opened a Position in This High-Growth AI Big Spender. The Globe and Mail",
+      "titolo": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 - Nasdaq",
+      "riassunto": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 Nasdaq",
       "fonte": "Google News",
-      "quando": "2026-12-20T11:25:43Z",
-      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOQ3JzdnMtejRjWEpIbWNjQjBqN3RENFdha01aY0E0Z3FKekdTNEtPd1h4RFVNVHJncl9haDVUN1paNWNQVmx4ZDNFNGRnNndNcTYxdDRqaktMQTc3NWs1QnVnOGdDOVhlRlQxQVpPMkVESXZMT3I4MjBjM0VrdER3RGIwWTBMQVVDMTdReThjdlh3RHNfdjVxUEFVXzdnMUo2MGRLM2NLWThERDlabFUxajliSUczR3NGLXMxanFHY3FsMUw1aVZMaDg3ckhINFY2alppdnA2TXpkMW9XY1pyV0tCUnVFRHFhSE9pbGtPQ0IwQkc1Y25HSHNvUEtpcWNWbENWMnNCZWZUd3J"
+      "quando": "2026-12-20T06:20:00Z",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOHd2a1dtMHN0X09uNWVJSndVTmRiNEtIMTR0ZV9DMnVjSlBIbWlXc2pVdG16SFNFT3h3MEJJUWtqZjRpVkR5X3hRVEg0UFFsWW92aUVMZXRZeFcwcllpLVBrUlFQNFlvRzJJOW9LTU1pMTI4T3pHb1Z0MHN4b28wSnlMMkxHTVF4d3NtT0xvTHpmX05y?oc=5"
      },
      {
       "titolo": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. - Yahoo Finance",
@@ -160307,11 +160441,11 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTkYxeXlPZGYybHpLbnNaTW9MbG1OZHBweFpuMFlaR1lIV1VsMk9pNml4UkhOeDRHRzdWY0t5ZTk3b2xHSkNoRVZfOWhKdlN3SGxuWkJzQzItd1VpakhSVGoyRFJlUmRYN2xWVTI3NmlVSVpscDdfWUt3bWUxQUllWHZqYVhaXzV3bG1nN2tiWDl6MmE4ZHRwVFpLNEZYcFAw?oc=5"
      },
      {
-      "titolo": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund - The Motley Fool",
-      "riassunto": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund The Motley Fool",
+      "titolo": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. - The Motley Fool",
+      "riassunto": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. The Motley Fool",
       "fonte": "Google News",
-      "quando": "2026-12-19T09:57:01Z",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOGFoSFdLSXF5N3B1MDNadFhRWXhmVWRYYU9IckdXV1c4c3FBSDFaTGRIem9UeUt4QWg5RTZyOHlWYmJGbEZzbHMtTzdRTndnRWlUQXI2a0VDX3ZkVzZjNmhPQnl6V0Q0WTdnMDRRdEVoc0tCOFhOWHV5ckw3XzV0X3JUSURjNlJqcklFSmtkVEVoQWpERDJJb2RlVHFqRnVD?oc=5"
+      "quando": "2026-12-19T23:04:02Z",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdDdaTmpuNHpIMnRyWXZyZmdOVkszSHBUaTlFTUU3WE1WcExGZGFNLVdwZ2R6MGFEM1Bjc1pha1lUSWFNc1ozY09tRVVILVVsdkdFS0lwMTByYjVXU2xTa0lYOVNRU3l0bW42RWoyeGdETlhnWnNNTTBQQ3ZETEUtTkxrWDBqSDRPWFVTYXJrWXhVUDdPWVpZUFNhMnE1Nkk?oc=5"
      }
     ],
     "RGTI": [
@@ -160337,25 +160471,25 @@
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVV9WSUd6V0d2eVUxVV9CZVFNbENLUkE0Rm9veXp6YUxsMUdRUjg0T2xXVHNjYi01bUlFZHlrVEdtOWQxbWFZVG5iNXdTZU9yYThUbks1SHZZTWE2Y09QZ0hjTzhWY2NsbnlpeXh5M2NfckZQVHI4SkVJMFdIVUNrMG1hSUZFUGFvZHNpUDZ5Qm5OY05RTldGNGhZaXRmM0RvZGx4bUl1ZHdrQkU?oc=5"
      },
      {
+      "titolo": "Rigetti Computing Stock Is Skyrocketing Today - Nasdaq",
+      "riassunto": "Rigetti Computing Stock Is Skyrocketing Today Nasdaq",
+      "fonte": "Google News",
+      "quando": "2026-12-18T20:53:00Z",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9HTndBN2RHY1ZWTzgyT1JRbUVxNTVQNU4xYjlZam0wcmZGSXZ4b194QVdvRVVFcFBBM2cySkkyUjRnTlJEOUs3YVhRRmRnNlJqYUtRNUVpNFVGWm1KcnZmYV9WMk9scXdrTGkzRHZ1WkxvRzNnTWh0WWZrLTFfVUU?oc=5"
+     },
+     {
+      "titolo": "Rigetti Computing, Inc. (RGTI34.SA) stock price, news, quote and history - Yahoo Finance UK",
+      "riassunto": "Rigetti Computing, Inc. (RGTI34.SA) stock price, news, quote and history Yahoo Finance UK",
+      "fonte": "Google News",
+      "quando": "2026-12-18T20:47:37Z",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CV1lITmlBcGV3aW9zY2VsLW0za1I4OFpKUWNWNTZrVXNnbENHVkZnNWd3S0pSak5qUFJwZnhrQTNpS1RhM3JnTWE5OHNVZ0ZKSnBaOXRKUm4?oc=5"
+     },
+     {
       "titolo": "Rigetti Computing Stock Is Skyrocketing Today - The Motley Fool",
       "riassunto": "Rigetti Computing Stock Is Skyrocketing Today The Motley Fool",
       "fonte": "Google News",
       "quando": "2026-12-18T20:33:01Z",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORTdYcno1UXd4Zkg2Vjc2RVI5LS1MREpIUkZDVm8xM3RWUUlTdEIyalNRaGwyR1B1dDFXYzEtMURiUFZKZ01BUUlzMkVYZ3BQaDVNYmZOd19LbVduYkQ1UWZWTmNxYnpNSWRnR2pjZHBYbkxvd0dnR2NKVkdIZ1NZT2hDTWxoUzQ2bU00WmJwRVY5QQ?oc=5"
-     },
-     {
-      "titolo": "IonQ Soars 9%, Quantinuum and Rigetti Up 14% as Quantum Stocks Rally With Tech - Yahoo Finance",
-      "riassunto": "IonQ Soars 9%, Quantinuum and Rigetti Up 14% as Quantum Stocks Rally With Tech Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-18T19:41:42Z",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSmFEMTlPMWVnTlpJajdZMlhiNDdCMHN5d1RHVFBENFdDTVUzZGMzelY4alNmdWE2NG9aOEc1cmlncVNjN0VTcUFsQnhUTlNTay1oLWo5QzBYOUt6NVRvdFU0SklVUjV3bk5LYkNVaDNaN1pfUFR5Tm5wd1Z5MDk0OGhmYXd4dTl1aXJMWTluMzduejl0YWFHMUc0cy0?oc=5"
-     },
-     {
-      "titolo": "Rigetti Computing Tokenized Stock (Robinhood) Seasonality | RGTI Monthly Returns by Year - CoinGlass",
-      "riassunto": "Rigetti Computing Tokenized Stock (Robinhood) Seasonality | RGTI Monthly Returns by Year CoinGlass",
-      "fonte": "Google News",
-      "quando": "2026-12-18T16:59:05Z",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAzeUdwaFhGY09CWGNER0dUdkZ4R0tpOEFEOERWbzgzRmZyLVhCRUs0UUllRDhMVFQ1alBBSWlqZW1oTHowMWRxQXFRM2lRWWhqVHN0VHhZM2d1SEJqVUJ5Vm9SUQ?oc=5"
      }
     ],
     "SKHY": [
@@ -160448,7 +160582,9 @@
     ]
    },
    "senza_notizie": [],
-   "non_letti": [],
+   "non_letti": [
+    "ORCL"
+   ],
    "fonti": {
     "AMD": "Google News",
     "ANT": "Google News",
@@ -160458,7 +160594,6 @@
     "MSTR": "Google News",
     "MU": "Google News",
     "NVDA": "Google News",
-    "ORCL": "Google News",
     "PLTR": "Google News",
     "RGTI": "Google News",
     "SKHY": "Google News",
@@ -160470,13 +160605,15 @@
     "Google News"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-20T19:59:53Z"
+   "letto_il": "2026-12-20T21:01:23Z"
   },
   "fonti_operative": {
    "twelvedata_configurata": true,
    "twelvedata_chiamate": 64,
    "twelvedata_successi": 64,
    "twelvedata_fallimenti": 0,
+   "twelvedata_risparmiate_gate_intraday": 0,
+   "twelvedata_nota_quota": "v571: chiamate solo run utili/post-chiusura o intraday senza chiusura precedente in PREV_DATA; risparmio dichiarato qui",
    "tiingo_configurata": false,
    "tiingo_chiamate": 0,
    "tiingo_successi": 0,
@@ -160487,17 +160624,17 @@
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-20T19:59:54Z"
+    "letto_il": "2026-12-20T21:01:24Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 5,
-    "letto_il": "2026-12-20T19:59:54Z"
+    "letto_il": "2026-12-20T21:01:24Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-20T19:59:54Z"
+    "letto_il": "2026-12-20T21:01:24Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -160595,6 +160732,13 @@
    ],
    "BE": [
     {
+     "titolo": "Oracle’s Jupiter Pipeline Is Three Months Late. Bloom Energy Has Up to 2.45 GW Waiting - TIKR.com",
+     "riassunto": "Oracle’s Jupiter Pipeline Is Three Months Late. Bloom Energy Has Up to 2.45 GW Waiting TIKR.com",
+     "fonte": "Google News",
+     "quando": "2026-12-20T17:15:00Z",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQU21waGxXUmJaYV9XcVczUGxNUDFjeGROUjdQaFRiTmhfWVNYU21qejZjLWdKYlAySnMwSFowUVNSWGNFOVF1NEdMdUVHRk1QTFVwMGdPd2NVVmI3T2JLRU5RU3NzQ0loZ2YxUVQzQ0cxYnpjSXg1N3R0UU1uNEVtbXNfUUJLUEEyOXNISko3UEt4Q1plMUZQVDUzNUdHMkJRdEllUmIzbjN1NFhCTElj?oc=5"
+    },
+    {
      "titolo": "3 Stocks to Buy Before 2027 That Can Power AI Data Centers Without Waiting on the Grid - The Globe and Mail",
      "riassunto": "3 Stocks to Buy Before 2027 That Can Power AI Data Centers Without Waiting on the Grid The Globe and Mail",
      "fonte": "Google News",
@@ -160628,22 +160772,22 @@
      "fonte": "Google News",
      "quando": "2026-12-18T18:56:01Z",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSi01MnowamFPU1NrS1BKd2xWLWJqUld4OEdvOFVtYzZ2Z2ZqTFdCZ3Bmc0FoZUNpbmJRWkk1SEFfNk9GM1U0bHhSc0NfekVDdGtSSnh0alZNWkItTjZJTHNRQWFkdDZ2X0kyU0NsdENGVi1ZTzdhOFpVeUJzb0g3VVRqVk96N2VIeW11Tm9LZEVLTk9N?oc=5"
-    },
-    {
-     "titolo": "Why Did Bloom Energy Stock Jump Again? - Trefis",
-     "riassunto": "Why Did Bloom Energy Stock Jump Again? Trefis",
-     "fonte": "Google News",
-     "quando": "2026-12-18T15:47:56Z",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLVN5Nl8wUExNaEdsRTA4MVlnVG5ycUJGQnZseVppTkZLUkNVSFJUcjFBR1BEMVVNMEdPdTNEbjZEYmN4Ym11WFM4VG9CV3czYzVGLU1aWnhsRzNqR0pjRkkyN1Q2VXNYZUVjMXpib3Zadnh2VVJVQUdrNGpHSlBLRjdpdnlBWEhjUkpDbG9XMXJYQ2VnT3V3b1lwdEo?oc=5"
     }
    ],
    "CRWV": [
     {
-     "titolo": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling - 24/7 Wall St.",
-     "riassunto": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling 24/7 Wall St.",
+     "titolo": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs - Yahoo Finance",
+     "riassunto": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs Yahoo Finance",
      "fonte": "Google News",
-     "quando": "2026-12-20T14:22:00Z",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZXhaemJnOU5WM1N2ZjZkMkU4c0VqQ2ZNMHByMW5TcUFuNTZYR3gwU3RYd3M5dUwybDFMMVJ6RDZJWEptd2dwRVZIeldEWktIRHAxZlFSRmRvQlp3UlA5bXdsUUNKUXZpaFpnYUYwNEo1RjhMYzZSUlhaRE5Sc1J4RlhDNHYxb0dQZk1pd0NVd0lvaTZhWmVlczBjNjFxNkRjcFEtNmhSaWZDSXNSR0hXeA?oc=5"
+     "quando": "2026-12-20T19:21:03Z",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWkhXc1Ruc3lrOUVpZU9YZkVyVzZGaVptTUlKcURWTmd6TlUzX1lPNmdHMWZySEQzT3BaXzd2WEoxMjhtV1NhQ3JjVG5wXzFZTXB6M1lZeDlxMWgwUF9lUllGOXJjaGF2OFRLTlAxYzJTLWNPX2JiX2xjbWxYcHVpNURiZVlucXNVTnRRSHc4TXZtXzFTZXhidWV1NA?oc=5"
+    },
+    {
+     "titolo": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling - Yahoo Finance",
+     "riassunto": "CoreWeave Stock Is Up 40% in 4 Days. Short Sellers Are Still Circling Yahoo FinanceCoreWeave Soars 36% in a Week as AI Funding Fears Ease. Take Profits, or Buy More? TIKR.comCoreWeave Stock Is Down More Than 50% Since Joining the Nasdaq-100. Index Funds Must Sell It by December 21, But Demand Could Be 10x Supply. Barch",
+     "fonte": "Google News",
+     "quando": "2026-12-20T14:22:37Z",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxON1laRjQzWU1uRnJZMEpoczdTVWdsLVhXN0gxYmgxdmpvVWpmdlZOMnhWc3RkZ2RYX05OY092eHl5anNjTklDb09lQ3lFdzBzc29tdUlkY2VLbnZJcmUwOVdRX3FIdTdlRlE2SFItdnViZTRlMV9SLUxmeGZtVEtaQXZKUG54NVU3WW1hYU9CSExZOTln?oc=5"
     },
     {
      "titolo": "In Spotlight: CoreWeave (CRWV) Gets 36% Boost From This Major Development - Yahoo Finance",
@@ -160651,20 +160795,6 @@
      "fonte": "Google News",
      "quando": "2026-12-20T00:01:00Z",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWE14YWs2UkdxbGd4M2pxVWo1TmhXQ2ljOTNlRTBCUVkzOFJwZjl5WjQ0NVhtTGNlejhyTTNOY3Z5ZFZFZ0tYT2VlV3F6SnNfYll3UlJObW93UEYxaW01RFZxSE9uQ3Z2V1Uzdm03SHF0S1JIenJRTFU3VWJlMDFUUXV6Q3dLbUFiTUZ1S216blZtZU1jTFhUWms4V0g?oc=5"
-    },
-    {
-     "titolo": "CoreWeave Soars 36% in a Week as AI Funding Fears Ease. Take Profits, or Buy More? - TIKR.com",
-     "riassunto": "CoreWeave Soars 36% in a Week as AI Funding Fears Ease. Take Profits, or Buy More? TIKR.comCoreWeave Stocks Soar 11% as AI Cloud Names Lead Thursday's Rebound Yahoo FinanceCoreWeave Stock Is Down More Than 50% Since Joining the Nasdaq-100. Index Funds Must Sell It by December 21, But Demand Could Be 10x Supply. Barchar",
-     "fonte": "Google News",
-     "quando": "2026-12-19T21:43:30Z",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMFMzQWdqR25iQkl3OVNPQUFfV2FfOEstMmszaTBwemp0XzFHSVhwcS0wV1hFcVo0WmhYUHdFQ1lWNTlfZTZ4RC01RWFQMV9xNlJudEtISTkwY19JblNoN01oWEVoSDhQVkZqYTBkM1htY0hfelF6ZEVKT283T240ZzRnNm50VUZReHA3eDdBN28wWHZqYmJQZUNBWUJYa2psdHJBMGdVOA?oc=5"
-    },
-    {
-     "titolo": "Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius - Yahoo Finance",
-     "riassunto": "Nvidia Reportedly Wants the First $5 an Hour From Cloud Partners’ GPUs. That’s a Squeeze on CoreWeave and Nebius Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-19T13:36:25Z",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTXUybkRZT1lvQ1NDeGpra3RNRFVKUW1MR1pub1V0V1IxTTVkb2NaM2xfcHZjYlhDVlk0dzlOajhWUjl3akhjM29pM0lobUlVaS1yaGt5MXN6dVJQMlJRUXJub3RCdmxTeU1FVUFvSFRkWmtwb005NHRyX1ZQUTdLM09DZXByT1VYQkFKYy1YZU1YTHJxUWNR?oc=5"
     },
     {
      "titolo": "CoreWeave: Burning Cash But Borrowing Smarter - Seeking Alpha",
@@ -160679,6 +160809,13 @@
      "fonte": "Google News",
      "quando": "2026-12-18T22:22:34Z",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUHpVeHJhclJUWXExd2s0SVgwaV83WWw3VjZ2b3VYakNUcFotWGtxaDFaUjUyWF9NaEFxVmtNdXNNS2FzVHFqNWRkOTlxREMwSWJxcG1wbzl1dTFFcTBBTDkwd0VEcDh5LVZyNDlicU1mR0o0YkZvNm9aRkJHcDFPV1BjdGhmZENQQ094U2k5RzBhZTlMN3pKLUhiT1M2c2twOVlNZ3VyNFA0dzQzLUZ6STdn?oc=5"
+    },
+    {
+     "titolo": "CoreWeave, Inc. Class A Common Stock (CRWV) Stock Price and Data - Business Insider",
+     "riassunto": "CoreWeave, Inc. Class A Common Stock (CRWV) Stock Price and Data Business Insider",
+     "fonte": "Google News",
+     "quando": "2026-12-18T21:38:30Z",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5kQmFUMHFVT1RpWUtaOFM4dVZPLVZoNk5iTF81V19hRkdVTFFCeXVfcFlHZ0dIRmc1eHN5U3R1SnB6dHFnV25FTlMzajJSM3REeExtRWgzclFzNDlCZS1SSUpBTnNqX1Y4?oc=5"
     }
    ],
    "MRVL": [
@@ -160727,6 +160864,13 @@
    ],
    "MSTR": [
     {
+     "titolo": "Bitcoin Price Rebounds 7%: Can Coinbase and Strategy Stocks Recover Ahead of Christmas? - Stocks Down Under",
+     "riassunto": "Bitcoin Price Rebounds 7%: Can Coinbase and Strategy Stocks Recover Ahead of Christmas? Stocks Down Under",
+     "fonte": "Google News",
+     "quando": "2026-12-20T20:29:47Z",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE84U0UwX1pKUmUxWnBsWDZ3d3JtSjNfRWduekJxU1dheldjTWQtRV9rUDNOblhmdDItWFhTS3pFUzRaVVctQVhvamZGdjlLZ1ZtcS03VGpjVjJSZ19HRjdrTi14Q0Zpam1sdWNBS25kSkthUFBuQ3NidjlubWdvUjQ?oc=5"
+    },
+    {
      "titolo": "Did Price Target Cut Just Shift Strategy (MSTR) Stock's Investment Narrative? - Simply Wall St",
      "riassunto": "Did Price Target Cut Just Shift Strategy (MSTR) Stock's Investment Narrative? Simply Wall St",
      "fonte": "Google News",
@@ -160760,23 +160904,9 @@
      "fonte": "Google News",
      "quando": "2026-12-18T16:17:50Z",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQb3pFNlpWU1dSLUZmckd2UWJfWVNpb1RQeTFTTGUzSERlNUR1Z1NFMURPY05jNnQ4YTQ3N3owUVJwR19WUk16WlR1Q1B4RmdYNF9fWmtlVHpkZmZyZWVld3dBOWVNd1d0cHVWV0xwVnY5aDB4MGhBNzNkTDlFS2s4UXFDM3Y5ZVNScW5wYlp4bEo1UThpZ2x5MEtOdXVRaTBMaUVFbTFGYU1GUkppNFk5VmFPR1o?oc=5"
-    },
-    {
-     "titolo": "Strategy (MSTR) Could Be 57% Undervalued On Bitcoin Price And Financing Risks - Yahoo Finance",
-     "riassunto": "Strategy (MSTR) Could Be 57% Undervalued On Bitcoin Price And Financing Risks Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-18T16:10:59Z",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNajhKT3lhb2lhcjZkT3VCYkhwVjdNeDFzeEkxMHpfNmJUR3Z5SVZuSzJpLVhBM3NVeVNHR05URlUyWm8ySDRaNU5va2RlS2VZT1NEYnVDQmZ6bXU3WDJRM1RaSTlTeEpUbXE5dnJLY21Ebmh1bDcwTm9UU0FEdlE1MWdGZS0yVnlVdGU3dkVHb29ZVWI3cHZseEwxQWxFU1l2?oc=5"
     }
    ],
    "MU": [
-    {
-     "titolo": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? - The Globe and Mail",
-     "riassunto": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? The Globe and Mail",
-     "fonte": "Google News",
-     "quando": "2026-12-20T17:04:48Z",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOeDYtdFJtbXF5TENac195dXBoc3RXWndRaFNoNFJUQVQ0cGhvM244UXVDeml4eHdyNHVuUkxPWEVCWVpfaVlSTHdrYWJCWVowYy02RERqUWkxeWxHUVAxNjJmZHQ0enVEOUZxVHJ3SFVObGRwVzJUbE1rVmFLTXZ2UXd1MUh3dWlsZFJ5bE13SjZSb0J2bXc1RWtyRkFHZDhlNlZSbldjNzJxVGZEc2dXanM3SjllU1RBc0dIblZnY0xyX2RhLXNUQ2VQMldPd1dLbWoxelUyZ3J4dw?oc=5"
-    },
     {
      "titolo": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? - Yahoo Finance",
      "riassunto": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? Yahoo Finance",
@@ -160785,11 +160915,18 @@
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUmFNamdFMklKSXNjakN4OWh6cHd4RGxBcjJHdHZWLWRzUjVMT19RdjRRa1FNbUpZY1JTaEprTjY0MFdBQTc4dEk0eExfek9IYUdLWmQzcTM0anJIOTMyUmlkVTdfeFMybm5pUl9HZkVZNGtucmtaSlI2VFF3UGhPbkdhbTB4aG5SVkpXVjRFaVZqbTFWTWM4?oc=5"
     },
     {
-     "titolo": "Should You Buy Micron Technology Stock While It's Below $1,000? - The Motley Fool",
-     "riassunto": "Should You Buy Micron Technology Stock While It's Below $1,000? The Motley Fool",
+     "titolo": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? - 24/7 Wall St.",
+     "riassunto": "Micron Stock Is Down 34% From Its Record. Time to Buy the Dip? 24/7 Wall St.",
      "fonte": "Google News",
-     "quando": "2026-12-20T09:31:01Z",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdTQ2OHU3SUQ4VEFTd1FRR1hiVXlSUTUxb0hJS3RhcDJaVDMyOXZxbzdFQ0p5S0FKNzJ5MWsxb2hLUk12WF96UDRUUzN2U016dzhxSEIteU4zWVd6MmxMNm1DRTRmMmpjZmhaaUt4VHZVTVdfLVVCUERQdTQwYUxfTE45M2JwckZGRFB0bHZjTGhoYV8zR3JBRW5nQWxFbWVCb1plcg?oc=5"
+     "quando": "2026-12-20T16:57:00Z",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVnU2eWMxVFozczFwaDdpVm9iSVNXWm5VZVVXclNEU2c4RzV0NGNwZ2JpNmhRTkFYQWpJamViNWRMX0pxNFFzZlhibW93WGh3SXNMX3lmODdweVU3WnhWeEFJLXVXT3BycU5EYU9QbEItRndpZDZ4R0FRYWp3UGM0c3Y2d28zQzZ3bmN0V3RlTU80ODJ5QWIzQVg0UXh5ZXZteW5URHJn?oc=5"
+    },
+    {
+     "titolo": "Micron Investors Don't Need To Fear the Memory Cycle. Here's Why. - The Motley Fool",
+     "riassunto": "Micron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley Fool",
+     "fonte": "Google News",
+     "quando": "2026-12-20T16:06:01Z",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPV2JJdGZZTEtwb3FUOWxpc1VSbnRUbWJfYmNHQnNrb0tqMHkwVklHNmszT0lQS056Wi1OTFhJa3B3MzR2aldPcllobkdwM0diYkxPVTFHbHl5X3pjdURKNmlNcXAtRzU4OS1Uel9DVXdsbnlSLXg5aElnMU9ha1pmckFfTHZ0OGV4YjVvaFFiNEdhUnU1LXoxRk9aQWJQRHlsdEJPZnAxT2paZw?oc=5"
     },
     {
      "titolo": "Micron Stock Slides Nearly 7% Overnight: Sanjay Mehrotra Calls Memory Market ‘Totally Undersupplied’ Through 2028 - Yahoo Finance",
@@ -160807,7 +160944,7 @@
     },
     {
      "titolo": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day - Yahoo Finance",
-     "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sMicron Investors Don't Need To Fear the Memory Cycle. Here's Why. The Motley FoolMicron Slides After Sales Outlook Fails to Impress Inv",
+     "riassunto": "Micron's blowout earnings show why memory prices hold the key to its crashing stock: Chart of the Day Yahoo FinanceWhy Micron Stock’s Post-Earnings Tumble Is a Good Sign for AI Barron'sShould You Buy Micron Technology Stock While It's Below $1,000? The Motley FoolMicron Slides After Sales Outlook Fails to Impress Inves",
      "fonte": "Google News",
      "quando": "2026-12-19T14:00:00Z",
      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQQnZxV0FvOXZoWVdvVGpseFhPUnIwbTEtYVhDdzBic2djWlhuODg2clktT2d1WmpiUFpWOF9QWGMweTkxQzhQSUc2ZW95clNyRG9qQzJUcEhXUVg4SGM2MUE1TFlPVkpET3Jxc1l1Y2lhNHkyN2IzSlBFeDRqSERxSVNzLUthX0J2RjZoeUFBRG8tMmUyOVhjVHB5M2QxRXllZXhtQXM5Q3lTRUFQTXNZZU05SG9OaFRyM19xN05jMWNZY1lONU9iR3ZBZlhDN2FqTjlfM2NFRzMwYnNqOG5LY283cUU4LVNUS0lvbA?oc=5"
@@ -160822,11 +160959,18 @@
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaWRiRlk0NEdWM0lGWmNXZWpJOGdtZ1poMTBvLXY1UE45YTlpZUJ4UHZsNXlIQWVaU2FWNzRaYk5wdlNjZ3IyQVFQcnZwWDZXV1E3Tk9Za24zenZzSlFLNjV2MXZXb3Y1eDZaN1had0E1THZTOFFjeEdBRE91Z1E0TEdBX0xXczRETlJyWVZUYw?oc=5"
     },
     {
-     "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - The Motley Fool",
-     "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? The Motley Fool",
+     "titolo": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? - Nasdaq",
+     "riassunto": "Nvidia vs. Super Micro Computer: Which Beaten-Down Artificial Intelligence (AI) Stock Is the Better Buy? Nasdaq",
      "fonte": "Google News",
-     "quando": "2026-12-20T17:30:01Z",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTGJyV1UwV3RlYzZlZUpidFZ0b2NULTlFMUQxWlVjOTEwQUhMZHJ2eVRWUGtsM1pUWkViMGdpcHhMNk5OOTZQb09vWHNkb3RiMzJaVHRhbGowT2VFOXpDLXh6cFNTaWRFb3R0V1B4LWRVRDNBakxGVkRUWHlUMkNKbWZGSVZqaV9TVEVXWXB3ZVlJMXlKZFVBT3F4S0FpZC11enMtYVFKbjhXT3lLRmJUenFiWkM2OWtUYk5wV3ZYUGdyb3VRSElhNQ?oc=5"
+     "quando": "2026-12-20T17:50:00Z",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTVRDdC1MMl8tcXJReEpKR3RSczNNcUVmTVR5VlFVQzc3N1p4c1BrWFl6RzNiZ2s2RXZkRTl4ZkJzaEIyY1VWUGRCalNweUt6ZlZRQ01iZ1M5ZEJtbkM5RzdPTHRaRVl0bEtiVWtMb2FHQkZBUVRzR0RLRFlkN19VQWg5eG9EeGxPVDVYV0s3Y2JpODBzQjR5bmZmXzUzc3A1cU8wN1o5WnY4blhWUjFEODF6Z2QxVXpxcUxpQg?oc=5"
+    },
+    {
+     "titolo": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) - Yahoo Finance",
+     "riassunto": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-20T14:51:02Z",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcGRLNjBTOEp5X1VxbTBWcW41cE1XNVJNLXJLaThrV29BeER2UnVwR0VuZDRSUzgzVUVkQXVvX21lQ0k1WHN0R3NLN3F0T3YxNFF5WWo1SjROa05jeUdhR2VRYXdfdzFKcFQwRDhNUi1aVExJTEFCV0VoNzlkcWR6RDk4VFIyZG9xV284UmRjUFdFQ29tMWZDdVJGZVlNUQ?oc=5"
     },
     {
      "titolo": "History Says Nvidia's Stock Will Be Worth Over $10 Trillion in 2027 if This One Thing Happens (It's Worth Less Than $3.3 Trillion Now) - The Motley Fool",
@@ -160848,57 +160992,6 @@
      "fonte": "Google News",
      "quando": "2026-12-20T13:45:01Z",
      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPNlN5VV8zMVRETTBIbF95NTBHYWR5aDlSSUQxQjhqTjhfX1Jta2NUR1dXU1U2Z0RPb0haTnBNRlhmd3J6c1FWLVlpOUp0bnNzaUpMU0dDLTF2QTVlRS1kcG1hLU91OS1UanRpNGlRT0VVUExMMzBER0V1d1dLTFh6c3I1QWtTTzNCRnExNnMweFRhVzBJSzlNb1BKTHRnQlNOejYzdnljeXdVR3ZhNkVJMXBfeUlqY0RMNHB5THBvNlZISl9QRm1wVFgwS1V0aTJ6aUZPdXRkX0taVExpWnRfSkxmMA?oc=5"
-    },
-    {
-     "titolo": "Here's the Nvidia Stock Price I Expect When 2031 Ends - Nasdaq",
-     "riassunto": "Here's the Nvidia Stock Price I Expect When 2031 Ends Nasdaq",
-     "fonte": "Google News",
-     "quando": "2026-12-20T09:05:00Z",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOS0p4MTA1TGx6Z0pkbmhBdy1FY2piYXpDWm9zOTFJS0lTX3YxT2tZNENBSnNDa1FUNHBmUkdyOUZ1ZmIxXzVnNEJIRHlZZ0xYRlA4Z1gzY3lZeEhqaGkyS1Fzd3lCR0VYdGQ3UGRuMzFXb0V2cUtBZExxdFh2S3N5TUw1SVNhOWs?oc=5"
-    }
-   ],
-   "ORCL": [
-    {
-     "titolo": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy - The Motley Fool",
-     "riassunto": "Oracle Has Just Delivered Incredible News for Nvidia Investors, Making the AI Stock a No-Brainer Buy The Motley Fool",
-     "fonte": "Google News",
-     "quando": "2026-12-20T11:36:01Z",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPWFNvQzhEb2pvTFQ4ek04eVZuVXM5SnFvaDRlWDh0THRxV3BmbjhTOWJLb2V4RjVXNkVISDhFMUVXOGp4RFdEY2M2NVV6aTN3bkI0OHVEZnhRY1ZkWHhidmFQSjV6VGNlS3RoQUNIR1RvLXgxMXZtQ3ZWVy1YRnZvRXExYWd6Z0ZqelpwSG90Q2hpQ3FZblo3YU5iUUhmQUJpVm82WWVZbi1pdXR3cmVtNHE3Qm9ROFhKOFlKcVZoVE1oR0w2Z0kxZ1cyMmFXVy1oMlpkQ096RkRodw?oc=5"
-    },
-    {
-     "titolo": "Cramer’s OpenAI warning sends a signal to Oracle stock investors - TheStreet",
-     "riassunto": "Cramer’s OpenAI warning sends a signal to Oracle stock investors TheStreet",
-     "fonte": "Google News",
-     "quando": "2026-12-19T20:07:00Z",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY2VrY050V1lveFJIblE3dTExdktvelIyN3ozaGE0bGQxZ2k3RlFrenA0NEFqSVhhTTJHWE5OdDM5WjVaaFRES0F1bGUwNmNPY3hIM0JoSldNRU1wc2htR0JydktuQWdMcENrcXFyWU8xdGNXWTBqRmQwenJ2Y0hPM3hyNWJfYS12Tzh5Z2QxeXNWYkVxNVdPRlpRQ1pQRkw1WXpGdFlONmp6UQ?oc=5"
-    },
-    {
-     "titolo": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? - Nasdaq",
-     "riassunto": "Oracle's Stock Collapsed in 2026. Is It a Buy for 2027? Nasdaq",
-     "fonte": "Google News",
-     "quando": "2026-12-19T18:53:00Z",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1vZWlXUTBxSlFnd1huZ0I1T1ZMZUl4NGhnNUp1MFc5NzJ1RnFncVMxLVpfcFFoTEVNVzM5QkxsRjVyQjIzTG9ZZWl4R21nMnpPSTdiZFlEWE42M0FqOU5ORjh4WTJSYzVhZVljOVRFVmZjTGZKc3NXZkFibUo?oc=5"
-    },
-    {
-     "titolo": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” - TIKR.com",
-     "riassunto": "Oracle Has the Most Riding on OpenAI’s IPO. OpenAI Is “About Half of the Backlog” TIKR.com",
-     "fonte": "Google News",
-     "quando": "2026-12-19T14:26:15Z",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcHp1RWd6X0hpVzllYWtvM2FPTXZMRGNPV0VFYWtfaEpwamNmTE51ZUlzUWdIbllaZXJLMzlRbUtmWFMxN2tiTFdNb05waFpTOWRaT1ZLRUZKRUJKTzExNXQzaGJfWC0xTVFxXzh0Zm4zRkNtMWN1VnZlOTJ1Ynl0V0xadUdGRkVyTktySXNSUnpJSnlzNWJDMU5WZ2lLWHVaZ1VKN0FR?oc=5"
-    },
-    {
-     "titolo": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle - TIKR.com",
-     "riassunto": "Oracle’s Jupiter Pipeline Approval Is Bigger News for Bloom Energy Than for Oracle TIKR.com",
-     "fonte": "Google News",
-     "quando": "2026-12-19T14:06:56Z",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWW8tNldjWmhQcDhHMl96bndaSGppS05oZkFGRVlzdjlpV291VDZkdWxtUUx3aTQ2U0UtbHduNWlib1JvUDRKYktVdUNweGhWYzVKNEJVN01zaHZJRFp6QnQ1ejg3WXZfQUtVT25KV2w3c3VPbDJUbm9fQnc0SEFfNkw1VGJET0w4bVNCNUg0YldSTmNXVTVSRVpXeS1URURhRDhBZlphSzR6STQ?oc=5"
-    },
-    {
-     "titolo": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center - 24/7 Wall St.",
-     "riassunto": "Energy Transfer Stock: Regulators Approve Its Pipeline for Oracle’s Data Center 24/7 Wall St.",
-     "fonte": "Google News",
-     "quando": "2026-12-18T19:02:00Z",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZl9UUy0ycl9GYThNTzVBZDJidjB0RmNJeDR1bHVzLXdtTUNVd0VmTkQxdXY3S3htM3BSMWY3Xzd3QUxvNXljS2xXMzE1YzUwTWlla2pZREU0QTVGX2pjNjN3UXhsYTdBMXZ4UVczMmRzRjE0dWlOZGpWOU5RVFJvaU5SbTZ5RWxzbmZkUUstTERBTFJHb1hoaW0wUjR0RDg3elB0cEsyVEx4VWYtRlRvWFVLOUhheU1yRHZURjd3?oc=5"
     }
    ],
    "PLTR": [
@@ -160924,11 +161017,11 @@
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUjJNRkVVUXNpMmpjRGlyQXQzMEo3RkdSbTI2aDdzaEJaV0k2Q0xxZ3ZhdzZuZFlrSFk0OURwa3RPdGpnaURmLVNteGxqMEdQY3Fvem1SQmV6REZoQVo0VlV6S3RsZURSY3N1aVA1VWl3OWNuaGlZNW03bHpHSHllbW9Wa2NXbzlEbnZSSTBDU2NwNHlTYmc?oc=5"
     },
     {
-     "titolo": "Stanley Druckenmiller Hasn’t Returned to Nvidia Yet. But He Just Opened a Position in This High-Growth AI Big Spender. - The Globe and Mail",
-     "riassunto": "Stanley Druckenmiller Hasn’t Returned to Nvidia Yet. But He Just Opened a Position in This High-Growth AI Big Spender. The Globe and Mail",
+     "titolo": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 - Nasdaq",
+     "riassunto": "Prediction: Palantir Stock Will Be Worth This Much by Year-End 2027 Nasdaq",
      "fonte": "Google News",
-     "quando": "2026-12-20T11:25:43Z",
-     "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOQ3JzdnMtejRjWEpIbWNjQjBqN3RENFdha01aY0E0Z3FKekdTNEtPd1h4RFVNVHJncl9haDVUN1paNWNQVmx4ZDNFNGRnNndNcTYxdDRqaktMQTc3NWs1QnVnOGdDOVhlRlQxQVpPMkVESXZMT3I4MjBjM0VrdER3RGIwWTBMQVVDMTdReThjdlh3RHNfdjVxUEFVXzdnMUo2MGRLM2NLWThERDlabFUxajliSUczR3NGLXMxanFHY3FsMUw1aVZMaDg3ckhINFY2alppdnA2TXpkMW9XY1pyV0tCUnVFRHFhSE9pbGtPQ0IwQkc1Y25HSHNvUEtpcWNWbENWMnNCZWZUd3J"
+     "quando": "2026-12-20T06:20:00Z",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOHd2a1dtMHN0X09uNWVJSndVTmRiNEtIMTR0ZV9DMnVjSlBIbWlXc2pVdG16SFNFT3h3MEJJUWtqZjRpVkR5X3hRVEg0UFFsWW92aUVMZXRZeFcwcllpLVBrUlFQNFlvRzJJOW9LTU1pMTI4T3pHb1Z0MHN4b28wSnlMMkxHTVF4d3NtT0xvTHpmX05y?oc=5"
     },
     {
      "titolo": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. - Yahoo Finance",
@@ -160938,11 +161031,11 @@
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTkYxeXlPZGYybHpLbnNaTW9MbG1OZHBweFpuMFlaR1lIV1VsMk9pNml4UkhOeDRHRzdWY0t5ZTk3b2xHSkNoRVZfOWhKdlN3SGxuWkJzQzItd1VpakhSVGoyRFJlUmRYN2xWVTI3NmlVSVpscDdfWUt3bWUxQUllWHZqYVhaXzV3bG1nN2tiWDl6MmE4ZHRwVFpLNEZYcFAw?oc=5"
     },
     {
-     "titolo": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund - The Motley Fool",
-     "riassunto": "Palantir Billionaire Peter Thiel Has 62% of His Portfolio Split Between a Mega-Cap AI Stock and an AI Index Fund The Motley Fool",
+     "titolo": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. - The Motley Fool",
+     "riassunto": "Palantir's Stock Is Back Where It Started 2026. Its Business Isn't. The Motley Fool",
      "fonte": "Google News",
-     "quando": "2026-12-19T09:57:01Z",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOOGFoSFdLSXF5N3B1MDNadFhRWXhmVWRYYU9IckdXV1c4c3FBSDFaTGRIem9UeUt4QWg5RTZyOHlWYmJGbEZzbHMtTzdRTndnRWlUQXI2a0VDX3ZkVzZjNmhPQnl6V0Q0WTdnMDRRdEVoc0tCOFhOWHV5ckw3XzV0X3JUSURjNlJqcklFSmtkVEVoQWpERDJJb2RlVHFqRnVD?oc=5"
+     "quando": "2026-12-19T23:04:02Z",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdDdaTmpuNHpIMnRyWXZyZmdOVkszSHBUaTlFTUU3WE1WcExGZGFNLVdwZ2R6MGFEM1Bjc1pha1lUSWFNc1ozY09tRVVILVVsdkdFS0lwMTByYjVXU2xTa0lYOVNRU3l0bW42RWoyeGdETlhnWnNNTTBQQ3ZETEUtTkxrWDBqSDRPWFVTYXJrWXhVUDdPWVpZUFNhMnE1Nkk?oc=5"
     }
    ],
    "RGTI": [
@@ -160968,25 +161061,25 @@
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVV9WSUd6V0d2eVUxVV9CZVFNbENLUkE0Rm9veXp6YUxsMUdRUjg0T2xXVHNjYi01bUlFZHlrVEdtOWQxbWFZVG5iNXdTZU9yYThUbks1SHZZTWE2Y09QZ0hjTzhWY2NsbnlpeXh5M2NfckZQVHI4SkVJMFdIVUNrMG1hSUZFUGFvZHNpUDZ5Qm5OY05RTldGNGhZaXRmM0RvZGx4bUl1ZHdrQkU?oc=5"
     },
     {
+     "titolo": "Rigetti Computing Stock Is Skyrocketing Today - Nasdaq",
+     "riassunto": "Rigetti Computing Stock Is Skyrocketing Today Nasdaq",
+     "fonte": "Google News",
+     "quando": "2026-12-18T20:53:00Z",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9HTndBN2RHY1ZWTzgyT1JRbUVxNTVQNU4xYjlZam0wcmZGSXZ4b194QVdvRVVFcFBBM2cySkkyUjRnTlJEOUs3YVhRRmRnNlJqYUtRNUVpNFVGWm1KcnZmYV9WMk9scXdrTGkzRHZ1WkxvRzNnTWh0WWZrLTFfVUU?oc=5"
+    },
+    {
+     "titolo": "Rigetti Computing, Inc. (RGTI34.SA) stock price, news, quote and history - Yahoo Finance UK",
+     "riassunto": "Rigetti Computing, Inc. (RGTI34.SA) stock price, news, quote and history Yahoo Finance UK",
+     "fonte": "Google News",
+     "quando": "2026-12-18T20:47:37Z",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CV1lITmlBcGV3aW9zY2VsLW0za1I4OFpKUWNWNTZrVXNnbENHVkZnNWd3S0pSak5qUFJwZnhrQTNpS1RhM3JnTWE5OHNVZ0ZKSnBaOXRKUm4?oc=5"
+    },
+    {
      "titolo": "Rigetti Computing Stock Is Skyrocketing Today - The Motley Fool",
      "riassunto": "Rigetti Computing Stock Is Skyrocketing Today The Motley Fool",
      "fonte": "Google News",
      "quando": "2026-12-18T20:33:01Z",
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORTdYcno1UXd4Zkg2Vjc2RVI5LS1MREpIUkZDVm8xM3RWUUlTdEIyalNRaGwyR1B1dDFXYzEtMURiUFZKZ01BUUlzMkVYZ3BQaDVNYmZOd19LbVduYkQ1UWZWTmNxYnpNSWRnR2pjZHBYbkxvd0dnR2NKVkdIZ1NZT2hDTWxoUzQ2bU00WmJwRVY5QQ?oc=5"
-    },
-    {
-     "titolo": "IonQ Soars 9%, Quantinuum and Rigetti Up 14% as Quantum Stocks Rally With Tech - Yahoo Finance",
-     "riassunto": "IonQ Soars 9%, Quantinuum and Rigetti Up 14% as Quantum Stocks Rally With Tech Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-18T19:41:42Z",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSmFEMTlPMWVnTlpJajdZMlhiNDdCMHN5d1RHVFBENFdDTVUzZGMzelY4alNmdWE2NG9aOEc1cmlncVNjN0VTcUFsQnhUTlNTay1oLWo5QzBYOUt6NVRvdFU0SklVUjV3bk5LYkNVaDNaN1pfUFR5Tm5wd1Z5MDk0OGhmYXd4dTl1aXJMWTluMzduejl0YWFHMUc0cy0?oc=5"
-    },
-    {
-     "titolo": "Rigetti Computing Tokenized Stock (Robinhood) Seasonality | RGTI Monthly Returns by Year - CoinGlass",
-     "riassunto": "Rigetti Computing Tokenized Stock (Robinhood) Seasonality | RGTI Monthly Returns by Year CoinGlass",
-     "fonte": "Google News",
-     "quando": "2026-12-18T16:59:05Z",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAzeUdwaFhGY09CWGNER0dUdkZ4R0tpOEFEOERWbzgzRmZyLVhCRUs0UUllRDhMVFQ1alBBSWlqZW1oTHowMWRxQXFRM2lRWWhqVHN0VHhZM2d1SEJqVUJ5Vm9SUQ?oc=5"
     }
    ],
    "SKHY": [
@@ -161079,7 +161172,9 @@
    ]
   },
   "senza_notizie": [],
-  "non_letti": [],
+  "non_letti": [
+   "ORCL"
+  ],
   "fonti": {
    "AMD": "Google News",
    "ANT": "Google News",
@@ -161089,7 +161184,6 @@
    "MSTR": "Google News",
    "MU": "Google News",
    "NVDA": "Google News",
-   "ORCL": "Google News",
    "PLTR": "Google News",
    "RGTI": "Google News",
    "SKHY": "Google News",
@@ -161101,33 +161195,33 @@
    "Google News"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-20T19:59:53Z"
+  "letto_il": "2026-12-20T21:01:23Z"
  },
  "predictions": [
   {
-   "question": "Will Bitcoin reach $50,000 December 14-20?",
-   "yes": 3,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-50k-december-14-20-2026"
-  },
-  {
-   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-   "yes": 6,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
-  },
-  {
-   "question": "Will Bitcoin reach $48,000 December 14-20?",
-   "yes": 30,
-   "link": "https://polymarket.com/event/will-bitcoin-reach-48k-december-14-20-2026"
-  },
-  {
-   "question": "Will Bitcoin dip to $44,000 December 14-20?",
-   "yes": 3,
-   "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-14-20-2026-from-december-18"
+   "question": "Will Satoshi move any Bitcoin in 2026?",
+   "yes": 2,
+   "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026"
   },
   {
    "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
-   "yes": 15,
+   "yes": 16,
    "link": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-by-june-30-2027"
+  },
+  {
+   "question": "Will Bitcoin reach $48,000 December 14-20?",
+   "yes": 18,
+   "link": "https://polymarket.com/event/will-bitcoin-reach-48k-december-14-20-2026"
+  },
+  {
+   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+   "yes": 5,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643"
+  },
+  {
+   "question": "Will Bitcoin dip to $44,000 December 14-20?",
+   "yes": 4,
+   "link": "https://polymarket.com/event/will-bitcoin-dip-to-44k-december-14-20-2026-from-december-18"
   }
  ],
  "options": {
@@ -163863,7 +163957,7 @@
      ],
      "call_wall": 535.0,
      "put_wall": 410.0,
-     "opt_volume": 55068
+     "opt_volume": 55060
     },
     {
      "date": "2026-12-23",
@@ -165727,7 +165821,7 @@
      ],
      "call_wall": 520.0,
      "put_wall": 440.0,
-     "opt_volume": 288
+     "opt_volume": 207
     }
    ]
   },
@@ -167219,7 +167313,7 @@
      ],
      "call_wall": 215.0,
      "put_wall": 135.0,
-     "opt_volume": 6259
+     "opt_volume": 6257
     },
     {
      "date": "2026-12-31",
@@ -168319,7 +168413,7 @@
      ],
      "call_wall": 150.0,
      "put_wall": 120.0,
-     "opt_volume": 448850
+     "opt_volume": 448798
     },
     {
      "date": "2026-12-31",
@@ -169523,7 +169617,7 @@
      ],
      "call_wall": 1430.0,
      "put_wall": 1000.0,
-     "opt_volume": 6463
+     "opt_volume": 6404
     },
     {
      "date": "2026-12-31",
@@ -169933,7 +170027,7 @@
      ],
      "call_wall": 1640.0,
      "put_wall": 1100.0,
-     "opt_volume": 3093
+     "opt_volume": 3091
     },
     {
      "date": "2027-01-08",
@@ -170343,7 +170437,7 @@
      ],
      "call_wall": 1500.0,
      "put_wall": 1200.0,
-     "opt_volume": 968
+     "opt_volume": 962
     }
    ]
   },
@@ -170719,7 +170813,7 @@
      ],
      "call_wall": 400.0,
      "put_wall": 302.5,
-     "opt_volume": 43803
+     "opt_volume": 43802
     },
     {
      "date": "2026-12-23",
@@ -171097,7 +171191,7 @@
      ],
      "call_wall": 400.0,
      "put_wall": 352.5,
-     "opt_volume": 6843
+     "opt_volume": 6838
     },
     {
      "date": "2026-12-24",
@@ -172729,7 +172823,7 @@
        "bid": 66.3,
        "ask": 68.25,
        "iv": 53.1,
-       "vol": 1,
+       "vol": 0,
        "oi": 1
       },
       {
@@ -172743,7 +172837,7 @@
      ],
      "call_wall": 210.0,
      "put_wall": 190.0,
-     "opt_volume": 2385
+     "opt_volume": 2384
     }
    ]
   },
@@ -173159,7 +173253,7 @@
      ],
      "call_wall": 1170.0,
      "put_wall": 1150.0,
-     "opt_volume": 523
+     "opt_volume": 510
     },
     {
      "date": "2026-12-31",
@@ -173595,7 +173689,7 @@
        "bid": 147.0,
        "ask": 154.6,
        "iv": 53.5,
-       "vol": 2,
+       "vol": 0,
        "oi": 2
       },
       {
@@ -173963,7 +174057,7 @@
      ],
      "call_wall": 1220.0,
      "put_wall": 1120.0,
-     "opt_volume": 222
+     "opt_volume": 220
     }
    ]
   },
@@ -174347,7 +174441,7 @@
      ],
      "call_wall": 150.0,
      "put_wall": 95.0,
-     "opt_volume": 7795
+     "opt_volume": 7779
     },
     {
      "date": "2026-12-31",
@@ -175041,7 +175135,7 @@
        "bid": 26.1,
        "ask": 32.0,
        "iv": 66.7,
-       "vol": 1,
+       "vol": 0,
        "oi": 0
       },
       {
@@ -175055,7 +175149,7 @@
      ],
      "call_wall": 160.0,
      "put_wall": 105.0,
-     "opt_volume": 3862
+     "opt_volume": 3861
     }
    ]
   },
@@ -176211,7 +176305,7 @@
      ],
      "call_wall": 75.0,
      "put_wall": 55.0,
-     "opt_volume": 380
+     "opt_volume": 379
     }
    ]
   },
@@ -176965,7 +177059,7 @@
      ],
      "call_wall": 270.0,
      "put_wall": 225.0,
-     "opt_volume": 662
+     "opt_volume": 661
     },
     {
      "date": "2027-01-08",
@@ -179369,7 +179463,7 @@
        "bid": 0.0,
        "ask": 0.92,
        "iv": 79.4,
-       "vol": 1,
+       "vol": 0,
        "oi": 1
       },
       {
@@ -179543,7 +179637,7 @@
      ],
      "call_wall": 270.0,
      "put_wall": 150.0,
-     "opt_volume": 513
+     "opt_volume": 512
     }
    ]
   },
@@ -180755,7 +180849,7 @@
      ],
      "call_wall": 265.0,
      "put_wall": 195.0,
-     "opt_volume": 2498
+     "opt_volume": 2494
     }
    ]
   },
@@ -241310,7 +241404,7 @@
   },
   {
    "date": "2026-12-20",
-   "sharpe": -0.69,
+   "sharpe": -0.45,
    "gain_pct": 37.08,
    "eur_value": 299854.49,
    "vix": 17.39,
@@ -241512,7 +241606,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 3 ore"
+    "note": "18 voci, la piu' recente di 1 ore"
    },
    {
     "key": "sec_calendario",
@@ -241592,7 +241686,7 @@
     "age_days": 0,
     "max_age": 1,
     "status": "ok",
-    "note": "13 titoli con voci su 13"
+    "note": "12 titoli con voci su 13, 1 strozzati"
    },
    {
     "key": "prezzi_seduta",
@@ -241616,7 +241710,7 @@
     "age_days": 0,
     "max_age": null,
     "status": "ok",
-    "note": "Twelve Data righe 63 configurata=True chiamate=64 successi=64 fallimenti=0; Tiingo righe 0 configurata=False; fonte primaria operativa"
+    "note": "Twelve Data righe 63 configurata=True chiamate=64 successi=64 fallimenti=0 risparmiate_gate_intraday=0; Tiingo righe 0 configurata=False; copertura primaria 63/64 simboli USD (98%); fonte primaria operativa"
    },
    {
     "key": "blocco_options",
@@ -241624,7 +241718,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-20T19:59:54Z"
+    "note": "64 elementi letti il 2026-12-20T21:01:24Z"
    },
    {
     "key": "blocco_predictions",
@@ -241632,7 +241726,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "5 elementi letti il 2026-12-20T19:59:54Z"
+    "note": "5 elementi letti il 2026-12-20T21:01:24Z"
    },
    {
     "key": "blocco_futures",
@@ -241640,7 +241734,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-20T19:59:54Z"
+    "note": "2 elementi letti il 2026-12-20T21:01:24Z"
    },
    {
     "key": "snapshot_eta",
@@ -241655,8 +241749,8 @@
     "date": "2026-12-18",
     "age_days": 2,
     "max_age": 5,
-    "status": "ok",
-    "note": "memoria CBOE aggiornata dalla pipeline (v570, best-effort) e dal giro analisi: percentile put/call fermo a questa seduta se la fonte non ha risposto"
+    "status": "parziale",
+    "note": "ultima seduta 2026-12-18 incompleta: chiavi attese mancanti spx su spx/indici/vix/azioni — degrado parziale dichiarato, le serie mancanti sono ferme a prima di questa seduta"
    },
    {
     "key": "lotti_fiscali",
@@ -241664,12 +241758,13 @@
     "age_days": 0,
     "max_age": null,
     "status": "disallineato",
-    "note": "MSTR: lotti 263 vs posizioni 318 — tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
+    "note": "MSTR qty: registro 263 vs righe 318; MSTR pmc: registro 138.72308 vs righe 124.98984 — parita' qty+PMC su 13 posizioni bidirezionale; tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
    }
   ],
   "alerts": [
-   "lotti_fiscali: disallineato — MSTR: lotti 263 vs posizioni 318 — tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
+   "cboe_putcall_memoria: parziale — ultima seduta 2026-12-18 incompleta: chiavi attese mancanti spx su spx/indici/vix/azioni — degrado parziale dichiarato, le serie mancanti sono ferme a prima di questa seduta",
+   "lotti_fiscali: disallineato — MSTR qty: registro 263 vs righe 318; MSTR pmc: registro 138.72308 vs righe 124.98984 — parita' qty+PMC su 13 posizioni bidirezionale; tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
   ],
-  "generated_at": "2026-12-20T19:59:54Z"
+  "generated_at": "2026-12-20T21:01:24Z"
  }
 }
