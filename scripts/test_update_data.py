@@ -4136,6 +4136,28 @@ _dq563b = {c["key"]: c for c in ud.validate_macro({}, righe=_righe563[:1])["chec
 check("v563 prezzi_seduta: seduta di ieri senza arretrati = ok (niente falso positivo pre-apertura)",
       _dq563b["prezzi_seduta"]["status"] == "ok")
 
+# v566 — EBITDA accanto a EBIT: margine, copertura, leva; negativo = leva non significativa
+class _T566:
+    def __init__(self, inc, bs):
+        self.quarterly_income_stmt, self.quarterly_balance_sheet = inc, bs
+_cols566 = [pd.Timestamp(d) for d in ("2026-09-30", "2026-06-30", "2026-03-31", "2025-12-31")]
+_inc566 = pd.DataFrame({c: {"Interest Expense": 25.0, "EBIT": 50.0, "EBITDA": 100.0,
+                            "Total Revenue": 400.0} for c in _cols566})
+_bs566 = pd.DataFrame({_cols566[0]: {"Current Debt": 200.0, "Long Term Debt": 800.0,
+                                     "Cash And Cash Equivalents": 300.0,
+                                     "Other Short Term Investments": 100.0}})
+_cr566 = ud.credito(_T566(_inc566, _bs566))
+check("v566 EBITDA: TTM, margine, copertura e debito netto/EBITDA dai trimestri: " + str(_cr566),
+      _cr566.get("ebitda_ttm") == 400.0 and _cr566.get("margine_ebitda_pct") == 25.0
+      and _cr566.get("copertura_ebitda") == 4.0 and _cr566.get("debito_netto") == 600.0
+      and _cr566.get("debito_netto_ebitda") == 1.5 and _cr566.get("ebitda_fonte") == "EBITDA")
+_inc566n = pd.DataFrame({c: {"Interest Expense": 25.0, "EBIT": -50.0, "EBITDA": -10.0,
+                             "Total Revenue": 400.0} for c in _cols566})
+_cr566n = ud.credito(_T566(_inc566n, _bs566))
+check("v566 EBITDA negativo: niente leva col segno cambiato, margine e copertura restano misure",
+      _cr566n.get("ebitda_ttm") == -40.0 and "debito_netto_ebitda" not in _cr566n
+      and _cr566n.get("margine_ebitda_pct") == -2.5)
+
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)

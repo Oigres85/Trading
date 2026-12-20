@@ -1853,6 +1853,39 @@ def credito(t):
         out["debito_corrente"] = corr
     if lungo is not None:
         out["debito_lungo"] = lungo
+    # v566 — EBITDA accanto a EBIT, mai al suo posto: per nomi con ammortamenti enormi
+    # (MU, WDC, CRWV) la copertura su EBIT e la leva su EBITDA raccontano due meta' diverse,
+    # e l'EBITDA senza FCF/CapEx/stock compensation inganna. Fonte dichiarata: voce EBITDA
+    # dell'aggregatore, con Normalized EBITDA solo come riserva etichettata.
+    ebitda, n_ebitda, data_ebitda = _somma_trimestri(inc, "EBITDA")
+    fonte_ebitda = "EBITDA"
+    if ebitda is None:
+        ebitda, n_ebitda, data_ebitda = _somma_trimestri(inc, "Normalized EBITDA")
+        fonte_ebitda = "Normalized EBITDA"
+    if ebitda is not None:
+        out["ebitda_ttm"] = ebitda
+        out["ebitda_fonte"] = fonte_ebitda
+        out["ebitda_trimestri"] = n_ebitda
+        if data_ebitda and data_ebitda != out.get("conto_al"):
+            out["ebitda_al"] = data_ebitda
+        ricavi, n_ric, data_ric = _somma_trimestri(inc, "Total Revenue")
+        if ricavi and ricavi > 0 and data_ric == data_ebitda:
+            out["ricavi_ttm"] = ricavi
+            out["margine_ebitda_pct"] = round(ebitda / ricavi * 100, 1)
+        if oneri and oneri > 0 and data_on == data_ebitda:
+            out["copertura_ebitda"] = round(ebitda / oneri, 2)
+        # debito netto: corrente + lungo - liquidita' (cassa e titoli a breve, aggregato se c'e')
+        cassa, _ = _riga_bilancio(bs, "Cash And Cash Equivalents")
+        aggregato, _ = _riga_bilancio(bs, "Cash Cash Equivalents And Short Term Investments")
+        breve, _ = _riga_bilancio(bs, "Other Short Term Investments")
+        liq = aggregato if aggregato is not None else (
+            (cassa or 0) + (breve or 0) if (cassa is not None or breve is not None) else None)
+        if (corr is not None or lungo is not None) and liq is not None:
+            debito_netto = (corr or 0) + (lungo or 0) - liq
+            out["debito_netto"] = debito_netto
+            # con EBITDA <= 0 il rapporto cambia segno e non misura la leva: n.d. dichiarato
+            if ebitda > 0:
+                out["debito_netto_ebitda"] = round(debito_netto / ebitda, 2)
     return {k: v for k, v in out.items() if v is not None}
 
 
