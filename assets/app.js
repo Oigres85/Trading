@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "571";
+const BUILD_VERSION = "573";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -4021,7 +4021,9 @@ function evEbitdaPeriodoDiverso(tk, contoAl) {
     [String(tk || "").toUpperCase()] || {};
   const dep = per.deposito || {};
   const periodo = _isoGiorno(dep.periodo || dep.period || per.periodo);
-  if (!periodo || periodo <= conto) return null;
+  /* v573: tolleranza 7 giorni (trimestre fiscale 52/53 settimane, es. WDC
+     periodo SEC 2026-10-02 vs conto 2026-09-30 = stesso trimestre) */
+  if (!periodo || (Date.parse(periodo) - Date.parse(conto)) <= 7 * 864e5) return null;
   const forma = dep.forma || dep.form || "10-Q";
   return `periodo diverso: ${forma} al ${periodo} piu' recente del conto economico `
     + `al ${conto}, EV/EBITDA dell'aggregatore non allineato a quel conto`;

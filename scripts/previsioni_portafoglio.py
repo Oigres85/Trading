@@ -70,6 +70,7 @@ import numpy as np  # noqa: E402
 import affidabilita as A  # noqa: E402
 import laboratorio as LAB  # noqa: E402
 import numeri_libro as NL  # noqa: E402
+import rotazione as R  # noqa: E402
 import statistica as SA  # noqa: E402
 
 RADICE = os.path.dirname(QUI)
@@ -404,17 +405,55 @@ def risolvi_portafoglio(risolutore, righe_registro, B):
 
 # ───────────────────────── la calibrazione walk-forward ─────────────────────────
 
-def _serie(barre):
-    """(date, chiusure rettificate, massimo/chiusura) della societa' di oggi (statistica.serie, v492)."""
-    date, a, q = [], [], []
-    for x in SA.serie(barre or []):
+def veicoli_pipeline(nomi):
+    """{ticker: veicolo} dal registro SEC della pipeline (rotazione.veicolo_pipeline), dal disco: mai la rete.
+    {} se non si legge: i veicoli restano non tagliati e la calibrazione lo dichiara (v406)."""
+    try:
+        d = __import__("fonti_titoli").carica()
+        return {tk: R.veicolo_pipeline(d, tk) for tk in nomi}
+    except Exception:
+        return {}
+
+
+def _serie_pit(barre, veicolo=None):
+    """(date, chiusure rettificate, massimo/chiusura, inizio) dalle barre GREZZE: inizio[i] e' la prima barra
+    della serie point-in-time alla data i (rotazione.tagli_pit: spin-off/veicolo noti entro i). v571 ciclo 3:
+    prima _serie tagliava con la conoscenza di OGGI (e il veicolo non lo tagliava affatto): uno spin-off futuro
+    cancellava le prove passate della calibrazione."""
+    barre = barre or []
+    inizi = R.tagli_pit(barre, veicolo)
+    date, a, q, inizio, mappa = [], [], [], [], {}
+    for j, x in enumerate(barre):
         c, aa, h = x.get("c"), x.get("a") or x.get("c"), x.get("h")
         if not c or not aa:
             continue
+        mappa[j] = len(date)
         date.append(str(x["t"])[:10])
         a.append(float(aa))
         q.append(max(1.0, float(h) / float(c)) if h else 1.0)
-    return date, np.array(a), np.array(q)
+        inizio.append(inizi[j])
+    # inizio in indici delle barre TENUTE: la prima tenuta dal taglio in poi (buchi dichiarati a parte)
+    tenute = sorted(mappa)
+    inizio = [mappa[tenute[bisect.bisect_left(tenute, t)]] if bisect.bisect_left(tenute, t) < len(tenute)
+              else len(date) for t in inizio]
+    return date, np.array(a), np.array(q), inizio
+
+
+def _serie(barre, veicolo=None):
+    """(date, chiusure rettificate, massimo/chiusura) grezze (v571 ciclo 3: il taglio e' PIT per prova, _serie_pit)."""
+    date, a, q, _ = _serie_pit(barre, veicolo)
+    return date, a, q
+
+
+def _eleggibile_pit(inizio, i):
+    """Vero se alla seduta i la finestra FINESTRA sta intera nella serie nota a i (inizio PIT <= i-FINESTRA)."""
+    return i - inizio[i] >= FINESTRA
+
+
+def _prove_pit(inizio, n):
+    """Gli indici-prova della calibrazione: eleggibili PIT, uno ogni PASSO dal taglio del segmento."""
+    return [i for i in range(FINESTRA, n - 1)
+            if _eleggibile_pit(inizio, i) and (i - inizio[i] - FINESTRA) % PASSO == 0]
 
 
 def _stato(a, i):
@@ -463,13 +502,15 @@ def _base(pool, data):
 def _parametri(percorsi):
     return {"finestra": FINESTRA, "blocco": BLOCCO, "percorsi": percorsi, "seme": SEME, "passo": PASSO,
             "calo_analogo": CALO_ANALOGO, "soglia": SOGLIA_SALVAVITA, "min_base": MIN_BASE,
-            "analoghi": {k: list(v) for k, v in ANALOGHI.items()}, "varianti": list(VARIANTI), "versione": 3}
+            "analoghi": {k: list(v) for k, v in ANALOGHI.items()}, "varianti": list(VARIANTI),
+            "versione": 4}   # v571 ciclo 3: PIT spin-off/veicolo per data-prova
 
 
-def impronta_dati(B):
-    """v571: hash di TUTTE le barre (universo, date, chiusure, massimi, rettificate): cambiare una chiusura
-    invalida la cache di calibrazione (prima la chiave erano solo i parametri: dati nuovi, misura vecchia)."""
+def impronta_dati(B, veicoli=None):
+    """v571: hash di TUTTE le barre (universo, date, chiusure, massimi, rettificate) e dei veicoli: cambiare una
+    chiusura (o un veicolo) invalida la cache di calibrazione (prima la chiave erano solo i parametri)."""
     h = hashlib.sha256()
+    h.update(json.dumps(veicoli or {}, sort_keys=True, default=str).encode())
     for tk in sorted(B or {}):
         h.update(tk.encode())
         for x in B.get(tk) or []:
@@ -477,13 +518,16 @@ def impronta_dati(B):
     return h.hexdigest()
 
 
-def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, cache=CACHE, tieni=False):
+def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, cache=CACHE, tieni=False,
+                 veicoli=None):
     """La calibrazione walk-forward del metodo sulle serie di B: {'scritto', 'parametri', 'serie', 'fuori',
     'valutazioni': {'analogo|h|variante': affidabilita.valuta}, 'basi': {'analogo|h': {'frequenza', 'n'}},
     'senza_base': {...}, 'secondi'}. Dalla cache se ha meno di VALIDITA_ORE ore e gli stessi parametri."""
     adesso = adesso or datetime.now(timezone.utc)
+    if veicoli is None:
+        veicoli = veicoli_pipeline(sorted(B or {}))
     par = _parametri(percorsi)
-    imp = impronta_dati(B)
+    imp = impronta_dati(B, veicoli)
     if not rifai and cache:
         try:
             c = json.load(open(cache, encoding="utf-8"))
@@ -503,16 +547,18 @@ def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, ca
     tutti_h = sorted({h for v in ANALOGHI.values() for h in v})
     dati, fuori = {}, {}
     for tk in sorted(B or {}):
-        date, a, q = _serie(B[tk])
+        date, a, q, inizio = _serie_pit(B[tk], veicoli.get(tk))
         if len(a) < FINESTRA + 1 + min(tutti_h):
             fuori[tk] = f"storia corta: {len(a)} sedute (ne servono {FINESTRA + 1 + min(tutti_h)})"
             continue
-        dati[tk] = (date, a, q)
-    # 1. la base: ogni giorno di ogni serie, con la data in cui il suo esito diventa noto
+        dati[tk] = (date, a, q, inizio)
+    # 1. la base: ogni giorno eleggibile PIT (FINESTRA barre nella serie nota a quel giorno), esito noto a date[s+h]
     grezzi = {(k, h): [] for k, hs in ANALOGHI.items() for h in hs}
-    for tk, (date, a, q) in dati.items():
+    for tk, (date, a, q, inizio) in dati.items():
         n = len(a)
         for s in range(FINESTRA, n - 1):
+            if not _eleggibile_pit(inizio, s):
+                continue   # PIT: finestra/massimo dell'anno attraverserebbero spin-off/veicolo
             H = min(H_max, n - 1 - s)
             d, pr = esiti_veri(a, q, s, H)
             for k, hs in ANALOGHI.items():
@@ -532,9 +578,9 @@ def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, ca
     # 2. i casi: una data ogni PASSO sedute, SOLO coi dati fino a quella data
     raccolta = {(k, h, v): ([], [], [], []) for k, hs in ANALOGHI.items() for h in hs for v in VARIANTI}
     senza_base = {f"{k}|{h}": 0 for k, hs in ANALOGHI.items() for h in hs}
-    for j, (tk, (date, a, q)) in enumerate(sorted(dati.items())):
+    for j, (tk, (date, a, q, inizio)) in enumerate(sorted(dati.items())):
         n = len(a)
-        for i in range(FINESTRA, n - 1, PASSO):
+        for i in _prove_pit(inizio, n):   # PIT: finestra intera nella serie nota alla data; griglia dal taglio
             hs_ok = [h for h in tutti_h if i + h <= n - 1]
             if not hs_ok:
                 break
@@ -563,7 +609,10 @@ def calibrazione(B, adesso=None, percorsi=PERCORSI_CALIBRAZIONE, rifai=False, ca
     valutazioni = {f"{k}|{h}|{v}": A.valuta(ps, ys, bs, orizzonte=h, passo=PASSO, date=ds)
                    for (k, h, v), (ps, ys, bs, ds) in raccolta.items()}  # v571 cluster per data, rho stimata
     out = {"scritto": adesso.astimezone(timezone.utc).isoformat(timespec="seconds"), "parametri": par,
-           "impronta_dati": imp, "declassata": "descrittiva (v571): bootstrap deriva zero, predittivo direzionale spento",
+           "impronta_dati": imp, "veicoli": "letti dal registro SEC della pipeline" if veicoli else
+           "NON letti: i periodi dei veicoli di quotazione restano nella serie",
+           "declassata": "descrittiva (v571): bootstrap deriva zero, predittivo direzionale spento; taglio "
+                         "spin-off/veicolo point-in-time alla data di ciascuna prova (ciclo 3)",
            "serie": sorted(dati), "fuori": fuori, "valutazioni": valutazioni, "basi": basi,
            "senza_base": senza_base, "secondi": round(time.time() - t0, 1),
            "ultima_seduta": max((d[0][-1] for d in dati.values()), default=None)}
@@ -844,6 +893,23 @@ def verifiche():
                    and _c1["impronta_dati"] != _c3["impronta_dati"]
                    and impronta_dati(_Bcal) != impronta_dati(_Bmod),
                    f"impronte {_c1['impronta_dati'][:8]} vs {_c3['impronta_dati'][:8]}"))
+    # v571 ciclo 3 PIT: spin-off (salto a/c) e fine veicolo DOPO una data non spostano inizi ne' prove passate;
+    # la calibrazione su barre troncate con veicolo futuro e' identica a quella senza veicolo.
+    _b_pit = _barre_sintetiche(np.random.default_rng(21), 700, 0.02, -0.001)
+    _b_sp = [dict(x, a=x["a"] * (0.5 if k >= 620 else 1.0)) for k, x in enumerate(_b_pit)]
+    _vei_fut = {"verificato": True, "fine": _b_pit[650]["t"]}
+    _i0 = _serie_pit(_b_pit, None)[3]
+    _i1 = _serie_pit(_b_sp, _vei_fut)[3]
+    _p0 = [i for i in _prove_pit(_i0, 700) if i <= 600]
+    _p1 = [i for i in _prove_pit(_i1, 700) if i <= 600]
+    _Btr = {"X1": _b_pit[:620], "X2": _barre_sintetiche(np.random.default_rng(22), 620, 0.02, -0.001)}
+    _cal0 = calibrazione(_Btr, percorsi=30, cache=None, veicoli={})
+    _cal1 = calibrazione(_Btr, percorsi=30, cache=None, veicoli={"X1": _vei_fut, "X2": _vei_fut})
+    Vv.append(("v571 PIT portafoglio: spin-off/veicolo futuri non spostano inizi ne' prove passate "
+               "(future-perturbation) e la calibrazione troncata e' identica col veicolo futuro",
+               _i0[:620] == _i1[:620] and bool(_p0) and _p0 == _p1 and _i1[630] == 620
+               and _cal0["valutazioni"] == _cal1["valutazioni"] and _cal0["basi"] == _cal1["basi"],
+               f"{len(_p0)} prove entro la barra 600 identiche; inizio dopo spin-off {_i1[630]}"))
     _testo_resa = "\n".join(resa(pr, {}))
     Vv.append(("v571 resa: deriva zero descrittiva dichiarata, nessuna variante con la deriva",
                "deriva zero" in _testo_resa and "DECLASSATO" in _testo_resa and "con la deriva:" not in _testo_resa

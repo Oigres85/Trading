@@ -776,6 +776,15 @@ def verifiche():
     V.append(("v571 spin-off point-in-time: uno scorporo futuro non cambia la previsione passata (future-perturbation)",
               _r_sp1.get("p") == _r_sp2.get("p") and _r_sp1.get("n") == _r_sp2.get("n") and bool(_r_sp1.get("n")),
               f"p {_r_sp1.get('p')} vs {_r_sp2.get('p')}, n {_r_sp1.get('n')}"))
+    # v571 ciclo 3: anche la fine veicolo DOPO fino (o il suo deposito) non cambia la previsione passata;
+    # prima statistica.serie(fino) col veicolo completo svuotava la serie del titolo.
+    _vei_fut = {k: {"verificato": True, "fine": B[k][700]["t"], "deposito": B[k][710]["t"]} for k in B}
+    _r_v1 = prevedi(tk, _ev_sp, B, fino=giorno, veicoli={})
+    _r_v2 = prevedi(tk, _ev_sp, B, fino=giorno, veicoli=_vei_fut)
+    V.append(("v571 veicolo point-in-time: fine/deposito veicolo futuri non cambiano la previsione passata "
+              "(future-perturbation)",
+              _r_v1.get("p") == _r_v2.get("p") and _r_v1.get("n") == _r_v2.get("n") and bool(_r_v1.get("n")),
+              f"p {_r_v1.get('p')} vs {_r_v2.get('p')}, n {_r_v1.get('n')}"))
     _g60 = cal["valutazioni"].get("chiude_sopra|60") or {}
     V.append(("v571 calibrazione a cluster: N_eff < n grezzo a h=60, rho e log-loss skill dichiarati",
               _g60.get("n_eff", 9e9) < _g60.get("n", 0) and _g60.get("rho") is not None

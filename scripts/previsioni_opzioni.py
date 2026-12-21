@@ -57,6 +57,7 @@ sys.path.insert(0, QUI)
 import affidabilita as A          # noqa: E402
 import brief                      # noqa: E402
 import posizionamento as P        # noqa: E402
+import rotazione as R             # noqa: E402
 import statistica as S            # noqa: E402
 
 RADICE = os.path.dirname(QUI)
@@ -75,7 +76,7 @@ MIN_DATE_BASE = 20                # sotto 20 date di risoluzione nell'universo l
 ORE_CALIBRAZIONE = 24
 TOLLERANZA_PENDENZA = 0.10        # pendenza di calibrazione entro 1 ± 0,10: «calibrata nella pendenza» (convenzione)
 MIN_FASCE_PENDENZA = 3            # sotto tre fasce misurabili la pendenza di calibrazione non si legge (convenzione)
-VERSIONE = 5  # v571 cluster date/passo/rho + impronta_dati cache;                      # cambia con le convenzioni: una cache scritta con altre regole non si riusa
+VERSIONE = 6  # v571 ciclo 3 PIT spin-off/veicolo per data-prova (prima taglio di oggi, non PIT);                      # cambia con le convenzioni: una cache scritta con altre regole non si riusa
 
 FAMIGLIE_CAL = {                  # nome → (tipo, orizzonte, distanze della soglia dal prezzo)
     "chiude_sopra_20": ("chiude_sopra", 20, (0.0,)),
@@ -267,7 +268,9 @@ def esito(b, i, tipo, soglia, h):
     raise ValueError(tipo)
 
 
-def _prepara(Bs):
+def _prepara(Bs, veicoli=None):
+    """Array per titolo dalle barre GREZZE, con `inizio`: la prima barra della serie point-in-time a ogni data
+    (rotazione.tagli_pit). Senza veicoli conta solo lo spin-off (salto a/c)."""
     out = {}
     for tk, b in Bs.items():
         if not b:
@@ -275,7 +278,8 @@ def _prepara(Bs):
         out[tk] = {"c": np.array([x["c"] for x in b], dtype=float),
                    "h": np.array([x["h"] for x in b], dtype=float),
                    "l": np.array([x["l"] for x in b], dtype=float),
-                   "t": np.array([str(x["t"])[:10] for x in b], dtype="datetime64[D]"), "esiti": {}}
+                   "t": np.array([str(x["t"])[:10] for x in b], dtype="datetime64[D]"), "esiti": {},
+                   "inizio": np.array(R.tagli_pit(b, (veicoli or {}).get(tk)), dtype=int)}
     return out
 
 
@@ -330,10 +334,16 @@ def _base_al(tab, t):
 
 # ───────────────────────── la calibrazione walk-forward del lognormale ─────────────────────────
 
-def _calibra(Bs, famiglie=FAMIGLIE_CAL, sig_fn=sigme, finestra=FINESTRA, passo=PASSO, riscaldamento=RISCALDAMENTO):
+def _calibra(Bs, veicoli=None, famiglie=FAMIGLIE_CAL, sig_fn=sigme, finestra=FINESTRA, passo=PASSO,
+             riscaldamento=RISCALDAMENTO):
     """{famiglia: [prove]}: per ogni titolo una data ogni `passo` sedute dopo il riscaldamento, la probabilita' con
-    la volatilita' del solo passato, la base del solo passato, l'esito vero."""
-    arr = _prepara(Bs)
+    la volatilita' del solo passato, la base del solo passato, l'esito vero.
+    v571 ciclo 3 PIT: Bs sono le barre GREZZE; una prova alla seduta i esiste solo se la serie tagliata ALLA DATA
+    i (spin-off/veicolo noti entro i: _prepara.inizio) ha gia' `riscaldamento` barre, e la griglia riparte da
+    quel taglio. Prima Bs era la serie tagliata di OGGI: uno spin-off/veicolo futuro cancellava le prove passate
+    e spostava la griglia (leakage retroattivo, dichiarato non-PIT fino al ciclo 2). La base conta ogni giorno
+    (ogni giorno sta nel suo segmento PIT) con esito risolto entro la prova; l'esito e' l'etichetta grezza."""
+    arr = _prepara(Bs, veicoli)
     for a in arr.values():
         a["sig"] = sig_fn(a["c"], finestra)
     out = {}
@@ -343,7 +353,10 @@ def _calibra(Bs, famiglie=FAMIGLIE_CAL, sig_fn=sigme, finestra=FINESTRA, passo=P
             tab = _tabella_base(arr, tipo, d, h)
             for tk, a in arr.items():
                 y = _esiti(a, tipo, d, h)
-                for i in range(riscaldamento, len(a["c"]) - h, passo):
+                eta = np.arange(len(a["c"])) - a["inizio"]   # barre nella serie PIT alla data i, meno 1
+                for i in range(len(a["c"]) - h):
+                    if eta[i] < riscaldamento or (eta[i] - riscaldamento) % passo:
+                        continue
                     s = a["sig"][i]
                     if not np.isfinite(s):
                         continue
@@ -420,10 +433,17 @@ def veicoli_pipeline(nomi):
 
 
 def serie_universo(B, veicoli, adesso, escludi=(S.RIFERIMENTO,)):
-    """L'universo delle prove: la serie della societa' di oggi di ogni nome (statistica.serie, v492), senza la
-    seduta in corso (v471) e senza il riferimento, come la base della statistica."""
+    """La serie della societa' di OGGI di ogni nome (statistica.serie, v492), senza la seduta in corso (v471) e
+    senza il riferimento: serve ai metadati (tagliati/fino), NON alle prove storiche — quelle sono PIT per data
+    sulle barre grezze (universo_grezzo + _calibra, v571 ciclo 3)."""
     return {tk: S.serie(_concluse(b, adesso), (veicoli or {}).get(tk)) for tk, b in B.items()
             if b and tk not in escludi}
+
+
+def universo_grezzo(B, adesso, escludi=(S.RIFERIMENTO,)):
+    """Le barre grezze concluse dell'universo delle prove: il taglio spin-off/veicolo si applica alla data di
+    ciascuna prova (tagli_pit), non una volta per tutte con la conoscenza di oggi."""
+    return {tk: _concluse(b, adesso) for tk, b in B.items() if b and tk not in escludi}
 
 
 def impronta_dati(B, veicoli=None):
@@ -460,7 +480,7 @@ def calibrazione_lognormale(B, veicoli=None, adesso=None, usa_cache=True, percor
             pass
     letti = bool(veicoli)
     Bs = serie_universo(B, veicoli, adesso)
-    prove = _calibra(Bs)
+    prove = _calibra(universo_grezzo(B, adesso), veicoli)
     out = {"scritto": adesso.isoformat(timespec="minutes"), "versione": VERSIONE, "universo": universo,
            "impronta_dati": imp, "declassata": "descrittiva (v571): bande lognormali/opzioni, predittivo direzionale spento",
            "fino": max((b[-1]["t"][:10] for b in Bs.values() if b), default=None),
@@ -590,7 +610,7 @@ def previsioni_oggi(B, posiz, adesso=None, rete=True, calibrazione=None, veicoli
     if calibrazione is None:
         calibrazione = calibrazione_lognormale(B, veicoli=veicoli, adesso=adesso)
     fam = (calibrazione or {}).get("famiglie") or {}
-    arr = _prepara(serie_universo(B, veicoli, adesso))
+    arr = _prepara(universo_grezzo(B, adesso), veicoli)   # base PIT: ogni giorno nel suo segmento
     scritto = adesso.astimezone(timezone.utc).isoformat(timespec="minutes")
     titoli = [p for p in posiz if p.get("valuta", "USD") == "USD"]
     for p in posiz:
@@ -600,7 +620,8 @@ def previsioni_oggi(B, posiz, adesso=None, rete=True, calibrazione=None, veicoli
     tabelle, out = {}, []
     for p in titoli:
         tk = p["tk"]
-        b = S.serie(_concluse(B.get(tk), adesso), veicoli.get(tk)) if B.get(tk) else []
+        _grezze = _concluse(B.get(tk), adesso) if B.get(tk) else []
+        b = S.serie(_grezze, veicoli.get(tk), fino=str(_grezze[-1]["t"])[:10]) if _grezze else []
         if len(b) <= FINESTRA:
             assenze.append((tk, "barre NON lette" if not b else f"{len(b)} sedute: la volatilita' a {FINESTRA} non si misura"))
             continue
@@ -661,8 +682,8 @@ def righe_calibrazione(cal):
     if not cal or not cal.get("famiglie"):
         return ["  calibrazione del lognormale: NON disponibile"]
     L = [f"  calibrazione walk-forward del lognormale (al {P._gma(cal.get('fino'))}, {len(cal['universo'])} nomi, "
-         f"veicoli {cal.get('veicoli')}): ⚠ i nomi sono quelli seguiti OGGI (sopravvissuti) e il taglio "
-         f"spin-off/veicolo di questa calibrazione NON e' point-in-time (declassata descrittiva v571); "
+         f"veicoli {cal.get('veicoli')}): ⚠ i nomi sono quelli seguiti OGGI (sopravvissuti); taglio "
+         f"spin-off/veicolo point-in-time alla data di ciascuna prova (v571 ciclo 3, declassata descrittiva); "
          f"N_eff a cluster per data"]
     for f, m in cal["famiglie"].items():
         v = m["valutazione"]
@@ -829,6 +850,24 @@ def verifiche():
     V.append(("(c) nessun futuro: le prove dette entro una data non cambiano se cambia il futuro (e il controllo cade "
               "con una volatilita' che guarda una seduta avanti)", ok and not ok_sb,
               f"{tot} prove dette entro il {dopo}: cambiate col futuro {div}, con una seduta di futuro {div_sb}"))
+    # v571 ciclo 3 PIT: spin-off (salto a/c) e fine veicolo DOPO `dopo` non cambiano prove/base dette entro dopo;
+    # il taglio di oggi (serie_universo) invece accorcia la serie: il controllo morde.
+    import copy as _cp
+    Bsp = _cp.deepcopy(Bs)
+    for b in Bsp.values():
+        for x in b:
+            if x["t"] > dopo:
+                x["a"] = x["c"] * 0.5
+    vei_sp = {tk: {"verificato": True, "fine": Bs[tk][-10]["t"]} for tk in Bs}
+    def _prove_entro(cal):
+        return {(f, r["tk"], r["t"], r["d"]): (r["p"], r["base"])
+                for f, righe in cal.items() for r in righe if r["t"] <= dopo}
+    p0, p1 = _prove_entro(_calibra(Bs, {})), _prove_entro(_calibra(Bsp, vei_sp))
+    tagliata = serie_universo(Bsp, vei_sp, adesso=None)
+    V.append(("v571 PIT opzioni: spin-off e fine veicolo futuri non cambiano prove ne' base passate "
+              "(future-perturbation); la serie di oggi tagliata si accorcia (controllo)",
+              bool(p0) and p0 == p1 and all(len(tagliata[tk]) < len(Bs[tk]) for tk in Bs),
+              f"{len(p0)} prove entro il {dopo} identiche; serie di oggi {len(tagliata['T0'])} barre su {len(Bs['T0'])}"))
     # gli esiti vettoriali della calibrazione sono quelli del risolutore scalare
     a = _prepara({"T0": Bs["T0"]})["T0"]
     e_ok = True

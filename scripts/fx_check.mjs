@@ -13,6 +13,14 @@
    travestito. Le eccezioni legittime sono elencate qui sotto una per una, con la loro ragione:
    ogni nuovo invariante che non sia in elenco fa fallire il gate e va giustificato.
 
+   v572: il gate copre ENTRAMBE le superfici pubblicate — pacchetto breve
+   (buildCIOTextBreve) e appendice completa (buildCIOText) — e riconosce gli
+   importi con € PREFISSO ("€52.906", il formato senior/denominatori) oltre
+   che suffisso ("52.906 €"). Prima leggeva solo il suffisso: sul payload
+   corrente trovava 0 importi e passava a vuoto, con 53 importi € prefisso
+   mai confrontati. Una superficie con 0 importi ora FALLISCE: un gate
+   vuoto non è un gate verde.
+
    Uso:  node scripts/fx_check.mjs [--verbose]                                                */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -40,9 +48,14 @@ const LEGITTIMI = [
           + "restano al cambio della pipeline anche quando il client aggiorna i prezzi live" },
   { re: /(?:BUDGET OPERATIVO SPENDIBILE|budget op\.)[^€]*€/i,
     perche: "budget = cassa (euro) − ES95 (già in euro dalla pipeline): eredita l'invarianza di entrambi" },
+  { re: /liquidita' dichiarata[^€]{0,80}€\s*-?[\d.,]+/i,
+    perche: "liquidità dichiarata del conto, denominata in euro (formato € prefisso)" },
+  { re: /totals\.denominatori[\s\S]*?(?:azionario|BTP|liquidita'|patrimonio)\s*€\s*-?[\d.,]+/i,
+    perche: "DENOMINATORI da totals.denominatori dello snapshot: convertiti in euro dalla "
+          + "pipeline al cambio del run, invarianti al cambio client come VaR/ES" },
 ];
 
-function genera(fx) {
+function genera(fx, funzione) {
   const el = () => ({ addEventListener() {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, style: {}, dataset: {}, hidden: true, querySelector: () => el(), querySelectorAll: () => [], closest: () => null });
   const ctx = {
     console: { log() {}, warn() {}, error() {} },
@@ -58,36 +71,48 @@ function genera(fx) {
   const d = JSON.parse(base);
   d.eurusd = fx;
   vm.runInContext("DATA=" + JSON.stringify(d) + "; cashEur=30000; recomputeTotals();", ctx);
-  return vm.runInContext("buildCIOText()", ctx);
+  return vm.runInContext(funzione + "()", ctx);
 }
 
-/* importi in € con un po' di contesto a sinistra, per poterli attribuire a una sorgente */
+/* importi in € (prefisso "€52.906" o suffisso "52.906 €") con contesto a
+   sinistra, per poterli attribuire a una sorgente */
 function importi(t) {
-  return [...t.matchAll(/(-?[\d.]+(?:,\d+)?)\s*€/g)]
-    .map(m => ({ testo: m[0], ctx: t.slice(Math.max(0, m.index - 90), m.index + m[0].length) }));
+  return [...t.matchAll(/(€\s*-?[\d.]+(?:,\d+)?|-?[\d.]+(?:,\d+)?\s*€)/g)]
+    .map(m => ({ testo: m[0], ctx: t.slice(Math.max(0, m.index - 160), m.index + m[0].length) }));
 }
 
-const A = importi(genera(1.1375));          // cambio reale
-const B = importi(genera(1.5000));          // cambio molto diverso: ogni importo USD deve muoversi
-
-if (A.length !== B.length) {
-  console.log(`⚠ i due payload hanno un numero diverso di importi (${A.length} vs ${B.length}): confronto non affidabile`);
-  process.exit(1);
-}
-
+const SUPERFICI = [
+  { nome: "pacchetto breve", funzione: "buildCIOTextBreve" },
+  { nome: "appendice completa", funzione: "buildCIOText" },
+];
 const sospetti = [];
-for (let i = 0; i < A.length; i++) {
-  if (A[i].testo !== B[i].testo) continue;                       // si muove col cambio: convertito
-  const scusa = LEGITTIMI.find(l => l.re.test(A[i].ctx));
-  if (scusa) { if (VERBOSE) console.log(`  ok   ${A[i].testo.padEnd(12)} invariante — ${scusa.perche}`); continue; }
-  sospetti.push(A[i]);
+let totale = 0;
+for (const s of SUPERFICI) {
+  const A = importi(genera(1.1375, s.funzione));   // cambio reale
+  const B = importi(genera(1.5000, s.funzione));   // cambio molto diverso: ogni importo USD deve muoversi
+  if (!A.length) {
+    console.log(`❌ GATE VALUTA: 0 importi in € nel ${s.nome} (${s.funzione}): gate vuoto, non verde.`);
+    process.exit(1);
+  }
+  if (A.length !== B.length) {
+    console.log(`⚠ ${s.nome}: i due payload hanno un numero diverso di importi (${A.length} vs ${B.length}): confronto non affidabile`);
+    process.exit(1);
+  }
+  totale += A.length;
+  if (VERBOSE) console.log(`  ${s.nome}: ${A.length} importi in € confrontati`);
+  for (let i = 0; i < A.length; i++) {
+    if (A[i].testo !== B[i].testo) continue;                     // si muove col cambio: convertito
+    const scusa = LEGITTIMI.find(l => l.re.test(A[i].ctx));
+    if (scusa) { if (VERBOSE) console.log(`  ok   [${s.nome}] ${A[i].testo.padEnd(12)} invariante — ${scusa.perche}`); continue; }
+    sospetti.push({ ...A[i], superficie: s.nome });
+  }
 }
 
 if (sospetti.length) {
   console.log(`\n❌ GATE VALUTA: ${sospetti.length} importo/i in € non si muovono col cambio e non hanno una sorgente in euro dichiarata.`);
   console.log(`   Delle due l'una: o sono dollari col simbolo sbagliato, o sono euro veri e vanno aggiunti a LEGITTIMI con la loro ragione.\n`);
-  for (const s of sospetti) console.log(`   ${s.testo}\n     …${s.ctx.replace(/\s+/g, " ").trim()}`);
+  for (const s of sospetti) console.log(`   [${s.superficie}] ${s.testo}\n     …${s.ctx.replace(/\s+/g, " ").trim()}`);
   console.log("");
   process.exit(1);
 }
-console.log(`GATE VALUTA: ${A.length} importi in € nel payload — tutti convertiti, o invarianti per una ragione dichiarata.`);
+console.log(`GATE VALUTA: ${totale} importi in € (pacchetto breve + appendice completa) — tutti convertiti, o invarianti per una ragione dichiarata.`);

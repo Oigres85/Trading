@@ -142,11 +142,20 @@ def serie(barre, veicolo=None, fino=None):
     non point-in-time per le date passate."""
     if not barre:
         return []
-    b = [x for x in barre if str(x.get("t"))[:10] <= str(fino)[:10]] if fino else barre
-    if not b:
-        return []
-    s, _, _ = R.serie_della_societa(b, veicolo)
+    # v571 ciclo 3: il taglio a `fino` e il veicolo noto solo dopo vivono in rotazione (una regola sola, v161):
+    # prima il veicolo completo passato qui svuotava la serie se la sua fine era dopo `fino`.
+    s, _, _ = R.serie_della_societa(barre, veicolo, fino=fino)
     return s
+
+
+def veicoli_pipeline(nomi):
+    """{ticker: veicolo} dal registro SEC della pipeline (rotazione.veicolo_pipeline), dal disco: mai la rete.
+    {} se non si legge: i veicoli restano non tagliati e chi chiama lo dichiara (v406)."""
+    try:
+        d = __import__("fonti_titoli").carica()
+        return {tk: R.veicolo_pipeline(d, tk) for tk in nomi}
+    except Exception:
+        return {}
 
 
 # ───────────────────────── lo stato di ogni giorno ─────────────────────────
@@ -345,16 +354,22 @@ def conferma(b, i, fino=None):
     return None
 
 
-def casi(B, k, ks, kt, fino=None, rif=None, escludi=None, limiti=LIMITI_PCT):
+def casi(B, k, ks, kt, fino=None, rif=None, escludi=None, limiti=LIMITI_PCT, veicoli=None, pit=False):
     """Tutti i casi dello stato k (o della chiave larga, se k e' una chiave larga) nell'universo, al piu' uno ogni
     DISTANZA sedute per titolo, con la finestra di 60 sedute tutta prima di `fino`. k=None = la BASE: ogni giorno.
     Per ogni caso: rendimento a 20 e 60 sedute, eccesso sul riferimento negli stessi giorni (per DATA, v207),
-    esito della geometria e, dopo un crollo o un'impennata, la variante con la conferma."""
+    esito della geometria e, dopo un crollo o un'impennata, la variante con la conferma.
+    v571 ciclo 3 PIT: con pit=True B sono le barre GREZZE e ogni caso e' una prova alla sua data — eleggibile
+    solo con SEDUTE_ANNO barre nella serie tagliata a quella data (rotazione.tagli_pit: spin-off/veicolo noti
+    dopo il caso non lo cancellano ne' contaminano le finestre dello stato, che stanno dentro il segmento).
+    L'esito resta l'etichetta dalle barre future grezze (semantica storica; un'operazione societaria dentro la
+    finestra d'esito non e' rettificata, dichiarato). Senza pit, B e' gia' la serie tagliata di oggi."""
     rrif = {x["t"]: x["c"] for x in (rif or [])}
     out = []
     for tk, b in B.items():
         if not b or tk == escludi:
             continue
+        inizi = R.tagli_pit(b, (veicoli or {}).get(tk)) if pit else None
         ss = stati_di(tk, b)
         for x, s in zip(b, ss):
             x["_atr"] = s["atr"]
@@ -363,6 +378,8 @@ def casi(B, k, ks, kt, fino=None, rif=None, escludi=None, limiti=LIMITI_PCT):
             i = s["i"]
             if i - ultimo < DISTANZA or s["atr"] is None:
                 continue
+            if inizi is not None and i - inizi[i] < SEDUTE_ANNO - 1:
+                continue   # PIT: stato non misurabile nella serie nota alla data del caso
             kk = chiave(s)
             if kk is None or (k is not None and not corrisponde(kk, k)):
                 continue
@@ -452,19 +469,19 @@ def verdetto(geo):
 
 # ───────────────────────── l'operazione di oggi ─────────────────────────
 
-def geometria_oggi(b, px, atr, veicolo=None):
+def geometria_oggi(b, px, atr, veicolo=None, fino=None):
     """Stop e obiettivo dell'operazione, in ATR. Stop: quello del pavimento piu' vicino sotto il prezzo
     (rotazione.pavimenti: il fondo meno 1 ATR, la convenzione del CEO del 15/10); se non c'e' o sta oltre 4 ATR,
     2 ATR. Obiettivo: il massimo di oscillazione piu' vicino sopra il prezzo (rotazione.perni, la regola dei
     pavimenti, v494); se non c'e', 2 volte il rischio. Ogni scelta e' dichiarata nella riga."""
-    p = R.pavimenti(b, px, atr) or {}
+    p = R.pavimenti(b, px, atr, veicolo=veicolo, fino=fino) or {}
     sotto = [z for z in (p.get("minimi") or []) if z.get("stop") is not None and z["stop"] < px]
     z = max(sotto, key=lambda z: z["stop"]) if sotto else None
     if z and (px - z["stop"]) / atr <= STOP_LONTANO_ATR:
         ks, perche_s = (px - z["stop"]) / atr, f"sotto il pavimento {_n(z['fondo'], 2)} (meno 1 ATR)"
     else:
         ks, perche_s = STOP_STANDARD_ATR, f"lo stop standard: nessun pavimento entro {_n(STOP_LONTANO_ATR)} ATR sotto il prezzo"
-    s = serie(b, veicolo)
+    s = serie(b, veicolo, fino=fino)
     zz = [z for z in (p.get("minimi") or []) if z.get("alto") is not None and z["alto"] < px]
     vicino = max(zz, key=lambda z: z["alto"]) if zz else None
     alti = sorted(s[i]["h"] for i in R.perni(s, campo="h", massimi=True) if s[i]["h"] > px + 0.5 * atr) if s else []
@@ -491,7 +508,7 @@ def descrivi(k):
     return "seduta normale" + (f", tendenza {k[1]}" if len(k) > 1 else "") + (f", {k[2]}" if len(k) > 2 else "")
 
 
-def prova(tk, prezzo=None, data=None, B=None, veicolo=None, adesso=None):
+def prova(tk, prezzo=None, data=None, B=None, veicolo=None, adesso=None, veicoli=None):
     """La prova d'ingresso: lo stato del nome alla data, i casi simili, la geometria, il valore atteso, la
     variante con la conferma e, in una prova retroattiva, cosa e' successo dopo. Solo fatti contati."""
     nomi, _ = universo()
@@ -499,12 +516,15 @@ def prova(tk, prezzo=None, data=None, B=None, veicolo=None, adesso=None):
     B = B if B is not None else leggi_barre(nomi, adesso)
     if not B.get(tk):
         return {"tk": tk, "errore": "storico NON letto: senza le barre non c'e' statistica, e non e' 'nessun segnale'"}
-    # v571: l'universo dei casi e' point-in-time alla data della prova (taglio societario noto solo fino a li');
-    # la serie piena del titolo serve solo a raccontare cosa e' successo DOPO, mai a scegliere i casi.
-    b_piena = serie(B[tk], veicolo)
+    # v571 ciclo 3 PIT: stato/geometria sulla serie tagliata alla data della prova (veicolo/spin-off noti dopo
+    # non entrano); i CASI sulle barre grezze con eleggibilita' PIT alla data di ciascun caso (casi pit=True),
+    # veicoli di TUTTO l'universo, non solo del titolo. La serie piena serve solo a raccontare il DOPO.
+    if veicoli is None:
+        veicoli = veicoli_pipeline(nomi) if B is None else {}
+    veicoli = {**veicoli, **({tk: veicolo} if veicolo is not None else {})}
+    b_piena = serie(B[tk], veicoli.get(tk))
     fino = data or b_piena[-1]["t"][:10]
-    Bs = {t: serie(b, veicolo if t == tk else None, fino=fino) for t, b in B.items() if b}
-    b = Bs[tk]
+    b = serie(B[tk], veicoli.get(tk), fino=fino)
     idx = max((i for i, x in enumerate(b) if x["t"][:10] <= fino), default=None)
     if idx is None or idx < 200:
         return {"tk": tk, "errore": f"meno di 200 sedute fino al {fino}: la tendenza non si misura"}
@@ -512,17 +532,17 @@ def prova(tk, prezzo=None, data=None, B=None, veicolo=None, adesso=None):
     oggi = ss[-1]
     px = prezzo or b[idx]["c"]
     atr = oggi["atr"]
-    g = geometria_oggi(b[:idx + 1], px, atr)
+    g = geometria_oggi(b[:idx + 1], px, atr, veicolo=veicoli.get(tk), fino=fino)
     k = chiave(oggi)
-    rif = Bs.get(RIFERIMENTO)
-    Bu = {t: x for t, x in Bs.items() if t != RIFERIMENTO}
+    rif = serie(B[RIFERIMENTO], veicoli.get(RIFERIMENTO), fino=fino) if B.get(RIFERIMENTO) else None
+    Bu = {t: x for t, x in B.items() if x and t != RIFERIMENTO}
     lims = LIMITI_PCT + ((g["pavimento"][0],) if (g.get("pavimento") and -PAVIMENTO_MAX_PCT <= g["pavimento"][0] < 0
                                                   and g["pavimento"][0] not in LIMITI_PCT) else ())
-    pieno = riassunto(casi(Bu, k, g["ks"], g["kt"], fino=fino, rif=rif, limiti=lims))
+    pieno = riassunto(casi(Bu, k, g["ks"], g["kt"], fino=fino, rif=rif, limiti=lims, veicoli=veicoli, pit=True))
     largo = None
     if pieno["n"] < MIN_CASI:
-        largo = riassunto(casi(Bu, chiave_larga(k), g["ks"], g["kt"], fino=fino, rif=rif, limiti=lims))
-    base = riassunto(casi(Bu, None, g["ks"], g["kt"], fino=fino, rif=rif))
+        largo = riassunto(casi(Bu, chiave_larga(k), g["ks"], g["kt"], fino=fino, rif=rif, limiti=lims, veicoli=veicoli, pit=True))
+    base = riassunto(casi(Bu, None, g["ks"], g["kt"], fino=fino, rif=rif, veicoli=veicoli, pit=True))
     dopo = None
     if data and fino < b_piena[-1]["t"][:10]:
         fine = b_piena[-1]
@@ -627,16 +647,20 @@ def resa_prova(p):
 
 # ───────────────────────── la pagina statistica delle posizioni ─────────────────────────
 
-def pagina(B=None, adesso=None):
+def pagina(B=None, adesso=None, veicoli=None):
     """Per ogni posizione: lo stato di oggi e cosa e' successo nei casi simili a 20 e 60 sedute, contro la base.
-    E' la lettura di chi TIENE: la geometria e' quella standard (stop 2 ATR, obiettivo 2 R), dichiarata."""
+    E' la lettura di chi TIENE: la geometria e' quella standard (stop 2 ATR, obiettivo 2 R), dichiarata.
+    v571 ciclo 3 PIT: lo stato di oggi sulla serie di oggi (veicolo tagliato); i casi storici sulle barre grezze
+    con eleggibilita' PIT alla data di ciascun caso — uno spin-off/veicolo di oggi non cancella i casi di ieri."""
     nomi, pos = universo()
     B = B if B is not None else leggi_barre(nomi, adesso)
-    Bs = {t: serie(b) for t, b in B.items() if b}
+    if veicoli is None:
+        veicoli = veicoli_pipeline(nomi) if B is not None and set(nomi) & set(B) else {}
+    Bs = {t: serie(b, veicoli.get(t)) for t, b in B.items() if b}
     rif = Bs.get(RIFERIMENTO)
-    Bu = {t: x for t, x in Bs.items() if t != RIFERIMENTO}
+    Bu = {t: x for t, x in B.items() if x and t != RIFERIMENTO}
     ks, kt = STOP_STANDARD_ATR, STOP_STANDARD_ATR * OBIETTIVO_STANDARD_R
-    base = riassunto(casi(Bu, None, ks, kt, rif=rif))
+    base = riassunto(casi(Bu, None, ks, kt, rif=rif, veicoli=veicoli, pit=True))
     righe = []
     for tk in pos:
         b = Bs.get(tk)
@@ -645,12 +669,12 @@ def pagina(B=None, adesso=None):
             continue
         oggi = stati(b)[-1]
         k = chiave(oggi)
-        s = riassunto(casi(Bu, k, ks, kt, rif=rif))
+        s = riassunto(casi(Bu, k, ks, kt, rif=rif, veicoli=veicoli, pit=True))
         largo = s["n"] < MIN_CASI
         if largo:
-            s = riassunto(casi(Bu, chiave_larga(k), ks, kt, rif=rif))
+            s = riassunto(casi(Bu, chiave_larga(k), ks, kt, rif=rif, veicoli=veicoli, pit=True))
         righe.append({"tk": tk, "data": b[-1]["t"][:10], "chiave": k, "largo": largo, "s": s})
-    return {"base": base, "righe": righe, "universo": len(Bu)}
+    return {"base": base, "righe": righe, "universo": len(Bu), "veicoli_letti": bool(veicoli)}
 
 
 def resa_pagina(pg):
@@ -660,7 +684,8 @@ def resa_pagina(pg):
          f"{pg['universo']} nomi seguiti (5 anni, un caso al piu' ogni {DISTANZA} sedute per titolo), contro la BASE di "
          f"tutti i giorni: a {h} sedute mediana {_n(bs.get('mediana'), 1, True)}%, positivi {_n(bs.get('positivi'), 0)}%",
          "  ⚠ descrittiva, predittivo direzionale spento/declassato (v571): e' cio' che e' successo, non una "
-         "previsione; l'universo pende verso chi e' sopravvissuto"]
+         "previsione; l'universo pende verso chi e' sopravvissuto; taglio spin-off/veicolo point-in-time alla "
+         "data di ciascun caso" + ("" if pg.get("veicoli_letti") else "; veicoli NON letti: restano nella serie") + "]"]
     for r in pg["righe"]:
         if r.get("errore"):
             L.append(f"  {r['tk']:5} {r['errore']}")
@@ -813,6 +838,37 @@ def verifiche():
               [x["t"] for x in base] == [x["t"] for x in pert] and len(base) == 10 and len(piena) == 10
               and piena[0]["t"] == "2026-01-11",
               f"point-in-time {len(base)} barre dal {base[0]['t']}; piena {len(piena)} dal {piena[0]['t']}"))
+    # v571 ciclo 3: veicolo che finisce DOPO fino (o deposito dopo fino) non svuota/taglia la serie della prova
+    vei = {"verificato": True, "fine": "2026-01-15", "deposito": "2026-01-18"}
+    sv = serie(barre(100.0), vei, fino="2026-01-10")
+    sv2 = serie(barre(100.0), vei, fino="2026-01-20")
+    V.append(("v571 veicolo point-in-time: fine/deposito dopo `fino` non tagliano (prima la serie usciva VUOTA); "
+              "dopo il deposito il taglio veicolo si applica",
+              len(sv) == 10 and sv[0]["t"] == "2026-01-01" and sv2[0]["t"] == "2026-01-16",
+              f"fino 10/01: {len(sv)} barre dal {sv[0]['t']}; fino 20/01 dal {sv2[0]['t']}"))
+    # casi PIT: uno spin-off futuro (salto a/c dopo la finestra d'esito) non cancella i casi passati
+    import math as _m
+    from datetime import date as _date, timedelta as _td
+    def lunghe(spin_da=None):
+        out, d = [], _date(2023, 1, 2)
+        while len(out) < 420:
+            if d.weekday() < 5:
+                i = len(out)
+                c = 100.0 * _m.exp(0.0004 * i + 0.03 * _m.sin(i / 17.0))
+                out.append({"t": d.isoformat(), "c": c, "h": c * 1.01, "l": c * 0.99, "v": 1000,
+                            "a": c * (0.5 if spin_da is not None and i >= spin_da else 1.0)})
+            d += _td(days=1)
+        return out
+    b0, b1 = lunghe(), lunghe(spin_da=400)
+    fino_c = b0[390]["t"]
+    c0 = casi({"X": b0}, None, 2.0, 4.0, fino=fino_c, veicoli={}, pit=True)
+    c1 = casi({"X": b1}, None, 2.0, 4.0, fino=fino_c, veicoli={"X": {"verificato": True, "fine": b0[410]["t"]}},
+              pit=True)
+    V.append(("v571 casi point-in-time: spin-off e fine veicolo futuri non cancellano ne' spostano i casi passati "
+              "(future-perturbation; il taglio di oggi li cancellerebbe tutti)",
+              bool(c0) and [(x["tk"], x["t"]) for x in c0] == [(x["tk"], x["t"]) for x in c1]
+              and len(serie(b1)) == 20,
+              f"{len(c0)} casi PIT fino al {fino_c}; serie di oggi tagliata a {len(serie(b1))} barre"))
     return V
 
 

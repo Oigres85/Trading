@@ -4269,11 +4269,12 @@ from datetime import datetime as _dt571
 from zoneinfo import ZoneInfo as _ZI571
 _et571 = _ZI571("America/New_York")
 _prev571 = {"watchlist": [{"ticker": "MU", "price_asof": "2026-12-18"}]}
-check("v571 td gate: intraday con chiusura in PREV_DATA risparmia, senza chiama, post-chiusura chiama",
+check("v571/v572 td gate: intraday con chiusura in PREV_DATA risparmia, senza chiama, "
+      "post-chiusura senza chiusura odierna chiama, domenica con chiusura venerdi' risparmia",
       ud.td_gate_intraday("MU", _dt571(2026, 12, 21, 11, 0, tzinfo=_et571), _prev571)[0] is False
       and ud.td_gate_intraday("AMD", _dt571(2026, 12, 21, 11, 0, tzinfo=_et571), _prev571)[0] is True
       and ud.td_gate_intraday("MU", _dt571(2026, 12, 21, 16, 30, tzinfo=_et571), _prev571)[0] is True
-      and ud.td_gate_intraday("MU", _dt571(2026, 12, 20, 11, 0, tzinfo=_et571), _prev571)[0] is True)
+      and ud.td_gate_intraday("MU", _dt571(2026, 12, 20, 11, 0, tzinfo=_et571), _prev571)[0] is False)
 _righe571 = [{"ticker": f"T{i}", "currency": "USD", "price_asof": "2026-12-18",
               "price_src": "twelvedata" if i == 0 else "yahoo", "qta": 1, "pmc": 1}
              for i in range(63)]
@@ -4355,6 +4356,98 @@ with _tf571b.TemporaryDirectory() as _td571:
 check("v571 rebase simulato memoria jsonl: conflitto risolto merge_jsonl, date 16/17/18 tutte presenti",
       _conflitto571 and _date571b == ["2026-12-16", "2026-12-17", "2026-12-18"]
       and _finale571.endswith("\n"))
+
+# ── v572 ciclo 3 ──────────────────────────────────────────────────────────────
+# 1) Gate Twelve Data fuori sessione: chiusura definitiva in PREV_DATA
+#    risparmia anche pre/post/weekend; senza, chiama. Domenica chiamate=0.
+_prev572 = {"watchlist": [{"ticker": t, "price_asof": "2026-12-18"}
+                          for t in ("MU", "AMD", "NVDA")]}
+check("v572 td gate fuori sessione: domenica/pre/post con chiusura definitiva risparmia, "
+      "senza chiama, barra futura fuori sessione chiama",
+      # domenica 20/12: ultima completa = venerdi' 18, gia' in PREV_DATA
+      all(ud.td_gate_intraday(t, _dt571(2026, 12, 20, 11, 0, tzinfo=_et571), _prev572)[0] is False
+          for t in ("MU", "AMD", "NVDA"))
+      # pre-apertura lunedi' 21 08:00 ET: ultima = venerdi' 18
+      and ud.td_gate_intraday("MU", _dt571(2026, 12, 21, 8, 0, tzinfo=_et571), _prev572)[0] is False
+      # post-chiusura venerdi' 18 17:00, chiusura odierna gia' letta
+      and ud.td_gate_intraday("MU", _dt571(2026, 12, 18, 17, 0, tzinfo=_et571), _prev572)[0] is False
+      # post-chiusura lunedi' 21: chiusura odierna NON in PREV_DATA -> chiama
+      and ud.td_gate_intraday("MU", _dt571(2026, 12, 21, 17, 0, tzinfo=_et571), _prev572)[0] is True
+      # domenica senza riga in PREV_DATA -> chiama
+      and ud.td_gate_intraday("PLTR", _dt571(2026, 12, 20, 11, 0, tzinfo=_et571), _prev572)[0] is True
+      # price_asof futuro (21) di domenica: non e' chiusura definitiva -> chiama
+      and ud.td_gate_intraday("MU", _dt571(2026, 12, 20, 11, 0, tzinfo=_et571),
+                              {"watchlist": [{"ticker": "MU", "price_asof": "2026-12-21"}]})[0] is True)
+# domenica end-to-end sul contatore: chiave presente, rete vietata, chiamate=0
+import os as _os572
+_salva572 = (_os572.environ.get("TWELVE_DATA_API_KEY"), dict(ud._TD_CACHE),
+             ud._TD_CALLS[0], ud._TD_RISPARMIATE[0], ud.PREV_DATA, ud.http_get)
+try:
+    _os572.environ["TWELVE_DATA_API_KEY"] = "chiave-di-test-non-reale"
+    ud._TD_CACHE.clear(); ud._TD_CALLS[0] = 0; ud._TD_RISPARMIATE[0] = 0
+    ud.PREV_DATA = _prev572
+    def _rete_vietata572(*a, **k):
+        raise AssertionError("chiamata Twelve Data di domenica")
+    ud.http_get = _rete_vietata572
+    _esiti572 = [ud.twelvedata_daily(t, adesso=_dt571(2026, 12, 20, 11, 0, tzinfo=_et571))
+                 for t in ("MU", "AMD", "NVDA")]
+    _domenica572 = (all(e is None for e in _esiti572) and ud._TD_CALLS[0] == 0
+                    and ud._TD_RISPARMIATE[0] == 3)
+finally:
+    if _salva572[0] is None:
+        _os572.environ.pop("TWELVE_DATA_API_KEY", None)
+    else:
+        _os572.environ["TWELVE_DATA_API_KEY"] = _salva572[0]
+    ud._TD_CACHE.clear(); ud._TD_CACHE.update(_salva572[1])
+    ud._TD_CALLS[0], ud._TD_RISPARMIATE[0] = _salva572[2], _salva572[3]
+    ud.PREV_DATA, ud.http_get = _salva572[4], _salva572[5]
+check("v572 domenica: twelvedata_daily con chiusura definitiva in PREV_DATA -> chiamate=0, "
+      "risparmiate=3, rete mai toccata", _domenica572)
+# 1b) copertura sulle chiamate attese: risparmiate=1 prim=0 -> degraded;
+#     risparmiate=tutte chiamate=0 -> ok; 51/62 attese >=80% -> ok
+_righe572 = [dict(r, price_src="yahoo") for r in _righe571]
+def _fp572(risparmiate, righe, chiamate=0):
+    _dq = ud.validate_macro({"fonti_operative": {
+        "twelvedata_configurata": True, "twelvedata_chiamate": chiamate,
+        "twelvedata_successi": 0, "twelvedata_fallimenti": chiamate,
+        "twelvedata_risparmiate_gate_quota": risparmiate}}, righe=righe)
+    return {c["key"]: c for c in _dq["checks"]}["fonti_prezzi"]
+_fp572a = _fp572(1, _righe572, chiamate=62)
+_fp572b = _fp572(63, _righe572, chiamate=0)
+_righe572c = [dict(r, price_src="twelvedata" if i < 51 else "yahoo")
+              for i, r in enumerate(_righe571)]
+_fp572c = _fp572(1, _righe572c, chiamate=62)
+check("v572 fonti_prezzi copertura su attese: risparmiate=1 prim=0 -> degraded (0/62); "
+      "domenica risparmiate=63 chiamate=0 -> ok; 51/62 attese -> ok",
+      _fp572a["status"] == "degraded" and "0/62 chiamate attese" in _fp572a["note"]
+      and _fp572b["status"] == "ok" and "0/0 chiamate attese" in _fp572b["note"]
+      and _fp572c["status"] == "ok" and "51/62 chiamate attese" in _fp572c["note"])
+# 2) metrics_history titles da con_posizione/qta: le 13 posizioni reali
+_dati572 = _json571.loads((ud.ROOT / "data" / "data.json").read_text())
+_con572 = [r for r in (_dati572.get("watchlist") or [])
+           if (r.get("qta") or r.get("qty")) and (r.get("value") or r.get("controvalore"))]
+_titles572 = ud.titles_metrics_history(_con572)
+check("v572 metrics_history titles da con_posizione/qta: 13 posizioni, ANT con rs senza mcr, "
+      "nessun titolo solo seguito",
+      len(_con572) == 13 and len(_titles572) == 13
+      and set(_titles572) == {r["ticker"] for r in _con572}
+      and _titles572["ANT"]["rs"] is not None and _titles572["ANT"]["mcr"] is None
+      and ud.titles_metrics_history([{"ticker": "MU", "qta": 1},
+                                     {"ticker": "AMD", "qty": 2, "rs_ndx_1m": 1.0},
+                                     {"ticker": "AMD", "qty": 2, "rs_ndx_1m": 9.0}])
+          == {"AMD": {"rs": 1.0, "mcr": None}})
+# 3) WDC periodo diverso: tolleranza 7 giorni bilancio/EBITDA
+_cr572_wdc = ud.credito(_T566(_inc566, _bs566),
+                        {"debito_netto": 600.0, "bilancio_al": "2026-10-02"})
+_cr572_8g = ud.credito(_T566(_inc566, _bs566),
+                       {"debito_netto": 600.0, "bilancio_al": "2026-10-08"})
+check("v572 credito tolleranza 7 giorni: bilancio 2026-10-02 vs EBITDA 2026-09-30 (WDC, 2g) "
+      "-> leva presente; 8 giorni -> leva assente, date esposte",
+      _cr572_wdc.get("debito_netto_ebitda") == 1.5
+      and _cr572_wdc.get("bilancio_al") == "2026-10-02"
+      and _cr572_wdc.get("ebitda_al") == "2026-09-30"
+      and "debito_netto_ebitda" not in _cr572_8g
+      and _cr572_8g.get("bilancio_al") == "2026-10-08")
 
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,

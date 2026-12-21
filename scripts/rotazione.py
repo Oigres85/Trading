@@ -540,18 +540,61 @@ def veicolo_pipeline(d, tk):
     return {"verificato": True, "fine": v.get("fine_veicolo"), "deposito": v.get("deposito")}
 
 
-def serie_della_societa(barre, veicolo=None, salto=PAV_SALTO):
+def _veicolo_noto(veicolo, fino=None):
+    """La fine del veicolo applicabile alla data `fino` (None = oggi): solo se verificata, gia' passata a `fino`
+    e NOTA a `fino` — la conoscenza e' il deposito SEC quando c'e', altrimenti la fine stessa. Un veicolo che
+    finisce (o si deposita) DOPO la data della prova non era noto allora: applicarlo cancellerebbe retroattivamente
+    la storia della prova, fino a svuotarla (v571 ciclo 3, PIT)."""
+    v = veicolo or {}
+    fine = str(v.get("fine"))[:10] if v.get("verificato") and v.get("fine") else None
+    if not fine:
+        return None
+    if fino:
+        noto = max(fine, str(v.get("deposito"))[:10]) if v.get("deposito") else fine
+        if fine >= str(fino)[:10] or noto > str(fino)[:10]:
+            return None
+    return fine
+
+
+def serie_della_societa(barre, veicolo=None, salto=PAV_SALTO, fino=None):
     """(serie, taglio, motivo) — la serie della SOCIETA' DI OGGI: dall'ultima operazione societaria (serie_omogenea)
     e, per chi e' nato da un veicolo di quotazione VERIFICATO sul registro SEC, dal giorno dopo la sua fine (v492):
     il primo giorno di OKLO come Oklo e' il 10/05/2024, la fine dichiarata il 09/05 (misurato). motivo:
-    "veicolo", "societaria" o None. Una regola sola per pavimenti e lettura a 5 anni (v161)."""
+    "veicolo", "societaria" o None. Una regola sola per pavimenti e lettura a 5 anni (v161).
+    v571 ciclo 3 POINT-IN-TIME: con `fino` (data della prova) le barre si tagliano a `fino` PRIMA di cercare
+    spin-off/veicolo, e un veicolo noto solo dopo `fino` non si applica (_veicolo_noto): perturbare il futuro
+    dopo `fino` non cambia la serie della prova."""
+    barre = [b for b in (barre or []) if str(b.get("t"))[:10] <= str(fino)[:10]] if fino else (barre or [])
     serie, taglio = serie_omogenea(barre, salto)
-    v = veicolo or {}
-    fine = v.get("fine") if v.get("verificato") else None
+    fine = _veicolo_noto(veicolo, fino)
     if fine and serie and str(serie[0]["t"])[:10] <= fine:
         dopo = [b for b in serie if str(b["t"])[:10] > fine]
         return dopo, (dopo[0]["t"] if dopo else None), "veicolo"
     return serie, taglio, ("societaria" if taglio else None)
+
+
+def tagli_pit(barre, veicolo=None, salto=PAV_SALTO):
+    """[inizio_i] — per ogni barra i, l'indice della prima barra della serie POINT-IN-TIME alla data di i:
+    serie_della_societa(barre[:i+1], veicolo, fino=barre[i].t) == barre[inizio_i:i+1]. E' la stessa regola senza
+    ricostruire la serie a ogni prova (calibrazioni walk-forward): l'ultimo salto societario (a/c) entro i, e la
+    fine del veicolo solo dalle barre in cui era gia' passata e nota. Un salto/veicolo futuro non sposta gli
+    inizi passati (future-perturbation, v571 ciclo 3)."""
+    barre = barre or []
+    fine = _veicolo_noto(veicolo)
+    noto = max(fine, str((veicolo or {}).get("deposito"))[:10]) if fine and (veicolo or {}).get("deposito") else fine
+    primo_dopo = next((i for i, b in enumerate(barre) if fine and str(b.get("t"))[:10] > fine), None)
+    out, taglio = [], 0
+    for i, b in enumerate(barre):
+        if i:
+            a0, c0 = barre[i - 1].get("a"), barre[i - 1].get("c")
+            a1, c1 = b.get("a"), b.get("c")
+            if a0 and c0 and a1 and c1 and abs((a1 / c1) / (a0 / c0) - 1) > salto:
+                taglio = i
+        inizio = taglio
+        if primo_dopo is not None and str(b.get("t"))[:10] > fine and str(b.get("t"))[:10] >= noto:
+            inizio = max(inizio, primo_dopo)
+        out.append(inizio)
+    return out
 
 
 def perni(serie, campo="l", massimi=False, lato=PAV_LATO):
@@ -581,7 +624,7 @@ def _con_ordine(z, px, atr):
     return z
 
 
-def pavimenti(barre, px, atr, adesso=None, anni=ANNI_PAVIMENTI, veicolo=None):
+def pavimenti(barre, px, atr, adesso=None, anni=ANNI_PAVIMENTI, veicolo=None, fino=None):
     """v487 — i PAVIMENTI sotto il prezzo (decisione del CEO del 15/10/2026: «entrare sui minimi», non sulla
     risalita): dove negli ultimi due anni il titolo ha smesso di scendere ed e' risalito — minimi di
     oscillazione raggruppati entro mezzo ATR — e, a parte, i vuoti di prezzo mai richiusi. Per ciascuno
@@ -590,10 +633,12 @@ def pavimenti(barre, px, atr, adesso=None, anni=ANNI_PAVIMENTI, veicolo=None):
     (v471). None = storico non letto o prezzo/ATR mancanti, che NON e' 'nessun pavimento'."""
     if not barre or px is None or not atr:
         return None
+    if fino:   # v571 ciclo 3 PIT: alla data della prova, prima di veicolo/spin-off noti dopo
+        barre = [b for b in barre if str(b.get("t"))[:10] <= str(fino)[:10]]
     if seduta_in_corso(barre, adesso):
         barre = barre[:-1]
     # v492 — la serie della societa' di oggi: anche il veicolo di quotazione si taglia, non solo lo scorporo
-    serie, taglio, motivo = serie_della_societa(barre, veicolo)
+    serie, taglio, motivo = serie_della_societa(barre, veicolo, fino=fino)
     if not serie:
         return None
     fine = datetime.fromisoformat(serie[-1]["t"]).date()
@@ -663,7 +708,7 @@ def settimane_concluse(barre, adesso=None):
             if datetime.combine(lun + _td(days=4), _ora(16, 0), tzinfo=brief.NEW_YORK) <= ny]
 
 
-def lettura_5anni(barre, px, adesso=None, veicolo=None, anni=ANNI_LETTURA):
+def lettura_5anni(barre, px, adesso=None, veicolo=None, anni=ANNI_LETTURA, fino=None):
     """v492 — LA LETTURA A 5 ANNI di un titolo (decisione del CEO del 16/10/2026): medie a 30, 50 e 200 settimane
     con la loro pendenza, massimo e minimo con la data, posizione nell'intervallo e quota del rialzo gia'
     restituita. Solo fatti delle barre, la frase la scrive la resa (v448). La serie e' quella dei pavimenti
@@ -673,9 +718,11 @@ def lettura_5anni(barre, px, adesso=None, veicolo=None, anni=ANNI_LETTURA):
     from datetime import date as _data, timedelta as _td
     if not barre or px is None:
         return None
+    if fino:
+        barre = [b for b in barre if str(b.get("t"))[:10] <= str(fino)[:10]]
     if seduta_in_corso(barre, adesso):
         barre = barre[:-1]
-    serie, taglio, motivo = serie_della_societa(barre, veicolo)
+    serie, taglio, motivo = serie_della_societa(barre, veicolo, fino=fino)
     if not serie:
         return None
     fine = _data.fromisoformat(str(serie[-1]["t"])[:10])
@@ -721,7 +768,7 @@ def lettura_5anni(barre, px, adesso=None, veicolo=None, anni=ANNI_LETTURA):
                        if base and hi["h"] > base["l"] else None)}
 
 
-def struttura(barre, px, atr, adesso=None, veicolo=None, anni=ANNI_STRUTTURA):
+def struttura(barre, px, atr, adesso=None, veicolo=None, anni=ANNI_STRUTTURA, fino=None):
     """v494 — LA STRUTTURA DELLE OSCILLAZIONI (richiesta del CEO del 17/10/2026: «analizza anche massimi e minimi
     decrescenti … quando si presenta la possibilità di ingresso o si attivano i parametri di uscita»): i punti di
     oscillazione dell'ultimo anno con la regola dei pavimenti (perni); il verso degli ultimi due massimi e degli
@@ -735,9 +782,11 @@ def struttura(barre, px, atr, adesso=None, veicolo=None, anni=ANNI_STRUTTURA):
     from datetime import date as _data
     if not barre or px is None or not atr:
         return None
+    if fino:
+        barre = [b for b in barre if str(b.get("t"))[:10] <= str(fino)[:10]]
     if seduta_in_corso(barre, adesso):
         barre = barre[:-1]
-    piena, taglio, motivo = serie_della_societa(barre, veicolo)
+    piena, taglio, motivo = serie_della_societa(barre, veicolo, fino=fino)
     if not piena:
         return None
     fine = _data.fromisoformat(str(piena[-1]["t"])[:10])
@@ -1587,10 +1636,12 @@ def ancora_conti(trim, depositi, barre, adesso=None):
             "quando": "la seduta piu' scambiata fra il giorno del comunicato e il successivo"}
 
 
-def vwap_conti(barre, trim, depositi, px, atr, adesso=None, veicolo=None):
+def vwap_conti(barre, trim, depositi, px, atr, adesso=None, veicolo=None, fino=None):
     """{ancora..., vwap, sedute, fino_a, dist_pct, dist_atr, trimestrale} oppure {errore, ...}: il VWAP dall'ultima
     trimestrale (convenzioni in testa al blocco). Sulla serie della societa' di oggi, come pavimenti e struttura."""
-    serie, taglio, motivo = serie_della_societa(barre or [], veicolo)
+    if fino:
+        barre = [b for b in (barre or []) if str(b.get("t"))[:10] <= str(fino)[:10]]
+    serie, taglio, motivo = serie_della_societa(barre or [], veicolo, fino=fino)
     # l'ancora si cerca sulla serie INTERA: su quella gia' tagliata, un'operazione societaria caduta DOPO i conti
     #   spostava l'ancora in silenzio al giorno del taglio, e il controllo qui sotto non poteva scattare mai (trovato
     #   scrivendo il gate v500: un ramo che non puo' essere raggiunto non e' una protezione, v234)
@@ -2366,11 +2417,57 @@ def righe_candidati(o, news, giorni=7):
     return L
 
 
+def verifiche():
+    """(nome, esito, dettaglio) — fixture sintetiche, senza rete. v571 ciclo 3: PIT veicolo/spin-off."""
+    V = []
+    def barre(a_futuro=100.0, n=40):
+        return [{"t": f"2026-01-{i + 1:02d}" if i < 31 else f"2026-02-{i - 30:02d}", "c": 100.0, "h": 101.0,
+                 "l": 99.0, "v": 1000, "a": 100.0 if i < 25 else a_futuro} for i in range(n)]
+    fino = "2026-01-20"
+    vei_futuro = {"verificato": True, "fine": "2026-01-30", "deposito": "2026-02-02"}
+    base = serie_della_societa(barre(), None, fino=fino)[0]
+    pert = serie_della_societa(barre(40.0), vei_futuro, fino=fino)[0]   # spin-off + fine veicolo DOPO la prova
+    piena = serie_della_societa(barre(40.0), vei_futuro)[0]
+    V.append(("v571 PIT rotazione: spin-off e fine veicolo dopo `fino` non cambiano la serie della prova "
+              "(future-perturbation); senza `fino` il taglio retroattivo la accorcia (controllo che morde)",
+              [x["t"] for x in base] == [x["t"] for x in pert] and len(base) == 20
+              and piena and piena[0]["t"] > fino,
+              f"PIT {len(pert)} barre fino al {pert[-1]['t']}; piena dal {piena[0]['t'] if piena else 'vuota'}"))
+    vei_noto = {"verificato": True, "fine": "2026-01-10", "deposito": "2026-01-25"}
+    prima = serie_della_societa(barre(), vei_noto, fino="2026-01-20")[0]
+    dopo = serie_della_societa(barre(), vei_noto, fino="2026-01-28")[0]
+    V.append(("v571 PIT rotazione: il veicolo si taglia solo da quando e' noto (deposito SEC), non dalla fine "
+              "dichiarata se il deposito e' dopo la prova",
+              prima[0]["t"] == "2026-01-01" and dopo[0]["t"] == "2026-01-11",
+              f"prova 20/01 dal {prima[0]['t']}; prova 28/01 dal {dopo[0]['t']}"))
+    b = barre(40.0)
+    inizi = tagli_pit(b, vei_futuro)
+    equiv = all([x["t"] for x in serie_della_societa(b[:i + 1], vei_futuro, fino=b[i]["t"])[0]]
+                == [x["t"] for x in b[inizi[i]:i + 1]] for i in range(len(b)))
+    inizi_pert = tagli_pit(barre(10.0), {"verificato": True, "fine": "2026-02-05"})
+    V.append(("v571 PIT rotazione: tagli_pit == serie_della_societa(fino=data) a ogni barra, e perturbare il "
+              "futuro non sposta gli inizi passati",
+              equiv and inizi[:20] == inizi_pert[:20] == [0] * 20,
+              f"inizi[:5]={inizi[:5]} inizi[24:28]={inizi[24:28]}"))
+    pv1 = pavimenti(barre(), 100.0, 2.0, veicolo=vei_futuro, fino=fino)
+    pv2 = pavimenti(barre(40.0), 100.0, 2.0, veicolo=vei_futuro, fino=fino)
+    V.append(("v571 PIT rotazione: pavimenti(fino) invarianti a spin-off/veicolo futuri",
+              pv1 is not None and pv1 == pv2, f"da {pv1 and pv1['da']} a {pv1 and pv1['fino_a']}"))
+    return V
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--verifiche", action="store_true", help="le verifiche interne (fixture, senza rete)")
     ap.add_argument("--json")
     ap.add_argument("--tutti", action="store_true", help="tabella completa di tutti i titoli, senza notizie")
     a = ap.parse_args()
+    if a.verifiche:
+        _ok = True
+        for _nome, _esito, _det in verifiche():
+            print(("PASS  " if _esito else "FAIL  ") + _nome + (f" — {_det}" if _det else ""))
+            _ok &= bool(_esito)
+        raise SystemExit(0 if _ok else 1)
     o = raccogli()
     if a.json:
         Path(a.json).write_text(json.dumps(o, default=str, indent=1))
