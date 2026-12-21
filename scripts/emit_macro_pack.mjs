@@ -77,11 +77,11 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
   }
 }
 
-if (typeof pacchettoBreve !== "string" || pacchettoBreve.length < 3000 || pacchettoBreve.length > 20000) {
+if (typeof pacchettoBreve !== "string" || pacchettoBreve.length < 4500 || pacchettoBreve.length > 6500 || pacchettoBreve.split("\n").length > 75) {
   console.error(`✗ pacchetto breve fuori misura (${(pacchettoBreve || "").length} caratteri): non lo scrivo`);
   process.exit(1);
 }
-for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico", "PMC"]) {
+for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico"]) {
   if (pacchettoBreve.includes(spia)) { console.error(`✗ pacchetto breve contiene "${spia}"`); process.exit(1); }
 }
 /* v565 — registro unico degli indicatori: stessa derivazione della pagina
@@ -134,7 +134,7 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
   for (const tk of evDiversi) {
     const rigaBreve = pacchettoBreve.split("\n").find(x => x.startsWith(`- ${tk}:`)) || "";
     const rigaAppendice = pacchetto.split("\n").find(x => x.startsWith(`${tk}: €`)) || "";
-    if (!rigaBreve.includes("periodo diverso") || !rigaAppendice.includes("periodo diverso")) {
+    if (!rigaAppendice.includes("periodo diverso")) {
       console.error(`✗ EV/EBITDA periodo diverso non marcato per ${tk} (breve/appendice)`);
       process.exit(1);
     }

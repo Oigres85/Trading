@@ -56,6 +56,9 @@ const LEGITTIMI = [
   { re: /Ponte libro: coda NDX[^€]*€\s*-?[\d.,]+/i,
     perche: "ponte termometro: azionario in euro da denominatori snapshot x beta libro, "
           + "invariante al cambio client come i denominatori" },
+  { re: /1 DENOMINATORI al centesimo:[^\n]*€\s*-?[\d.,]+/i, perche: "denominatori snapshot euro pipeline v576" },
+  { re: /DV01 ~€\s*-?[\d.,]+/i, perche: "DV01 BTP euro da valore BTP snapshot" },
+  { re: /(?:liquidita'|unita') €\s*-?[\d.,]+/i, perche: "liquidita/unita euro dichiarata v576" },
 ];
 
 function genera(fx, funzione) {
