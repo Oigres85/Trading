@@ -173,6 +173,10 @@ aggiorna"*. In concreto:
 - **`scripts/merge_alert_state.py` resta fuori** (v569): è l'unione di `config/alert_state.json`
   che il workflow `update-data.yml` usa in caso di conflitto di rebase (BUG-01) — strumento
   della pipeline, non un passo di questo comando, che legge e non scrive.
+- **`scripts/termometro_vol.py` resta fuori** (v574): è il termometro volatilita'/tail
+  Nasdaq-100 della pipeline (pesi statici `config/termometro.json`, fonti EOD CBOE+Yahoo,
+  blocco `termometro` in data.json) — strumento di scrittura della pipeline, non un passo
+  di questo comando, che legge e non scrive.
 - **`scripts/merge_jsonl.py` resta fuori** (v571): è l'unione per chiave `data`/`date` dei file
   `memoria/*.jsonl` e `config/verdict_history.jsonl` che il workflow `update-data.yml` usa in
   caso di conflitto di rebase (newline garantita, theirs vince a parità di data) — strumento

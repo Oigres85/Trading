@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "573";
+const BUILD_VERSION = "574";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -6309,12 +6309,38 @@ function graficiMisure(d) {
   }
   return parti.length ? `<div class="disc-grafici">${parti.join("")}</div>` : "";
 }
+
+/* v574 — TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 (ciclo2): probabilita' calibrate di
+   volatilita' realizzata e coda a 5/20 sedute, NON di direzione. RV5 primaria
+   (calibrata anche nelle slice stress), RV20/DD5 secondarie con badge caveat
+   calibrazione stress, DD20 assente per gate. Ancore: base storica e solo-VXN. */
+function termometroHtml() {
+  const t = (typeof DATA !== "undefined" && DATA) ? DATA.termometro : null;
+  if (!t) return "";
+  if (t.errore || !t.p_rv5) return `<div class="disc-regola"><div class="disc-testa"><span class="disc-nome">Termometro volatilita' 5 sedute Nasdaq-100</span></div><div class="disc-spiega">Non calcolato in questo snapshot: ${esc(t.errore || "blocco assente")}. Nessuna probabilita' pubblicata, non significa rischio basso.</div></div>`;
+  const pct = (x) => Number.isFinite(x) ? `${(x * 100).toFixed(1).replace(".", ",")}%` : "n.d.";
+  const beta = numero(((DATA.totals) || {}).portfolio_beta_ndx);
+  const scala = Number.isFinite(beta) ? ` A beta libro ${String(beta).replace(".", ",")} vs Nasdaq-100, una coda NDX -4% in 5 sedute scala circa ${(-4 * beta).toFixed(1).replace(".", ",")}% sul comparto azionario (beta costante, approssimazione dichiarata).` : "";
+  const riga = (nome, b, badge) => `<div class="disc-riga"><span class="disc-et">${nome}${badge ? ` <span class="badge">${badge}</span>` : ""}</span><span class="disc-mis">${pct(b && b.p)}</span></div><div class="disc-spiega">ancore: base storica ${pct(b && b.base_storica)} · solo-VXN ${pct(b && b.solo_vxn)}${b && b.oos ? ` · OOS 2000-2026 Brier ${b.oos.brier} vs climatologia ${b.oos.brier_clim} vs solo-VXN ${b.oos.brier_vxn}, ECE ${b.oos.ece_raw_glob}pp` : ""}</div>`;
+  return `<div class="disc-regola"><div class="disc-testa"><span class="disc-nome">Termometro volatilita' 5 sedute Nasdaq-100</span></div>`
+    + riga("P(RV 5 sedute &gt; 30% ann.) — primaria", t.p_rv5, "")
+    + riga("P(RV 20 sedute &gt; 30% ann.)", t.p_rv20, "caveat calibrazione stress")
+    + riga("P(drawdown NDX &le; -4% in 5 sedute)", t.p_dd5, "caveat calibrazione stress")
+    + `<div class="disc-spiega">Probabilita' di volatilita'/coda, <b>non di direzione</b>: dice quanto puo' muoversi, non da che parte. Chiusura ${esc(t.asof || "n.d.")}${t.contesto ? ` · NDX ${esc(String(t.contesto.ndx))} · VIX ${esc(String(t.contesto.vix))} · VXN ${esc(String(t.contesto.vxn))}` : ""}. ${esc(t.caveat_stress || "")} DD20 assente: calibrazione in stress fuori gate.${scala}</div></div>`;
+}
+function termometroTesto() {
+  const t = (typeof DATA !== "undefined" && DATA) ? DATA.termometro : null;
+  if (!t || t.errore || !t.p_rv5) return `TERMOMETRO VOLATILITA' NDX: non calcolato nello snapshot (${(t && t.errore) || "blocco assente"}); nessuna probabilita' di vol/coda pubblicata.`;
+  const pct = (x) => Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : "n.d.";
+  return `TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 (chiusura ${t.asof}; probabilita' di vol/coda, NON direzione; DD20 assente per gate calibrazione stress): P(RV5>30% ann.) ${pct(t.p_rv5.p)} [base storica ${pct(t.p_rv5.base_storica)}, solo-VXN ${pct(t.p_rv5.solo_vxn)}] primaria calibrata; P(RV20>30%) ${pct(t.p_rv20.p)} [base ${pct(t.p_rv20.base_storica)}, solo-VXN ${pct(t.p_rv20.solo_vxn)}] e P(MaxDD5<=-4%) ${pct(t.p_dd5.p)} [base ${pct(t.p_dd5.base_storica)}, solo-VXN ${pct(t.p_dd5.solo_vxn)}] secondarie con caveat calibrazione stress.`;
+}
 function renderMisureLibro() {
   const box=$("#misure-corpo"); if(!box) return;
   const nota=$("#misure-note");
   const d=(typeof misureLibro==="function")?misureLibro():null;
   if(!d||!d.misure.length){box.innerHTML=`<div class="muted">Misure del libro non calcolabili: servono posizioni azionarie con quantita' e prezzo. Non significa rischio basso: significa non misurato.</div>`; if(nota)nota.innerHTML=""; return;}
   box.innerHTML=`<div class="disc-sommario"><b>Misure nude, senza soglie ne' stati.</b> Il sistema descrive concentrazione, fattore, drawdown, eventi, liquidita' di uscita e autofinanziamento con denominatore dichiarato; non impone tetti, gate o azioni. La decisione resta al CEO.</div>`
+    +termometroHtml()
     +graficiMisure(d)
     +d.misure.map(r=>`<div class="disc-regola"><div class="disc-testa"><span class="disc-nome">${esc(r.nome)}</span></div><div class="disc-riga"><span class="disc-et">nel tuo libro</span><span class="disc-mis">${esc(r.misura)}</span></div><div class="disc-spiega">${esc(r.spiega)}</div></div>`).join("");
   if(nota){const liq=liquiditaDichiarata(); nota.innerHTML=`Misure sul comparto <b>azionario</b> (${d.nomi} posizioni${d.sedute?`, finestra di ${d.sedute} sedute`:""}). Liquidita' dichiarata: €${fmtNum.format(Math.round(liq.eur||0))}${liq.al?` al ${esc(String(liq.al).slice(0,10))}`:""}. Quantita' eventuali sono aritmetica dichiarata su liquidita' e fisco noti, non prescrizioni.`;}
@@ -14099,6 +14125,7 @@ function buildCIOTextBreve() {
     return prossime.length?`${nome.toUpperCase()} ${prossime.join(", ")}`:null;
   }).filter(Boolean);
   L.push(`MACRO snapshot: regime/indicatori completi in appendice; shock ${shock.active?"attivo":"non attivo"}; prossime decisioni banche centrali: ${prossimeBc.join(" · ")||"n.d. in breve, calendario completo in appendice"}. Lettura richiesta: incrociare macro, tecnica e fattore comune prima di giudicare il singolo nome; correlazioni/beta sopra sono misure storiche, non previsioni.`);
+  L.push(termometroTesto());
   const topRischio=[...righe].filter(r=>Number.isFinite(r.rischio)).sort((a,b)=>b.rischio-a.rischio).slice(0,5);
   if(topRischio.length) L.push(`CONCENTRAZIONE RISCHIO sottoinsieme: ${topRischio.map(r=>`${r.tk} ${seniorFmt(r.rischio,"%")}`).join(" · ")}. Esclusi dal sottoinsieme: nomi senza storia sufficiente dichiarati in pipeline/libro; non sommare contributo rischio e peso patrimonio (denominatori diversi).`);
   L.push("DOMANDE DECISIONALI aperte: quale tesi/KPI cambia con il prossimo evento? quale alternativa (QQQ/SMH/BTP/cash/non fare nulla) domina per euro a rischio e costo fiscale? cosa invalida la tesi in fatti osservabili? Registrare anche la non-decisione.");
