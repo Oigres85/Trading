@@ -218,7 +218,7 @@ jobs:
             # theirs=questo commit fresco): `-X ours` scartava i dati freschi in
             # conflitto su data/*. Risoluzione per-path sui soli file in conflitto:
             # data/* fresco locale, alert_state unione (v571: dal piu' recente),
-            # memoria/*.jsonl + verdict_history unione per data/date (merge_jsonl.py),
+            # memoria/*.jsonl + verdict_history unione per id/(data,tk)/data (merge_jsonl.py),
             # resto remoto.
             if ! git rebase origin/main; then
               for f in $(git diff --name-only --diff-filter=U); do
