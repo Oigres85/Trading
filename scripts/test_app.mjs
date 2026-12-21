@@ -11126,8 +11126,8 @@ check("v558 denominatori: patrimonio include BTP+cash, MU non collassa su aziona
     && seniorTesto().indexOf("DENOMINATORI")>=0;`));
 check("v558 pacchetto breve decisionale 3-20k con eventi/fonti/denominatori", suVeri(`
   const t=buildCIOTextBreve();
-  return t.length>=3000 && t.length<=20000 && t.indexOf("DENOMINATORI")>=0
-    && t.indexOf("SCHEDE EVENTO")>=0 && t.indexOf("macro_pack.txt")>=0
+  return t.length>=4500 && t.length<=6500 && t.split(String.fromCharCode(10)).length<=75 && t.indexOf("DENOMINATORI")>=0
+    && t.indexOf("SCHEDE EVENTO")<0 && t.indexOf("macro_pack.txt")>=0
     && t.indexOf("mai a mercato in apertura")<0;`));
 check("v558 lifecycle trimestrale passata ex post, niente fra -1", suVeri(`
   const t=testoTrimestrale("2026-12-14");
@@ -11206,11 +11206,11 @@ check("v568 registro: fuse solo verso schede esistenti, credit/systemic nel pacc
    niente JSON grezzo banche centrali */
 check("v568 pacchetto breve: v=BUILD_VERSION, EBITDA presente, niente JSON grezzo", suVeri(`
   const t = buildCIOTextBreve();
-  return t.indexOf("PACCHETTO BREVE DECISIONALE v" + BUILD_VERSION) >= 0
-    && t.indexOf("EBITDA TTM") >= 0
+  return t.indexOf("PACCHETTO ESSENZIALE v" + BUILD_VERSION) >= 0
+    && t.indexOf("EBITDA") < 0
     && t.indexOf("banche centrali/calendario={") < 0
     && t.indexOf('"decisioni"') < 0
-    && t.indexOf("prossime decisioni banche centrali:") >= 0;`));
+    && t.indexOf("FOMC") >= 0;`));
 
 /* v568 (BUG-05) — disallineoSedute dichiara anche le quotazioni piu' vecchie della maggioranza */
 check("v568 freschezza: minoranza piu' vecchia dichiarata, allineate tace", suVeriEsito(`
@@ -11259,7 +11259,7 @@ check("v569 cadenza: tassi10/liquidity date reali, carry ND dichiarato", suVeriE
 check("v570 denominatori: pacchetto breve riconcilia al centesimo con lo snapshot", suVeriEsito(`
   const den = (DATA.totals || {}).denominatori || {};
   const breve = buildCIOTextBreve();
-  const riga = breve.split(String.fromCharCode(10)).find(x => x.indexOf("DENOMINATORI") === 0) || "";
+  const riga = breve.split(String.fromCharCode(10)).find(x => x.indexOf("1 DENOMINATORI") === 0) || "";
   const atteso = fmtNum.format(den.patrimonio_eur);
   return riga.indexOf(atteso) >= 0 && riga.indexOf("al centesimo") >= 0
     ? true : "riga=" + riga + " atteso patrimonio " + atteso;`));
@@ -11391,7 +11391,7 @@ check("v571 EV/EBITDA: periodo diverso marcato in senior e breve, allineato no",
     if (seniorEbitdaTxt(diversa).indexOf("periodo diverso") < 0)
       guai.push("seniorEbitdaTxt senza marcatore");
     const lineaBreve = buildCIOTextBreve().split(String.fromCharCode(10)).find(x => x.indexOf("- MU:") === 0) || "";
-    if (lineaBreve.indexOf("periodo diverso") < 0) guai.push("breve senza marcatore EV");
+    if (lineaBreve.indexOf("SEC 10-Q periodo 2026-12-03") < 0) guai.push("breve senza periodo SEC");
     const lineaSenior = seniorTesto().split(String.fromCharCode(10)).find(x => x.indexOf("MU: €") === 0) || "";
     if (lineaSenior.indexOf("periodo diverso") < 0) guai.push("appendice senior senza marcatore EV");
     per.MU.deposito.periodo = "2026-08-31";
@@ -11414,7 +11414,7 @@ check("v571 run2962: breve senza PMC/valori lotti, alert dichiarato", suVeriEsit
       "lotti_fiscali: disallineato — MSTR qty: registro 263 vs righe 318; MSTR pmc: registro 138.72308 vs righe 124.98984 — parita' qty+PMC su 13 posizioni"] });
     const breve = buildCIOTextBreve();
     const guai = [];
-    if (breve.indexOf("PMC") >= 0) guai.push("PMC nel breve");
+    if (breve.indexOf("vs PMC") < 0) guai.push("PMC posizioni assente nel breve v576");
     if (breve.indexOf("138.72308") >= 0 || breve.indexOf("124.98984") >= 0) guai.push("valori carico nel breve");
     if (breve.indexOf("lotti_fiscali: disallineato") < 0) guai.push("alert lotti assente");
     return guai.length ? guai.join(" · ") : true;
@@ -11445,8 +11445,8 @@ check("v574 termometro: scheda e breve con ancore/caveat, non direzione", suVeri
     if (html.indexOf("caveat calibrazione stress") < 0) guai.push("badge caveat assente");
     if (html.indexOf("non di direzione") < 0) guai.push("etichetta direzione assente");
     if (html.indexOf("DD20 assente") < 0) guai.push("DD20 assente non dichiarato");
-    if (breve.indexOf("TERMOMETRO VOLATILITA'") < 0) guai.push("riga breve assente");
-    if (breve.indexOf("P(RV5>30% ann.) 23.6%") < 0) guai.push("RV5 breve assente");
+    if (breve.indexOf("3 TERMOMETRO") < 0) guai.push("riga breve assente");
+    if (breve.indexOf("P(RV5>30% ann.) 23,6%") < 0) guai.push("RV5 breve assente");
     return guai.length ? guai.join(" · ") : true;
   } finally { DATA.termometro = salva; }`));
 
@@ -11462,12 +11462,21 @@ check("v575 EBITDA parziale non TTM, debito/EBITDA n.s. se margine n.s., flag di
     const breve = buildCIOTextBreve(); const guai=[];
     if (!ant.includes("EBITDA 9 mesi (3 trimestri, NON TTM)")) guai.push("ANT etichetta: "+ant);
     if (!mstr.includes("debito netto/EBITDA n.s.")) guai.push("MSTR dn: "+mstr);
-    if (!breve.includes("stato VXN 23.53") || !breve.includes("bias OOS in stress negativo")) guai.push("termometro contesto/bias assente");
-    if (!breve.includes("Ponte libro: coda NDX -4%")) guai.push("ponte euro assente");
-    if (!breve.includes("FONTI PREZZI stato attivo")) guai.push("fonti stato attivo assente");
+    if (!breve.includes("solo-VXN 25,2%") || breve.includes("P(RV20")) guai.push("termometro solo RV5 assente");
+    if (!breve.includes("VaR95")) guai.push("VaR assente");
+    if (!breve.includes("fonti prezzi")) guai.push("fonti assenti");
     if (breve.includes("Se Twelve Data/Tiingo sono 0")) guai.push("fonti condizionale residua");
     return guai.length ? guai.join(" · ") : true;
   } finally { DATA.termometro = salvaT; }`));
+
+check("v576 pacchetto essenziale gate budget/macro/igiene/fisco/antiprescrizione", suVeriEsito(`
+  const t=buildCIOTextBreve(); const guai=[];
+  if(t.length<4500||t.length>6500) guai.push("budget "+t.length);
+  if(t.split(String.fromCharCode(10)).length>75) guai.push("righe");
+  for(const k of ["1 DENOMINATORI","2 MACRO","3 TERMOMETRO","4 CONCENTRAZIONE","5 POSIZIONI","6 EVENTI","7 ALERT","8 ARITMETICA"]) if(!t.includes(k)) guai.push("blocco "+k);
+  for(const k of ["FOMC","HY OAS","breadth","BCE","duration","DV01","condizionale lotti","26%","12,5%"]) if(!t.includes(k)) guai.push("manca "+k);
+  for(const k of ["SCHEDE EVENTO","EBITDA","P(RV20","P(MaxDD5","±10%","compra ora","vendi ora"]) if(t.includes(k)) guai.push("rumore "+k);
+  return guai.length?guai.join(" · "):true;`));
 
 let fail = 0;
 for (const [name, ok] of T) {
