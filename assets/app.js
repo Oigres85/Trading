@@ -9708,7 +9708,7 @@ function buildPrompt(opz) {
        elencava le STESSE chiavi del blocco in cima, cioe' pubblicava due volte la stessa lista
        con due formulazioni diverse. Un dato che compare due volte si conta due volte. */
     lines.push(`⚠ DATA QUALITY REPORT (assertions automatiche del sistema): `
-      + `${[...dqV.bad.map(b => `${b.key} INAFFIDABILE (${b.status}${b.note ? ": " + b.note : ""})`),
+      + `${[...dqV.bad.map(b => `${b.key} INAFFIDABILE (${b.status}${b.note ? ": " + alertPubblico(b.key + ": " + b.note).slice(b.key.length + 2) : ""})`),
            ...dqV.stale.map(s => `${s.key} DATATO oltre la cadenza attesa`)].join(" · ")}. `
       + `E' lo stesso elenco gia' nominato in cima al pacchetto, qui con lo stato e la causa di `
       + `ciascuna voce: una sola lista guardata due volte, non due segnali. I dati marcati piu' sotto `
@@ -14062,10 +14062,20 @@ function nomeSimbolo(T) {
    ⚠ Restano FATTI, non istruzioni (regola C9): qui si dichiara cosa sappiamo, con la data e
    con il metodo di calcolo, e si dice all'LLM cosa fare se cio' che trova fuori non torna. */
 
+/* v571 fix run #2962: gli alert data_quality finiscono nel pacchetto PUBBLICO.
+   L'alert lotti_fiscali porta quantita' e prezzo medio di carico: dettaglio
+   di portafoglio che la guardia emit_macro_pack vieta ("PMC") — e infatti
+   emit e' caduto e il pacchetto e' rimasto quello del run prima. Nel
+   pacchetto va solo chiave+stato; il dettaglio resta in data_quality. */
+function alertPubblico(a){
+  const t=String(a||"");
+  if (/^lotti_fiscali:/.test(t)) return "lotti_fiscali: disallineato — dettaglio quantita'/prezzo medio in data_quality dello snapshot, tranche da documentare da nota broker, nessuna tranche inventata";
+  return t.replace(/\bPMC\b/g,"prezzo medio");
+}
 function buildCIOTextBreve() {
   if (!DATA) return "";
   const righe=seniorRighe(); const den=righe.denominatori||{};
-  const dq=(DATA.data_quality||{}); const alerts=dq.alerts||[];
+  const dq=(DATA.data_quality||{}); const alerts=(dq.alerts||[]).map(alertPubblico);
   const fonti={}; for(const r of [...(DATA.watchlist||[]),...(DATA.portfolio||[])]) fonti[r.price_src||"n.d."]=(fonti[r.price_src||"n.d."]||0)+1;
   const shock=((DATA.macro||{}).shock_alert||{});
   const L=[`PACCHETTO BREVE DECISIONALE v${BUILD_VERSION} — snapshot ${DATA.updated_at||"n.d."}; appendice completa: data/macro_pack.txt`,

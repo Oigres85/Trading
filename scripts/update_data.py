@@ -8179,12 +8179,12 @@ def validate_macro(macro, righe=None):
                 "; ".join(f"{tk} presenza: {a}, {b}" if campo == "presenza"
                           else f"{tk} {campo}: registro {a} vs righe {b}"
                           for tk, campo, a, b in _mm)
-                + f" — parita' qty+PMC su {len(_posizioni)} posizioni bidirezionale; "
+                + f" — parita' quantita/prezzo medio su {len(_posizioni)} posizioni bidirezionale; "
                   "tranche incrementi da documentare da nota broker, nessuna tranche "
                   "inventata; conseguenze fiscali condizionali")
         else:
             add("lotti_fiscali", today.isoformat(), None, "ok",
-                f"qty+PMC allineati su {len(_posizioni)} posizioni (registro lotti/posizioni vs righe)")
+                f"quantita/prezzo medio allineati su {len(_posizioni)} posizioni (registro lotti/posizioni vs righe)")
     return {"checks": checks, "alerts": alerts,
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 

@@ -615,13 +615,28 @@ function c18_contributoLibroVsData() {
       daData.set(r.ticker, r.risk_contrib_pct);
   }
   // pacchetto macro: riga CONTRIBUTO AL RISCHIO «TK peso x% → rischio y%»
+  // v572 (CI PR #329): il pacchetto nel repo puo' essere di uno snapshot PRECEDENTE
+  // a data.json (emit fallito nel run #2962: breve v570 19:59 vs data 21:01).
+  // Confrontare contributi di snapshot diversi non misura divergenza di metodo ma
+  // solo eta' diversa: pacchetto escluso dal confronto, dichiarato; resta il
+  // confronto duro libro vs data.json dello stesso snapshot. Lo snapshot del
+  // pacchetto si legge dall'intestazione del breve (ISO esatto).
   const daPack = new Map();
+  let packStantio = null;
   try {
-    const pack = readFileSync(argPath("--c18-pack", "data/macro_pack.txt"), "utf8");
-    const riga = pack.split("\n").find(l => l.startsWith("CONTRIBUTO AL RISCHIO"));
-    if (riga) for (const m of riga.matchAll(/([A-Z][A-Z0-9.\-=^]*) peso [\d,]+% → rischio ([\d,]+)%/g))
-      daPack.set(m[1], num(m[2]));
-  } catch { /* pacchetto assente: si confronta data.json, dichiarato sotto */ }
+    const breve = readFileSync(argPath("--c18-breve", "data/macro_pack_breve.txt"), "utf8");
+    const mSnap = breve.match(/snapshot (\d{4}-\d{2}-\d{2}T[\d:]+Z)/);
+    if (mSnap && data.updated_at && mSnap[1] !== data.updated_at)
+      packStantio = `pacchetto snapshot ${mSnap[1]} != data.json ${data.updated_at}`;
+  } catch { /* breve assente: nessun controllo eta', dichiarato sotto */ }
+  if (!packStantio) {
+    try {
+      const pack = readFileSync(argPath("--c18-pack", "data/macro_pack.txt"), "utf8");
+      const riga = pack.split("\n").find(l => l.startsWith("CONTRIBUTO AL RISCHIO"));
+      if (riga) for (const m of riga.matchAll(/([A-Z][A-Z0-9.\-=^]*) peso [\d,]+% → rischio ([\d,]+)%/g))
+        daPack.set(m[1], num(m[2]));
+    } catch { /* pacchetto assente: si confronta data.json, dichiarato sotto */ }
+  }
   const divergenti = [];
   let confronti = 0;
   for (const [tk, fraz] of Object.entries(libro.contributo_rischio)) {
@@ -650,7 +665,9 @@ function c18_contributoLibroVsData() {
       divergenti.join(" · ") + ` — metodo NAV quote costanti unificato (v571), `
       + `libro al ${libro.al || "n.d."} (${libro.sedute || "?"} sedute): scarto oltre `
       + `arrotondamento = pannello/fonti/esclusioni divergenti, da riconciliare`);
-  else ok(`C18 contributo rischio libro.json vs data.json${daPack.size ? "/pacchetto" : " (pacchetto assente, dichiarato)"}: `
+  else ok(`C18 contributo rischio libro.json vs data.json${daPack.size ? "/pacchetto"
+    : packStantio ? ` (pacchetto escluso, dichiarato: ${packStantio})`
+    : " (pacchetto assente, dichiarato)"}: `
     + `${confronti} confronti entro 0,1pp`);
 }
 

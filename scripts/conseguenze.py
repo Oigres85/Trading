@@ -123,8 +123,14 @@ def principale():
 
     v0 = vol_libro(pesi, corr, volname)
     s0 = scommesse(pesi, corr)
-    print(f"\nLIBRO DI OGGI: volatilita' {v0*100:.1f}% · scommesse effettive {s0:.2f} "
-          f"su {len(pesi)} nomi")
+    # v572: v0 e' la volatilita' a PESI DI OGGI FERMI (matrice), base delle mosse
+    # qui sotto; quella pubblicata in libro.json e' la realizzata della serie NAV
+    # a quote costanti (pesi derivanti nella finestra): due grandezze, due etichette.
+    _vnav = libro.get("volatilita")
+    print(f"\nLIBRO DI OGGI: volatilita' a pesi di oggi (matrice) {v0*100:.1f}%"
+          + (f" · realizzata NAV quote costanti nella finestra {_vnav*100:.1f}%"
+             if isinstance(_vnav, (int, float)) else "")
+          + f" · scommesse effettive {s0:.2f} su {len(pesi)} nomi")
 
     # ── 1. le posizioni oltre la soglia del singolo nome ──────────────────────────────────
     lim, perche = SOGLIE["nome"]
@@ -174,7 +180,7 @@ def principale():
         print(f"   per arrivare al {lim*100:.0f}%: {mosse:,.0f} azioni su {q:,.0f}"
               f"  ({contro:,.0f} $" + (f" = {contro/fx:,.0f} €" if fx else "")
               + f") → il peso scende al {pesoDopo*100:.2f}%")
-        print(f"   effetto MISURATO sul libro: volatilita' {v0*100:.1f}% → {v1*100:.1f}%"
+        print(f"   effetto MISURATO sul libro: volatilita' matrice a pesi fermi {v0*100:.1f}% → {v1*100:.1f}%"
               f" · scommesse effettive {s0:.2f} → {s1:.2f}")
         if plus is not None:
             if plus > 0:

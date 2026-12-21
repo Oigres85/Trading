@@ -125,6 +125,15 @@ def misura(tickers, prezzi, pesi, bench="^NDX"):
     var = float(r_nav.var(ddof=1))
     contrib = {t: float(comp[t].cov(r_nav, ddof=1)) / var if var > 0 else 0.0
                for t in tickers}
+    # v572 — DUE volatilita' diverse, due nomi diversi. "vol" e' quella REALIZZATA
+    # dalla serie NAV a quote costanti (i pesi derivano giorno per giorno);
+    # "vol_matrice" e' sqrt(w'Σw) coi pesi FINALI tenuti fermi: e' la base da cui
+    # conseguenze.py simula una mossa (dopo la mossa i pesi nuovi sono quelli).
+    # Prima della v571 coincidevano per costruzione (var era w'Σw); pubblicarle
+    # con lo stesso nome ha rotto il check v440 e dato due valori alla stessa
+    # etichetta (68,6% libro.json contro 69,9% conseguenze, 21/12/2026).
+    var_matrice = sum(pesi[a] * pesi[b] * sd[a] * sd[b] * float(C.loc[a, b])
+                      for a in tickers for b in tickers)
     rho = sum(C.loc[a, b] for a in tickers for b in tickers if a != b) / (k * (k - 1))
     # scommesse effettive sui pesi MEDI della finestra (i pesi veri del NAV
     # giorno per giorno), non sui soli pesi finali: dichiarati in pesi_medi.
@@ -150,6 +159,7 @@ def misura(tickers, prezzi, pesi, bench="^NDX"):
             "metodo": "NAV quote costanti Σq_i·P_i,t; log-rendimenti intersezione sedute "
                       "come update_data; fonti Yahoo indipendenti (là Twelve Data primaria)",
             "pesi_medi": pesi_medi, "vol": math.sqrt(var * 252),
+            "vol_matrice": math.sqrt(var_matrice) if var_matrice > 0 else None,
             "dd_max": float(dd.min()), "dd_oggi": float(dd.iloc[-1]), "rho": rho,
             "eff": eff, "contrib": contrib, "vol_nome": sd,
             "corr": {t: {u: float(C.loc[t, u]) for u in tickers} for t in tickers}, **fuori}
@@ -304,7 +314,11 @@ def compatto(a):
         "sedute_scartate": {g: len(v) for g, v in (m.get("sedute_scartate") or {}).items()},
         "esclusi": {t: _n(p) for t, p in a["esclusi"].items()},
         "perche_esclusi": a.get("perche_esclusi") or {},
-        "volatilita": _n(m["vol"]), "drawdown_max": _n(m["dd_max"]),
+        # volatilita = serie NAV quote costanti (realizzata, pesi derivanti);
+        # volatilita_matrice_pesi_finali = sqrt(w'Σw) pesi di oggi fermi (base mosse).
+        "volatilita": _n(m["vol"]),
+        "volatilita_matrice_pesi_finali": _n(m.get("vol_matrice")),
+        "drawdown_max": _n(m["dd_max"]),
         "drawdown_oggi": _n(m["dd_oggi"]),
         "scommesse_effettive": _n(m["eff"], 2), "correlazione_media": _n(m["rho"], 3),
         "scommesse_effettive_ribassi": _n(m["eff_giu"], 2),
