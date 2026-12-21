@@ -3,18 +3,16 @@
   "stops": [],
   "dq": [
    "cboe_putcall_memoria",
-   "fonti_prezzi",
    "lotti_fiscali"
   ],
   "dq_dettaglio": [
    "cboe_putcall_memoria: parziale \u2014 ultima seduta 2026-12-18 incompleta: chiavi attese mancanti spx su spx/indici/vix/azioni \u2014 degrado parziale dichiarato, le serie mancanti sono ferme a prima di questa seduta",
-   "fonti_prezzi: degraded \u2014 Twelve Data righe 0 configurata=True chiamate=64 successi=0 fallimenti=64 risparmiate_gate_intraday=0; Tiingo righe 0 configurata=False; copertura primaria 0/64 simboli USD (0%); DEGRADED: copertura primaria <80% dei simboli USD, Yahoo effettiva sulla maggioranza",
    "lotti_fiscali: disallineato \u2014 MSTR qty: registro 263 vs righe 318; MSTR pmc: registro 138.72308 vs righe 124.98984 \u2014 parita' qty+PMC su 13 posizioni bidirezionale; tranche incrementi da documentare da nota broker, nessuna tranche inventata; conseguenze fiscali condizionali"
   ],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-20T23:17:56Z",
- "last_custom": "2026-12-20|COHERENCE CHECK FALLITO sul run dati \u2014 il payload si contraddice (possibile C18: contributo rischio libro.json vs data/p"
+ "updated": "2026-12-21T00:24:22Z",
+ "last_custom": "2026-12-21|COHERENCE CHECK FALLITO sul run dati \u2014 il payload si contraddice (possibile C18: contributo rischio libro.json vs data/p"
 }
