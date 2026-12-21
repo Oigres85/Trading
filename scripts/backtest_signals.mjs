@@ -12,9 +12,9 @@
    Se la risposta è no, il detector va TOLTO, non migliorato.
 
    METODO, coi suoi limiti dichiarati:
-   - Le serie sparks non portano date: si indicizzano all'indietro dall'ultima barra. Titolo e
-     indice usano lo STESSO offset, così l'eventuale disallineamento si annulla nel confronto
-     relativo (che è l'unica grandezza misurata).
+   - Le serie sparks non portano date: si indicizzano all'indietro dall'ultima barra, ma titolo e
+     benchmark hanno offset SEPARATI dalle rispettive price_asof (v571 ciclo 3): un titolo fermo a
+     una seduta prima del benchmark con offset comune confrontava sedute diverse in silenzio.
    - Il campione è quello che è: poche settimane. I risultati sono INDIZI, non prove. Lo script
      lo dichiara sempre e rifiuta di calcolare hit-rate sotto una soglia minima di osservazioni.
 
@@ -136,6 +136,20 @@ function baseRisoltiPrima(osservazioni, dataSegnale) {
   return { base: risolti.reduce((s, o) => s + o.rel, 0) / risolti.length, n: risolti.length };
 }
 
+/* v571 ciclo 3 — rendimento relativo con k SEPARATI: kTitolo dalla price_asof del titolo,
+   kBench da quella del benchmark (niente offset comune). Pura: le verifiche la provano senza dati. */
+function relativoAvantiSerie(s, bench, dataSegnale, asofTitolo, asofBench, orizzonte) {
+  if (!s || !bench || !asofTitolo || !asofBench) return null;
+  const kT = seduteTra(dataSegnale, asofTitolo);
+  const kB = seduteTra(dataSegnale, asofBench);
+  const kTFine = kT - orizzonte, kBFine = kB - orizzonte;
+  if (kTFine < 0 || kBFine < 0 || kT >= s.length || kB >= bench.length) return null;
+  const p0 = s[s.length - 1 - kT], p1 = s[s.length - 1 - kTFine];
+  const b0 = bench[bench.length - 1 - kB], b1 = bench[bench.length - 1 - kBFine];
+  if (!(p0 > 0 && p1 > 0 && b0 > 0 && b1 > 0)) return null;
+  return ((p1 / p0) - (b1 / b0)) * 100;
+}
+
 if (process.argv.includes("--verifiche")) {
   const V = [];
   const eq = (nome, got, atteso) => V.push([nome, got === atteso, `${got} vs ${atteso}`]);
@@ -162,6 +176,24 @@ if (process.argv.includes("--verifiche")) {
           b && b.n === 2 && b.base === 3, JSON.stringify(b)]);
   V.push(["nessun esito risolto prima: base null dichiarata, non 0",
           baseRisoltiPrima(oss, "2026-08-01") === null, ""]);
+  // v571 ciclo 3: k separati. Titolo fermo al 2026-09-04 (ven), benchmark al 2026-09-08 (mar, Labor Day in
+  // mezzo): segnale 2026-09-01, orizzonte 2. kT=3 (sedute 2,3,4 set), kB=4 (2,3,4,8 set: il 7 e' Labor Day).
+  // Serie costruite a mano: titolo 100->110 (+10%),
+  // benchmark 200->200 (0%): relativo +10. Con offset comune (kB per entrambi) il titolo leggerebbe barre
+  // di altre sedute e darebbe un altro numero (controllo che morde).
+  const sT = [1, 1, 50, 100, 60, 110, 1];      // ultima barra = 2026-09-04; kT=3 -> idx3=100, kTFine=1 -> idx5=110
+  const sB = [1, 1, 200, 1, 200, 1, 1];        // ultima barra = 2026-09-08; kB=4 -> idx2=200, kBFine=2 -> idx4=200
+  const rel = relativoAvantiSerie(sT, sB, "2026-09-01", "2026-09-04", "2026-09-08", 2);
+  const relComune = relativoAvantiSerie(sT, sB, "2026-09-01", "2026-09-08", "2026-09-08", 2);
+  V.push(["k separati per price_asof titolo/benchmark: titolo fermo una seduta prima, relativo +10pp esatto; "
+          + "offset comune darebbe un altro numero (controllo)",
+          Math.abs(rel - 10) < 1e-9 && Math.abs(relComune - 10) > 1, `separati ${rel} vs comune ${relComune}`]);
+  // future-perturbation: perturbare le barre DOPO la fine finestra non cambia il relativo
+  const sT2 = [1, 1, 50, 100, 60, 110, 999], sB2 = [1, 1, 200, 1, 200, 777, 888];
+  V.push(["future-perturbation: barre dopo la fine finestra perturbate, relativo invariato",
+          Math.abs(relativoAvantiSerie(sT2, sB2, "2026-09-01", "2026-09-04", "2026-09-08", 2) - rel) < 1e-12, ""]);
+  V.push(["finestra non matura su una delle due asof: null dichiarato, non offset comune di ripiego",
+          relativoAvantiSerie(sT, sB, "2026-09-03", "2026-09-04", "2026-09-08", 2) === null, ""]);
   let ok = true;
   for (const [nome, esito, det] of V) {
     console.log((esito ? "PASS  " : "FAIL  ") + nome + (det ? ` — ${det}` : ""));
@@ -204,9 +236,9 @@ function serie(tk) {
    un gate, quindi nessuno lo sorvegliava. L'unico strumento che risponde a "i nostri segnali
    predicono davvero qualcosa?" e' stato muto per tutto il tempo.
    I candidati ora sono in ordine di preferenza e comprendono cio' che la pipeline pubblica:
-   NQ=F e' il Nasdaq 100 (il paragone naturale per un libro growth), ^SOX il comparto — che per
-   un libro per tre quarti in semiconduttori e' il confronto piu' severo e piu' onesto. */
-const CANDIDATI = ["^IXIC", "QQQ", "NQ=F", "^SOX", "^RUT"];
+   ^SOX (il comparto) PRIMA di NQ=F (Nasdaq 100) dal ciclo 3 v571 — per un libro per tre quarti
+   in semiconduttori e' il confronto piu' severo e piu' onesto; --bench resta per la sensibilita'. */
+const CANDIDATI = ["^IXIC", "QQQ", "^SOX", "NQ=F", "^RUT"];   // v571 ciclo 3: ^SOX prima di NQ=F (confronto piu' severo per un libro semiconduttori)
 /* ⚠ IL BENCHMARK E' UN'ASSUNZIONE, NON UN DATO: cambia l'asticella contro cui ogni detector
    viene giudicato. Un libro per tre quarti in semiconduttori confrontato col Nasdaq sembra
    piu' bravo di quanto sia; confrontato col SOX, meno. Poterlo cambiare da riga di comando
@@ -237,17 +269,15 @@ const ULTIMA_BARRA = String(_benchRow.price_asof || data.updated_at
 /* valore della serie N barre PRIMA dell'ultima */
 const indietro = (arr, n) => { const i = arr.length - 1 - n; return i >= 0 && i < arr.length ? arr[i] : null; };
 
-/* rendimento RELATIVO del titolo vs benchmark fra il giorno del segnale e ORIZZONTE barre dopo */
+/* rendimento RELATIVO del titolo vs benchmark fra il giorno del segnale e ORIZZONTE barre dopo.
+   v571 ciclo 3: k SEPARATI — asofTitolo dalla price_asof della riga del titolo (fallback dichiarato alla
+   asof del benchmark solo se la riga non la porta), asofBench da ULTIMA_BARRA. Niente offset comune. */
 function relativoAvanti(tk, dataSegnale) {
   const s = serie(tk);
   if (!s) return null;
-  const k = seduteTra(dataSegnale, ULTIMA_BARRA);   // barre fa in cui cade il segnale (festivita' escluse)
-  const kFine = k - ORIZZONTE;                      // barre fa in cui cade la fine finestra
-  if (kFine < 0 || k >= s.length || k >= BENCH.length) return null;   // finestra non ancora matura
-  const p0 = indietro(s, k), p1 = indietro(s, kFine);
-  const b0 = indietro(BENCH, k), b1 = indietro(BENCH, kFine);
-  if (!(p0 > 0 && p1 > 0 && b0 > 0 && b1 > 0)) return null;
-  return ((p1 / p0) - (b1 / b0)) * 100;             // punti percentuali di extra-rendimento
+  const riga = universo.get(tk) || {};
+  const asofTitolo = String(riga.price_asof || ULTIMA_BARRA).slice(0, 10);
+  return relativoAvantiSerie(s, BENCH, dataSegnale, asofTitolo, ULTIMA_BARRA, ORIZZONTE);
 }
 
 /* ---------- ricostruzione dei segnali storici da metrics_history ---------- */

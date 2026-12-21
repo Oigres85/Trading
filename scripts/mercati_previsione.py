@@ -696,10 +696,31 @@ def storia_prezzi(get, token, fine, chiuso):
     return [punti[t] for t in sorted(punti)]
 
 
+def _passo_scadenze(date_scadenza):
+    """Il passo REALE (giorni di calendario) fra le date di scadenza distinte dei casi inclusi: gap mediano.
+    None se le date distinte sono meno di 2 (nessun gap misurabile). Ciclo 3: prima passo=k (l'anticipo),
+    quindi il divisore di sovrapposizione max(1, k/passo) valeva sempre 1 anche con scadenze giornaliere
+    e anticipo di 30 giorni — finestre sovrapposte contate come prove indipendenti."""
+    from datetime import date as _date
+    import statistics as _st
+    uniche = sorted(set(date_scadenza))
+    if len(uniche) < 2:
+        return None
+    try:
+        ordinali = [_date.fromisoformat(d).toordinal() for d in uniche]
+    except ValueError:
+        return None
+    return float(_st.median(b - a for a, b in zip(ordinali, ordinali[1:])))
+
+
 def calibra(righe):
     """Per ogni anticipo: affidabilita.valuta con base CAUSALE (v571): per ogni mercato la frequenza del SI'
     fra i mercati del campione gia' RISOLTI (chiuso) prima dell'istante dell'anticipo (scadenza - k giorni);
-    sotto MIN_BASE_CAUSALE risolti prima, il caso si esclude e si conta. Cluster per data di scadenza.
+    sotto MIN_BASE_CAUSALE risolti prima, il caso si esclude e si conta. Cluster per data di scadenza;
+    passo dal gap mediano REALE fra date di scadenza distinte (ciclo 3, mai passo=k): il divisore
+    max(1, k/passo) morde quando le scadenze sono piu' fitte dell'anticipo. Con una sola data distinta
+    nessun gap e' misurabile: divisore temporale neutro 1 dichiarato (il cluster per data ha gia'
+    collassato i casi di quella data; dividere ancora per k li penalizzerebbe due volte).
     Accanto, l'abilita' contro chi dice sempre 50%."""
     import bisect as _bisect
     risolti = sorted((_istante(r.get("chiuso")), bool(r["avverato"])) for r in righe
@@ -726,11 +747,20 @@ def calibra(righe):
                 continue
             ps.append(float(p)); ys.append(bool(r["avverato"])); basi.append(cum[m] / m)
             date.append(str(r.get("scadenza"))[:10])
-        v = af.valuta(ps, ys, basi=basi if ps else None, orizzonte=k, passo=k, date=date if ps else None)
+        passo_gap = _passo_scadenze(date)
+        # passo dal gap reale; fallback neutro dichiarato solo senza gap misurabile (0/1 data distinta):
+        # passo=k qui NON e' una misura, e' il valore che rende il divisore temporale 1 (vedi docstring).
+        passo = passo_gap if passo_gap is not None else float(k)
+        passo_nota = (f"passo {passo_gap:g} giorni: gap mediano fra {len(set(date))} date di scadenza distinte "
+                      f"(ciclo 3); divisore max(1, {k}/{passo_gap:g})" if passo_gap is not None else
+                      "nessun gap fra scadenze misurabile (meno di 2 date distinte): divisore temporale neutro 1 "
+                      "dichiarato, resta il cluster per data")
+        v = af.valuta(ps, ys, basi=basi if ps else None, orizzonte=k, passo=passo, date=date if ps else None)
         v50 = af.valuta(ps, ys, basi=[0.5] * len(ps)) if ps else {}
         out[str(k)] = {"anticipo_giorni": k, "valutazione": v, "abilita_contro_50": v50.get("abilita"),
                        "frequenza_si": (v["avverate"] / v["n"]) if v["n"] else None,
-                       "senza_base_causale": senza_base,
+                       "senza_base_causale": senza_base, "passo_scadenze_giorni": passo_gap,
+                       "passo_nota": passo_nota,
                        "base": "causale: frequenza del SI' fra i mercati risolti prima dell'anticipo (v571)"}
     return out
 
@@ -908,11 +938,13 @@ def riassunto_calibrazione(cal):
         ft = "; ".join(f"detto {af._p(f['da'])}-{af._p(f['a'])} → avverato {af._p(f['frequenza'])} su N_eff "
                        f"{_n(f.get('n_eff', f['n']), 1)} (n grezzo {f['n']})" for f in fasce)
         ab = a.get("abilita_contro_50")
-        out.append(f"  a {k} g: N_eff {_n(v.get('n_eff', v['n']), 1)} (n grezzo {v['n']}, rho {_n(v.get('rho'), 2)}), "
+        out.append(f"  a {k} g: N_eff {_n(v.get('n_eff', v['n']), 1)} (n grezzo {v['n']}, rho {_n(v.get('rho'), 2)}, "
+                   f"passo scadenze {_n(a.get('passo_scadenze_giorni'), 1)} g, divisore {_n(v.get('divisore'), 2)}), "
                    f"Brier {_n(v['brier'], 3)} (base causale {_n(v['brier_base'], 3)}), abilità "
                    f"{_n(v['abilita'], 2)} (contro il 50%: {_n(ab, 2) if ab is not None else 'n.d.'}), "
                    f"log-loss {_n(v.get('log_loss'), 3)}/{_n(v.get('log_loss_base'), 3)} "
                    f"skill {_n(v.get('log_loss_skill'), 2)}, ECE {_n(v['ece'], 3)}"
+                   + (" (N_eff < 30: non misurabile; grezzo solo diagnostico dichiarato)" if v.get("ece") is None else "")
                    + (f" · {ft}" if ft else " · nessuna fascia di mezzo misurabile")
                    + ("" if v.get("misurabile") else " · ⚠ N_eff sotto i 100"))
     return out
@@ -1158,6 +1190,29 @@ def verifiche():
               f"{cc['1']['valutazione']['log_loss_base']:.3f}"))
     V.append(("v571 selezione senza volume finale: idoneo non scarta per volume basso",
               idoneo(dict(mk_chiuso, volumeNum=1), adesso.timestamp()) is None, ""))
+    # ciclo 3: passo dal gap REALE delle scadenze, non passo=k. Scadenze giornaliere: a 7 g passo 1 e
+    # divisore 7, a 30 g divisore 30 (prima divisore sempre 1, N_eff = n). Scadenze ogni 10 g (fixture
+    # sopra): a 7 g passo 10, divisore 1 — il passo segue le date, non l'anticipo.
+    righe_g = []
+    for i in range(120):
+        _scad = _date(2025, 1, 1) + _td(days=i)
+        _si = i % 2 == 0
+        righe_g.append({"p": {"1": 0.9 if _si else 0.1, "7": 0.8 if _si else 0.3, "30": 0.8 if _si else 0.3},
+                        "avverato": _si, "scadenza": _scad.isoformat() + "T00:00:00Z",
+                        "chiuso": (_scad - _td(days=1)).isoformat() + "T00:00:00Z", "volume": 1})
+    cg = calibra(righe_g)
+    V.append(("ciclo3 mercati: passo dal gap reale delle scadenze (giornaliere -> divisore 7 a 7 g e 30 a 30 g, "
+              "N_eff << n; ogni 10 g -> passo 10 e divisore 1 a 7 g), mai passo=k",
+              cg["7"]["passo_scadenze_giorni"] == 1 and cg["7"]["valutazione"]["divisore"] > 1
+              and abs(cg["7"]["valutazione"]["divisore"] - 7) < 1e-9
+              and cg["30"]["valutazione"]["divisore"] > 1
+              and abs(cg["30"]["valutazione"]["divisore"] - 30) < 1e-9
+              and cg["30"]["valutazione"]["n_eff"] < cg["30"]["valutazione"]["n"] / 10
+              and cc["7"]["passo_scadenze_giorni"] == 10 and cc["7"]["valutazione"]["divisore"] == 1,
+              f"giornaliere 7g: passo {cg['7']['passo_scadenze_giorni']} divisore "
+              f"{cg['7']['valutazione']['divisore']:.1f}; 30g: divisore {cg['30']['valutazione']['divisore']:.1f} "
+              f"N_eff {cg['30']['valutazione']['n_eff']:.1f} su n={cg['30']['valutazione']['n']}; "
+              f"ogni 10g a 7g: passo {cc['7']['passo_scadenze_giorni']}"))
 
     # 10. risolvi_esterno: l'esito dichiarato; aperto o annullato → None; la Fed dalla fascia della NY Fed
     g10 = _get_fixture([

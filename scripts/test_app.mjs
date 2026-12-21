@@ -11420,6 +11420,14 @@ check("v571 run2962: breve senza PMC/valori lotti, alert dichiarato", suVeriEsit
     return guai.length ? guai.join(" · ") : true;
   } finally { DATA.data_quality = salva; }`));
 
+/* v572 — fx_check copre anche il pacchetto breve (e gli importi € prefisso):
+   prima leggeva solo buildCIOText col suffisso € e trovava 0 importi. */
+check("v572 fx_check: breve + appendice, € prefisso, gate vuoto = fallimento", (() => {
+  const fx = readFileSync(join(ROOT, "scripts", "fx_check.mjs"), "utf8");
+  return fx.includes('"buildCIOTextBreve"') && fx.includes('"buildCIOText"')
+    && fx.includes("€\\s*-?[\\d.]+") && fx.includes("gate vuoto, non verde");
+})());
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;

@@ -899,15 +899,22 @@ def _ultima_seduta_completa(adesso_et):
 
 
 def td_gate_intraday(ticker, adesso=None, prev_data=None):
-    """v571 — QUOTA TWELVE DATA: la barra 1day intraday e' parziale e cambia
-    a ogni run; bruciare 8 crediti/min per rileggerla a ogni run orario
-    esaurisce gli 800/giorno e la primaria muore proprio post-chiusura,
-    quando la barra e' definitiva. Regola: chiamate solo nei run UTILI
-    (pre-apertura, post-chiusura, weekend: barra finale) OPPURE intraday
-    quando PREV_DATA non ha gia' la chiusura dell'ultima seduta completa
-    (niente da riusare: la chiamata serve). Intraday con chiusura precedente
-    gia' in PREV_DATA: si riusa quella come riferimento dichiarato e la
-    chiamata si risparmia (conteggio in fonti_operative/log).
+    """v571/v572 — QUOTA TWELVE DATA: la barra 1day intraday e' parziale e
+    cambia a ogni run; bruciare 8 crediti/min per rileggerla a ogni run
+    orario esaurisce gli 800/giorno e la primaria muore proprio
+    post-chiusura, quando la barra e' definitiva. Regola: la chiamata si
+    risparmia quando PREV_DATA porta gia' la chiusura dell'ultima seduta
+    COMPLETA (price_asof == ultima seduta completa), in qualunque fase:
+    intraday (riferimento = chiusura precedente), pre-apertura,
+    post-chiusura (secondo run della sera) e weekend (domenica: chiusura
+    del venerdi' gia' definitiva, zero chiamate). Intraday vale anche
+    price_asof > ultima (barra odierna parziale gia' letta). Fuori
+    sessione price_asof > ultima NON risparmia: una barra futura non e'
+    una chiusura definitiva verificata. Se PREV_DATA non ha quella
+    chiusura la chiamata serve e parte. Il risparmio non congela un
+    prezzo parziale: fetch_symbol ripiega su Yahoo, la cui chiusura
+    fuori sessione e' definitiva; cambia la fonte dichiarata, non il
+    dato. Conteggio in fonti_operative/log.
     Ritorna (chiama: bool, motivo: str)."""
     from zoneinfo import ZoneInfo
     adesso = adesso or datetime.now(ZoneInfo("America/New_York"))
@@ -916,34 +923,36 @@ def td_gate_intraday(ticker, adesso=None, prev_data=None):
     else:
         adesso = adesso.astimezone(ZoneInfo("America/New_York"))
     intraday = adesso.weekday() < 5 and (9, 30) <= (adesso.hour, adesso.minute) < (16, 0)
-    if not intraday:
-        return True, "run utile/post-chiusura: barra 1day finale"
     prev = prev_data if prev_data is not None else PREV_DATA
     tk = str(ticker or "").upper()
     riga = next((r for lista in ("watchlist", "portfolio")
                  for r in (prev.get(lista) or [])
                  if isinstance(r, dict) and str(r.get("ticker") or "").upper() == tk), None)
     ultima = _ultima_seduta_completa(adesso)
-    if riga and str(riga.get("price_asof") or "")[:10] >= ultima:
-        return False, (f"intraday: chiusura {ultima} gia' in PREV_DATA "
-                       f"(price_asof {str(riga.get('price_asof'))[:10]}), chiamata risparmiata")
-    return True, "intraday senza chiusura precedente in PREV_DATA: chiamata utile"
+    asof = str((riga or {}).get("price_asof") or "")[:10]
+    if riga and asof and (asof == ultima or (intraday and asof > ultima)):
+        fase = "intraday" if intraday else "fuori sessione"
+        return False, (f"{fase}: chiusura definitiva {ultima} gia' in PREV_DATA "
+                       f"(price_asof {asof}), chiamata risparmiata")
+    return True, (f"chiusura {ultima} non in PREV_DATA "
+                  f"(price_asof {asof or 'n.d.'}): chiamata utile")
 
-def twelvedata_daily(ticker):
+def twelvedata_daily(ticker, adesso=None):
     """v560 — Twelve Data free, alternativa a Tiingo (login bloccato da Cloudflare).
-    Ritorna (df, "twelvedata") o None. Senza chiave: zero chiamate. Pacing 8/min."""
+    Ritorna (df, "twelvedata") o None. Senza chiave: zero chiamate. Pacing 8/min.
+    `adesso` iniettabile solo per i test del gate quota (v572)."""
     tk = {"^VIX": "VIX"}.get(ticker.upper(), ticker.upper())
     if tk in _TD_CACHE:
         return _TD_CACHE[tk]
     key = os.environ.get("TWELVE_DATA_API_KEY")
     out = None
     if key:
-        _chiama, _motivo = td_gate_intraday(ticker)
+        _chiama, _motivo = td_gate_intraday(ticker, adesso=adesso)
         if not _chiama:
             _TD_RISPARMIATE[0] += 1
             if _TD_RISPARMIATE[0] == 1:
-                print(f"·· twelvedata: gate quota v571 — {_motivo}; le altre "
-                      f"chiamate intraday con chiusura in PREV_DATA si risparmiano "
+                print(f"·· twelvedata: gate quota v572 — {_motivo}; le altre "
+                      f"chiamate con chiusura definitiva in PREV_DATA si risparmiano "
                       f"(conteggio finale in fonti_operative)", file=sys.stderr)
             _TD_CACHE[tk] = None
             return None
@@ -992,7 +1001,7 @@ def primaria_daily(ticker):
         if out is not None:
             return out
         if not td_gate_intraday(ticker)[0]:
-            return None   # v571 gate quota: niente ripiego su Tiingo, Yahoo intraday dichiarato
+            return None   # v572 gate quota: niente ripiego su Tiingo, Yahoo dichiarato
     return tiingo_daily(ticker)
 
 def backup_daily(ticker):
@@ -1984,12 +1993,23 @@ def credito(t, comb=None):
             out["bilancio_al"] = bilancio_al
         if debito_netto is not None:
             out["debito_netto"] = debito_netto
-            # leva solo su TTM pieno, EBITDA positivo E bilancio alla stessa
-            # data dell'ultimo trimestre EBITDA (v571): un debito netto di un
-            # trimestre diverso diviso per l'EBITDA TTM mescola due istanti
-            # (emissione/rimborso fra le due date falsano la leva in silenzio).
-            # Date diverse o ignote -> rapporto ASSENTE, date esposte sopra.
-            if ebitda > 0 and n_ebitda == 4 and bilancio_al and bilancio_al == data_ebitda:
+            # leva solo su TTM pieno, EBITDA positivo E bilancio allo stesso
+            # periodo dell'ultimo trimestre EBITDA (v571): un debito netto di
+            # un trimestre diverso diviso per l'EBITDA TTM mescola due
+            # istanti (emissione/rimborso fra le due date falsano la leva in
+            # silenzio). Tolleranza 7 giorni (v572): i fiscali 52/53
+            # settimane chiudono il venerdi' vicino a fine mese (WDC periodo
+            # SEC 2026-10-02 vs conto normalizzato 2026-09-30, 2 giorni) —
+            # stesso trimestre, non un periodo diverso. Oltre 7 giorni o
+            # date ignote -> rapporto ASSENTE, date esposte sopra.
+            _stesso_periodo = False
+            if bilancio_al and data_ebitda:
+                try:
+                    _stesso_periodo = abs((datetime.strptime(str(bilancio_al)[:10], "%Y-%m-%d")
+                                           - datetime.strptime(str(data_ebitda)[:10], "%Y-%m-%d")).days) <= 7
+                except (TypeError, ValueError):
+                    _stesso_periodo = bilancio_al == data_ebitda
+            if ebitda > 0 and n_ebitda == 4 and _stesso_periodo:
                 out["debito_netto_ebitda"] = round(debito_netto / ebitda, 2)
     return {k: v for k, v in out.items() if v is not None}
 
@@ -8073,21 +8093,30 @@ def validate_macro(macro, righe=None):
             + "fonte: config IR/Yahoo-calendar dichiarata per riga; incrocio Investing free/SEC 8-K")
         _fo = macro.get("fonti_operative") or {}
         _prim_righe = _fonti.get("twelvedata", 0) + _fonti.get("tiingo", 0)
-        # v571: copertura primaria sui soli simboli USD servibili dalla
-        # primaria (stesso perimetro di fetch_symbol.riserva_possibile).
-        # Prima bastava 1 riga primaria su 63 per «ok»: 1 successo e 62
-        # fallimenti si presentavano come fonte operativa. Sotto l'80% con
-        # primaria configurata = degraded (alert), salvo risparmio gate
-        # intraday dichiarato (chiamate risparmiate, Yahoo intraday voluto).
+        # v571/v572: copertura primaria sui soli simboli USD servibili
+        # dalla primaria (stesso perimetro di fetch_symbol.riserva_possibile),
+        # ma il denominatore sono le chiamate ATTESE: simboli USD meno le
+        # chiamate risparmiate dal gate quota (chiusura definitiva gia' in
+        # PREV_DATA, Yahoo dichiarato). Prima _risparmiate era un booleano:
+        # 1 risparmio scusava 62 fallimenti e 0 righe primarie uscivano
+        # «ok». Ora: risparmiate=1 e primarie=0 su 63 -> attese 62,
+        # copertura 0/62 -> degraded. Domenica risparmiate=63, attese 0,
+        # chiamate 0 -> ok dichiarato, non degraded.
         _usd = [r for r in righe if str(r.get("currency") or "USD") == "USD"
                 and not re.search(r"[\^=]|\-", str(r.get("ticker") or ""))]
         _prim_usd = sum(1 for r in _usd if r.get("price_src") in ("twelvedata", "tiingo"))
-        _copertura = (_prim_usd / len(_usd)) if _usd else None
         _configurata = bool(_fo.get("twelvedata_configurata") or _fo.get("tiingo_configurata"))
-        _risparmiate = _fo.get("twelvedata_risparmiate_gate_intraday") or 0
-        if _configurata and _copertura is not None and _copertura < 0.8 and not _risparmiate:
+        try:
+            _risparmiate = int(_fo.get("twelvedata_risparmiate_gate_quota")
+                               or _fo.get("twelvedata_risparmiate_gate_intraday") or 0)
+        except (TypeError, ValueError):
+            _risparmiate = 0
+        _attese = max(len(_usd) - min(_risparmiate, len(_usd)), 0)
+        _copertura = (_prim_usd / _attese) if _attese else None
+        if _configurata and _attese and _copertura is not None and _copertura < 0.8:
             _stato_fp = "degraded"
-        elif _prim_righe or _risparmiate:
+        elif _prim_righe or (_risparmiate and not _attese) or (
+                _configurata and _attese and _copertura is not None and _copertura >= 0.8):
             _stato_fp = "ok"
         else:
             _stato_fp = "stale"
@@ -8095,14 +8124,15 @@ def validate_macro(macro, righe=None):
             f"Twelve Data righe {_fonti.get('twelvedata', 0)} configurata={bool(_fo.get('twelvedata_configurata'))} "
             f"chiamate={_fo.get('twelvedata_chiamate', 'n.d.')} successi={_fo.get('twelvedata_successi', 'n.d.')} "
             f"fallimenti={_fo.get('twelvedata_fallimenti', 'n.d.')} "
-            f"risparmiate_gate_intraday={_risparmiate}; "
+            f"risparmiate_gate_quota={_risparmiate}; "
             f"Tiingo righe {_fonti.get('tiingo', 0)} configurata={bool(_fo.get('tiingo_configurata'))}; "
-            f"copertura primaria {_prim_usd}/{len(_usd)} simboli USD"
+            f"copertura primaria {_prim_usd}/{_attese} chiamate attese "
+            f"({len(_usd)} simboli USD, {_risparmiate} risparmiate dal gate quota)"
             + (f" ({_copertura*100:.0f}%)" if _copertura is not None else "")
-            + ("; DEGRADED: copertura primaria <80% dei simboli USD, Yahoo effettiva sulla maggioranza"
+            + ("; DEGRADED: copertura primaria <80% delle chiamate attese, Yahoo effettiva sulla maggioranza"
                if _stato_fp == "degraded" else
-               "; risparmio quota intraday dichiarato (chiusura precedente in PREV_DATA), "
-               "Yahoo intraday voluto, primaria al run utile/post-chiusura" if _risparmiate else
+               "; risparmio quota dichiarato (chiusura definitiva in PREV_DATA), "
+               "nessuna chiamata attesa, Yahoo dichiarato" if _risparmiate and not _attese else
                "; fonte primaria operativa" if _prim_righe else
                "; nessuna primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"))
 
@@ -8721,6 +8751,26 @@ def clean_nan(obj):
     return obj
 
 
+def titles_metrics_history(righe):
+    """v572 — titles per metrics_history dalle POSIZIONI vere (con_posizione:
+    qta/qty e controvalore), non da `equities`: da quando le azioni vivono
+    in watchlist con `qta` (non `qty`) quel perimetro e' vuoto e i titles
+    uscivano {} a ogni run (175 punti, ultimo titles=0). Dedup per ticker;
+    una posizione senza rs ne' mcr non entra: assenza dichiarata, non uno
+    zero finto."""
+    out = {}
+    for r in righe or []:
+        if not isinstance(r, dict):
+            continue
+        tk = str(r.get("ticker") or "").upper()
+        if not tk or tk in out or not (r.get("qta") or r.get("qty")):
+            continue
+        if r.get("rs_ndx_1m") is None and r.get("risk_contrib_pct") is None:
+            continue
+        out[tk] = {"rs": r.get("rs_ndx_1m"), "mcr": r.get("risk_contrib_pct")}
+    return out
+
+
 def _macro_scores(macro):
     """Punteggi 0-100 di ogni indicatore macro, per accumularne lo storico (v224).
 
@@ -8973,6 +9023,8 @@ def main():
         import cboe_putcall as _cboe_pc
         _agg_pc = _cboe_pc.aggiorna_memoria()
         print(f"   cboe put/call: +{_agg_pc['nuove']} sedute, {_agg_pc['assenti']} assenze, "
+              f"{len(_agg_pc.get('riparate') or [])} riparate, "
+              f"{len(_agg_pc.get('parziali') or [])} parziali residue, "
               f"{len(_agg_pc['non_lette'])} non lette, ultima seduta {_agg_pc['ultima_seduta']}")
     except Exception as e:  # noqa: BLE001
         print(f"!! cboe put/call: {e}", file=sys.stderr)
@@ -9180,9 +9232,8 @@ def main():
         "eur_value": round(total_eur, 2),
         "vix": (macro.get("vix") or {}).get("value"),
         "vix_term": (macro.get("smart_money") or {}).get("vix_term_ratio"),
-        "titles": {r["ticker"]: {"rs": r.get("rs_ndx_1m"), "mcr": r.get("risk_contrib_pct")}
-                   for r in equities
-                   if r.get("qty") and (r.get("rs_ndx_1m") is not None or r.get("risk_contrib_pct") is not None)},
+        # v572: con_posizione/qta (13 posizioni), non equities/qty (vuoto)
+        "titles": titles_metrics_history(con_posizione),
         # v224 — STORICO DEGLI INDICATORI MACRO. La dashboard mostra ogni indicatore come una
         # tessera con la sua linea nel tempo, ma per la maggior parte (CPI, PCE, NFP, UMich,
         # i mercati, i compositi) data.json porta SOLO il valore di oggi: una linea da un punto
@@ -9218,9 +9269,11 @@ def main():
         "twelvedata_configurata": bool(os.environ.get("TWELVE_DATA_API_KEY")),
         "twelvedata_chiamate": _TD_CALLS[0], "twelvedata_successi": _TD_OK[0],
         "twelvedata_fallimenti": _TD_FAIL[0],
+        "twelvedata_risparmiate_gate_quota": _TD_RISPARMIATE[0],
         "twelvedata_risparmiate_gate_intraday": _TD_RISPARMIATE[0],
-        "twelvedata_nota_quota": ("v571: chiamate solo run utili/post-chiusura o intraday "
-                                  "senza chiusura precedente in PREV_DATA; risparmio dichiarato qui"),
+        "twelvedata_nota_quota": ("v572: chiamata risparmiata quando PREV_DATA ha gia' la "
+                                  "chiusura dell'ultima seduta completa (intraday, pre/post, "
+                                  "weekend); copertura sulle chiamate attese, risparmio qui"),
         "tiingo_configurata": bool(os.environ.get("TIINGO_API_KEY")),
         "tiingo_chiamate": _TIINGO_CALLS[0], "tiingo_successi": _TIINGO_OK[0],
         "tiingo_fallimenti": _TIINGO_FAIL[0],

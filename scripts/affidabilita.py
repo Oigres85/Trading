@@ -24,11 +24,15 @@ si dichiara: si misura, nello stesso modo per ogni metodo (v161, una grandezza u
   avverate, fascia per fascia;
 - v570/v571 ORIZZONTI SOVRAPPOSTI E CLUSTER: N casi NON sono N prove indipendenti. valuta(orizzonte=h,
   passo=PASSO, date=..., rho=...): per ogni data con M previsioni M_eff = M/(1+(M-1)rho) (rho = correlazione
-  intra-data degli esiti, stimata con stima_rho o dichiarata RHO_DICHIARATA=0,57 dove non misurabile), poi
+  intra-data dei RESIDUI ORIENTATI (ciclo 3: segno(p-1/2)*(y-p), vedi stima_rho — sugli esiti grezzi due
+  previsioni opposte sulla stessa data facevano crollare rho a 0 e gonfiavano N_eff, e p diverse per data lo
+  gonfiavano), stimata con stima_rho o dichiarata RHO_DICHIARATA=0,57 dove non misurabile), poi
   N_eff = somma(M_eff)/max(1, h/passo). Retrocompatibile: senza date/passo/rho resta N_eff = N/h (h=1: N).
   Intervalli di fascia anche su N_eff (basso_eff/alto_eff); `misurabile` richiede N_eff >= MIN_VALUTAZIONE.
   ECE v571: fasce EQUIPOPOLATE (numero di fasce dal N_eff, mai tagliando p uguali), perche' l'ECE a fasce
   fisse con N_eff piccolo e' distorto verso l'alto dal rumore; l'ECE grezzo a fasce fisse resta in ece_grezzo.
+  Ciclo 3: con N_eff < MIN_ECE_N_EFF (30) l'ECE e' None (non misurabile, dichiarato in ece_metodo);
+  ece_grezzo resta solo come diagnostico dichiarato a fasce fisse, non interpretabile come ECE.
   PREDITTIVO DIREZIONALE SPENTO/DECLASSATO (v571): queste misure sono descrittive, non validano una
   previsione direzionale; restano prezzi di mercato, bande opzioni e bootstrap a deriva zero descrittivo;
 - su n previsioni insieme: quante se ne attendono (la somma delle p) e la probabilita' che se ne avverino almeno k
@@ -50,6 +54,8 @@ Z = 1.96                     # intervallo di Wilson al 95%
 MIN_FASCIA = 20              # sotto, la frequenza di una fascia non si legge: «non misurabile»
 MIN_VALUTAZIONE = 100        # sotto, l'affidabilita' di un metodo non e' ancora misurabile, e lo si dice
 RHO_DICHIARATA = 0.57        # v571: correlazione intra-data dichiarata dove non stimabile (mai nascosta: rho_nota)
+MIN_ECE_N_EFF = 30           # ciclo 3: sotto N_eff 30 l'ECE non e' misurabile (None dichiarato); resta ece_grezzo
+                             #   diagnostico a fasce fisse, da non leggere come ECE (convenzione dichiarata, v240)
 SOGLIA_ABILITA = 0.02        # v537: un'abilita' dentro ±0,02 non distingue il metodo dalla base (v405: l'etichetta non
                              #   afferma piu' del dato)
 
@@ -133,32 +139,61 @@ def fascia(p, larghezza=LARGHEZZA_FASCIA):
 
 
 
-def stima_rho(ys, date):
-    """(rho, nota): correlazione intra-data (ICC a una via) degli esiti binari raggruppati per data.
+def residuo_orientato(p, y):
+    """Il residuo y-p ORIENTATO verso il lato previsto: segno(p-1/2)*(y-p). Per p<1/2 l'evento si ribalta
+    (y' = 1-y, p' = 1-p, residuo -(y-p)): una previsione e la sua opposta sulla stessa data (p e 1-p, esiti
+    complementari) hanno lo STESSO residuo orientato, come hanno lo stesso Brier e la stessa log-loss.
+    p = 1/2 non ha lato: orientamento +1 dichiarato (da ps/ys/date una coppia opposta a p=1/2 e' indistinguibile
+    da due eventi indipendenti, e non si inventa la distinzione)."""
+    r = (1.0 if bool(y) else 0.0) - float(p)
+    return -r if float(p) < 0.5 else r
+
+
+def stima_rho(ys, date, ps=None):
+    """(rho, nota): correlazione intra-data (ICC a una via) dei RESIDUI ORIENTATI segno(p-1/2)*(y-p)
+    raggruppati per data (ciclo 3). Sugli esiti grezzi rho era falso in due direzioni: previsioni opposte
+    stessa data (y complementari) lo facevano crollare a 0 — N_eff contava 2 prove dove l'evento e' uno —
+    e p sistematicamente diverse per data (date «facili» p~0,9 tutte SI', date «difficili» p~0,1 tutte NO)
+    lo gonfiavano a 1 anche con residui identici ovunque. Il residuo orientato toglie entrambe le meccaniche.
+    Senza ps i residui non sono orientabili: rho dichiarata, mai stimata sugli esiti grezzi in silenzio.
     Non misurabile (meno di 2 date con almeno 2 casi, o varianza nulla) -> (RHO_DICHIARATA, nota dichiarata).
-    rho negativa si tronca a 0: un cluster non puo' valere piu' dei suoi casi in questa misura prudenziale."""
+    rho negativa si tronca a 0 (dichiarato nella nota): un cluster non puo' valere piu' dei suoi casi in
+    questa misura prudenziale."""
     ys = _esiti(ys)
+    if ps is None:
+        return RHO_DICHIARATA, (f"rho non stimabile (senza p i residui non si orientano; sugli esiti grezzi "
+                                f"crolla/gonfia con previsioni opposte): dichiarata {RHO_DICHIARATA}")
+    ps, ys, _ = _valida(ps, ys)
+    date = list(date) if date is not None else []
+    if date and len(date) != len(ys):
+        raise ValueError(f"date di lunghezza diversa: {len(date)} date, {len(ys)} esiti")
     gruppi = {}
-    for y, d in zip(ys, date or []):
-        gruppi.setdefault(str(d)[:10], []).append(y)
+    for p, y, d in zip(ps, ys, date):
+        gruppi.setdefault(str(d)[:10], []).append(residuo_orientato(p, y))
     multi = {d: g for d, g in gruppi.items() if len(g) >= 2}
     if len(multi) < 2:
         return RHO_DICHIARATA, f"rho non stimabile (date con almeno 2 casi: {len(multi)}): dichiarata {RHO_DICHIARATA}"
-    tutti = [y for g in multi.values() for y in g]
+    tutti = [r for g in multi.values() for r in g]
     n, k = len(tutti), len(multi)
     media = sum(tutti) / n
     ss_tra = sum(len(g) * (sum(g) / len(g) - media) ** 2 for g in multi.values())
-    ss_dentro = sum(sum((y - sum(g) / len(g)) ** 2 for y in g) for g in multi.values())
-    if ss_dentro <= 0 and ss_tra > 0:
-        return 1.0, f"rho stimata = 1 (esiti identici dentro ogni data, {k} date)"
-    if ss_dentro <= 0 or n <= k:
-        return RHO_DICHIARATA, f"rho non stimabile (varianza nulla): dichiarata {RHO_DICHIARATA}"
+    ss_dentro = sum(sum((r - sum(g) / len(g)) ** 2 for r in g) for g in multi.values())
+    # tolleranza: residui uguali in matematica (0,1 da p=0,9/Y=1 e da p=0,1/Y=0) differiscono in virgola
+    # mobile di ~1e-17: varianza totale sotto 1e-12 e' nulla, non una correlazione perfetta misurata.
+    if ss_tra + ss_dentro <= 1e-12 or n <= k:
+        return RHO_DICHIARATA, (f"rho non stimabile (residui orientati a varianza nulla: nessuna correlazione "
+                                f"misurabile): dichiarata {RHO_DICHIARATA}")
+    if ss_dentro <= 1e-12:
+        return 1.0, f"rho stimata = 1 (residui orientati identici dentro ogni data, {k} date)"
     ms_tra, ms_dentro = ss_tra / (k - 1), ss_dentro / (n - k)
     m0 = (n - sum(len(g) ** 2 for g in multi.values()) / n) / (k - 1)
     if m0 <= 0 or ms_tra + (m0 - 1) * ms_dentro <= 0:
         return RHO_DICHIARATA, f"rho non stimabile (gruppi degeneri): dichiarata {RHO_DICHIARATA}"
     rho = (ms_tra - ms_dentro) / (ms_tra + (m0 - 1) * ms_dentro)
-    return min(1.0, max(0.0, rho)), f"rho stimata (ICC intra-data su {k} date, {n} casi)"
+    nota = f"rho stimata (ICC intra-data dei residui orientati y-p su {k} date, {n} casi)"
+    if rho < 0:
+        nota += f"; grezza {rho:.2f} negativa, troncata a 0 (prudenziale: un cluster non vale piu' dei suoi casi)"
+    return min(1.0, max(0.0, rho)), nota
 
 
 def _m_eff(date_sel, rho):
@@ -176,7 +211,9 @@ def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA,
     ps: le probabilita' dette; ys: gli esiti (vero/falso); basi: la base AL MOMENTO di ogni previsione (senza futuro).
     Senza basi la base e' la frequenza delle stesse previsioni (in-campione): lo si dichiara in 'base_dichiarata'.
     v571 cluster: date = data di ogni previsione (cluster dello stesso giorno), passo = sedute fra due date
-    della griglia, rho = correlazione intra-data (None con date: stimata da stima_rho, o dichiarata 0,57).
+    della griglia, rho = correlazione intra-data dei residui orientati (None con date: stimata da stima_rho
+    sulle p, o dichiarata 0,57). ECE: None dichiarato se N_eff < MIN_ECE_N_EFF (30); ece_grezzo resta
+    diagnostico a fasce fisse, non un ECE interpretabile.
     N_eff = [somma_date M/(1+(M-1)rho)] / max(1, orizzonte/passo). Senza date/passo/rho: retrocompatibile
     N_eff = N/orizzonte (orizzonte assente/1: N_eff = N, dichiarato).
     {'n','n_eff','orizzonte','passo','rho','rho_nota','date_cluster','divisore','sovrapposizione','avverate',
@@ -198,7 +235,7 @@ def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA,
         divisore = max(1.0, h / passo_eff)
         if date is not None:
             if rho is None:
-                rho_eff, rho_nota = stima_rho(ys, date)
+                rho_eff, rho_nota = stima_rho(ys, date, ps=ps)
             else:
                 rho_eff, rho_nota = float(rho), "rho passata dal chiamante (stimata o dichiarata li')"
             m_eff, n_date = _m_eff(date, rho_eff)
@@ -261,6 +298,14 @@ def valuta(ps, ys, basi=None, larghezza=LARGHEZZA_FASCIA, min_fascia=MIN_FASCIA,
                              "basso_eff": lo_e, "alto_eff": hi_e, "misurabile": m_eff >= min_fascia})
         ece_grezzo += m / n * abs(pm - fr)
     out["ece_grezzo"] = ece_grezzo
+    # ciclo 3: sotto N_eff 30 l'ECE non e' misurabile — anche equipopolata, con 1-2 fasce il rumore (o la
+    # cancellazione dentro la fascia unica) si traveste da calibrazione perfetta o pessima. ece = None
+    # dichiarato; ece_grezzo resta SOLO diagnostico a fasce fisse, detto in ece_metodo, non da leggere come ECE.
+    if n_eff < MIN_ECE_N_EFF:
+        out["ece"] = None
+        out["ece_metodo"] = (f"ECE non misurabile: N_eff circa {n_eff:.1f} < {MIN_ECE_N_EFF} (ciclo 3); "
+                             f"ece_grezzo a fasce fisse resta solo diagnostico dichiarato, non interpretabile come ECE")
+        return out
     # v571 ECE equipopolata: fasce di uguale numerosita' (p uguali mai separate), numero di fasce dal N_eff:
     # con N_eff piccolo poche fasce, cosi' il rumore di una fascia sottile non si traveste da miscalibrazione.
     n_fasce_ece = min(10, max(1, int(n_eff // 10)))
@@ -482,9 +527,42 @@ def verifiche():
     _v2 = valuta(_ps, _ys, orizzonte=60, passo=20, date=_dd, rho=1.0)
     V.append(("v571 cluster: 25 titoli rho=1, 50 date, h 60 passo 20 -> N_eff circa 16,7",
               abs(_v2["n_eff"] - 50 / 3) < 1e-9 and _v2["date_cluster"] == 50, f"N_eff {_v2['n_eff']:.2f}"))
-    _rho_st, _nota_st = stima_rho(_ys, _dd)
-    V.append(("v571 rho stimata: esiti identici dentro la data -> rho = 1; una data sola -> dichiarata 0,57",
-              _rho_st == 1.0 and stima_rho([1, 0], ["2020-01-01"] * 2)[0] == RHO_DICHIARATA, _nota_st))
+    _rho_st, _nota_st = stima_rho(_ys, _dd, ps=_ps)
+    V.append(("v571/ciclo3 rho stimata sui residui orientati: residui identici dentro la data -> rho = 1; "
+              "una data sola o senza p -> dichiarata 0,57 (mai sugli esiti grezzi in silenzio)",
+              _rho_st == 1.0 and stima_rho([1, 0], ["2020-01-01"] * 2, ps=[0.6, 0.4])[0] == RHO_DICHIARATA
+              and stima_rho(_ys, _dd)[0] == RHO_DICHIARATA, _nota_st))
+    # ciclo 3, scenario eventi opposti: 40 date, per data una previsione e la sua opposta (p 0,6/0,4, esiti
+    # complementari): l'evento indipendente e' UNO per data. Sugli esiti grezzi rho crollava a 0 e N_eff
+    # valeva 80; sui residui orientati la coppia ha lo stesso residuo, rho = 1, M_eff = 1, N_eff = 40.
+    _po, _yo, _do = [], [], []
+    for _j in range(40):
+        _d = str(_date(2020, 1, 1) + _td(days=20 * _j))
+        _po += [0.6, 0.4]; _yo += [_j % 2, 1 - _j % 2]; _do += [_d, _d]
+    _vo = valuta(_po, _yo, orizzonte=20, passo=20, date=_do)
+    V.append(("ciclo3 eventi opposti stessa data: rho non crolla (residui orientati identici nella coppia), "
+              "N_eff <= 40 su N=80 (un evento per data, non due prove)",
+              _vo["rho"] == 1.0 and _vo["n_eff"] <= 40 and abs(_vo["n_eff"] - 40) < 1e-9,
+              f"rho {_vo['rho']} N_eff {_vo['n_eff']:.1f} su N={_vo['n']}"))
+    # e non si gonfia: date «facili» p=0,9 tutte SI' alternate a date «difficili» p=0,1 tutte NO — esiti grezzi
+    # identici dentro la data (rho grezza 1), residui orientati tutti +0,1 (varianza nulla): dichiarata, non 1.
+    _pg, _yg, _dg = [], [], []
+    for _j in range(20):
+        _d = str(_date(2020, 1, 1) + _td(days=20 * _j))
+        _p = 0.9 if _j % 2 else 0.1
+        _pg += [_p] * 5; _yg += [1 if _j % 2 else 0] * 5; _dg += [_d] * 5
+    _rho_g, _nota_g = stima_rho(_yg, _dg, ps=_pg)
+    V.append(("ciclo3 rho non si gonfia con p diverse per data: residui orientati a varianza nulla -> "
+              "dichiarata 0,57, non 1 come sugli esiti grezzi",
+              _rho_g == RHO_DICHIARATA and "varianza nulla" in _nota_g, _nota_g))
+    # ciclo 3 ECE: sotto N_eff 30 e' None dichiarato (ece_grezzo solo diagnostico); a 30 torna misurabile.
+    _ve29 = valuta([0.6] * 29, [i % 2 for i in range(29)])
+    _ve30 = valuta([0.6] * 30, [i % 2 for i in range(30)])
+    V.append(("ciclo3 ECE None se N_eff < 30 (anche N_eff 20 da sovrapposizione), ece_grezzo dichiarato "
+              "diagnostico; a N_eff = 30 l'ECE torna un numero",
+              _ve29["ece"] is None and _ve29["ece_grezzo"] is not None and "non misurabile" in _ve29["ece_metodo"]
+              and "diagnostico" in _ve29["ece_metodo"] and v_ov["ece"] is None and _ve30["ece"] is not None,
+              f"N_eff 29: ece {_ve29['ece']} grezzo {_ve29['ece_grezzo']:.3f}; N_eff 30: ece {_ve30['ece']:.3f}"))
     _v_ll = valuta([0.9] * 100 + [0.1] * 100, [1] * 90 + [0] * 10 + [1] * 10 + [0] * 90, basi=[0.5] * 200)
     V.append(("v571 log-loss skill ed ECE equipopolata dichiarata",
               _v_ll["log_loss_skill"] is not None and _v_ll["log_loss_skill"] > 0

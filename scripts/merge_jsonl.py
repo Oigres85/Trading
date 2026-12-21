@@ -7,12 +7,21 @@ non finiva con newline, l'ultima riga di un file si saldava con la prima
 dell'altro (JSON corrotto in silenzio), e due righe con la STESSA data ma
 contenuto diverso restavano entrambe (il lettore prendeva l'ultima a caso).
 
-Qui l'unione e' per CHIAVE data/date (la prima presente nella riga):
+Qui l'unione e' per CHIAVE COMPOSITA (ciclo 3: la sola data collassava
+memoria/opzioni_titoli.jsonl da 77 righe a 5 — una per data, 13-17 titoli
+per data persi in silenzio a ogni rebase in conflitto):
+1. `id` presente (previsioni, registro_decisioni): l'identita' della riga,
+   anche se porta pure data/tk — id diversi stessa data restano entrambi,
+   stesso id aggiornato (esito risolto) non si sdoppia;
+2. altrimenti (data|date, tk) se `tk` presente (opzioni_titoli,
+   diario_ingressi): un titolo per data, gli altri titoli della stessa
+   data non sono duplicati;
+3. altrimenti la sola data/date (cboe_putcall, dark_pool, verdict_history).
 - chiave presente in entrambi: vince THEIRS (in rebase, il commit fresco
-  della pipeline: e' la rilevazione piu' recente di quella data);
-- righe senza chiave data/date o non JSON: tenute verbatim, deduplicate
+  della pipeline: e' la rilevazione piu' recente di quella chiave);
+- righe senza chiave o non JSON: tenute verbatim, deduplicate
   per testo esatto — mai buttare una riga che non si sa classificare;
-- uscita ordinata per chiave (poi testo), OGNI riga con newline finale
+- uscita ordinata per chiave composita, OGNI riga con newline finale
   garantita, anche se un input non ce l'aveva.
 Uso: merge_jsonl.py OURS THEIRS OUT — exit 1 solo se un input non si legge,
 cosi' il workflow ripiega su `git checkout --ours` dichiarato.
@@ -25,20 +34,32 @@ CHIAVI_DATA = ("data", "date")
 
 
 def _chiave(riga):
+    """Chiave composita della riga, o None se non classificabile.
+
+    Priorita': id > (data|date, tk) > data|date. Le componenti sono stringhe
+    normalizzate (tk maiuscolo: «amd» e «AMD» sono lo stesso titolo) cosi'
+    le tuple si ordinano fra loro; la data si tronca al giorno come prima."""
     try:
         d = json.loads(riga)
     except ValueError:
         return None
-    if isinstance(d, dict):
-        for k in CHIAVI_DATA:
-            v = d.get(k)
-            if isinstance(v, str) and v:
-                return v[:10]
-    return None
+    if not isinstance(d, dict):
+        return None
+    ident = d.get("id")
+    if isinstance(ident, (str, int)) and not isinstance(ident, bool) and str(ident).strip():
+        return ("id", str(ident).strip())
+    data = next((d[k][:10] for k in CHIAVI_DATA
+                 if isinstance(d.get(k), str) and d[k].strip()), None)
+    if data is None:
+        return None
+    tk = d.get("tk")
+    if isinstance(tk, str) and tk.strip():
+        return ("data", data, tk.strip().upper())
+    return ("data", data, "")
 
 
 def unisci(testo_ours, testo_theirs):
-    """Testo JSONL unito: una riga per chiave data/date, newline garantita."""
+    """Testo JSONL unito: una riga per chiave composita, newline garantita."""
     per_chiave = {}
     senza_chiave = []
     visti = set()
@@ -90,6 +111,49 @@ def verifiche():
     V.append(("righe senza chiave/non JSON tenute verbatim una volta sola",
               out3.count("riga non json") == 1 and '{"x": 1}' in out3
               and len(out3.splitlines()) == 3, repr(out3)))
+    # --- ciclo 3: chiave composita (data,tk) e id ---
+    ours_tk = ('{"data": "2026-11-13", "tk": "AMD", "iv30": 59.0}\n'
+               '{"data": "2026-11-13", "tk": "SPY", "iv30": 14.0}\n'
+               '{"data": "2026-11-06", "tk": "AMD", "iv30": 61.0}\n')
+    theirs_tk = ('{"data": "2026-11-13", "tk": "amd", "iv30": 59.5}\n'
+                 '{"data": "2026-11-13", "tk": "WDC", "iv30": 74.0}\n')
+    righe_tk = [json.loads(r) for r in unisci(ours_tk, theirs_tk).splitlines()]
+    V.append(("(data,tk): titoli diversi stessa data tutti presenti, stesso (data,tk) vince theirs "
+              "(tk normalizzato maiuscolo), stessa tk data diversa resta",
+              [(r["data"], r["tk"].upper(), r["iv30"]) for r in righe_tk]
+              == [("2026-11-06", "AMD", 61.0), ("2026-11-13", "AMD", 59.5),
+                  ("2026-11-13", "SPY", 14.0), ("2026-11-13", "WDC", 74.0)],
+              repr(righe_tk)))
+    out_id = unisci('{"id": "2026-12-17-MU-conti", "data": "2026-12-17", "esito": null}\n'
+                    '{"id": "2026-12-17-ORCL-conti", "data": "2026-12-17", "esito": null}\n'
+                    '{"id": "senza-data", "esito": null}\n',
+                    '{"id": "2026-12-17-MU-conti", "data": "2026-12-17", "esito": "risolto"}\n')
+    righe_id = [json.loads(r) for r in out_id.splitlines()]
+    V.append(("id: stesso id aggiornato una riga sola (vince theirs), id diversi stessa data "
+              "entrambi presenti, id senza data classificato",
+              len(righe_id) == 3
+              and [r["esito"] for r in righe_id if r["id"] == "2026-12-17-MU-conti"] == ["risolto"]
+              and {r["id"] for r in righe_id}
+              == {"2026-12-17-MU-conti", "2026-12-17-ORCL-conti", "senza-data"},
+              repr(out_id)))
+    out_mista = unisci('{"data": "2026-12-18", "azioni": 0.52}\n',
+                       '{"data": "2026-12-18", "tk": "AMD", "iv30": 59.0}\n')
+    V.append(("data sola e (data,tk) stessa data coesistono: nessuna delle due e' il duplicato dell'altra",
+              len(out_mista.splitlines()) == 2, repr(out_mista)))
+    # Il file vero che la sola data collassava: unione con se stesso e unione
+    # di due meta' sovrapposte (rebase simulato) senza perdere una (data,tk).
+    reale = Path(__file__).resolve().parent.parent / "memoria" / "opzioni_titoli.jsonl"
+    if reale.exists():
+        testo = reale.read_text(encoding="utf-8")
+        attese = {(json.loads(r)["data"], json.loads(r)["tk"])
+                  for r in testo.splitlines() if r.strip()}
+        meta = testo.splitlines()
+        unito = unisci("\n".join(meta[:40]) + "\n", "\n".join(meta[30:]) + "\n")
+        ottenute = [(json.loads(r)["data"], json.loads(r)["tk"]) for r in unito.splitlines()]
+        V.append(("memoria/opzioni_titoli.jsonl vera: unione delle due meta' sovrapposte, "
+                  "zero (data,tk) perse ne' duplicate",
+                  set(ottenute) == attese and len(ottenute) == len(attese),
+                  f"attese={len(attese)} ottenute={len(ottenute)}"))
     return V
 
 

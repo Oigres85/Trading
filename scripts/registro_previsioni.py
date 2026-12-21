@@ -509,6 +509,24 @@ def risolvi_scadute(B=None, adesso=None, percorso=REGISTRO, risolutori=None, ret
 
 # ───────────────────────── il bilancio dal vivo ─────────────────────────
 
+def _orizzonte_record(r):
+    """(orizzonte in sedute circa, fonte) della SINGOLA previsione, o (None, perche').
+    Le sedute del risolutore quando ci sono (prezzo/serie/portafoglio: orizzonte esatto); altrimenti
+    scade - scritto in giorni di calendario x 5/7 (esterno/macro senza sedute: ciclo 3 — prima _h valeva
+    1 per questi record e il divisore di sovrapposizione non mordeva mai, anche con scadenze a mesi)."""
+    sed = (r.get("risolutore") or {}).get("sedute")
+    if isinstance(sed, int) and not isinstance(sed, bool) and sed > 0:
+        return float(sed), "sedute del risolutore"
+    scade, scritto = _scadenza(r), str(r.get("scritto") or r.get("id") or "")[:10]
+    try:
+        giorni = (date.fromisoformat(scade) - date.fromisoformat(scritto)).days
+    except ValueError:
+        return None, "ne' sedute ne' scade-scritto leggibili"
+    if giorni <= 0:
+        return None, f"scade-scritto non positivo ({giorni} giorni)"
+    return max(1.0, giorni * 5 / 7), "scade-scritto (giorni di calendario x 5/7)"
+
+
 def bilancio(percorso=REGISTRO, per=("metodo", "famiglia")):
     """Per gruppo (la combinazione dei campi di `per`) affidabilita.valuta sulle risolte, con la base di ogni record
     quando TUTTE le risolte del gruppo ce l'hanno (altrimenti la frequenza in campione, dichiarata), e i conteggi."""
@@ -533,26 +551,34 @@ def bilancio(percorso=REGISTRO, per=("metodo", "famiglia")):
         risolte = [r for r in rr if stato(r) == "risolta"]
         con_base = [r for r in risolte if _numero(r.get("base"))]
         basi = [float(r["base"]) for r in risolte] if risolte and len(con_base) == len(risolte) else None
-        # v571 cluster: data di partenza di ogni record (cluster dello stesso giorno), orizzonte mediano del
-        # gruppo, passo = distanza mediana fra date distinte (giorni di calendario -> sedute circa x5/7);
-        # rho stimata intra-data o dichiarata 0,57. Approssimazione dichiarata: il gruppo mescola orizzonti.
+        # v571 cluster: data di partenza di ogni record (cluster dello stesso giorno), passo = distanza
+        # mediana fra date distinte (giorni di calendario -> sedute circa x5/7); rho stimata sui residui
+        # orientati o dichiarata 0,57. Ciclo 3: orizzonte REALE per previsione (_orizzonte_record: sedute
+        # del risolutore, altrimenti scade-scritto x 5/7), mediano del gruppo — prima senza sedute _h = 1
+        # e il divisore max(1, h/passo) valeva sempre 1 per i mercati esterni. Approssimazione dichiarata:
+        # il gruppo mescola orizzonti, la mediana li riassume.
         import statistics as _st
         _date = [str((r.get("risolutore") or {}).get("dal") or r.get("scritto") or r.get("id"))[:10] for r in risolte]
-        _sed = [int((r.get("risolutore") or {}).get("sedute") or 0) for r in risolte]
-        _sed = [x for x in _sed if x > 0]
-        _h = int(_st.median(_sed)) if _sed else 1
+        _orizzonti = [_orizzonte_record(r) for r in risolte]
+        _h_valori = [h for h, _fonte in _orizzonti if h is not None]
+        _h = float(max(1, round(_st.median(_h_valori)))) if _h_valori else 1.0
+        _da_sedute = sum(1 for _h_r, fonte in _orizzonti if fonte == "sedute del risolutore")
+        _da_scade = sum(1 for _h_r, fonte in _orizzonti if fonte.startswith("scade-scritto"))
         _uniche = sorted(set(_date))
         if len(_uniche) >= 2:
-            from datetime import date as _d
-            _gap = [_d.fromisoformat(b).toordinal() - _d.fromisoformat(a).toordinal()
+            _gap = [date.fromisoformat(b).toordinal() - date.fromisoformat(a).toordinal()
                     for a, b in zip(_uniche, _uniche[1:])]
             _passo = max(1.0, _st.median(_gap) * 5 / 7)
         else:
-            _passo = float(_h)
+            _passo = float(_h)   # una sola data: divisore temporale neutro 1, il cluster ha gia' collassato
         v = A.valuta([r["probabilita"] for r in risolte], [r["esito"] for r in risolte], basi=basi,
                      orizzonte=_h, passo=_passo, date=_date)
-        v["cluster_nota"] = (f"cluster per data di partenza, orizzonte mediano {_h} sedute, passo circa "
-                             f"{_passo:.1f} sedute, rho stimata o dichiarata (gruppo a orizzonti misti: approssimato)")
+        v["cluster_nota"] = (f"cluster per data di partenza, orizzonte mediano {_h:.1f} sedute "
+                             f"(per previsione: {_da_sedute} da sedute del risolutore, {_da_scade} da "
+                             f"scade-scritto x 5/7"
+                             + (f", {len(risolte) - len(_h_valori)} senza orizzonte leggibile" if len(_h_valori) < len(risolte) else "")
+                             + f"), passo circa {_passo:.1f} sedute, divisore {v['divisore']:.2f}, "
+                             "rho stimata sui residui orientati o dichiarata (gruppo a orizzonti misti: approssimato)")
         G.append({"chiave": {**dict(zip(per, chiave[:-1])), **({"variante": chiave[-1]} if chiave[-1] else {})},
                   **conta(rr), "valutazione": v,
                   "senza_base": len(risolte) - len(con_base),
@@ -626,6 +652,7 @@ def resa_bilancio(b):
                  f"base → abilita' {_n(ab, 2, True) if ab is not None else 'n.d.'} · log-loss "
                  f"{_n(v.get('log_loss'), 3)}/{_n(v.get('log_loss_base'), 3)} skill "
                  f"{_n(v.get('log_loss_skill'), 2, True)} · ECE {_p(v['ece'], 1)}"
+                 + (" (N_eff < 30: non misurabile; grezzo solo diagnostico dichiarato)" if v.get("ece") is None else "")
                  + (f" · base: {v['base_dichiarata']}" + (f" ({g['senza_base']} senza base)" if g["senza_base"] else "")
                     if g["senza_base"] else "")
                  + ("" if v["misurabile"] else
@@ -835,11 +862,16 @@ def _prove(V, tmp):
     b = bilancio(p)
     g = {x["chiave"]["metodo"]: x for x in b["gruppi"]}
     vc, vs = g["casi_simili"]["valutazione"], g["lognormale"]["valutazione"]
-    V.append(("(e) il bilancio di un metodo calibrato ha ECE piccolo e abilita' positiva contro la base del record",
-              vc["ece"] < 0.01 and vc["abilita"] > 0.3 and vc["base_dichiarata"].startswith("la base di ogni"),
-              f"ece {vc['ece']:.4f} abilita' {vc['abilita']:.3f}"))
-    V.append(("(e) un metodo sovraconfidente ha ECE alto: la misura morde",
-              vs["ece"] > 0.35 and vs["abilita"] < 0, f"ece {vs['ece']:.3f}"))
+    # ciclo 3: 1000 risolte lo stesso giorno hanno N_eff < 30, quindi ECE None dichiarato; il segnale di
+    # calibrazione resta nel grezzo diagnostico dichiarato (piccolo se calibrato, alto se sovraconfidente).
+    V.append(("(e) il bilancio di un metodo calibrato ha ece_grezzo piccolo e abilita' positiva contro la base "
+              "del record; ECE None dichiarato perche' N_eff < 30 (ciclo 3)",
+              vc["ece"] is None and vc["ece_grezzo"] < 0.01 and vc["abilita"] > 0.3
+              and vc["base_dichiarata"].startswith("la base di ogni") and "diagnostico" in vc["ece_metodo"],
+              f"ece {vc['ece']} grezzo {vc['ece_grezzo']:.4f} abilita' {vc['abilita']:.3f} N_eff {vc['n_eff']:.1f}"))
+    V.append(("(e) un metodo sovraconfidente ha ece_grezzo alto: la misura morde (ECE None per N_eff < 30)",
+              vs["ece"] is None and vs["ece_grezzo"] > 0.35 and vs["abilita"] < 0,
+              f"ece {vs['ece']} grezzo {vs['ece_grezzo']:.3f} N_eff {vs['n_eff']:.1f}"))
     V.append(("(e) i conteggi: registrate, aperte, risolte, non risolvibili",
               (b["registrate"], b["aperte"], b["risolte"], b["non_risolvibili"]) == (1201, 1, 1200, 0)
               and g["casi_simili"]["aperte"] == 1, f"{b['registrate']}/{b['aperte']}/{b['risolte']}/{b['non_risolvibili']}"))
@@ -848,6 +880,27 @@ def _prove(V, tmp):
               and vc["log_loss_skill"] is not None and "cluster" in vc.get("cluster_nota", ""),
               f"n {vc['n']} N_eff {_n(vc['n_eff'], 1)} rho {_n(vc['rho'], 2)} log-loss "
               f"{_n(vc['log_loss'], 3)}/{_n(vc['log_loss_base'], 3)}"))
+    # ciclo 3: mercati esterni senza sedute nel risolutore — orizzonte reale da scade-scritto per previsione.
+    # 60 record scritti un giorno dopo l'altro, scadenza a 60 giorni: h circa 43 sedute, passo 1, divisore > 1
+    # (prima _h = 1, divisore 1, N_eff = 60 come se le finestre non si sovrapponessero).
+    p = os.path.join(tmp, "esterni-orizzonte.jsonl")
+    righe_est = []
+    for i in range(60):
+        scritto = date(2026, 1, 1) + timedelta(days=i)
+        scade = (scritto + timedelta(days=60)).isoformat()
+        r = A.previsione("mercato", f"EV{i}", f"evento {i}", 0.6, "polymarket",
+                         A.evento_esterno("polymarket", str(i), "Yes", scade), scade=scade, base=0.5,
+                         scritto=scritto.isoformat() + "T12:00+00:00")
+        righe_est.append(A.risolvi(r, i % 2 == 0, scade))
+    _scrivi(p, righe_est)
+    ge = bilancio(p)["gruppi"][0]
+    ve = ge["valutazione"]
+    V.append(("ciclo3 registro: orizzonte da scade-scritto per previsione (esterni a 60 giorni, scritti ogni "
+              "giorno -> h circa 43 sedute, divisore > 1, N_eff << n), dichiarato in cluster_nota",
+              ve["orizzonte"] >= 40 and ve["divisore"] > 1 and ve["n_eff"] < ve["n"] / 10
+              and "scade-scritto" in ve.get("cluster_nota", ""),
+              f"h {ve['orizzonte']} passo {ve['passo']:.1f} divisore {ve['divisore']:.1f} "
+              f"N_eff {ve['n_eff']:.1f} su n={ve['n']}"))
     q = n_previsioni([_rec("X", "tocca_su", 1, "2026-11-05", 5, 0.5), _rec("Y", "tocca_su", 1, "2026-11-05", 5, 0.5)])
     gq = q["gruppi"]["casi_simili"]
     V.append(("n_previsioni: due monete aperte — attese 1, almeno 1 con il 75%, e la nota sull'indipendenza",
