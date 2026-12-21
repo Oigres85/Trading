@@ -96,6 +96,15 @@ check("v571 vol/drawdown dal NAV quote costanti, finestra dichiarata",
       and abs(m571["dd_max"] - float((nav571 / np.maximum.accumulate(nav571) - 1).min())) < 1e-12
       and m571["da"] == str(idx571[1].date()) and "NAV quote costanti" in m571["metodo"],
       f"vol {m571['vol']:.4f} dd {m571['dd_max']:.4f} da {m571['da']}")
+# v572: vol_matrice = sqrt(w'Σw) pesi finali, distinta dalla vol NAV realizzata
+_R571 = np.log(px571 / px571.shift(1)).dropna()
+_sd571 = {t: float(_R571[t].std() * math.sqrt(252)) for t in "AB"}
+_rho571 = float(_R571["A"].corr(_R571["B"]))
+_vm571 = math.sqrt(sum(w571[a] * w571[b] * _sd571[a] * _sd571[b]
+                       * (1.0 if a == b else _rho571) for a in "AB" for b in "AB"))
+check("v572 vol_matrice pesi finali = sqrt(w'Sigma w) indipendente, distinta da vol NAV",
+      abs(m571["vol_matrice"] - _vm571) < 1e-12 and abs(m571["vol_matrice"] - m571["vol"]) > 0.001,
+      f"matrice {m571['vol_matrice']:.4f} attesa {_vm571:.4f} NAV {m571['vol']:.4f}")
 check("v571 pesi medi finestra dai controvalori NAV, non solo finali",
       abs(m571["pesi_medi"]["A"]
           - float(np.mean(q571["A"] * pa571 / nav571))) < 1e-12
@@ -713,10 +722,30 @@ def _limite_arrotondamento(pesi, corr, vol_nome, vol):
         dv2 += 2 * w[k] * m * 0.0005 + 2 * s[k] * m * 0.00005
     return dv2 / (2 * vol) + 0.00005
 _lim440 = _limite_arrotondamento(_lib["pesi"], _lib["correlazioni"], _lib["volatilita_nome"], _lib["volatilita"])
-check("v440 la volatilita' ricostruita dalla matrice riproduce quella pubblicata, entro l'errore che l'arrotondamento "
-      "pubblicato consente (e il limite stesso resta piccolo: sotto mezzo punto)",
-      _v0 is not None and abs(_v0 - _lib["volatilita"]) <= _lim440 and _lim440 < 0.005,
-      extra=f"ricostruita {_v0}, pubblicata {_lib['volatilita']}, limite {_lim440:.5f}")
+# ⚠ v572 — dal NAV a quote costanti (v571) la "volatilita" pubblicata e' la REALIZZATA
+#   della serie NAV (pesi derivanti), NON sqrt(w'Σw) coi pesi finali: il 21/12/2026
+#   68,61% contro 69,90% ricostruita, e questo check e' andato rosso in CI su codice
+#   corretto nel metodo ma con due grandezze sotto la stessa etichetta. Ora libro.json
+#   pubblica anche volatilita_matrice_pesi_finali e l'identita' si verifica contro
+#   QUELLA. Transizione dichiarata (come C18): finche' il run pipeline post-v572 non
+#   rigenera libro.json il campo manca; in quel caso si pretende il metodo NAV
+#   dichiarato e uno scarto spiegato (<5pp, non un errore di formula), e dal primo
+#   libro rigenerato il confronto torna duro entro il limite di arrotondamento.
+_vol_matrice_pub = _lib.get("volatilita_matrice_pesi_finali")
+if isinstance(_vol_matrice_pub, (int, float)):
+    _ok440 = (_v0 is not None and abs(_v0 - _vol_matrice_pub) <= _lim440 and _lim440 < 0.005)
+    _extra440 = f"ricostruita {_v0}, matrice pubblicata {_vol_matrice_pub}, limite {_lim440:.5f}"
+else:
+    _ok440 = (_v0 is not None and "NAV quote costanti" in (_lib.get("metodo_rischio") or "")
+              and abs(_v0 - _lib["volatilita"]) < 0.05 and _lim440 < 0.005)
+    _extra440 = (f"transizione dichiarata: volatilita_matrice assente (libro pre-v572), "
+                 f"ricostruita {_v0}, NAV pubblicata {_lib['volatilita']}, limite {_lim440:.5f}")
+check("v440 la volatilita' ricostruita dalla matrice riproduce quella a pesi finali pubblicata, entro l'errore che "
+      "l'arrotondamento pubblicato consente (e il limite stesso resta piccolo: sotto mezzo punto)",
+      _ok440, extra=_extra440)
+check("v572 conseguenze etichetta le due volatilita' distinte (matrice pesi fermi vs realizzata NAV)",
+      "a pesi di oggi (matrice)" in _out and "realizzata NAV quote costanti" in _out,
+      extra="intestazione conseguenze senza le due etichette")
 check("v440 le scommesse effettive ricostruite riproducono quelle pubblicate",
       _s0 is not None and abs(_s0 - _lib["scommesse_effettive"]) < 0.01,
       extra=f"ricostruite {_s0}, pubblicate {_lib['scommesse_effettive']}")
