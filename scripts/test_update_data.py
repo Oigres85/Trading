@@ -3401,7 +3401,7 @@ check("v512 analisti_da (estratta da fetch_symbol) ridà, sugli stessi ingressi,
                 "revisione_7g_pct": 5.06, "su_30g": 3, "giu_30g": 1, "eps_min": -8.97, "eps_max": -1.0766, "eps_n": 23,
                 "target_min": 39.0, "target_max": 278.0, "target_mediana": 135.0,
                 # v517 — la riga «0y» non c'e' in questa fixture: il consenso dell'esercizio in corso e' un buco, non uno 0
-                "eps_anno_corrente": None, "affidabilita": []})
+                "eps_anno_corrente": None, "affidabilita": ["target mediana con base debole/dispersa (23 analisti, dispersione max/min 7.1x): verificare su Investing free"]})  # v575 dispersione
 check("v512 analisti_da: niente dalla fonte → None (non un dizionario di vuoti); un errore → None, senza portarsi via il "
       "giro dei titoli",
       ud.analisti_da(_T512(vuoto=True), "X") is None and ud.analisti_da(_T512(rotto=True), "X") is None)
@@ -4496,6 +4496,18 @@ check("v574 termometro fixture 18/12/2026: RV5 23,6% RV20 41,2% DD5 18,4%",
       and abs(_pfix574["rv20"]["p"] - 0.4120) < 0.001
       and abs(_pfix574["dd5"]["p"] - 0.1843) < 0.001)
 
+# v575: termometro solo seduta chiusa, Fed in banche_centrali, flag soglia, fonti primarie 0
+from datetime import datetime as _dt575, timezone as _tz575
+check("v575 termometro: 20:04 CET (14:04 ET) esclude barra odierna, asof 18/12",
+      _tv574.ultima_seduta_chiusa(_dt575(2026,12,21,19,4,tzinfo=_tz575.utc))=="2026-12-20"
+      and _tv574.ultima_seduta_chiusa(_dt575(2026,12,21,21,10,tzinfo=_tz575.utc))=="2026-12-21"
+      and _tv574._solo_chiuse({"2026-12-18":1,"2026-12-21":2},"2026-12-20")=={"2026-12-18":1})
+check("v575 banche_centrali include Fed/FOMC da FOMC_DECISIONI",
+      '"fed": {"decisioni": [d for d in FOMC_DECISIONI' in _SRC_UD_CODICE)
+check("v575 flag analisti soglia eps_n<=5 o dispersione>3x (SKHY/MSTR)",
+      'analisti["eps_n"] <= 5' in _SRC_UD_CODICE and "_disp > 3" in _SRC_UD_CODICE)
+check("v575 fonti_prezzi primarie 0 con attese>0 -> degraded anche non configurata",
+      "if _attese and _copertura is not None and _copertura < 0.8:" in _SRC_UD_CODICE)
 
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,

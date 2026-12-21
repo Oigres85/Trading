@@ -11450,6 +11450,24 @@ check("v574 termometro: scheda e breve con ancore/caveat, non direzione", suVeri
     return guai.length ? guai.join(" · ") : true;
   } finally { DATA.termometro = salva; }`));
 
+/* v575 — rilievi Gemini pacchetto sera */
+check("v575 EBITDA parziale non TTM, debito/EBITDA n.s. se margine n.s., flag dispersione, termometro contesto/bias/ponte, fonti stato attivo", suVeriEsito(`
+  const ant = seniorEbitdaTxt({ebitda:41.93e9,ebitdaTrim:3,ebitdaFonte:"Normalized EBITDA",margEbitdaNs:"x",dnEbitda:0.03,copEbitda:null,evEbitda:null});
+  const mstr = seniorEbitdaTxt({ebitda:14.5e9,ebitdaTrim:4,margEbitdaNs:"x",dnEbitda:0.06,copEbitda:10,evEbitda:null});
+  const salvaT = DATA.termometro;
+  try {
+    DATA.termometro = { asof:"2026-12-18", p_rv5:{p:.213,base_storica:.2,solo_vxn:.252},
+      p_rv20:{p:.378,base_storica:.201,solo_vxn:.254}, p_dd5:{p:.174,base_storica:.128,solo_vxn:.152},
+      contesto:{vxn:23.53,vix:17.39,rv5:36.6,semineg:24.4,semipos:26.2,stress:true} };
+    const breve = buildCIOTextBreve(); const guai=[];
+    if (!ant.includes("EBITDA 9 mesi (3 trimestri, NON TTM)")) guai.push("ANT etichetta: "+ant);
+    if (!mstr.includes("debito netto/EBITDA n.s.")) guai.push("MSTR dn: "+mstr);
+    if (!breve.includes("stato VXN 23.53") || !breve.includes("bias OOS in stress negativo")) guai.push("termometro contesto/bias assente");
+    if (!breve.includes("Ponte libro: coda NDX -4%")) guai.push("ponte euro assente");
+    if (!breve.includes("FONTI PREZZI stato attivo")) guai.push("fonti stato attivo assente");
+    if (breve.includes("Se Twelve Data/Tiingo sono 0")) guai.push("fonti condizionale residua");
+    return guai.length ? guai.join(" · ") : true;
+  } finally { DATA.termometro = salvaT; }`));
 
 let fail = 0;
 for (const [name, ok] of T) {
