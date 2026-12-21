@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "574";
+const BUILD_VERSION = "575";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -3030,6 +3030,7 @@ function prossimiEventi(giorni = 7) {
   const _bojDate = ((_bc.boj || {}).decisioni)
     || (((DATA && DATA.macro && DATA.macro.carry) || {}).boj_meetings) || [];
   for (const [nome, date, fonte] of [
+        ["Decisione Fed (FOMC)", (_bc.fed || {}).decisioni, (_bc.fed || {}).fonte || "calendario ufficiale Federal Reserve"],
         ["Decisione BCE", (_bc.bce || {}).decisioni, (_bc.bce || {}).fonte],
         ["Decisione Bank of England", (_bc.boe || {}).decisioni, (_bc.boe || {}).fonte],
         ["Decisione Bank of Japan", _bojDate, (_bc.boj || {}).fonte || "calendario ufficiale Bank of Japan"]]) {
@@ -4556,7 +4557,7 @@ const REGISTRO_BLOCCHI = {
   signposts: ["Sentiment", "pacchetto+sotto", "BofA Bear-Market Signposts"],
   tilt: ["Rotazione", "scheda+sotto", "Rotazione settoriale/tematica (ETF)"],
   witching: ["Contesto", "pacchetto", "Prossima scadenza tecnica (witching)"],
-  banche_centrali: ["Tassi e banche centrali", "contesto", "Calendari BCE/BoE/BoJ"],
+  banche_centrali: ["Tassi e banche centrali", "contesto", "Calendari Fed/BCE/BoE/BoJ"],
   /* v568 (BUG-08): "Stress del credito" NON e' fra le schede visibili (indicatoriClassifica
      non crea mai la tessera credit/systemic_risk: la fusione dichiarata non scatta e HY OAS
      vive solo nel pacchetto). Marcarla "fusa" verso una scheda inesistente era falso:
@@ -6332,7 +6333,11 @@ function termometroTesto() {
   const t = (typeof DATA !== "undefined" && DATA) ? DATA.termometro : null;
   if (!t || t.errore || !t.p_rv5) return `TERMOMETRO VOLATILITA' NDX: non calcolato nello snapshot (${(t && t.errore) || "blocco assente"}); nessuna probabilita' di vol/coda pubblicata.`;
   const pct = (x) => Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : "n.d.";
-  return `TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 (chiusura ${t.asof}; probabilita' di vol/coda, NON direzione; DD20 assente per gate calibrazione stress): P(RV5>30% ann.) ${pct(t.p_rv5.p)} [base storica ${pct(t.p_rv5.base_storica)}, solo-VXN ${pct(t.p_rv5.solo_vxn)}] primaria calibrata; P(RV20>30%) ${pct(t.p_rv20.p)} [base ${pct(t.p_rv20.base_storica)}, solo-VXN ${pct(t.p_rv20.solo_vxn)}] e P(MaxDD5<=-4%) ${pct(t.p_dd5.p)} [base ${pct(t.p_dd5.base_storica)}, solo-VXN ${pct(t.p_dd5.solo_vxn)}] secondarie con caveat calibrazione stress.`;
+  const c=t.contesto||{};
+  const beta=numero(((DATA.totals)||{}).portfolio_beta_ndx);
+  const az=numero(((DATA.totals||{}).denominatori||{}).azionario_eur);
+  const ponte=(Number.isFinite(beta)&&Number.isFinite(az))?` Ponte libro: coda NDX -4% a beta ${beta} scala circa ${( -4*beta).toFixed(1)}% azionario, circa -€${fmtNum.format(Math.round(az*4*beta/100))} su azionario €${fmtNum.format(Math.round(az))} (beta costante, approssimazione).`:"";
+  return `TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 (ultima seduta USA chiusa ${t.asof}; stato VXN ${c.vxn??"n.d."} VIX ${c.vix??"n.d."} RV5 realizzata ${c.rv5??"n.d."}% ann. semi- ${c.semineg??"n.d."}% semi+ ${c.semipos??"n.d."}%${c.stress?" regime stress":""}; probabilita' di vol/coda, NON direzione; DD20 assente per gate calibrazione stress; bias OOS in stress negativo: sottostima media 0,8-1,8pp, secondarie da leggere come pavimento): P(RV5>30% ann.) ${pct(t.p_rv5.p)} [base storica ${pct(t.p_rv5.base_storica)}, solo-VXN ${pct(t.p_rv5.solo_vxn)}] primaria calibrata; P(RV20>30%) ${pct(t.p_rv20.p)} [base ${pct(t.p_rv20.base_storica)}, solo-VXN ${pct(t.p_rv20.solo_vxn)}] e P(MaxDD5<=-4%) ${pct(t.p_dd5.p)} [base ${pct(t.p_dd5.base_storica)}, solo-VXN ${pct(t.p_dd5.solo_vxn)}] secondarie con caveat calibrazione stress.${ponte}`;
 }
 function renderMisureLibro() {
   const box=$("#misure-corpo"); if(!box) return;
@@ -6397,8 +6402,10 @@ function seniorRighe(){
       rev90=null; rev7=null;
     }
     let target=numero(an.target_mediana); const prezzo=numero(r.price);
-    if (Number.isFinite(target)&&Number.isFinite(prezzo)&&prezzo>0 && ((Number.isFinite(epsN)&&epsN<5)||target/prezzo>3||target/prezzo<1/3))
-      flag.push(`target mediana con base debole/anomala (${Number.isFinite(epsN)?epsN:"n.d."} analisti): opinion da verificare su Investing free`);
+    const _disp=(Number.isFinite(numero(an.target_max))&&numero(an.target_min)>0)?numero(an.target_max)/numero(an.target_min):null;
+    if (Number.isFinite(target)&&Number.isFinite(prezzo)&&prezzo>0 && ((Number.isFinite(epsN)&&epsN<=5)||(_disp&&_disp>3)||target/prezzo>3||target/prezzo<1/3))
+      flag.push(`target mediana con base debole/dispersa (${Number.isFinite(epsN)?epsN:"n.d."} analisti${_disp?`, dispersione max/min ${_disp.toFixed(1)}x`:""}): opinion da verificare su Investing free`);
+    for(const f of (an.affidabilita||[])) if(!flag.some(x=>x.slice(0,24)===String(f).slice(0,24))) flag.push(f);
     const shortPct=numero(si.pct_flottante);
     if (Number.isFinite(shortPct)&&(shortPct>40||(Number.isFinite(numero(si.regolamenti))&&numero(si.regolamenti)<=2)))
       flag.push("short interest anomalo/storia corta: verificare flottante e data FINRA prima dell'uso");
@@ -6434,10 +6441,11 @@ function seniorEbitdaTxt(r){
   // v567: numero() torna NaN per gli assenti: senza Number.isFinite usciva "n.d. mld"
   const eb=Number.isFinite(r.ebitda)?(r.ebitda<=0?"negativo":seniorFmt(r.ebitda/1e9)+" mld"+(r.ebitdaVal&&r.ebitdaVal!=="USD"?" "+r.ebitdaVal:"")):"n.d.";
   const marg=r.margEbitdaNs?"n.s.":seniorFmt(r.margEbitda,"%");
-  const dn=Number.isFinite(r.dnEbitda)?seniorFmt(r.dnEbitda,"x"):(Number.isFinite(r.ebitda)&&r.ebitda<=0?"n.s.":"n.d.");
-  const trim=Number.isFinite(r.ebitdaTrim)&&r.ebitdaTrim<4?` su ${r.ebitdaTrim} trimestri`:"";
+  const dn=(r.margEbitdaNs||(Number.isFinite(r.ebitda)&&r.ebitda<=0))?"n.s. (EBITDA normalizzato/margine n.s.)":(Number.isFinite(r.dnEbitda)?seniorFmt(r.dnEbitda,"x"):"n.d.");
+  const parziale=Number.isFinite(r.ebitdaTrim)&&r.ebitdaTrim<4;
+  const etichetta=parziale?`EBITDA ${r.ebitdaTrim*3} mesi (${r.ebitdaTrim} trimestri, NON TTM)`:"EBITDA TTM";
   const fonte=r.ebitdaFonte&&r.ebitdaFonte!=="EBITDA"?` [${r.ebitdaFonte}]`:"";
-  return `EBITDA TTM ${eb}${trim}${fonte} margine ${marg} cop. EBITDA/oneri ${seniorFmt(r.copEbitda,"x")} debito netto/EBITDA ${dn} EV/EBITDA ${seniorFmt(r.evEbitda,"x")}${r.evPeriodoDiverso&&Number.isFinite(r.evEbitda)?` (${r.evPeriodoDiverso})`:""}`;
+  return `${etichetta} ${eb}${fonte} margine ${marg} cop. EBITDA/oneri ${seniorFmt(r.copEbitda,"x")} debito netto/EBITDA ${dn} EV/EBITDA ${seniorFmt(r.evEbitda,"x")}${r.evPeriodoDiverso&&Number.isFinite(r.evEbitda)?` (${r.evPeriodoDiverso})`:""}`;
 }
 function seniorImpliedMove(tk,earnings){
   const o=DATA&&DATA.options&&DATA.options[tk]; if(!o||!Array.isArray(o.expiries)||!o.expiries.length) return null;
@@ -14109,7 +14117,7 @@ function buildCIOTextBreve() {
   const L=[`PACCHETTO BREVE DECISIONALE v${BUILD_VERSION} — snapshot ${DATA.updated_at||"n.d."}; appendice completa: data/macro_pack.txt`,
     "Uso: sintesi per decidere cosa approfondire; fatti/misure/opinioni separati, nessuna regola imposta, ANT come le altre posizioni, per ora niente rotazioni in perdita come piano operativo, fisco amministrato e minus assenti dichiarati.",
     `DENOMINATORI (al centesimo, da totals.denominatori dello snapshot): azionario €${fmtNum.format(den.azionarioEur||0)}; BTP €${den.btpEur==null?"n.d.":fmtNum.format(den.btpEur)}; liquidita' €${den.cashEur==null?"n.d.":fmtNum.format(den.cashEur)}; patrimonio €${den.patrimonioEur==null?"n.d.":fmtNum.format(den.patrimonioEur)} (azionario+BTP+cash). Contributo rischio: sottoinsieme storia sufficiente, esclusi nella pipeline.`,
-    `FONTI PREZZI operative nello snapshot: ${Object.entries(fonti).map(([k,v])=>`${k} ${v}`).join(" · ")||"n.d."}. Se Twelve Data/Tiingo sono 0, nessuna primaria e' operativa: Yahoo resta fallback dichiarato; Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.`,
+    `FONTI PREZZI stato attivo nello snapshot: ${Object.entries(fonti).map(([k,v])=>`${k} ${v}`).join(" · ")||"n.d."}; primarie Twelve Data/Tiingo ${((fonti.twelvedata||0)+(fonti.tiingo||0))} righe${((fonti.twelvedata||0)+(fonti.tiingo||0))===0?" — NESSUNA primaria operativa, Yahoo e' la fonte effettiva (alert data_quality fonti_prezzi se chiamate attese>0)":" operative"}. Investing free = controllo calendari/consenso/news, TradingView free = grafici/alert tecnici.`,
     shock.active?`SHOCK MACRO attivo: ${(shock.sources||[]).map(s=>typeof s==="object"&&s?`${s.src||"?"} ${s.chg!=null?s.chg+"%":""}`.trim():String(s)).join(" · ")||"fonti n.d."} — evidenza da confermare, nessuna azione imposta.`:"SHOCK MACRO: nessun alert attivo nello snapshot.",
     alerts.length?`DATA QUALITY ALERT: ${alerts.join(" | ")}`:"DATA QUALITY: nessun alert bloccante dichiarato nello snapshot (controlli completi in appendice).",
     "POSIZIONI (peso patrimonio / peso azionario / contributo rischio sottoinsieme):"];
@@ -14124,7 +14132,7 @@ function buildCIOTextBreve() {
     const prossime=dec.filter(d=>!snap||String(d)>=snap).slice(0,2);
     return prossime.length?`${nome.toUpperCase()} ${prossime.join(", ")}`:null;
   }).filter(Boolean);
-  L.push(`MACRO snapshot: regime/indicatori completi in appendice; shock ${shock.active?"attivo":"non attivo"}; prossime decisioni banche centrali: ${prossimeBc.join(" · ")||"n.d. in breve, calendario completo in appendice"}. Lettura richiesta: incrociare macro, tecnica e fattore comune prima di giudicare il singolo nome; correlazioni/beta sopra sono misure storiche, non previsioni.`);
+  L.push(`MACRO snapshot: regime/indicatori completi in appendice; shock ${shock.active?"attivo":"non attivo"}; prossime decisioni banche centrali: ${prossimeBc.join(" · ")||"n.d. in breve, calendario completo in appendice"}${bc.fed?"":"; Fed/FOMC ASSENTE in banche_centrali dello snapshot (dichiarato, non dedurre assenza di riunione)"}. Lettura richiesta: incrociare macro, tecnica e fattore comune prima di giudicare il singolo nome; correlazioni/beta sopra sono misure storiche, non previsioni.`);
   L.push(termometroTesto());
   const topRischio=[...righe].filter(r=>Number.isFinite(r.rischio)).sort((a,b)=>b.rischio-a.rischio).slice(0,5);
   if(topRischio.length) L.push(`CONCENTRAZIONE RISCHIO sottoinsieme: ${topRischio.map(r=>`${r.tk} ${seniorFmt(r.rischio,"%")}`).join(" · ")}. Esclusi dal sottoinsieme: nomi senza storia sufficiente dichiarati in pipeline/libro; non sommare contributo rischio e peso patrimonio (denominatori diversi).`);

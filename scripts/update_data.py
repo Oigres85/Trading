@@ -3226,8 +3226,15 @@ def analisti_da(t, ticker=""):
             analisti["revisione_7g_pct"] = None
             analisti["revisione_90g_pct"] = None
             _flag.append("revisioni EPS n.d.: base analisti/movimenti insufficiente, cambio segno o variazione anomala")
-        if analisti.get("target_mediana") is not None and analisti.get("eps_n") is not None and analisti["eps_n"] < 5:
-            _flag.append(f"target mediana con base debole ({analisti['eps_n']} analisti): verificare su Investing free")
+        # v575: stessa soglia app/pipeline: eps_n<=5 oppure dispersione target >3x
+        _disp = (analisti["target_max"] / analisti["target_min"]
+                 if analisti.get("target_max") and analisti.get("target_min") else None)
+        if analisti.get("target_mediana") is not None and (
+                (analisti.get("eps_n") is not None and analisti["eps_n"] <= 5)
+                or (_disp is not None and _disp > 3)):
+            _flag.append(f"target mediana con base debole/dispersa ({analisti.get('eps_n')} analisti"
+                         + (f", dispersione max/min {_disp:.1f}x" if _disp else "")
+                         + "): verificare su Investing free")
         analisti["affidabilita"] = _flag
         if not any(v is not None for k, v in analisti.items() if k != "affidabilita"):
             analisti = None
@@ -5584,6 +5591,8 @@ def fetch_macro():
     macro["witching"] = quadruple_witching()
     _oggi_bc = datetime.now(timezone.utc).date().isoformat()
     macro["banche_centrali"] = {
+        "fed": {"decisioni": [d for d in FOMC_DECISIONI if d >= _oggi_bc],
+                "fonte": "calendario ufficiale Federal Reserve (FOMC), FOMC_DECISIONI in pipeline"},
         "bce": {"decisioni": [d for d in BCE_DECISIONI if d >= _oggi_bc],
                 "fonte": "calendario ufficiale BCE (Governing Council), verificato 2026-12-12"},
         "boe": {"decisioni": [d for d in BOE_DECISIONI if d >= _oggi_bc],
@@ -8113,7 +8122,7 @@ def validate_macro(macro, righe=None):
             _risparmiate = 0
         _attese = max(len(_usd) - min(_risparmiate, len(_usd)), 0)
         _copertura = (_prim_usd / _attese) if _attese else None
-        if _configurata and _attese and _copertura is not None and _copertura < 0.8:
+        if _attese and _copertura is not None and _copertura < 0.8:
             _stato_fp = "degraded"
         elif _prim_righe or (_risparmiate and not _attese) or (
                 _configurata and _attese and _copertura is not None and _copertura >= 0.8):

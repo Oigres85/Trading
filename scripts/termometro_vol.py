@@ -15,7 +15,8 @@ import io
 import json
 import math
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -124,7 +125,7 @@ def calcola_feature(px, vix, vxn, vix3m):
             "ndx": round(chiusure[i], 2), "vix": vix_s[i], "vxn": vxn_eff,
             "vxn_proxy_vix": vxn_s[i] is None,
             "semineg": round(semi["semineg"][i], 1),
-            "semipos": round(semi["semipos"][i], 1),
+            "semipos": round(semi["semipos"][i], 1), "rv5": round(rv5, 1),
             "stress": bool(vix_s[i] > 25 or chiusure[i] < sma200),
         }
         return date[i], feat, contesto
@@ -153,14 +154,29 @@ def inferenza(feat, config):
     return out
 
 
-def blocco_termometro(get=_get, config=None):
+def ultima_seduta_chiusa(ora=None):
+    """Ultima data USA con chiusura definitiva: prima delle 16:05 ET la barra
+    odierna Yahoo/CBOE e' intraday e va esclusa (v575, snapshot 20:04 CET)."""
+    et = (ora or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    d = et.date()
+    if (et.hour, et.minute) < (16, 5):
+        d -= timedelta(days=1)
+    return d.isoformat()
+
+
+def _solo_chiuse(serie, limite):
+    return {d: v for d, v in serie.items() if d <= limite}
+
+
+def blocco_termometro(get=_get, config=None, ora=None):
     """Blocco per data.json; solleva se una fonte manca (il chiamante dichiara)."""
     if config is None:
         config = json.loads(CONFIG.read_text(encoding="utf-8"))
-    px = parse_yahoo_ndx(json.loads(get(YAHOO_NDX)))
-    vix = parse_cboe(get(CBOE.format("VIX")).decode("utf-8", "replace"))
-    vxn = parse_cboe(get(CBOE.format("VXN")).decode("utf-8", "replace"))
-    vix3m = parse_cboe(get(CBOE.format("VIX3M")).decode("utf-8", "replace"))
+    limite = ultima_seduta_chiusa(ora)
+    px = _solo_chiuse(parse_yahoo_ndx(json.loads(get(YAHOO_NDX))), limite)
+    vix = _solo_chiuse(parse_cboe(get(CBOE.format("VIX")).decode("utf-8", "replace")), limite)
+    vxn = _solo_chiuse(parse_cboe(get(CBOE.format("VXN")).decode("utf-8", "replace")), limite)
+    vix3m = _solo_chiuse(parse_cboe(get(CBOE.format("VIX3M")).decode("utf-8", "replace")), limite)
     asof, feat, contesto = calcola_feature(px, vix, vxn, vix3m)
     prob = inferenza(feat, config)
     return {
