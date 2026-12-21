@@ -11428,6 +11428,29 @@ check("v572 fx_check: breve + appendice, € prefisso, gate vuoto = fallimento",
     && fx.includes("€\\s*-?[\\d.]+") && fx.includes("gate vuoto, non verde");
 })());
 
+/* v574 — termometro vol/tail: scheda Misure + riga breve, caveat stress, niente DD20 */
+check("v574 termometro: scheda e breve con ancore/caveat, non direzione", suVeriEsito(`
+  const salva = DATA.termometro;
+  try {
+    DATA.termometro = { asof: "2026-12-18",
+      p_rv5: { p: 0.2357, base_storica: 0.1996, solo_vxn: 0.2519,
+               oos: { brier: 0.0806, brier_clim: 0.1639, brier_vxn: 0.1176, ece_raw_glob: 0.67 } },
+      p_rv20: { p: 0.412, base_storica: 0.2007, solo_vxn: 0.2539 },
+      p_dd5: { p: 0.1843, base_storica: 0.1281, solo_vxn: 0.1523 },
+      contesto: { ndx: 27826.76, vix: 17.39, vxn: 23.53 },
+      caveat_stress: "caveat stress di prova" };
+    const html = termometroHtml(); const breve = buildCIOTextBreve();
+    const guai = [];
+    if (html.indexOf("23,6%") < 0) guai.push("RV5 assente scheda");
+    if (html.indexOf("caveat calibrazione stress") < 0) guai.push("badge caveat assente");
+    if (html.indexOf("non di direzione") < 0) guai.push("etichetta direzione assente");
+    if (html.indexOf("DD20 assente") < 0) guai.push("DD20 assente non dichiarato");
+    if (breve.indexOf("TERMOMETRO VOLATILITA'") < 0) guai.push("riga breve assente");
+    if (breve.indexOf("P(RV5>30% ann.) 23.6%") < 0) guai.push("RV5 breve assente");
+    return guai.length ? guai.join(" · ") : true;
+  } finally { DATA.termometro = salva; }`));
+
+
 let fail = 0;
 for (const [name, ok] of T) {
   if (!ok) fail++;

@@ -9295,7 +9295,20 @@ def main():
     except Exception:
         _portfolio_state = None
     _cash_eur = ((_portfolio_state or {}).get("cash") or {}).get("v")
+    # v574 — termometro volatilita/tail NDX (ciclo2): pesi statici config/termometro.json,
+    # fonti EOD gratuite CBOE+Yahoo, best-effort dichiarato come cboe_putcall: se una
+    # fonte tace il blocco dichiara l'errore, mai probabilita' inventate o stantie spacciate.
+    try:
+        import termometro_vol as _term
+        _termometro = _term.blocco_termometro()
+        print(f"   termometro vol: asof {_termometro['asof']} P(RV5>30%)={_termometro['p_rv5']['p']:.1%} "
+              f"P(RV20>30%)={_termometro['p_rv20']['p']:.1%} P(MaxDD5<=-4%)={_termometro['p_dd5']['p']:.1%}")
+    except Exception as e:  # noqa: BLE001
+        _termometro = {"errore": str(e), "nota": "termometro non calcolato in questo run: fonte EOD non letta, nessuna probabilita' pubblicata"}
+        print(f"!! termometro vol: {e}", file=sys.stderr)
+
     data = {
+        "termometro": _termometro,
         "portfolio_state": _portfolio_state,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "eurusd": round(eurusd, 4),

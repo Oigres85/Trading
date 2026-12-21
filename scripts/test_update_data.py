@@ -4449,6 +4449,54 @@ check("v572 credito tolleranza 7 giorni: bilancio 2026-10-02 vs EBITDA 2026-09-3
       and "debito_netto_ebitda" not in _cr572_8g
       and _cr572_8g.get("bilancio_al") == "2026-10-08")
 
+# v574 termometro vol/tail: feature/inferenza su fixture sintetica, ancore, niente DD20
+import termometro_vol as _tv574
+import math as _m574
+from datetime import date as _d574, timedelta as _td574
+_px574 = {}
+_v = 10000.0
+for _i in range(400):
+    _v *= _m574.exp(0.01 if _i % 2 else -0.012)
+    _px574[(_d574(2025, 1, 1) + _td574(days=_i)).isoformat()] = _v
+_ult574 = max(_px574)
+_asof574, _feat574, _ctx574 = _tv574.calcola_feature(
+    _px574, {_ult574: 20.0}, {_ult574: 25.0}, {_ult574: 22.0})
+import json as _json574
+_cfg574 = _json574.loads((Path(__file__).resolve().parent.parent / "config"
+                          / "termometro.json").read_text(encoding="utf-8"))
+check("v574 termometro feature: semivarianze EWMA separate, ratio, dd252",
+      _asof574 == _ult574 and _feat574["logsemineg"] > _feat574["logsemipos"]
+      and abs(_feat574["vix_ratio"] - 20.0 / 22.0) < 1e-9
+      and _feat574["ratio_missing"] == 0.0 and _ctx574["vxn_proxy_vix"] is False)
+check("v574 termometro parse CBOE/Yahoo",
+      _tv574.parse_cboe("DATE,OPEN,HIGH,LOW,CLOSE\n12/18/2026,1,1,1,17.39\n")
+      == {"2026-12-18": 17.39}
+      and list(_tv574.parse_yahoo_ndx({"chart": {"result": [
+          {"timestamp": [1766016000],
+           "indicators": {"quote": [{"close": [27826.76]}]}}]}}).values()) == [27826.76])
+check("v574 termometro config: 3 target, niente DD20, pesi completi, refit manuale",
+      _cfg574 is not None and set(_cfg574["targets"]) == {"rv5", "rv20", "dd5"}
+      and all(len(t["coef"]) == 9 and len(t["mean"]) == 9
+              for t in _cfg574["targets"].values())
+      and "manuale" in _cfg574["refit"])
+_prob574 = _tv574.inferenza(_feat574, _cfg574) if _cfg574 else {}
+check("v574 termometro inferenza: probabilita' in (0,1) con ancore base/solo-VXN",
+      set(_prob574) == {"rv5", "rv20", "dd5"}
+      and all(0 < b["p"] < 1 and 0 < b["base_storica"] < 1 and 0 < b["solo_vxn"] < 1
+              for b in _prob574.values()))
+# fixture lettura ciclo2 18/12/2026: feature note -> 23,6/41,2/18,4
+_feat_fix574 = {"logrv5": 3.6004018233895017, "logsemineg": 3.2215054952741067,
+                "logsemipos": 3.293931665540292, "negr5": 0.0,
+                "dd252": -0.10881564558146217, "logvxn": 3.158276202739271,
+                "vrp": -8.008623503792956, "vix_ratio": 0.8570724494825037,
+                "ratio_missing": 0.0}
+_pfix574 = _tv574.inferenza(_feat_fix574, _cfg574)
+check("v574 termometro fixture 18/12/2026: RV5 23,6% RV20 41,2% DD5 18,4%",
+      abs(_pfix574["rv5"]["p"] - 0.2357) < 0.001
+      and abs(_pfix574["rv20"]["p"] - 0.4120) < 0.001
+      and abs(_pfix574["dd5"]["p"] - 0.1843) < 0.001)
+
+
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)
