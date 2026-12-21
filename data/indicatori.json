@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "573",
- "snapshot": "2026-12-21T09:38:29Z",
+ "snapshot": "2026-12-21T11:38:12Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 51,
@@ -53,7 +53,7 @@
    "valore": "17,75 (+2,07% oggi)",
    "punteggio_lettura": 65,
    "mossa_relativa": 0.1,
-   "cadenza": "rilevazione al run delle 09:38 del 21/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 11:38 del 21/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -71,14 +71,14 @@
    "valore": "+0,12 pp a 1 mese",
    "punteggio_lettura": 50,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 09:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 11:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
    "chiave": "fedwatch",
    "nome": "Attese sui tassi (prossimo FOMC)",
-   "valore": "rialzo 82% · invariato 18% · taglio 0%",
-   "punteggio_lettura": 9,
+   "valore": "rialzo 84% · invariato 16% · taglio 0%",
+   "punteggio_lettura": 8,
    "mossa_relativa": null,
    "cadenza": "ultima osservazione: 17/12/2026 (4 giorni fa) · data della serie, non delle barre dei titoli",
    "stato": "scheda visibile"
@@ -95,7 +95,7 @@
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,25 pp · USD/JPY 161,62",
+   "valore": "spread 2,25 pp · USD/JPY 161,54",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
@@ -107,7 +107,7 @@
    "valore": "fear",
    "punteggio_lettura": 39,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 09:38 del 21/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 11:38 del 21/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -143,7 +143,7 @@
    "valore": "-3,23%",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 09:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 18/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 11:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 18/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -152,7 +152,7 @@
    "valore": "volumi normali (RVol max 0,77×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 09:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 18/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 11:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 18/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "10.194 · +44,2% in 12 mesi",
    "punteggio_lettura": 41,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 09:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 18/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 18/12 (3 giorni fa) · il run delle 11:38 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 18/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -334,7 +334,7 @@
    "nome": "Sentiment globale (composito: componenti gia' in scheda)",
    "famiglia": "Compositi",
    "stato": "escluso",
-   "valore": 56
+   "valore": 55
   },
   {
    "chiave": "buffett",
@@ -461,7 +461,7 @@
    "nome": "Righello dollaro (DXY)",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 106.25
+   "valore": 106.12
   },
   {
    "chiave": "momentum",
@@ -679,15 +679,15 @@
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0692",
-   "variazione": -0.36
+   "valore": "1.0712",
+   "variazione": -0.17
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURJPY=X",
    "nome": "EUR/JPY",
-   "valore": "172.75",
-   "variazione": -0.31
+   "valore": "172.97",
+   "variazione": -0.18
   },
   {
    "famiglia": "Materie e semiconduttori",
@@ -702,27 +702,27 @@
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:rame",
    "nome": "Rame",
-   "valore": 5.486,
-   "variazione_1a_pct": 0.9,
-   "posizione_range_1a_pct": 16.7,
+   "valore": 5.51,
+   "variazione_1a_pct": 1.3,
+   "posizione_range_1a_pct": 18.2,
    "data": "2026-12-21"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:petrolio",
    "nome": "Petrolio WTI",
-   "valore": 80.52,
-   "variazione_1a_pct": 38.8,
-   "posizione_range_1a_pct": 43.1,
+   "valore": 80.95,
+   "variazione_1a_pct": 39.5,
+   "posizione_range_1a_pct": 43.8,
    "data": "2026-12-21"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:oro",
    "nome": "Oro",
-   "valore": 3660,
-   "variazione_1a_pct": -18.1,
-   "posizione_range_1a_pct": 8,
+   "valore": 3663,
+   "variazione_1a_pct": -18,
+   "posizione_range_1a_pct": 8.2,
    "data": "2026-12-21"
   },
   {
