@@ -6329,16 +6329,6 @@ function termometroHtml() {
     + riga("P(drawdown NDX &le; -4% in 5 sedute)", t.p_dd5, "caveat calibrazione stress")
     + `<div class="disc-spiega">Probabilita' di volatilita'/coda, <b>non di direzione</b>: dice quanto puo' muoversi, non da che parte. Chiusura ${esc(t.asof || "n.d.")}${t.contesto ? ` · NDX ${esc(String(t.contesto.ndx))} · VIX ${esc(String(t.contesto.vix))} · VXN ${esc(String(t.contesto.vxn))}` : ""}. ${esc(t.caveat_stress || "")} DD20 assente: calibrazione in stress fuori gate.${scala}</div></div>`;
 }
-function termometroTesto() {
-  const t = (typeof DATA !== "undefined" && DATA) ? DATA.termometro : null;
-  if (!t || t.errore || !t.p_rv5) return `TERMOMETRO VOLATILITA' NDX: non calcolato nello snapshot (${(t && t.errore) || "blocco assente"}); nessuna probabilita' di vol/coda pubblicata.`;
-  const pct = (x) => Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : "n.d.";
-  const c=t.contesto||{};
-  const beta=numero(((DATA.totals)||{}).portfolio_beta_ndx);
-  const az=numero(((DATA.totals||{}).denominatori||{}).azionario_eur);
-  const ponte=(Number.isFinite(beta)&&Number.isFinite(az))?` Ponte libro: coda NDX -4% a beta ${beta} scala circa ${( -4*beta).toFixed(1)}% azionario, circa -€${fmtNum.format(Math.round(az*4*beta/100))} su azionario €${fmtNum.format(Math.round(az))} (beta costante, approssimazione).`:"";
-  return `TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 (ultima seduta USA chiusa ${t.asof}; stato VXN ${c.vxn??"n.d."} VIX ${c.vix??"n.d."} RV5 realizzata ${c.rv5??"n.d."}% ann. semi- ${c.semineg??"n.d."}% semi+ ${c.semipos??"n.d."}%${c.stress?" regime stress":""}; probabilita' di vol/coda, NON direzione; DD20 assente per gate calibrazione stress; bias OOS in stress negativo: sottostima media 0,8-1,8pp, secondarie da leggere come pavimento): P(RV5>30% ann.) ${pct(t.p_rv5.p)} [base storica ${pct(t.p_rv5.base_storica)}, solo-VXN ${pct(t.p_rv5.solo_vxn)}] primaria calibrata; P(RV20>30%) ${pct(t.p_rv20.p)} [base ${pct(t.p_rv20.base_storica)}, solo-VXN ${pct(t.p_rv20.solo_vxn)}] e P(MaxDD5<=-4%) ${pct(t.p_dd5.p)} [base ${pct(t.p_dd5.base_storica)}, solo-VXN ${pct(t.p_dd5.solo_vxn)}] secondarie con caveat calibrazione stress.${ponte}`;
-}
 function renderMisureLibro() {
   const box=$("#misure-corpo"); if(!box) return;
   const nota=$("#misure-note");
