@@ -2066,7 +2066,7 @@ def _somma_trimestri(df, voce, n=4):
 #   (data/debito_sec.json) come lo storico dei CDS: chi entra in watchlist la trova al giro dopo.
 # ⚠ Gli emittenti esteri (20-F, 6-K) non depositano 10-Q/10-K e usano un'altra tassonomia (IFRS): dichiarati, non letti.
 DEBITO_SEC = ROOT / "data" / "debito_sec.json"
-XBRL_PER_RUN = 10
+XBRL_PER_RUN = 15  # v580: 11 posizioni USA + margine watchlist
 XBRL_FORME = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 # ⚠⚠ v502 — UNA VOCE CONTA SOLO SE LA SOCIETA' L'HA DICHIARATA NELL'ULTIMO ANNO DI BILANCI. Il primo run della v501 ha
 #   pubblicato il valore di mercato del debito di SMCI al 30/06/2013, il tasso di NVDA da un 10-K del 2018, le linee di
@@ -2077,7 +2077,7 @@ XBRL_FORME = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 #   e quella ferma a prima si DICHIARA con la data del suo ultimo deposito (v396, v406), non si pubblica.
 XBRL_FRESCO_GIORNI = 400
 # la cache di una versione precedente si rilegge: e' stata calcolata senza la regola qui sopra
-XBRL_VERSIONE = 502
+XBRL_VERSIONE = 580  # v580: fondamentali TTM XBRL in cache, rilettura forzata
 XBRL_SCADENZE = (
     ("entro_12_mesi", "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"),
     ("resto_esercizio", "LongTermDebtMaturitiesRepaymentsOfPrincipalRemainderOfFiscalYear"),
@@ -2264,6 +2264,85 @@ def ttm_xbrl(facts, tag, unita=None):
     return None
 
 
+XBRL_FONDAMENTALI = (
+    ("ricavi", ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues",
+                "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet")),
+    ("ebit", ("OperatingIncomeLoss",)),
+    ("oneri", ("InterestExpenseNonoperating", "InterestExpense", "InterestExpenseDebt")),
+    ("ocf", ("NetCashProvidedByUsedInOperatingActivities",)),
+    ("capex", ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets")),
+    ("ammortamenti", ("DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet",
+                      "Depreciation")),
+)
+
+
+def fondamentali_xbrl(facts):
+    """v580: fondamentali TTM dai fatti XBRL depositati (companyfacts), per voce.
+
+    Ogni voce usa ttm_xbrl (10-K + YTD - YTD precedente, mai stantio, solo
+    10-K/10-Q): se non validabile la voce manca e si dichiara in `mancanti`,
+    mai un numero approssimato. Tag alternativi in ordine: vince il primo
+    che produce un TTM; se due tag producono TTM alla stessa data con valori
+    divergenti oltre l'1% la voce e' ambigua e manca (dichiarata).
+    EBITDA = EBIT + ammortamenti SOLO se entrambe le voci finiscono alla
+    stessa data; margine solo con ricavi>0 alla stessa data. Unita' USD
+    obbligatoria: altra valuta = non confrontabile, manca dichiarata.
+    Emittenti 20-F/6-K (ANT/SKHY) non arrivano qui: senza_10q dichiarato."""
+    out, mancanti = {}, []
+    for chiave, tags in XBRL_FONDAMENTALI:
+        candidati = []
+        for tag in tags:
+            t = ttm_xbrl(facts, tag, unita="USD")
+            if t:
+                candidati.append((tag, t))
+        if not candidati:
+            mancanti.append(chiave)
+            continue
+        # data piu' recente vince; a parita' di data valori divergenti = ambiguo
+        al_max = max(t["al"] for _, t in candidati)
+        recenti = [(tag, t) for tag, t in candidati if t["al"] == al_max]
+        valori = [t["valore"] for _, t in recenti]
+        if len(valori) > 1 and max(valori) - min(valori) > 0.01 * max(1.0, abs(max(valori))):
+            mancanti.append(chiave + " (tag divergenti)")
+            continue
+        tag, t = recenti[0]
+        out[chiave] = {"valore": t["valore"], "al": t["al"], "tag": tag,
+                       "metodo": t["metodo"], "componenti": t["componenti"]}
+    if "ammortamenti" not in out:
+        # AMD/MRVL/ORCL (validato SEC 22/12/2026): nessun totale D&A, somma
+        # di due voci alla stessa data; mai sommare se il totale esiste.
+        for tags in (("OtherDepreciationAndAmortization", "AmortizationOfIntangibleAssets"),
+                     ("Depreciation", "AmortizationOfIntangibleAssets")):
+            parti = [ttm_xbrl(facts, t, unita="USD") for t in tags]
+            if all(parti) and len({x["al"] for x in parti}) == 1:
+                out["ammortamenti"] = {"valore": sum(x["valore"] for x in parti),
+                                       "al": parti[0]["al"], "tag": "+".join(tags),
+                                       "metodo": "somma voci D&A TTM XBRL, stessa data"}
+                if "ammortamenti" in mancanti:
+                    mancanti.remove("ammortamenti")
+                break
+    ebit, amm = out.get("ebit"), out.get("ammortamenti")
+    if ebit and amm and ebit["al"] == amm["al"]:
+        out["ebitda"] = {"valore": ebit["valore"] + amm["valore"], "al": ebit["al"],
+                         "tag": "OperatingIncomeLoss+ammortamenti",
+                         "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data"}
+        ric = out.get("ricavi")
+        if ric and ric["al"] == ebit["al"] and ric["valore"] > 0:
+            marg = round(out["ebitda"]["valore"] / ric["valore"] * 100, 1)
+            if -200 <= marg <= 100:
+                out["margine_ebitda_pct"] = marg
+    elif ebit:
+        mancanti.append("ebitda (ammortamenti assenti o data diversa)")
+    ocf, capex = out.get("ocf"), out.get("capex")
+    if ocf and capex and ocf["al"] == capex["al"]:
+        out["fcf"] = {"valore": ocf["valore"] - abs(capex["valore"]), "al": ocf["al"],
+                      "tag": "OCF-capex", "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data"}
+    out["fonte"] = "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente"
+    if mancanti:
+        out["mancanti"] = mancanti
+    return out
+
+
 def debito_xbrl(facts):
     """Le voci del debito dai fatti XBRL depositati (companyfacts). Ogni voce porta la data a cui si riferisce e il
     deposito da cui viene; una voce che la societa' non dichiara in forma non dimensionale manca, e si dice."""
@@ -2375,8 +2454,9 @@ def aggiorna_debito_sec(bilanci, get=None, percorso=DEBITO_SEC, budget=XBRL_PER_
         try:
             r = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json", headers=ua or {}, timeout=40)
             r.raise_for_status()
+            _facts = r.json()
             per[tk] = {"cik": int(cik), "deposito": ub, "letto_il": oggi, "versione": XBRL_VERSIONE,
-                       **debito_xbrl(r.json())}
+                       **debito_xbrl(_facts), "fondamentali_ttm": fondamentali_xbrl(_facts)}
             letti.append(tk)
         except Exception as e:  # noqa: BLE001
             errori[tk] = str(e)[:120]
