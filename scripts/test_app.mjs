@@ -11385,6 +11385,7 @@ check("v571 EV/EBITDA: periodo diverso marcato in senior e breve, allineato no",
     riga.credito.conto_al = "2026-08-31"; riga.stats.ev_ebitda = 5.4;
     per.MU = Object.assign({}, per.MU || {}, { deposito:
       { forma: "10-Q", periodo: "2026-12-03", data: "2026-12-18" } });
+    delete per.MU.fondamentali_ttm; /* v582: dati veri v580 gia XBRL, fixture parte da AVVISO */
     const diversa = seniorRighe().find(r => r.tk === "MU");
     const guai = [];
     if (!diversa.evPeriodoDiverso || diversa.evPeriodoDiverso.indexOf("periodo diverso") < 0

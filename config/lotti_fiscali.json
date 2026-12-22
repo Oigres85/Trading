@@ -1,11 +1,99 @@
 {
-  "regime": "amministrato",
-  "zainetto_minus": "assente dichiarato da Sergio 2026-12-11",
-  "nota": "Valori mancanti espliciti: mai inventare data/prezzo/commissione/cambio. Una riga per tranche da nota broker.",
-  "incrementi_da_documentare": [
-    {"ticker":"ANT","qty_incremento":30,"qty_totale":150,"pmc_usd_totale":100.4,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]},
-    {"ticker":"CRWV","qty_incremento":70,"qty_totale":325,"pmc_usd_totale":68.808923,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]},
-    {"ticker":"MRVL","qty_incremento":20,"qty_totale":62,"pmc_usd_totale":187.602581,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]},
-    {"ticker":"MSTR","qty_incremento":90,"qty_totale":263,"pmc_usd_totale":138.72308,"tranche":[],"campi_mancanti":["data_esecuzione","qty_tranche","prezzo_usd","commissione","cambio_eurusd_o_addebito_eur","riferimento_nota"]}
-  ]
+ "regime": "amministrato",
+ "zainetto_minus": "assente dichiarato da Sergio 2026-12-11",
+ "nota": "v582 Sella 22/12/2026: carico fiscale totale noto per tutte le posizioni, quantita confermate (MSTR 318); tranche singole non documentate e non necessarie, nessuna inventata.",
+ "posizioni": [
+  {
+   "ticker": "MU",
+   "qty_totale": 70,
+   "pmc_usd_totale": 87.63,
+   "carico_eur": 5901.01,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "AMD",
+   "qty_totale": 100,
+   "pmc_usd_totale": 153.916,
+   "carico_eur": 14326.07,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "NVDA",
+   "qty_totale": 270,
+   "pmc_usd_totale": 87.166704,
+   "carico_eur": 21953.03,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "PLTR",
+   "qty_totale": 100,
+   "pmc_usd_totale": 113.5,
+   "carico_eur": 10012.35,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "MRVL",
+   "qty_totale": 62,
+   "pmc_usd_totale": 187.602581,
+   "carico_eur": 10214.55,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "RGTI",
+   "qty_totale": 663,
+   "pmc_usd_totale": 22.147364,
+   "carico_eur": 12656.3,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "BE",
+   "qty_totale": 40,
+   "pmc_usd_totale": 214,
+   "carico_eur": 7411.9,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "SKHY",
+   "qty_totale": 45,
+   "pmc_usd_totale": 139,
+   "carico_eur": 5416.05,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "MSTR",
+   "qty_totale": 318,
+   "pmc_usd_totale": 124.98984,
+   "carico_eur": 34959.52,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "CRWV",
+   "qty_totale": 325,
+   "pmc_usd_totale": 68.808923,
+   "carico_eur": 19715.05,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "WDC",
+   "qty_totale": 24,
+   "pmc_usd_totale": 342,
+   "carico_eur": 7346.28,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "ORCL",
+   "qty_totale": 60,
+   "pmc_usd_totale": 129.6,
+   "carico_eur": 6936.66,
+   "fonte": "Sella 2026-12-22"
+  },
+  {
+   "ticker": "ANT",
+   "qty_totale": 150,
+   "pmc_usd_totale": 100.4,
+   "carico_eur": 13714.4,
+   "fonte": "Sella 2026-12-22"
+  }
+ ],
+ "incrementi_da_documentare": []
 }
