@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "580",
- "snapshot": "2026-12-22T20:05:08Z",
+ "snapshot": "2026-12-22T20:36:01Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 59,
@@ -50,10 +50,10 @@
   {
    "chiave": "vix",
    "nome": "Volatilità (VIX)",
-   "valore": "17,57 (+3,35% oggi)",
+   "valore": "17,63 (+3,71% oggi)",
    "punteggio_lettura": 65,
    "mossa_relativa": 0.2,
-   "cadenza": "rilevazione al run delle 20:05 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:36 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -68,10 +68,10 @@
   {
    "chiave": "breadth",
    "nome": "Ampiezza del mercato (SPY vs RSP)",
-   "valore": "+2,17 pp a 1 mese",
+   "valore": "+2,16 pp a 1 mese",
    "punteggio_lettura": 42,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 20:05 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:36 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -95,7 +95,7 @@
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,27 pp · USD/JPY 161,68",
+   "valore": "spread 2,27 pp · USD/JPY 161,67",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
@@ -105,9 +105,9 @@
    "chiave": "fear_greed",
    "nome": "Fear & Greed (sentiment, indice esterno)",
    "valore": "fear",
-   "punteggio_lettura": 43,
+   "punteggio_lettura": 44,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 20:05 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 20:36 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -122,8 +122,8 @@
   {
    "chiave": "putcall",
    "nome": "Put/Call ratio (SPY)",
-   "valore": "1,22 — sopra 1 più copertura che scommessa",
-   "punteggio_lettura": 73,
+   "valore": "1,23 — sopra 1 più copertura che scommessa",
+   "punteggio_lettura": 74,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
    "stato": "scheda visibile"
@@ -140,10 +140,10 @@
   {
    "chiave": "momentum",
    "nome": "S&P vs media 125 sedute",
-   "valore": "-3,16%",
-   "punteggio_lettura": 37,
+   "valore": "-3,1%",
+   "punteggio_lettura": 38,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 20:05 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 20:36 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -152,16 +152,16 @@
    "valore": "volumi normali (RVol max 0,74×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 20:05 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 20:36 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
    "chiave": "mat:sox",
    "nome": "Semiconduttori (SOX)",
-   "valore": "9626 · +34,7% in 12 mesi",
+   "valore": "9620 · +34,6% in 12 mesi",
    "punteggio_lettura": 34,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 20:05 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 20:36 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -207,21 +207,21 @@
    "nome": "Fear & Greed (CNN)",
    "famiglia": "Sentiment",
    "stato": "scheda",
-   "valore": 43
+   "valore": 44
   },
   {
    "chiave": "vix",
    "nome": "Volatilita' (VIX)",
    "famiglia": "Volatilita' e opzioni",
    "stato": "scheda",
-   "valore": 17.57
+   "valore": 17.63
   },
   {
    "chiave": "vxn",
    "nome": "Volatilita' Nasdaq (VXN)",
    "famiglia": "Volatilita' e opzioni",
    "stato": "pacchetto",
-   "valore": 24.09
+   "valore": 24.36
   },
   {
    "chiave": "fedwatch",
@@ -334,14 +334,14 @@
    "nome": "Put/Call SPY",
    "famiglia": "Volatilita' e opzioni",
    "stato": "scheda",
-   "valore": 1.22
+   "valore": 1.23
   },
   {
    "chiave": "risk_sentiment",
    "nome": "Sentiment globale (composito: componenti gia' in scheda)",
    "famiglia": "Compositi",
    "stato": "escluso",
-   "valore": 49
+   "valore": 52
   },
   {
    "chiave": "buffett",
@@ -440,7 +440,7 @@
    "nome": "Istituzionali vs retail (composito: componenti gia' in scheda)",
    "famiglia": "Compositi",
    "stato": "escluso",
-   "valore": 61
+   "valore": 60
   },
   {
    "chiave": "macroquant",
@@ -468,7 +468,7 @@
    "nome": "Righello dollaro (DXY)",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 106.1
+   "valore": 106.11
   },
   {
    "chiave": "momentum",
@@ -496,7 +496,7 @@
    "nome": "Ampiezza SPY vs RSP",
    "famiglia": "Ampiezza e momentum",
    "stato": "scheda",
-   "valore": 2.17
+   "valore": 2.16
   },
   {
    "chiave": "margin_debt",
@@ -553,14 +553,14 @@
    "nome": "EUR/USD snapshot",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 1.0707
+   "valore": 1.0705
   },
   {
    "chiave": "eurusd_fonte",
    "nome": "Fonte EUR/USD",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-22T20:02:10Z"
+   "valore": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-22T20:33:10Z"
   },
   {
    "chiave": "eurusd_fallback",
@@ -588,14 +588,14 @@
    "nome": "Timestamp fonte EUR/USD",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-22T20:02:10Z"
+   "valore": "2026-12-22T20:33:10Z"
   },
   {
    "chiave": "eurusd_letto_il",
    "nome": "Lettura EUR/USD (timestamp)",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-22T20:03:08Z"
+   "valore": "2026-12-22T20:33:42Z"
   },
   {
    "chiave": "_news_titoli",
@@ -728,88 +728,88 @@
    "famiglia": "Mercati",
    "chiave": "mk:^TNX",
    "nome": "Treasury USA 10A",
-   "valore": "5.02%",
-   "variazione": 0.01
+   "valore": "5.01%",
+   "variazione": 0
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0707",
-   "variazione": 0.24
+   "valore": "1.0704",
+   "variazione": 0.22
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURJPY=X",
    "nome": "EUR/JPY",
-   "valore": "173.04",
-   "variazione": 0.21
+   "valore": "173.02",
+   "variazione": 0.19
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:sox",
    "nome": "Semiconduttori (SOX)",
-   "valore": 9626,
-   "variazione_1a_pct": 34.7,
-   "posizione_range_1a_pct": 33.7,
+   "valore": 9620,
+   "variazione_1a_pct": 34.6,
+   "posizione_range_1a_pct": 33.6,
    "data": "2026-12-22"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:rame",
    "nome": "Rame",
-   "valore": 5.473,
-   "variazione_1a_pct": 0.7,
-   "posizione_range_1a_pct": 15.9,
+   "valore": 5.467,
+   "variazione_1a_pct": 0.5,
+   "posizione_range_1a_pct": 15.5,
    "data": "2026-12-22"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:petrolio",
    "nome": "Petrolio WTI",
-   "valore": 84.43,
-   "variazione_1a_pct": 45.5,
-   "posizione_range_1a_pct": 49.9,
+   "valore": 84.34,
+   "variazione_1a_pct": 45.4,
+   "posizione_range_1a_pct": 49.8,
    "data": "2026-12-22"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:oro",
    "nome": "Oro",
-   "valore": 3612,
-   "variazione_1a_pct": -19.2,
-   "posizione_range_1a_pct": 5.4,
+   "valore": 3606,
+   "variazione_1a_pct": -19.3,
+   "posizione_range_1a_pct": 5.1,
    "data": "2026-12-22"
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLC",
    "nome": "Comunicazioni (XLC)",
-   "valore": 16.3,
+   "valore": 16.4,
    "gruppo": "Settori",
-   "variazione_3m_pct": 1.4
+   "variazione_3m_pct": 1.5
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:IBB",
    "nome": "Pharma/Bio (IBB)",
-   "valore": 10.2,
+   "valore": 10.1,
    "gruppo": "Tematici",
-   "variazione_3m_pct": 6.1
+   "variazione_3m_pct": 6
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:ITA",
    "nome": "Difesa/Aerospazio (ITA)",
-   "valore": 12.4,
+   "valore": 12.6,
    "gruppo": "Tematici",
-   "variazione_3m_pct": 3.2
+   "variazione_3m_pct": 3.4
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:SKYY",
    "nome": "Cloud (SKYY)",
-   "valore": 17.2,
+   "valore": 17.1,
    "gruppo": "Tematici",
    "variazione_3m_pct": -4.9
   },
@@ -817,25 +817,25 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLY",
    "nome": "Consumi discr. (XLY)",
-   "valore": 5,
+   "valore": 5.2,
    "gruppo": "Settori",
-   "variazione_3m_pct": 5.2
-  },
-  {
-   "famiglia": "Rotazione ETF",
-   "chiave": "tilt:XBI",
-   "nome": "Biotech (XBI)",
-   "valore": 11.3,
-   "gruppo": "Tematici",
-   "variazione_3m_pct": -1.4
+   "variazione_3m_pct": 5.4
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLRE",
    "nome": "Immobiliare (XLRE)",
-   "valore": 5,
+   "valore": 5.1,
    "gruppo": "Settori",
-   "variazione_3m_pct": 4.7
+   "variazione_3m_pct": 4.8
+  },
+  {
+   "famiglia": "Rotazione ETF",
+   "chiave": "tilt:XBI",
+   "nome": "Biotech (XBI)",
+   "valore": 11.2,
+   "gruppo": "Tematici",
+   "variazione_3m_pct": -1.5
   },
   {
    "famiglia": "Rotazione ETF",
@@ -849,33 +849,41 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLU",
    "nome": "Utilities (XLU)",
-   "valore": 1.5,
+   "valore": 1.7,
    "gruppo": "Settori",
-   "variazione_3m_pct": 6.6
+   "variazione_3m_pct": 6.8
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLV",
    "nome": "Salute (XLV)",
-   "valore": 1.1,
+   "valore": 1.2,
    "gruppo": "Settori",
-   "variazione_3m_pct": 6.1
+   "variazione_3m_pct": 6.2
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLP",
    "nome": "Consumi difens. (XLP)",
-   "valore": -1.9,
+   "valore": -1.8,
    "gruppo": "Settori",
-   "variazione_3m_pct": 8.3
+   "variazione_3m_pct": 8.5
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLI",
    "nome": "Industriali (XLI)",
-   "valore": 6.6,
+   "valore": 6.7,
    "gruppo": "Settori",
-   "variazione_3m_pct": -1.9
+   "variazione_3m_pct": -1.8
+  },
+  {
+   "famiglia": "Rotazione ETF",
+   "chiave": "tilt:XLB",
+   "nome": "Materiali (XLB)",
+   "valore": 2.1,
+   "gruppo": "Settori",
+   "variazione_3m_pct": -0.7
   },
   {
    "famiglia": "Rotazione ETF",
@@ -887,17 +895,9 @@
   },
   {
    "famiglia": "Rotazione ETF",
-   "chiave": "tilt:XLB",
-   "nome": "Materiali (XLB)",
-   "valore": 2,
-   "gruppo": "Settori",
-   "variazione_3m_pct": -0.8
-  },
-  {
-   "famiglia": "Rotazione ETF",
    "chiave": "tilt:ARKK",
    "nome": "Innovazione (ARKK)",
-   "valore": 17.4,
+   "valore": 17.5,
    "gruppo": "Tematici",
    "variazione_3m_pct": -16.9
   },
@@ -905,15 +905,15 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XLF",
    "nome": "Finanziari (XLF)",
-   "valore": 1.4,
+   "valore": 1.5,
    "gruppo": "Settori",
-   "variazione_3m_pct": -1
+   "variazione_3m_pct": -0.9
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:IYT",
    "nome": "Trasporti (IYT)",
-   "valore": 0.7,
+   "valore": 0.8,
    "gruppo": "Tematici",
    "variazione_3m_pct": -0.8
   },
@@ -929,17 +929,17 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:TAN",
    "nome": "Solare (TAN)",
-   "valore": 11.8,
+   "valore": 12,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -18.7
+   "variazione_3m_pct": -18.6
   },
   {
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:SMH",
    "nome": "Semiconduttori (SMH)",
-   "valore": 11,
+   "valore": 10.9,
    "gruppo": "Tematici",
-   "variazione_3m_pct": -25.5
+   "variazione_3m_pct": -25.6
   },
   {
    "famiglia": "Rotazione ETF",
@@ -960,7 +960,7 @@
    "famiglia": "Componenti Fear & Greed",
    "chiave": "fg:forza-dei-prezzi",
    "nome": "Forza dei prezzi",
-   "valore": 45,
+   "valore": 44,
    "etichetta": "fear"
   },
   {
@@ -974,7 +974,7 @@
    "famiglia": "Componenti Fear & Greed",
    "chiave": "fg:opzioni-put-call",
    "nome": "Opzioni Put/Call",
-   "valore": 55,
+   "valore": 54,
    "etichetta": "neutral"
   },
   {
@@ -988,7 +988,7 @@
    "famiglia": "Componenti Fear & Greed",
    "chiave": "fg:domanda-beni-rifugio",
    "nome": "Domanda beni rifugio",
-   "valore": 81,
+   "valore": 82,
    "etichetta": "extreme greed"
   },
   {
