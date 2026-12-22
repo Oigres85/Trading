@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "580",
- "snapshot": "2026-12-22T21:20:40Z",
+ "snapshot": "2026-12-22T23:44:38Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 59,
@@ -23,19 +23,19 @@
   {
    "chiave": "in:real10",
    "nome": "Tasso reale e inflazione attesa (10A)",
-   "valore": "reale 2.87% · attesa 2.15% — sommati danno il rendimento nominale a 10 anni · ⚠ i due componenti non concordano (3 e 96): vale il peggiore",
+   "valore": "reale 2.87% · attesa 2.16% — sommati danno il rendimento nominale a 10 anni · ⚠ i due componenti non concordano (3 e 95): vale il peggiore",
    "punteggio_lettura": 3,
    "mossa_relativa": 0.7,
-   "cadenza": "TIPS reale: riferito al 21/12/2026 · acquisito il 22/12/2026 · ultima uscita 22/12/2026 (oggi) · prossimo aggiornamento 23/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero · breakeven: riferito al 21/12/2026 · acquisito il 22/12/2026 · ultima uscita 22/12/2026 (oggi) · prossimo aggiornamento 23/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero · stessa data di osservazione (21/12/2026)",
+   "cadenza": "TIPS reale: riferito al 21/12/2026 · acquisito il 22/12/2026 · ultima uscita 22/12/2026 (oggi) · prossimo aggiornamento 23/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero · breakeven: riferito al 22/12/2026 · acquisito il 22/12/2026 · ultima uscita 22/12/2026 (oggi) · prossimo aggiornamento 23/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero · ⚠ date diverse: TIPS al 21/12/2026, breakeven al 22/12/2026 — la loro somma col rendimento nominale mescola due sedute",
    "stato": "scheda visibile"
   },
   {
    "chiave": "in:curve",
    "nome": "Curva dei tassi (10A-2A e 10A-3M)",
-   "valore": "10A-2A +0.16 · 10A-3M +0.57 — due tratti della STESSA curva, non due segnali",
-   "punteggio_lettura": 56,
+   "valore": "10A-2A +0.17 · 10A-3M +0.57 — due tratti della STESSA curva, non due segnali",
+   "punteggio_lettura": 57,
    "mossa_relativa": 0.3,
-   "cadenza": "riferito al 21/12/2026 · acquisito il 22/12/2026 · ultima uscita 22/12/2026 (oggi) · prossimo aggiornamento 23/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
+   "cadenza": "riferito al 22/12/2026 · acquisito il 22/12/2026 · ultima uscita 22/12/2026 (oggi) · prossimo aggiornamento 23/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
    "stato": "scheda visibile"
   },
   {
@@ -50,10 +50,10 @@
   {
    "chiave": "vix",
    "nome": "Volatilità (VIX)",
-   "valore": "17,27 (+1,59% oggi)",
+   "valore": "17,35 (+2,06% oggi)",
    "punteggio_lettura": 65,
    "mossa_relativa": 0.1,
-   "cadenza": "rilevazione al run delle 21:20 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 23:44 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -68,10 +68,10 @@
   {
    "chiave": "breadth",
    "nome": "Ampiezza del mercato (SPY vs RSP)",
-   "valore": "+2,16 pp a 1 mese",
+   "valore": "+2,18 pp a 1 mese",
    "punteggio_lettura": 42,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:20 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 23:44 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -95,7 +95,7 @@
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,27 pp · USD/JPY 161,67",
+   "valore": "spread 2,27 pp · USD/JPY 161,62",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
@@ -107,7 +107,7 @@
    "valore": "fear",
    "punteggio_lettura": 44,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:20 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 23:44 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -122,7 +122,7 @@
   {
    "chiave": "putcall",
    "nome": "Put/Call ratio (SPY)",
-   "valore": "1,19 — sopra 1 più copertura che scommessa",
+   "valore": "1,18 — sopra 1 più copertura che scommessa",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
@@ -143,16 +143,16 @@
    "valore": "-3%",
    "punteggio_lettura": 38,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:20 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 23:44 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
    "chiave": "froth",
    "nome": "Schiuma sugli ETF a leva",
-   "valore": "volumi normali (RVol max 0,79×)",
+   "valore": "volumi normali (RVol max 0,8×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:20 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 23:44 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "9663 · +34,5% in 12 mesi",
    "punteggio_lettura": 34,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 21:20 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 23:44 del 22/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 22/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -214,14 +214,14 @@
    "nome": "Volatilita' (VIX)",
    "famiglia": "Volatilita' e opzioni",
    "stato": "scheda",
-   "valore": 17.27
+   "valore": 17.35
   },
   {
    "chiave": "vxn",
    "nome": "Volatilita' Nasdaq (VXN)",
    "famiglia": "Volatilita' e opzioni",
    "stato": "pacchetto",
-   "valore": 23.81
+   "valore": 23.72
   },
   {
    "chiave": "fedwatch",
@@ -334,7 +334,7 @@
    "nome": "Put/Call SPY",
    "famiglia": "Volatilita' e opzioni",
    "stato": "scheda",
-   "valore": 1.19
+   "valore": 1.18
   },
   {
    "chiave": "risk_sentiment",
@@ -468,7 +468,7 @@
    "nome": "Righello dollaro (DXY)",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 106.12
+   "valore": 106.13
   },
   {
    "chiave": "momentum",
@@ -496,7 +496,7 @@
    "nome": "Ampiezza SPY vs RSP",
    "famiglia": "Ampiezza e momentum",
    "stato": "scheda",
-   "valore": 2.16
+   "valore": 2.18
   },
   {
    "chiave": "margin_debt",
@@ -553,14 +553,14 @@
    "nome": "EUR/USD snapshot",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 1.0705
+   "valore": 1.0707
   },
   {
    "chiave": "eurusd_fonte",
    "nome": "Fonte EUR/USD",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-22T21:18:11Z"
+   "valore": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-22T23:42:09Z"
   },
   {
    "chiave": "eurusd_fallback",
@@ -588,14 +588,14 @@
    "nome": "Timestamp fonte EUR/USD",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-22T21:18:11Z"
+   "valore": "2026-12-22T23:42:09Z"
   },
   {
    "chiave": "eurusd_letto_il",
    "nome": "Lettura EUR/USD (timestamp)",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-22T21:18:41Z"
+   "valore": "2026-12-22T23:42:14Z"
   },
   {
    "chiave": "_news_titoli",
@@ -680,16 +680,16 @@
    "famiglia": "Serie ufficiali",
    "chiave": "in:curve",
    "nome": "Curva 10A-2A",
-   "valore": "+0.16 pp",
-   "data": "2026-12-21",
-   "punteggio_lettura": 56
+   "valore": "+0.17 pp",
+   "data": "2026-12-22",
+   "punteggio_lettura": 57
   },
   {
    "famiglia": "Serie ufficiali",
    "chiave": "in:curve3m",
    "nome": "Curva 10A-3M",
    "valore": "+0.57 pp",
-   "data": "2026-12-21",
+   "data": "2026-12-22",
    "punteggio_lettura": 73
   },
   {
@@ -712,9 +712,9 @@
    "famiglia": "Serie ufficiali",
    "chiave": "in:breakeven",
    "nome": "Inflazione attesa 10A (breakeven)",
-   "valore": "2.15%",
-   "data": "2026-12-21",
-   "punteggio_lettura": 96
+   "valore": "2.16%",
+   "data": "2026-12-22",
+   "punteggio_lettura": 95
   },
   {
    "famiglia": "Serie ufficiali",
@@ -735,15 +735,15 @@
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0704",
-   "variazione": 0.22
+   "valore": "1.0707",
+   "variazione": 0.24
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURJPY=X",
    "nome": "EUR/JPY",
-   "valore": "173.01",
-   "variazione": 0.19
+   "valore": "172.98",
+   "variazione": 0.17
   },
   {
    "famiglia": "Materie e semiconduttori",
@@ -758,27 +758,27 @@
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:rame",
    "nome": "Rame",
-   "valore": 5.478,
-   "variazione_1a_pct": 0.8,
-   "posizione_range_1a_pct": 16.2,
+   "valore": 5.488,
+   "variazione_1a_pct": 0.9,
+   "posizione_range_1a_pct": 16.8,
    "data": "2026-12-22"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:petrolio",
    "nome": "Petrolio WTI",
-   "valore": 84.56,
-   "variazione_1a_pct": 45.8,
-   "posizione_range_1a_pct": 50.2,
+   "valore": 84.28,
+   "variazione_1a_pct": 45.3,
+   "posizione_range_1a_pct": 49.7,
    "data": "2026-12-22"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:oro",
    "nome": "Oro",
-   "valore": 3616,
-   "variazione_1a_pct": -19.1,
-   "posizione_range_1a_pct": 5.6,
+   "valore": 3621,
+   "variazione_1a_pct": -19,
+   "posizione_range_1a_pct": 5.8,
    "data": "2026-12-22"
   },
   {
@@ -841,7 +841,7 @@
    "famiglia": "Rotazione ETF",
    "chiave": "tilt:XBI",
    "nome": "Biotech (XBI)",
-   "valore": 11,
+   "valore": 10.9,
    "gruppo": "Tematici",
    "variazione_3m_pct": -1.7
   },
