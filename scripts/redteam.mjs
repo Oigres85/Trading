@@ -210,6 +210,16 @@ function checkCampaign(name, ctx) {
       fail(name, `I6 ${cols[1]}: stop teorico ${stop} ≥ supporto d'ingresso ${supp} (stop long impossibile — incidente SNDK)`);
     }
   }
+  /* v578: redteam anche sul breve essenziale (prima solo appendice) */
+  try {
+    const pb = vm.runInContext("buildCIOTextBreve()", ctx);
+    if (pb.includes("undefined") || /\bNaN\b/.test(pb) || /Infinity/.test(pb)) fail(name, "I3b undefined/NaN/Infinity nel breve");
+    const negB = pb.match(/[$€]\s?-\s?\d[\d.,]*/);
+    if (negB) fail(name, `I3b importo negativo nel breve: "${negB[0]}"`);
+    if (/n,d\./.test(pb)) fail(name, "I3b 'n,d.' nel breve");
+    if (/COMPRA ~|VENDI ~|stop trailing/i.test(pb)) fail(name, "I1b prescrizione nel breve");
+    if (pb.length > 6500) fail(name, `breve oltre budget: ${pb.length} char`);
+  } catch (e) { fail(name, "buildCIOTextBreve errore: " + e.message); }
   auditTables(name, p);   // I7–I11: audit semantico delle tabelle (ogni bug passato → guardia)
   checkTitoli(name, ctx);  // I13–I16: il pacchetto del singolo titolo, mai coperto prima di v365
 }

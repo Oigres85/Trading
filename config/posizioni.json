@@ -7,55 +7,108 @@
    "ticker": "BTP-V28",
    "qta": 40000,
    "pmc": 100,
-   "valuta": "EUR"
+   "valuta": "EUR",
+   "carico_eur": 40102.4,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_qta": 40000,
+   "carico_pmc": 100,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "MU",
    "qta": 70,
    "pmc": 87.63,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 5901.01,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "cluster": "semiconduttori/memoria",
+   "carico_qta": 70,
+   "carico_pmc": 87.63,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "AMD",
    "qta": 100,
    "pmc": 153.916,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 14326.07,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "cluster": "semiconduttori/memoria",
+   "carico_qta": 100,
+   "carico_pmc": 153.916,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "NVDA",
    "qta": 270,
    "pmc": 87.166704,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 21953.03,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "cluster": "semiconduttori/memoria",
+   "carico_qta": 270,
+   "carico_pmc": 87.166704,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "PLTR",
    "qta": 100,
    "pmc": 113.5,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 10012.35,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_qta": 100,
+   "carico_pmc": 113.5,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "MRVL",
    "qta": 62,
    "pmc": 187.602581,
-   "valuta": "USD"
+   "valuta": "USD",
+   "cluster": "semiconduttori/memoria"
   },
   {
    "ticker": "RGTI",
    "qta": 663,
    "pmc": 22.147364,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 12656.3,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_qta": 663,
+   "carico_pmc": 22.147364,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "BE",
    "qta": 40,
    "pmc": 214,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 7411.89,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_qta": 40,
+   "carico_pmc": 214,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "SKHY",
    "qta": 45,
    "pmc": 139,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 5416.04,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "cluster": "semiconduttori/memoria",
+   "carico_qta": 45,
+   "carico_pmc": 139,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "MSTR",
@@ -73,13 +126,26 @@
    "ticker": "WDC",
    "qta": 24,
    "pmc": 342,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 7331.49,
+   "carico_fonte": "stima BCE 02/11/2026 EUR/USD 1,1216, commissione stimata 15 USD inclusa",
+   "cluster": "semiconduttori/memoria",
+   "carico_qta": 24,
+   "carico_pmc": 342,
+   "carico_tipo": "stima_bce",
+   "carico_data": "2026-11-02"
   },
   {
    "ticker": "ORCL",
    "qta": 60,
    "pmc": 129.6,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 6971.29,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_qta": 60,
+   "carico_pmc": 129.6,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-10-31"
   },
   {
    "ticker": "ANT",
@@ -87,5 +153,6 @@
    "pmc": 100.4,
    "valuta": "USD"
   }
- ]
+ ],
+ "_carico_eur": "v578: carico fiscale EUR Sella 31/10/2026 con guardia carico_qta/carico_pmc/carico_tipo=sella_contabile; WDC stima_bce NON fiscale; assenti = spot NON fiscale finche tranche non documentate"
 }

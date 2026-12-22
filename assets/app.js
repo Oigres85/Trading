@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "576";
+const BUILD_VERSION = "578";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -6329,6 +6329,17 @@ function termometroHtml() {
     + riga("P(drawdown NDX &le; -4% in 5 sedute)", t.p_dd5, "caveat calibrazione stress")
     + `<div class="disc-spiega">Probabilita' di volatilita'/coda, <b>non di direzione</b>: dice quanto puo' muoversi, non da che parte. Chiusura ${esc(t.asof || "n.d.")}${t.contesto ? ` · NDX ${esc(String(t.contesto.ndx))} · VIX ${esc(String(t.contesto.vix))} · VXN ${esc(String(t.contesto.vxn))}` : ""}. ${esc(t.caveat_stress || "")} DD20 assente: calibrazione in stress fuori gate.${scala}</div></div>`;
 }
+/* v577 — termometro completo in appendice macro_pack: RV5/RV20/DD5 con ancore,
+   stato e caveat; nel breve solo RV5 (gate stress). DD20 assente dichiarato. */
+function termometroTesto(){
+  const t=(typeof DATA!=="undefined"&&DATA)?DATA.termometro:null;
+  if(!t||!t.p_rv5) return "TERMOMETRO VOL/TAIL NDX: non calcolato nello snapshot, nessuna probabilita' pubblicata.";
+  const f=(v,d=1)=>Number.isFinite(v)?v.toFixed(d).replace(".",","):"n.d.";
+  const pc=x=>Number.isFinite(numero(x))?f(numero(x)*100)+"%":"n.d.";
+  const riga=(nome,b,cav)=>`${nome} ${pc(b&&b.p)} [base storica ${pc(b&&b.base_storica)}, solo-VXN ${pc(b&&b.solo_vxn)}]${cav?" caveat calibrazione stress peggiore":" primaria calibrata"}`;
+  const c=t.contesto||{};
+  return `TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 chiusura ${t.asof||"n.d."} (probabilita' vol/coda, NON direzione): ${riga("P(RV5>30% ann.)",t.p_rv5,false)}; ${riga("P(RV20>30% ann.)",t.p_rv20,true)}; ${riga("P(MaxDD5<=-4%)",t.p_dd5,true)}; DD20 assente per gate calibrazione stress. Stato: NDX ${f(numero(c.ndx),0)} VIX ${f(numero(c.vix))} VXN ${f(numero(c.vxn))} VIX/VIX3M ${f(numero((t.feature||{}).vix_ratio),2)} semi- ${f(numero(c.semineg))}% semi+ ${f(numero(c.semipos))}% stress ${c.stress?"si":"no"}. ${t.caveat_stress||""}`;
+}
 function renderMisureLibro() {
   const box=$("#misure-corpo"); if(!box) return;
   const nota=$("#misure-note");
@@ -6391,15 +6402,15 @@ function seniorRighe(){
       flag.push("revisioni EPS non affidabili (base analisti/movimenti insufficiente o variazione anomala): n.d.");
       rev90=null; rev7=null;
     }
-    let target=numero(an.target_mediana); const prezzo=numero(r.price);
+    let target=numero(an.target_mediana); const prezzo=numero(r.price); let flagTarget=false, flagShort=false;
     const _disp=(Number.isFinite(numero(an.target_max))&&numero(an.target_min)>0)?numero(an.target_max)/numero(an.target_min):null;
     if (Number.isFinite(target)&&Number.isFinite(prezzo)&&prezzo>0 && ((Number.isFinite(epsN)&&epsN<=5)||(_disp&&_disp>3)||target/prezzo>3||target/prezzo<1/3))
-      flag.push(`target mediana con base debole/dispersa (${Number.isFinite(epsN)?epsN:"n.d."} analisti${_disp?`, dispersione max/min ${_disp.toFixed(1)}x`:""}): opinion da verificare su Investing free`);
+      flagTarget=true, flag.push(`target mediana con base debole/dispersa (${Number.isFinite(epsN)?epsN:"n.d."} analisti${_disp?`, dispersione max/min ${_disp.toFixed(1)}x`:""}): opinion da verificare su Investing free`);
     for(const f of (an.affidabilita||[])) if(!flag.some(x=>x.slice(0,24)===String(f).slice(0,24))) flag.push(f);
     const shortPct=numero(si.pct_flottante);
     if (Number.isFinite(shortPct)&&(shortPct>40||(Number.isFinite(numero(si.regolamenti))&&numero(si.regolamenti)<=2)))
-      flag.push("short interest anomalo/storia corta: verificare flottante e data FINRA prima dell'uso");
-    return {tk:r.ticker,v,qta:numero(r.qta??r.qty),pmc:numero(r.pmc),rsi:numero(r.rsi),tech:(r.tech_by_range||{}).m1||{},debitoNetto:numero(cr.debito_netto),fcf:numero(cr.fcf_ttm??cr.fcf),contoAlRaw:cr.conto_al||null,pesoPatr:totPatr?v/totPatr*100:null,pesoAz:totAz&&az.includes(r)?v/totAz*100:null,
+      flagShort=true, flag.push("short interest anomalo/storia corta: verificare flottante e data FINRA prima dell'uso");
+    return {tk:r.ticker,v,qta:numero(r.qta??r.qty),pmc:numero(r.pmc),caricoEur:numero(r.carico_eur),caricoFonte:r.carico_fonte||null,caricoTipo:r.carico_tipo||null,caricoData:r.carico_data||null,caricoQta:numero(r.carico_qta),caricoPmc:numero(r.carico_pmc),cluster:r.cluster||null,rsBench:r.rs_bench||null,flagTarget,flagShort,targetDisp:_disp,cdsData:cds.data||null,comb:r.combustione||{},rsi:numero(r.rsi),tech:(r.tech_by_range||{}).m1||{},debitoNetto:numero(cr.debito_netto),fcf:numero(cr.fcf_ttm??cr.fcf??(r.combustione||{}).fcf_ttm),contoAlRaw:cr.conto_al||null,pesoPatr:totPatr?v/totPatr*100:null,pesoAz:totAz&&az.includes(r)?v/totAz*100:null,
       rischio:numero(r.risk_contrib_pct),beta:numero(r.beta_ndx),corr:numero(r.avg_corr),
       imp10:v*0.10,imp20:v*0.20,rev90,rev7,epsN,flagAffidabilita:flag,
       su:an.su_30g,giu:an.giu_30g,target,prezzo,atrPct:numero(r.atr_pct),
@@ -14102,42 +14113,90 @@ function buildCIOTextBreve() {
   if (!DATA) return "";
   const righe=seniorRighe(); const den=righe.denominatori||{}; const M=DATA.macro||{}; const T=DATA.totals||{};
   const az=righe.filter(r=>!/^BTP/.test(r.tk)); const btp=righe.find(r=>/^BTP/.test(r.tk));
-  const f=(v,d=1)=>Number.isFinite(v)?v.toFixed(d).replace(".",","):"n.d.";
-  const eur=v=>Number.isFinite(v)?"€"+fmtNum.format(Math.round(v)):"n.d.";
+  const f=(v,d=1)=>Number.isFinite(v)?(v>0?"+":"")+v.toFixed(d).replace(".",","):"n.d.";
+  const fn=(v,d=1)=>Number.isFinite(v)?v.toFixed(d).replace(".",","):"n.d.";
+  const eur=v=>Number.isFinite(v)?(v<0?"-€":"€")+fmtNum.format(Math.round(Math.abs(v))):"n.d.";
+  const eurS=v=>Number.isFinite(v)?(v>0?"+":"")+eur(v):"n.d.";
   const ind=k=>(M.indicators||[]).find(x=>x.key===k)||{};
+  const indV=k=>{const v=parseFloat(String(ind(k).value??"").replace(",","."));return Number.isFinite(v)?fn(v,2):"n.d.";};
   const tassi=Object.fromEntries(((M.tassi||{}).scadenze||[]).map(x=>[x.key,x]));
   const fw=M.fedwatch||{}, effr=fw.effr||{}, mov=fw.movimenti||{};
-  const snap=String(DATA.updated_at||"").slice(0,10);
-  const L=[`PACCHETTO ESSENZIALE v${BUILD_VERSION} — snapshot ${DATA.updated_at||"n.d."}; appendice: data/macro_pack.txt. Misure nude, nessuna regola imposta; fisco amministrato, minus assenti, niente rotazioni in perdita per ora.`,
-  `1 DENOMINATORI al centesimo: azionario €${fmtNum.format(den.azionarioEur||0)} + BTP €${fmtNum.format(den.btpEur||0)} + liquidita' €${fmtNum.format(den.cashEur||0)} = patrimonio €${fmtNum.format(den.patrimonioEur||0)}. BTP-V28 prezzo ${f(btp&&btp.prezzo,2)} cedola 4,10/4,50% scadenza ott-2028 duration mod. stimata 1,70 anni DV01 ~${eur((den.btpEur||0)*1.70/10000)}/bp (flussi noti, stima). EUR/USD ${f(numero(DATA.eurusd),4)} snapshot.`,
-  `2 MACRO datati: Fed EFFR ${f(effr.valore,2)}% ${effr.data||"n.d."}, FOMC ${fw.next_fomc||mov.date||"n.d."} rialzo prezzato ${f(numero(mov.hike_prob),0)}% (futures); tasso reale 10A ${ind("real10").value||"n.d."} ${ind("real10").date||""}, DGS10 ${f(tassi.a10&&tassi.a10.value,2)}% ${tassi.a10?tassi.a10.observation_date:""}; curva 10A-2A ${ind("curve").value||"n.d."} ${ind("curve").date||""}; PCE a/a ${ind("pce").value||"n.d."} ${ind("pce").date||""}, prossima uscita ${(((M.calendario_uscite||{}).per_chiave||{}).pce||{}).prossime?.[0]||"n.d."}; HY OAS ${f((M.credit||{}).spread_hy,2)}% CCC ${f((M.credit_ccc||{}).valore,2)}% ${(M.credit||{}).date||""}; VIX ${f((M.vix||{}).value,1)} ${(M.vix||{}).asof||""} VXN ${f(numero(((DATA.termometro||{}).contesto||{}).vxn),1)}; breadth SPY-RSP 1M ${f((M.breadth||{}).divergence_pp,2)}pp ${(M.breadth||{}).asof||""}; BCE ${f((M.bce||{}).tasso_rifinanziamento,2)}% ${(M.bce||{}).data||""}.`];
+  const dataValida=x=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x||"").slice(0,10));if(!m)return null;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return d.toISOString().slice(0,10)===m[0]?m[0]:null;};
+  const piuGiorni=(iso,g)=>{const v=dataValida(iso);if(!v)return null;const d=new Date(v+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+g);return d.toISOString().slice(0,10);};
+  const snap=dataValida(DATA.updated_at);
+  const hyHist=((M.credit||{}).history||[]).filter(x=>Number.isFinite(numero(x.v)));
+  const hyVal=numero((M.credit||{}).spread_hy);
+  const hyPct=hyHist.length>=200&&Number.isFinite(hyVal)?(hyHist.filter(x=>numero(x.v)<hyVal).length+0.5*hyHist.filter(x=>numero(x.v)===hyVal).length)/hyHist.length*100:null;
+  const hyFin=hyHist.length?`percentile ${fn(hyPct,0)} su ${hyHist.length} oss. ${hyHist[0].d||""}..${hyHist[hyHist.length-1].d||""}`:"percentile n.d. (storia <200 oss.)";
+  const L=[`PACCHETTO ESSENZIALE v${BUILD_VERSION} — snapshot ${DATA.updated_at||"n.d."}; appendice: data/macro_pack.txt. Misure nude; fisco amministrato, minus assenti.`,
+  `1 DENOMINATORI al centesimo: azionario €${fmtNum.format(den.azionarioEur||0)} + BTP €${fmtNum.format(den.btpEur||0)} + liquidita' €${fmtNum.format(den.cashEur||0)} = patrimonio €${fmtNum.format(den.patrimonioEur||0)}. BTP-V28 prezzo ${fn(btp&&btp.prezzo,2)} cedola corrente 4,50% (step 4,10/4,50) scadenza ott-2028 duration mod. stimata 1,70 anni DV01 ~${eur((den.btpEur||0)*1.70/10000)}/bp (stima). EUR/USD ${fn(numero(DATA.eurusd),4)} snapshot.`,
+  `2 MACRO datati: Fed EFFR ${fn(numero(effr.valore),2)}% ${effr.data||"n.d."}, FOMC ${fw.next_fomc||mov.date||"n.d."} rialzo prezzato ${fn(numero(mov.hike_prob),0)}% (futures); tasso reale 10A ${indV("real10")} ${ind("real10").date||""}, DGS10 ${fn(numero(tassi.a10&&tassi.a10.value),2)}% ${tassi.a10?tassi.a10.observation_date:""}; curva 10A-2A ${indV("curve")} ${ind("curve").date||""}; PCE a/a ${indV("pce")} ${ind("pce").date||""}; HY OAS ${fn(hyVal,2)}% (${hyFin}) CCC ${fn(numero((M.credit_ccc||{}).valore),2)}% ${(M.credit||{}).date||""}; VIX ${fn(numero((M.vix||{}).value),1)} ${(M.vix||{}).asof||""} VXN ${fn(numero(((DATA.termometro||{}).contesto||{}).vxn),1)} VIX/VIX3M ${fn(numero(((DATA.termometro||{}).feature||{}).vix_ratio),2)}; breadth SPY-RSP 1M ${f(numero((M.breadth||{}).divergence_pp),2)}pp ${(M.breadth||{}).asof||""}; BCE ${fn(numero((M.bce||{}).tasso_rifinanziamento),2)}% ${(M.bce||{}).data||""}.`];
   const t=DATA.termometro||{};
-  if(t.p_rv5) L.push(`3 TERMOMETRO vol NDX chiusura ${t.asof}: P(RV5>30% ann.) ${f(t.p_rv5.p*100,1)}% [base ${f(t.p_rv5.base_storica*100,1)}%, solo-VXN ${f(t.p_rv5.solo_vxn*100,1)}%] primaria calibrata, NON direzione; RV20/DD5 in appendice (gate stress). Beta libro ${f(numero(T.portfolio_beta_ndx),2)}, VaR95 1g ${f(numero(T.var95_1d_pct),1)}% ${eur(numero(T.var95_1d_eur))}, ES95 ${f(numero(T.es95_1d_pct),1)}% ${eur(numero(T.es95_1d_eur))}.`);
-  else L.push("3 TERMOMETRO vol NDX: non calcolato nello snapshot, nessuna probabilita' pubblicata.");
-  const semi=["MU","AMD","NVDA","MRVL","WDC","SKHY"]; const semiV=az.filter(r=>semi.includes(r.tk)).reduce((a,r)=>a+r.v,0);
-  const credV=az.filter(r=>["CRWV","ORCL","MSTR","BE","ANT"].includes(r.tk)).reduce((a,r)=>a+r.v,0);
-  const top=[...az].filter(r=>Number.isFinite(r.rischio)).sort((a,b)=>b.rischio-a.rischio).slice(0,3);
-  L.push(`4 CONCENTRAZIONE: semiconduttori/memoria ${eur(semiV)} = ${f(semiV/den.patrimonioEur*100,1)}% patrimonio / ${f(semiV/den.azionarioEur*100,1)}% azionario; cluster credito/FCF ${eur(credV)} = ${f(credV/den.azionarioEur*100,1)}% azionario; corr. media ${f(numero(T.avg_pairwise_corr),2)}, rischio top ${top.map(r=>r.tk+" "+f(r.rischio,1)+"%").join(" · ")} (sottoinsieme storia sufficiente, ANT esclusa).`);
-  L.push("5 POSIZIONI azioni: valore; peso patr/az/rischio; prezzo vs PMC; P&L %$ e EUR (condizionale se lotti incompleti); target/rev90; RSI/supporto-resistenza 1M; tag cassa/credito; trimestrale.");
-  const incompleti=new Set(["ANT","CRWV","MRVL","MSTR"]);
+  const pc=x=>Number.isFinite(numero(x))?fn(numero(x)*100,1)+"%":"n.d.";
+  const term=(t.p_rv5&&Number.isFinite(numero(t.p_rv5.p)))?`P(RV5>30% ann.) ${pc(t.p_rv5.p)} [base ${pc(t.p_rv5.base_storica)}, solo-VXN ${pc(t.p_rv5.solo_vxn)}] primaria, NON direzione; RV20/DD5 appendice`:"non calcolato nello snapshot, nessuna probabilita' pubblicata";
+  const varH=numero(T.var95_hist_pct), esH=numero(T.es95_hist_pct);
+  L.push(`3 TERMOMETRO vol NDX chiusura ${t.asof||"n.d."}: ${term}. Beta libro ${fn(numero(T.portfolio_beta_ndx),2)}, VaR95 storico 1g ${Number.isFinite(varH)?fn(varH,1)+"% azionario "+eur(numero(T.var95_hist_eur)):"n.d. (storico assente, nessun fallback parametrico)"}, ES95 storico ${Number.isFinite(esH)?fn(esH,1)+"% azionario "+eur(numero(T.es95_hist_eur)):"n.d."} .`);
+  const semiR=az.filter(r=>r.cluster==="semiconduttori/memoria"||(!az.some(x=>x.cluster)&&r.rsBench==="sox"));
+  const semiV=semiR.reduce((a,r)=>a+r.v,0);
+  const fcfNeg=az.filter(r=>Number.isFinite(r.fcf)&&r.fcf<0);
+  const credV=fcfNeg.reduce((a,r)=>a+r.v,0);
+  const subset=az.filter(r=>Number.isFinite(r.rischio));
+  const esclusi=az.filter(r=>!Number.isFinite(r.rischio)).map(r=>r.tk);
+  const wSum=subset.reduce((a,r)=>a+r.v,0);
+  const hh=wSum?subset.reduce((a,r)=>a+(r.v/wSum)**2,0):null;
+  const rho=numero(T.avg_pairwise_corr);
+  const eff=(hh&&Number.isFinite(rho))?1/((1-rho)*hh+rho):null;
+  const top=[...subset].sort((a,b)=>b.rischio-a.rischio).slice(0,3);
+  L.push(`4 CONCENTRAZIONE: semiconduttori/memoria (${semiR.map(r=>r.tk).join("/")||"n.d."}) ${eur(semiV)} = ${fn(semiV/den.patrimonioEur*100,1)}% patrimonio / ${fn(semiV/den.azionarioEur*100,1)}% azionario; FCF<0 (${fcfNeg.map(r=>r.tk).join("/")||"nessuno"}) ${eur(credV)} = ${fn(credV/den.azionarioEur*100,1)}% azionario; fattore corr. ${fn(rho,2)}, scommesse effettive ${fn(eff,2)} su ${subset.length} nomi${esclusi.length?` (esclusi storia insufficiente: ${esclusi.join("/")})`:""}, rischio top ${top.map(r=>r.tk+" "+fn(r.rischio,1)+"%").join(" · ")}.`);
+  const caricoOk=r=>Number.isFinite(r.caricoEur)&&r.caricoTipo==="sella_contabile"&&Number.isFinite(r.caricoQta)&&Math.abs(r.qta-r.caricoQta)<1e-6&&Number.isFinite(r.caricoPmc)&&Math.abs(r.pmc-r.caricoPmc)<=1e-4;
+  const nFisc=az.filter(caricoOk).length;
+  L.push(`5 POSIZIONI: valore; peso patr/az/rischio; prezzo vs PMC; P&L %$/EUR (${nFisc} fiscali Sella riconciliati, altri NON fiscale); target/rev90; RSI/S-R; credito eccezione; conto/SEC; trim.`);
   for(const r of az){
     const plPct=(Number.isFinite(r.prezzo)&&r.pmc>0)?(r.prezzo/r.pmc-1)*100:null;
-    const plEur=Number.isFinite(plPct)?r.v-r.v/(1+plPct/100):null;
-    const tag=!Number.isFinite(r.debitoNetto)?"credito n.d.":r.debitoNetto<0?"cassa netta":(r.tk==="CRWV"||r.tk==="ORCL"?"debito alto":"debito netto");
+    const plSpot=Number.isFinite(plPct)?r.v-r.v/(1+plPct/100):null;
+    let plTxt;
+    if(caricoOk(r)) plTxt=`P&L ${f(plPct,1)}%$ ${eurS(r.v-r.caricoEur)} fiscale carico ${eur(r.caricoEur)} Sella ${r.caricoData||""}`;
+    else if(Number.isFinite(r.caricoEur)&&r.caricoTipo==="stima_bce") plTxt=`P&L ${f(plPct,1)}%$ ${eurS(r.v-r.caricoEur)} stima BCE carico ${eur(r.caricoEur)} NON fiscale`;
+    else if(Number.isFinite(r.caricoEur)) plTxt=`P&L ${f(plPct,1)}%$; EUR spot ${eurS(plSpot)} NON fiscale (carico non riconciliato qta/PMC/tipo)`;
+    else plTxt=`P&L ${f(plPct,1)}%$; EUR spot ${eurS(plSpot)} NON fiscale`;
+    let tag=!Number.isFinite(r.debitoNetto)?"credito n.d.":r.debitoNetto<0?"cassa netta":"debito netto";
+    if(Number.isFinite(r.fcf)) tag+=r.fcf<0?" FCF<0":" FCF>0";
+    const eccezione=(Number.isFinite(r.fcf)&&r.fcf<0)||(Number.isFinite(r.cdsPb)&&r.cdsPb>=250);
+    const mesi=numero((r.comb||{}).mesi_capex);
+    if(eccezione&&Number.isFinite(mesi)) tag+=` cassa ${mesi>60?">60":fn(mesi,1)} mesi capex`;
+    const liq=numero((r.comb||{}).liquidita);
+    if(eccezione&&Number.isFinite(r.fcf)&&r.fcf<0&&Number.isFinite(liq)){const aut=liq/Math.abs(r.fcf)*12;tag+=` autonomia liq/|FCF| ${aut>60?">60":fn(aut,1)} mesi`;}
+    if(eccezione&&Number.isFinite(r.cdsPb)) tag+=` CDS ${fn(r.cdsPb,0)}bp ${r.cdsData||""}`;
+    const dil=numero((r.comb||{}).emissione_netta_pct);
+    if(eccezione&&Number.isFinite(dil)) tag+=` diluizione ${f(dil,2)}%`;
     const sec=(((M.debito_sec||{}).per_titolo||{})[r.tk]||{}).deposito||{};
-    const conto=sec.periodo&&(!r.contoAlRaw||sec.periodo>r.contoAlRaw)?` SEC ${sec.forma||""} periodo ${sec.periodo}`:(r.contoAlRaw?` conto ${r.contoAlRaw}`:"");
-    L.push(`- ${r.tk}: ${eur(r.v)}; ${f(r.pesoPatr,1)}/${f(r.pesoAz,1)}/${f(r.rischio,1)}%; ${f(r.prezzo,1)} vs PMC ${f(r.pmc,1)}; P&L ${f(plPct,1)}%$ ${eur(plEur)}${incompleti.has(r.tk)?" condizionale lotti":""}; target ${f(r.target,0)} rev90 ${f(r.rev90,1)}%; RSI ${f(r.rsi,0)} S/R ${f(numero(r.tech.support),0)}/${f(numero(r.tech.resistance),0)}; ${tag}${conto}; trim. ${r.earnings||"n.d."}.`);
+    const contoD=dataValida(r.contoAlRaw), secD=dataValida(sec.periodo);
+    const conto=contoD?` conto usato ${contoD}${secD&&secD>piuGiorni(contoD,7)?` AVVISO ${sec.forma||"10-Q"} SEC ${secD} non nei fondamentali`:""}`:" conto n.d.";
+    const flag=r.flagTarget?` FLAG target fragile ${fn(r.epsN,0)}an${Number.isFinite(r.targetDisp)?` disp ${fn(r.targetDisp,1)}x`:""}`:"";
+    const shortTxt=Number.isFinite(r.shortPct)?` short ${fn(r.shortPct,1)}%${r.flagShort?" ANOMALO FINRA":""}`:"";
+    L.push(`- ${r.tk}: ${eur(r.v)}; ${fn(r.pesoPatr,1)}/${fn(r.pesoAz,1)}/${fn(r.rischio,1)}%; ${fn(r.prezzo,1)} vs PMC ${fn(r.pmc,1)}; ${plTxt}; target ${fn(r.target,0)} rev90 ${f(r.rev90,1)}%${flag}; RSI ${fn(r.rsi,0)} S/R ${fn(numero(r.tech.support),0)}/${fn(numero(r.tech.resistance),0)}; ${tag}${shortTxt};${conto}; trim. ${r.eventoChiuso?"chiusa "+(r.earnings||""):r.earnings||"n.d."}.`);
   }
-  const bc=M.banche_centrali||{}; const eventi=[];
-  for(const [nome,v] of Object.entries(bc)){const d=(v.decisioni||[]).find(x=>x>=snap); if(d) eventi.push(nome.toUpperCase()+" "+d);}
-  if(fw.next_fomc) eventi.push("FOMC "+fw.next_fomc);
-  const pce=(((M.calendario_uscite||{}).per_chiave||{}).pce||{}).prossime?.[0]; if(pce) eventi.push("PCE/PIL "+pce);
-  const trim=az.filter(r=>r.earnings&&r.earnings>=snap).sort((a,b)=>a.earnings<b.earnings?-1:1).slice(0,6).map(r=>r.tk+" "+r.earnings);
-  L.push(`6 EVENTI: macro/banche centrali ${[...new Set(eventi)].join(" · ")||"n.d."}; trimestrali libro 45g ${trim.join(" · ")||"nessuna datata"}.`);
+  const limite45=snap?piuGiorni(snap,45):null;
+  const inFinestra=d=>{const v=dataValida(d);return v&&snap&&v>=snap&&v<=limite45?v:null;};
+  const ev=[];
+  for(const [nome,v] of Object.entries(M.banche_centrali||{}))
+    for(const d0 of (v.decisioni||[])){const d=inFinestra(d0);if(d)ev.push({d,t:/fed|fomc/i.test(nome)?"FED/FOMC":nome.toUpperCase()});}
+  const fomc=inFinestra(fw.next_fomc); if(fomc) ev.push({d:fomc,t:"FED/FOMC"});
+  for(const [chiave,et] of Object.entries(((M.calendario_uscite||{}).per_chiave||{})).filter(([k])=>["cpi","pce","gdp","retail","nfp","unemp","philly","ppi"].includes(k)))
+    for(const d0 of (et.prossime||[])){const d=inFinestra(d0);if(d)ev.push({d,t:chiave.toUpperCase()});}
+  ev.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t<b.t?-1:1);
+  const eventi=[];
+  for(const e of ev){
+    const dup=eventi.some(x=>x.t===e.t&&Math.abs((new Date(x.d)-new Date(e.d))/86400000)<=2);
+    if(!dup) eventi.push(e);
+  }
+  const trimTutti=az.filter(r=>inFinestra(r.earnings)&&!r.eventoChiuso).sort((a,b)=>a.earnings<b.earnings?-1:1);
+  const trim=trimTutti.slice(0,8).map(r=>r.tk+" "+r.earnings);
+  L.push(`6 EVENTI 45g cronologico: macro/BC ${eventi.map(x=>x.t+" "+x.d).join(" · ")||"nessuno datato"}; trim. aperte ${trim.join(" · ")||"nessuna datata"}${trimTutti.length>8?` (8 di ${trimTutti.length})`:""} (chiuse escluse).`);
   const alerts=((DATA.data_quality||{}).alerts||[]).map(alertPubblico);
   const fonti={}; for(const r of [...(DATA.watchlist||[]),...(DATA.portfolio||[])]) fonti[r.price_src||"n.d."]=(fonti[r.price_src||"n.d."]||0)+1;
   L.push(`7 ALERT reali: ${alerts.join(" | ")||"nessuno bloccante"}; fonti prezzi ${Object.entries(fonti).map(([k,v])=>k+" "+v).join(" · ")}.`);
-  L.push(`8 ARITMETICA CAPITALE (no size raccomandate): liquidita' ${eur(den.cashEur)} = ${f(den.cashEur/den.patrimonioEur*100,2)}% patrimonio; unita' €5.000 muove beta ~${f(5000/den.patrimonioEur*numero(T.portfolio_beta_ndx),3)}; vendita in utile azioni imposta 26% sulla plusvalenza, BTP 12,5%; domande attive: tesi/KPI che cambia al prossimo evento, alternativa QQQ/SMH/BTP/cash/non fare nulla per euro a rischio netto fisco, invalidazione osservabile.`);
+  L.push(`8 ARITMETICA CAPITALE (no size raccomandate): liquidita' ${eur(den.cashEur)} = ${fn(den.cashEur/den.patrimonioEur*100,2)}% patrimonio; unita' €5.000 muove beta ~${fn(5000/den.patrimonioEur*numero(T.portfolio_beta_ndx),3)}; vendita in utile azioni imposta 26% sulla plusvalenza, BTP 12,5%; domande: tesi/KPI prossimo evento, alternativa QQQ/SMH/BTP/cash/nulla netto fisco, invalidazione.`);
   return L.join("\n");
 }
 function buildCIOText() {
@@ -14159,7 +14218,7 @@ function buildCIOText() {
      e' l'unico collegamento per cui il CEO legge la macro.
      Il CEO ha chiesto che l'analisi abbia SEMPRE contenuti relativi al portafoglio: qui il
      contesto del libro e la disciplina di rischio entrano anche nel percorso macro. */
-  const libro = [contestoPortafoglio(null), misureTesto(), seniorTesto()].filter(Boolean).join("\n\n");
+  const libro = [contestoPortafoglio(null), termometroTesto(), misureTesto(), seniorTesto()].filter(Boolean).join("\n\n");
   const body = libro ? full + "\n\n" + libro : full;
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
