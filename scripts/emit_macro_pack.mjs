@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { validaBreve } from "./valida_breve.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(join(ROOT, "assets", "app.js"), "utf8");
@@ -77,12 +78,16 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
   }
 }
 
-if (typeof pacchettoBreve !== "string" || pacchettoBreve.length < 4500 || pacchettoBreve.length > 6500 || pacchettoBreve.split("\n").length > 75) {
-  console.error(`✗ pacchetto breve fuori misura (${(pacchettoBreve || "").length} caratteri): non lo scrivo`);
-  process.exit(1);
-}
-for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico"]) {
-  if (pacchettoBreve.includes(spia)) { console.error(`✗ pacchetto breve contiene "${spia}"`); process.exit(1); }
+/* v579 — validatore CONDIVISO del breve (scripts/valida_breve.mjs su snapshot_view):
+   stessa riconciliazione numerica completa di coherence C19 e redteam, non una
+   terza copia di budget/spie/igiene. Se non torna, non si scrive niente. */
+const datiObj = JSON.parse(dati);
+{
+  const esitoBreve = validaBreve(pacchettoBreve, datiObj, { appendice: pacchetto });
+  if (!esitoBreve.ok) {
+    console.error(`✗ pacchetto breve non valido: ${esitoBreve.problemi.join(" · ")} — non lo scrivo`);
+    process.exit(1);
+  }
 }
 /* v565 — registro unico degli indicatori: stessa derivazione della pagina
    (registroIndicatori in app.js), scritto come file pubblico senza posizioni.
@@ -108,7 +113,6 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
    - EV/EBITDA con deposito SEC piu' recente del conto: "periodo diverso"
      marcato in breve e appendice. */
 {
-  const datiObj = JSON.parse(dati);
   const effrData = datiObj.macro?.fedwatch?.effr?.data || null;
   const rateDate = datiObj.macro?.fed_market?.rate_date || null;
   const it = (d) => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : null;
@@ -139,10 +143,6 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
       process.exit(1);
     }
   }
-}
-/* v578: igiene breve in emit (prima solo appendice): niente NaN/undefined/€-/n,d. */
-for (const [nome, re] of [["undefined", /undefined/], ["NaN", /\bNaN\b/], ["euro-negativo", /€-\d/], ["n,d.", /n,d\./], ["prescrizione", /\b(COMPRA|VENDI) ~|stop trailing/i]]) {
-  if (re.test(pacchettoBreve)) { console.error(`✗ pacchetto breve contiene ${nome}`); process.exit(1); }
 }
 writeFileSync(join(ROOT, "data", "indicatori.json"), registro + "\n");
 console.log(`✓ data/indicatori.json — ${registroObj.denominatori.schede_visibili} schede visibili, `

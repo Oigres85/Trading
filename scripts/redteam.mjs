@@ -29,6 +29,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { validaBreve } from "./valida_breve.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = process.argv[2] ? process.argv[2] : join(ROOT, "assets", "app.js");
@@ -147,7 +148,7 @@ const DIARY = JSON.stringify([{ date: "2026-07-10", text: "acquisto di prova 10 
 const violations = [];
 function fail(where, what) { violations.push(`[${where}] ${what}`); }
 
-function checkCampaign(name, ctx) {
+function checkCampaign(name, ctx, dataCampagna) {
   /* ⚠ v256 — I1 e I2 ROVESCIATI, non rimossi. Verificavano che ogni ordine del piano avesse
      stop < limite ≤ prezzo e che gli stop trailing fossero plausibili: invarianti su un
      VERDETTO che non esiste piu' (decisionVerdict e' uscito col portafoglio). Cancellarli
@@ -210,15 +211,17 @@ function checkCampaign(name, ctx) {
       fail(name, `I6 ${cols[1]}: stop teorico ${stop} ≥ supporto d'ingresso ${supp} (stop long impossibile — incidente SNDK)`);
     }
   }
-  /* v578: redteam anche sul breve essenziale (prima solo appendice) */
+  /* v579: il breve si valida col validatore CONDIVISO (scripts/valida_breve.mjs su
+     snapshot_view), stessa riconciliazione numerica completa di coherence C19/emit:
+     snapshot, denominatori, RV5, VaR/ES, igiene, prescrizioni, gate stress.
+     budgetMin=0: negli scenari avvelenati un breve corto non e' il difetto sotto
+     esame (il minimo di pubblicazione lo presidiano emit/C19); il massimo resta. */
   try {
     const pb = vm.runInContext("buildCIOTextBreve()", ctx);
-    if (pb.includes("undefined") || /\bNaN\b/.test(pb) || /Infinity/.test(pb)) fail(name, "I3b undefined/NaN/Infinity nel breve");
+    const esito = validaBreve(pb, dataCampagna, { appendice: p, budgetMin: 0 });
+    for (const problema of esito.problemi) fail(name, `I3b breve: ${problema}`);
     const negB = pb.match(/[$€]\s?-\s?\d[\d.,]*/);
     if (negB) fail(name, `I3b importo negativo nel breve: "${negB[0]}"`);
-    if (/n,d\./.test(pb)) fail(name, "I3b 'n,d.' nel breve");
-    if (/COMPRA ~|VENDI ~|stop trailing/i.test(pb)) fail(name, "I1b prescrizione nel breve");
-    if (pb.length > 6500) fail(name, `breve oltre budget: ${pb.length} char`);
   } catch (e) { fail(name, "buildCIOTextBreve errore: " + e.message); }
   auditTables(name, p);   // I7–I11: audit semantico delle tabelle (ogni bug passato → guardia)
   checkTitoli(name, ctx);  // I13–I16: il pacchetto del singolo titolo, mai coperto prima di v365
@@ -369,7 +372,7 @@ for (const [scen, mutate] of Object.entries(scenarios)) {
         vm.runInContext(`DATA=${json}; cashEur=${cash}; recomputeTotals();`, ctx);
         const name = `${scen} range=${range} cash=${cash}${v.d ? "" : " diario=vuoto"}${v.h ? "" : " testata=fallback"}`;
         try {
-          checkCampaign(name, ctx);
+          checkCampaign(name, ctx, data);
         } catch (e) {
           fail(name, `CRASH: ${e.message}`);
         }

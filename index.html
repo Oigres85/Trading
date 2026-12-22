@@ -3,6 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- CSP via meta (GitHub Pages non permette header custom): deve stare PRIMA di
+     ogni risorsa che governa. Origini censite dal codice, non a memoria:
+     script  = app.js same-origin + embed TradingView (s3.tradingview.com);
+               NIENTE 'unsafe-inline': gli ultimi 2 onclick inline sono stati
+               sostituiti da addEventListener, un XSS non puo' eseguire script.
+     style   = style.css + Google Fonts; 'unsafe-inline' SOLO per gli attributi
+               style="..." generati da app.js (centinaia): rimuoverlo richiede
+               migrare quegli stili in classi CSS, lavoro separato dichiarato.
+     connect = data/config same-origin, raw/api GitHub, i 3 proxy CORS gratuiti
+               per Yahoo (query1.finance.yahoo.com e' dentro il parametro del
+               proxy, non un'origine fetch diretta: non va elencato).
+     frame   = widget TradingView (s./www.tradingview.com + www.tradingview-widget.com,
+               origine dell'iframe che l'embed s3 crea a runtime: senza, CSP lo blocca).
+     Limiti del meta: frame-ancestors e report-uri vengono ignorati dai browser
+     in questa forma; per quelli servirebbe un header HTTP (host diverso). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://s3.tradingview.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://s3.tradingview.com; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://corsproxy.io https://api.allorigins.win https://thingproxy.freeboard.io; frame-src https://s.tradingview.com https://www.tradingview.com https://s3.tradingview.com https://www.tradingview-widget.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- ⚠ v216 — QUESTI META NON FANNO NIENTE, e il commento che c'era prima diceva il contrario
      ("forzano la revalidation dell'HTML stesso"). I browser ignorano le direttive di cache via
      <meta>: vince l'header HTTP, e GitHub Pages serve questo file con `cache-control: max-age=600`
@@ -18,7 +34,7 @@
 <title>Quadro macro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=578">
+<link rel="stylesheet" href="assets/style.css?v=579">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234c8dff'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
 </head>
 <body>
@@ -394,6 +410,6 @@
   </div>
 </div>
 
-<script src="assets/app.js?v=578"></script>
+<script src="assets/app.js?v=579"></script>
 </body>
 </html>

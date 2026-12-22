@@ -1,7 +1,14 @@
-yfinance>=0.2.50
-feedparser>=6.0
-requests>=2.31
-pandas>=2.0
+# Limiti superiori al prossimo major (yfinance <2, pandas <4): senza cap, una
+# release major upstream entrava in pipeline da sola al run successivo; ora
+# l'upgrade di major e' una decisione esplicita, da verificare prima di
+# allargare il cap. I limiti inferiori sono le versioni note/verificate
+# finora, invariati: allargare il cap non e' un downgrade e non deve
+# forzare versioni piu' vecchie di quelle gia' in uso (audit v579: i cap
+# <0.3/<3 escludevano yfinance 1.x e pandas 3.x gia' correnti).
+yfinance>=0.2.50,<2
+feedparser>=6.0,<7
+requests>=2.31,<3
+pandas>=2,<4
 # v548: importato direttamente da update_data.py, prima arrivava solo come
 # dipendenza transitiva di pandas. Limite inferiore verificato in locale (1.26.4).
-numpy>=1.26
+numpy>=1.26,<3

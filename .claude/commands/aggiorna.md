@@ -45,6 +45,7 @@ leggerla, non dopo.
    node scripts/coherence_check.mjs       # il pacchetto non deve contraddire se stesso
    node scripts/fx_check.mjs              # nessun dollaro col simbolo €
    python3 scripts/test_update_data.py    # la pipeline che produrrà i dati di domani
+   python3 scripts/test_termometro.py     # walk-forward termometro: purge/metriche (v579)
    python3 scripts/riconciliazione.py     # i due strati dati coincidono ancora? (v436)
    ```
 
@@ -177,6 +178,14 @@ aggiorna"*. In concreto:
   Nasdaq-100 della pipeline (pesi statici `config/termometro.json`, fonti EOD CBOE+Yahoo,
   blocco `termometro` in data.json) — strumento di scrittura della pipeline, non un passo
   di questo comando, che legge e non scrive.
+- **`scripts/termometro_walkforward.py` resta fuori** (v579): è la replica walk-forward
+  riproducibile del termometro su CSV locale dichiarato — refit/audit su richiesta,
+  non un passo di questo comando; il suo gate `test_termometro.py` invece gira nei passi.
+- **`scripts/snapshot_view.mjs` resta fuori** (v579): è la libreria pura fonte-unica dello
+  snapshot (denominatori, RV5, VaR/ES) importata da coherence/valida_breve — non si
+  esegue da sola, la sorvegliano i gate che la importano.
+- **`scripts/valida_breve.mjs` resta fuori** (v579): è il validatore condiviso del breve
+  chiamato da emit/redteam/coherence — libreria, non passo autonomo di questo comando.
 - **`scripts/merge_jsonl.py` resta fuori** (v571): è l'unione per chiave `data`/`date` dei file
   `memoria/*.jsonl` e `config/verdict_history.jsonl` che il workflow `update-data.yml` usa in
   caso di conflitto di rebase (newline garantita, theirs vince a parità di data) — strumento

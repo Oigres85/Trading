@@ -58,7 +58,8 @@ const LEGITTIMI = [
           + "invariante al cambio client come i denominatori" },
   { re: /1 DENOMINATORI al centesimo:[^\n]*€\s*-?[\d.,]+/i, perche: "denominatori snapshot euro pipeline v576" },
   { re: /DV01 ~€\s*-?[\d.,]+/i, perche: "DV01 BTP euro da valore BTP snapshot" },
-  { re: /(?:liquidita'|unita') €\s*-?[\d.,]+/i, perche: "liquidita/unita euro dichiarata v576" },
+  { re: /(?:liquidita'|unita'|liq\.) €\s*-?[\d.,]+/i, perche: "liquidita/unita euro dichiarata v576" },
+  { re: /ARITMETICA CAPITALE[^€]{0,40}€/i, perche: "liquidita/unita euro dichiarata v579" },
   { re: /(?:fiscale carico|stima BCE carico) €\s*-?[\d.,]+/i,
     perche: "v578 carico EUR storico Sella/stima BCE: denominato in euro alla data di carico, invariante al cambio spot per definizione" },
 ];

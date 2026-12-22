@@ -4287,8 +4287,9 @@ check("v571 fonti_prezzi: 1 successo 62 fallimenti (copertura 1/63 <80%) -> degr
       and any(a.startswith("fonti_prezzi: degraded") for a in _dq571["alerts"]))
 _dq571b = ud.validate_macro({"fonti_operative": {
     "twelvedata_configurata": True, "twelvedata_chiamate": 0, "twelvedata_successi": 0,
-    "twelvedata_fallimenti": 0, "twelvedata_risparmiate_gate_intraday": 63}}, righe=_righe571)
-check("v571 fonti_prezzi: risparmio gate intraday dichiarato -> ok, non degraded",
+    "twelvedata_fallimenti": 0, "twelvedata_risparmiate_gate_intraday": 63,
+    "twelvedata_chiamate_attese": 0}}, righe=_righe571)
+check("v571/v579 fonti_prezzi: risparmio gate intraday con attese=0 dichiarato -> ok, non degraded",
       {c["key"]: c for c in _dq571b["checks"]}["fonti_prezzi"]["status"] == "ok")
 # 3) CBOE completezza: ultima riga reale o fixture parziale dichiarata
 _riga571 = ud.ultima_riga_memoria(ud.ROOT / "memoria" / "cboe_putcall.jsonl")
@@ -4410,7 +4411,8 @@ def _fp572(risparmiate, righe, chiamate=0):
     _dq = ud.validate_macro({"fonti_operative": {
         "twelvedata_configurata": True, "twelvedata_chiamate": chiamate,
         "twelvedata_successi": 0, "twelvedata_fallimenti": chiamate,
-        "twelvedata_risparmiate_gate_quota": risparmiate}}, righe=righe)
+        "twelvedata_risparmiate_gate_quota": risparmiate,
+        "twelvedata_chiamate_attese": max(len(righe) - risparmiate, 0)}}, righe=righe)
     return {c["key"]: c for c in _dq["checks"]}["fonti_prezzi"]
 _fp572a = _fp572(1, _righe572, chiamate=62)
 _fp572b = _fp572(63, _righe572, chiamate=0)
@@ -4529,6 +4531,311 @@ _righe578=[({"ticker":"AAA","qta":10,"pmc":100,"carico_eur":1000,"carico_tipo":"
 _tax578,_cop578=ud.tax_est_posizioni(_righe578,1.0,{"ticker":"BTP-V28","value":40716,"qta":40000,"pmc":100,"carico_eur":40102.40,"carico_tipo":"sella_contabile","carico_data":"2026-10-31","carico_fonte":"Sella","carico_qta":40000,"carico_pmc":100})
 check("v578 tax per posizione: perdita non compensa, WDC stima escluso, BTP su carico",
       abs(_tax578-(0.26*1000+0.125*(40716-40102.40)))<0.01 and _cop578==["AAA","BBB","BTP-V28"])
+
+# ── v579 P1: EURUSD fallback mai muto, basi rischio, TTM XBRL puro, lotti ──
+_adesso579 = datetime(2026, 12, 22, 11, 0, tzinfo=timezone.utc)
+_fx_ok579 = ud.leggi_eurusd(lambda: 1.16, adesso=_adesso579)
+_fx_ko579 = ud.leggi_eurusd(lambda: (_ for _ in ()).throw(RuntimeError("yahoo giu")),
+                            adesso=_adesso579)
+check("v579 eurusd letto: valore, fonte dichiarata, fallback False, datato da "
+      "letto_il con timestamp sorgente assente dichiarato (non inventato)",
+      _fx_ok579["valore"] == 1.16 and _fx_ok579["eurusd_fallback"] is False
+      and _fx_ok579["eurusd_errore"] is None
+      and _fx_ok579["eurusd_letto_il"] == "2026-12-22T11:00:00Z"
+      and _fx_ok579["eurusd_data"] is None
+      and _fx_ok579["eurusd_source_timestamp"] is None
+      and "timestamp sorgente non disponibile" in _fx_ok579["eurusd_fonte"])
+check("v579 eurusd fallback 1.08 MAI muto: flag, fonte ed errore espliciti; "
+      "zero/NaN/implausibile sono fallback, non cambi",
+      _fx_ko579["valore"] == 1.08 and _fx_ko579["eurusd_fallback"] is True
+      and "fallback" in _fx_ko579["eurusd_fonte"] and "yahoo giu" in _fx_ko579["eurusd_errore"]
+      and all(ud.leggi_eurusd(lambda v=v: v)["eurusd_fallback"] is True
+              for v in (0, float("nan"), 99.0, None)))
+def _dq_fx579(macro579):
+    _dq = ud.validate_macro(macro579)
+    return next(c for c in _dq["checks"] if c["key"] == "eurusd"), _dq["alerts"]
+_c_fb579, _al_fb579 = _dq_fx579({"eurusd": 1.08, "eurusd_fonte": _fx_ko579["eurusd_fonte"],
+                                 "eurusd_fallback": True, "eurusd_errore": _fx_ko579["eurusd_errore"]})
+_ora579 = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+_c_ok579, _al_ok579 = _dq_fx579({"eurusd": 1.16, "eurusd_fonte": _fx_ok579["eurusd_fonte"],
+                                 "eurusd_fallback": False, "eurusd_errore": None,
+                                 "eurusd_data": None, "eurusd_source_timestamp": None,
+                                 "eurusd_letto_il": _ora579})
+_c_no579, _ = _dq_fx579({})
+check("v579 alert qualita' eurusd: fallback -> degraded+alert con conseguenze EUR; "
+      "letto -> ok senza alert; non dichiarato -> missing",
+      _c_fb579["status"] == "degraded" and "fallback EUR/USD 1.08" in _c_fb579["note"]
+      and "tax_est" in _c_fb579["note"]
+      and any(a.startswith("eurusd: degraded") for a in _al_fb579)
+      and _c_ok579["status"] == "ok" and not any(a.startswith("eurusd:") for a in _al_ok579)
+      and _c_no579["status"] == "missing"
+      and 'macro["eurusd_fonte"]' in _SRC_UD_CODICE
+      and 'macro["eurusd_fallback"]' in _SRC_UD_CODICE
+      and "leggi_eurusd()" in _SRC_UD_CODICE and "eurusd = 1.08" not in _SRC_UD_CODICE)
+
+# v579 fonti_prezzi: Twelve zero righe/Yahoo effettiva NON ok col solo gate
+# quota; ok solo con attese=0 dichiarato E contatori coerenti (fixture)
+def _fp579(fo579, righe579=None):
+    _dq = ud.validate_macro({"fonti_operative": fo579},
+                            righe=righe579 if righe579 is not None else _righe572)
+    return ({c["key"]: c for c in _dq["checks"]}["fonti_prezzi"], _dq["alerts"])
+_fo_zero579 = {"twelvedata_configurata": True, "twelvedata_chiamate": 0,
+               "twelvedata_successi": 0, "twelvedata_fallimenti": 0,
+               "twelvedata_risparmiate_gate_quota": 63}
+_fp_senza_dich579, _al_senza_dich579 = _fp579(dict(_fo_zero579))
+_fp_dich579, _ = _fp579({**_fo_zero579, "twelvedata_chiamate_attese": 0})
+_fp_chiamate579, _ = _fp579({**_fo_zero579, "twelvedata_chiamate_attese": 0,
+                             "twelvedata_chiamate": 63, "twelvedata_fallimenti": 63})
+_fp_gonfio579, _ = _fp579({**_fo_zero579, "twelvedata_chiamate_attese": 0,
+                           "twelvedata_risparmiate_gate_quota": 999})
+_fp_parziale579, _ = _fp579({**_fo_zero579, "twelvedata_risparmiate_gate_quota": 62,
+                             "twelvedata_chiamate_attese": 1,
+                             "twelvedata_chiamate": 1, "twelvedata_fallimenti": 1})
+check("v579 fonti_prezzi Twelve 0/Yahoo totale: gate quota senza attese=0 "
+      "dichiarato -> degraded+alert; attese=0 dichiarato e coerente -> ok; "
+      "chiamate fallite o risparmiate gonfiate -> degraded; 62 risparmiate/1 attesa fallita -> degraded",
+      _fp_senza_dich579["status"] == "degraded"
+      and "attese=0 NON dichiarato" in _fp_senza_dich579["note"]
+      and "Twelve Data righe 0" in _fp_senza_dich579["note"]
+      and "Yahoo righe 63" in _fp_senza_dich579["note"]
+      and any(a.startswith("fonti_prezzi: degraded") for a in _al_senza_dich579)
+      and _fp_dich579["status"] == "ok"
+      and "attese=0 dichiarato e coerente" in _fp_dich579["note"]
+      and _fp_chiamate579["status"] == "degraded"
+      and _fp_gonfio579["status"] == "degraded"
+      and _fp_parziale579["status"] == "degraded"
+      and "0/1 chiamate attese" in _fp_parziale579["note"]
+      and '"twelvedata_chiamate_attese": _chiamate_attese' in _SRC_UD_CODICE)
+
+# v579 VIX/VXN: date delle barre coerenti, flag se divergono >1 seduta
+def _vol579(vix_asof, vxn_asof):
+    _dq = ud.validate_macro({
+        "vix": {"value": 17.0, "asof": vix_asof, "fonte": "yahoo:^VIX history Close"},
+        "vxn": {"value": 22.7, "asof": vxn_asof, "fonte": "yahoo:^VXN history Close"}})
+    return {c["key"]: c for c in _dq["checks"]}, _dq["alerts"]
+_oggi_d579 = datetime.now(timezone.utc).date()
+# ultima seduta feriale <= oggi e quelle prima: fixture indipendente dal giorno di run
+_sedute579 = []
+_d579 = _oggi_d579
+while len(_sedute579) < 4:
+    if _d579.weekday() < 5:
+        _sedute579.append(_d579.isoformat())
+    _d579 -= timedelta(days=1)
+_vol_ok579, _ = _vol579(_sedute579[0], _sedute579[1])
+_vol_div579, _al_div579 = _vol579(_sedute579[0], _sedute579[3])
+_vol_senza579, _ = _vol579(_sedute579[0], None)
+check("v579 VIX/VXN date: divergenza 1 seduta -> ok con asof reali; 3 sedute -> "
+      "vix_vxn_date degraded+alert e VXN stale; asof VXN assente -> missing, mai ok; "
+      "sedute_tra venerdi'->lunedi'=1, venerdi'->martedi'=2",
+      _vol_ok579["vix"]["status"] == "ok" and _vol_ok579["vix"]["date"] == _sedute579[0]
+      and _vol_ok579["vxn"]["status"] == "ok"
+      and _vol_ok579["vix_vxn_date"]["status"] == "ok"
+      and "divergenza 1 sedute" in _vol_ok579["vix_vxn_date"]["note"]
+      and _vol_div579["vix_vxn_date"]["status"] == "degraded"
+      and "divergenza 3 sedute" in _vol_div579["vix_vxn_date"]["note"]
+      and "date miste" in _vol_div579["vix_vxn_date"]["note"]
+      and _vol_div579["vxn"]["status"] == "stale"
+      and any(a.startswith("vix_vxn_date: degraded") for a in _al_div579)
+      and _vol_senza579["vxn"]["status"] == "stale"
+      and _vol_senza579["vix_vxn_date"]["status"] == "missing"
+      and ud.sedute_tra("2026-12-18", "2026-12-21") == 1
+      and ud.sedute_tra("2026-12-18", "2026-12-22") == 2
+      and ud.sedute_tra("2026-12-22", "2026-12-22") == 0
+      and ud.sedute_tra(None, "2026-12-22") is None
+      and '"^VXN"' in _SRC_UD_CODICE)
+
+# v579 FX datato: source timestamp se disponibile, mai data inventata
+_epoch579 = int(datetime(2026, 12, 22, 10, 30, tzinfo=timezone.utc).timestamp())
+_fx_ts579 = ud.leggi_eurusd(
+    lambda: {"valore": 1.16, "regularMarketTime": _epoch579}, adesso=_adesso579)
+_fx_data579 = ud.leggi_eurusd(lambda: (1.16, "2026-12-21"), adesso=_adesso579)
+_c_ts579, _ = _dq_fx579({"eurusd": 1.16, "eurusd_fonte": _fx_ts579["eurusd_fonte"],
+                         "eurusd_fallback": False, "eurusd_errore": None,
+                         "eurusd_data": _ora579[:10],
+                         "eurusd_source_timestamp": _ora579,
+                         "eurusd_letto_il": _ora579})
+_c_senza_data579, _al_senza_data579 = _dq_fx579(
+    {"eurusd": 1.16, "eurusd_fonte": "yahoo:EURUSD=X fast_info.last_price",
+     "eurusd_fallback": False, "eurusd_errore": None})
+_c_vecchio579, _ = _dq_fx579(
+    {"eurusd": 1.16, "eurusd_fonte": "test", "eurusd_fallback": False,
+     "eurusd_data": "2020-01-02", "eurusd_source_timestamp": "2020-01-02T10:00:00Z",
+     "eurusd_letto_il": _ora579})
+check("v579 FX datato: regularMarketTime -> eurusd_source_timestamp+eurusd_data; "
+      "solo data sorgente -> data senza orario inventato; check usa la data "
+      "sorgente; senza nessuna data -> missing+alert; FX sorgente vecchio -> stale",
+      _fx_ts579["eurusd_source_timestamp"] == "2026-12-22T10:30:00Z"
+      and _fx_ts579["eurusd_data"] == "2026-12-22"
+      and "source_timestamp 2026-12-22T10:30:00Z" in _fx_ts579["eurusd_fonte"]
+      and _fx_data579["eurusd_data"] == "2026-12-21"
+      and _fx_data579["eurusd_source_timestamp"] is None
+      and _fx_ko579["eurusd_data"] is None
+      and _fx_ko579["eurusd_letto_il"] == "2026-12-22T11:00:00Z"
+      and _c_ts579["status"] == "ok" and _c_ts579["date"] == _ora579[:10]
+      and "source_timestamp" in _c_ts579["note"]
+      and _c_senza_data579["status"] == "missing"
+      and any(a.startswith("eurusd: missing") for a in _al_senza_data579)
+      and _c_vecchio579["status"] == "stale"
+      and _c_vecchio579["date"] == "2020-01-02"
+      and 'macro["eurusd_data"]' in _SRC_UD_CODICE
+      and 'macro["eurusd_source_timestamp"]' in _SRC_UD_CODICE
+      and 'macro["eurusd_letto_il"]' in _SRC_UD_CODICE)
+
+# basi rischio: denominatore/nomi/esclusi/finestra espliciti nell'output
+_panel579 = [dict(r) for r in panel] + [
+    {"ticker": "CORTA", "value": 5000, "_ret_series": [0.01] * 30,
+     "_ret_dates": [d.strftime("%Y-%m-%d") for d in dates[:30]]},
+    {"ticker": "SENZAVALORE", "value": None,
+     "_ret_series": panel[0]["_ret_series"], "_ret_dates": panel[0]["_ret_dates"]}]
+_r579 = ud.compute_risk_metrics(_panel579, []) or {}
+_b579 = _r579.get("base_rischio") or {}
+check("v579 rischio base esplicita: n nomi, inclusi, esclusi col motivo, denominatore, finestra",
+      _r579.get("n_nomi") == 3 and _r579.get("nomi_inclusi") == ["XX", "YY", "ZZ"]
+      and _r579.get("n_esclusi") == 2
+      and {e["ticker"] for e in _r579.get("nomi_esclusi") or []} == {"CORTA", "SENZAVALORE"}
+      and all(e.get("motivo") for e in _r579["nomi_esclusi"])
+      and "sole posizioni incluse" in (_r579.get("denominatore") or "")
+      and "BTP" in _r579["denominatore"]
+      and _r579.get("denominatore_valore_incluso") == 30000
+      and _r579.get("finestra_sedute") == 252
+      and _r579.get("finestra_da") == dates[0].strftime("%Y-%m-%d")
+      and _b579.get("n_nomi") == 3 and _b579.get("finestra_sedute") == 252
+      and "intersezione" in (_b579.get("finestra_definizione") or "")
+      and _r579.get("corr_n_coppie") == 3
+      and (_r579.get("beta_n_nomi") or 0) + len(_r579.get("beta_nomi_esclusi") or []) == 3
+      and '"base_rischio": risk.get("base_rischio")' in _SRC_UD_CODICE)
+_r579_no = ud.compute_risk_metrics(_panel579[3:], []) or {}
+check("v579 rischio non calcolato: base e motivo dichiarati, metriche None (mai None muto)",
+      _r579_no.get("sharpe") is None and _r579_no.get("n_nomi") == 0
+      and _r579_no.get("n_esclusi") == 2 and _r579_no.get("finestra_sedute") is None
+      and "nessuna posizione" in ((_r579_no.get("base_rischio") or {}).get("motivo_non_calcolato") or ""))
+
+# TTM XBRL puro: 10-K + YTD - YTD precedente, fixture companyfacts
+def _fx579(start, end, val, form, filed):
+    return {"start": start, "end": end, "val": val, "form": form, "filed": filed}
+_tag579 = "RevenueFromContractWithCustomerExcludingAssessedTax"
+_facts579 = {"facts": {"us-gaap": {_tag579: {"units": {
+    "USD": [_fx579("2025-01-01", "2025-12-31", 1000, "10-K", "2026-02-01"),
+            _fx579("2025-01-01", "2025-09-30", 700, "10-Q", "2025-11-01"),
+            # comparativo ridepositato nel 10-Q corrente: vale l'ultimo deposito (720)
+            _fx579("2025-01-01", "2025-09-30", 720, "10-Q", "2026-11-01"),
+            _fx579("2026-01-01", "2026-09-30", 900, "10-Q", "2026-11-01"),
+            _fx579("2026-07-01", "2026-09-30", 350, "10-Q", "2026-11-01"),   # trimestre singolo: non YTD
+            _fx579("2026-01-01", "2026-09-30", 9999, "8-K", "2026-11-02")],  # 8-K: non bilancio
+    "EUR": [_fx579("2025-01-01", "2025-12-31", 800, "10-K", "2026-02-01"),
+            _fx579("2026-01-01", "2026-09-30", 750, "10-Q", "2026-11-01")]}}}}}
+_ttm579 = ud.ttm_xbrl(_facts579, _tag579) or {}
+check("v579 ttm_xbrl fixture: 1000 + 900 - 720 (comparativo) = 1180 USD, componenti auditabili",
+      _ttm579.get("valore") == 1180 and _ttm579.get("unita") == "USD"
+      and _ttm579.get("al") == "2026-09-30"
+      and (_ttm579.get("componenti") or {}).get("ytd_precedente", {}).get("valore") == 720
+      and "10-K annuale + YTD" in (_ttm579.get("metodo") or ""))
+check("v579 ttm_xbrl non validabile -> None dichiarato, mai approssimato: voce istantanea "
+      "debito, YTD precedente mancante, unita' EUR incompleta (niente miscela con USD), "
+      "conflitto coevo; solo esercizio chiuso -> annuale dichiarato; non collegato a debito_sec",
+      ud.ttm_xbrl({"facts": {"us-gaap": {"LongTermDebt": {"units": {"USD": [
+          {"end": "2026-09-30", "val": 500, "form": "10-Q", "filed": "2026-11-01"}]}}}}},
+          "LongTermDebt") is None
+      and ud.ttm_xbrl(_facts579, _tag579, unita="EUR") is None
+      and ud.ttm_xbrl({"facts": {"us-gaap": {_tag579: {"units": {"USD": [
+          _fx579("2025-01-01", "2025-12-31", 1000, "10-K", "2026-02-01"),
+          _fx579("2026-01-01", "2026-09-30", 900, "10-Q", "2026-11-01")]}}}}}, _tag579) is None
+      and ud.ttm_xbrl({"facts": {"us-gaap": {_tag579: {"units": {"USD": [
+          _fx579("2025-01-01", "2025-12-31", 1000, "10-K", "2026-02-01"),
+          _fx579("2025-01-01", "2025-12-31", 1001, "10-K", "2026-02-01")]}}}}}, _tag579) is None
+      and (ud.ttm_xbrl({"facts": {"us-gaap": {_tag579: {"units": {"USD": [
+          _fx579("2025-01-01", "2025-12-31", 1000, "10-K", "2026-02-01")]}}}}}, _tag579) or {}
+          ).get("valore") == 1000
+      and "ttm_xbrl(" not in _SRC_UD_CODICE.replace("def ttm_xbrl(", ""))
+
+# ttm_xbrl mai stantio (audit Antigravity): ann_max, YTD>ann_max, standalone
+def _facts579b(rows):
+    return {"facts": {"us-gaap": {_tag579: {"units": {"USD": rows}}}}}
+_base579 = [_fx579("2025-01-01", "2025-12-31", 1000, "10-K", "2026-02-01"),
+            _fx579("2025-01-01", "2025-09-30", 720, "10-Q", "2026-11-01"),
+            _fx579("2026-01-01", "2026-09-30", 900, "10-Q", "2026-11-01")]
+_ann26_579 = _fx579("2026-01-01", "2026-12-31", 1200, "10-K", "2027-02-01")
+_ttm_ann579 = ud.ttm_xbrl(_facts579b(_base579 + [_ann26_579]), _tag579) or {}
+check("v579 ttm_xbrl ann_max: col 10-K 2026 depositato vince l'annuale 1200, "
+      "non la terna stantia al Q3 2026 su base 2025 (1180)",
+      _ttm_ann579.get("valore") == 1200 and _ttm_ann579.get("al") == "2026-12-31"
+      and "annuale (nessun YTD" in (_ttm_ann579.get("metodo") or ""))
+_ttm_ytd579 = ud.ttm_xbrl(_facts579b(_base579 + [_ann26_579,
+    _fx579("2027-01-01", "2027-09-30", 950, "10-Q", "2027-11-01")]), _tag579) or {}
+check("v579 ttm_xbrl YTD>ann_max: 1200 (2026) + 950 (YTD Q3 2027) - 900 (YTD Q3 2026) = 1250",
+      _ttm_ytd579.get("valore") == 1250 and _ttm_ytd579.get("al") == "2027-09-30"
+      and (_ttm_ytd579.get("componenti") or {}).get("annuale", {}).get("valore") == 1200)
+check("v579 ttm_xbrl YTD>ann_max senza YTD precedente (Q1 2027, manca Q1 2026) -> None: "
+      "ne' terna vecchia ne' annuale presentati come correnti",
+      ud.ttm_xbrl(_facts579b(_base579 + [_ann26_579,
+          _fx579("2027-01-01", "2027-03-31", 250, "10-Q", "2027-05-01")]), _tag579) is None)
+check("v579 ttm_xbrl 10-Q standalone piu' recente senza YTD alla stessa data -> None "
+      "(non il TTM Q3); standalone Q3 con stessa fine dell'YTD non blocca (fixture 1180)",
+      ud.ttm_xbrl(_facts579b(_base579 + [
+          _fx579("2026-10-01", "2026-12-31", 300, "10-Q", "2027-02-01")]), _tag579) is None
+      and _ttm579.get("valore") == 1180
+      and ud.ttm_xbrl(_facts579b([
+          _fx579("2025-01-01", "2025-12-31", True, "10-K", "2026-02-01")]), _tag579) is None)
+
+# validate_macro: bool escluso dai gate numerici (True non e' 1.0/1%/score 1)
+_oggi579 = datetime.now(timezone.utc).date().isoformat()
+_dq_bool579 = {c["key"]: c for c in ud.validate_macro({
+    "eurusd": True, "eurusd_fonte": "test", "eurusd_fallback": False,
+    "vix": {"value": True},
+    "fed_market": {"current_rate": True, "rate_date": _oggi579},
+    "fedwatch": {"effr": {"valore": True, "data": _oggi579}, "contratti": []},
+    "fear_greed": {"score": True, "asof": _oggi579},
+    "bce": {"tasso_rifinanziamento": True, "data": _oggi579},
+    "forward_pe": {"value": True, "fetched_at": _oggi579},
+    "sp500_pe": {"current": False, "fetched_at": _oggi579},
+    "margin_debt": {"value": True, "date": _oggi579, "yoy": True, "yoy_rango": True},
+    "credito_banche": {"sloos": {"valore": True, "data": _oggi579},
+                       "nfci": {"valore": False, "data": _oggi579}},
+    "credit_ccc": {"valore": True, "data": _oggi579},
+    "indicators": [{"key": "cpi", "value": True, "date": _oggi579}],
+})["checks"]}
+check("v579 validate_macro bool escluso: nessun gate numerico esce ok con True/False "
+      "(eurusd/vix/fedfunds/fedwatch/fear_greed/bce/pe/margin/credito/cpi)",
+      all(_dq_bool579[k]["status"] != "ok" for k in
+          ("eurusd", "vix", "fedfunds", "fedwatch", "fear_greed", "bce",
+           "forward_pe", "sp500_pe", "margin_debt", "credito_sloos",
+           "credito_nfci", "credito_ccc", "cpi")))
+_dq_prezzo579 = next(c for c in ud.validate_macro(
+    {"fedwatch": {"effr": {"valore": 3.88, "data": _oggi579},
+                  "contratti": [{"simbolo": "ZQ", "prezzo": True}]}})["checks"]
+    if c["key"] == "fedwatch")
+check("v579 validate_macro contratto fedwatch prezzo=True = non letto (stale, non ok)",
+      _dq_prezzo579["status"] == "stale" and "ZQ" in _dq_prezzo579["note"])
+
+# registri lotti: alert resta, nessuna tranche inventata (fixture deterministica)
+import json as _json579, tempfile as _tf579
+with _tf579.TemporaryDirectory() as _dir579:
+    _root579 = Path(_dir579)
+    (_root579 / "config").mkdir()
+    _lotti579 = {"incrementi_da_documentare": [
+        {"ticker": "AAA", "qty_totale": 90, "pmc_usd_totale": 10}]}
+    (_root579 / "config" / "lotti_fiscali.json").write_text(_json579.dumps(_lotti579))
+    (_root579 / "config" / "posizioni.json").write_text(_json579.dumps({"posizioni": [
+        {"ticker": "AAA", "qta": 100, "pmc": 10}, {"ticker": "BBB", "qta": 5, "pmc": 20}]}))
+    _root_orig579 = ud.ROOT
+    try:
+        ud.ROOT = _root579
+        _dq579 = ud.validate_macro(
+            {"eurusd": 1.16, "eurusd_fonte": "test", "eurusd_fallback": False},
+            righe=[{"ticker": "AAA", "qta": 100, "pmc": 10},
+                   {"ticker": "BBB", "qta": 5, "pmc": 20}])
+    finally:
+        ud.ROOT = _root_orig579
+    _lotti_check579 = next(c for c in _dq579["checks"] if c["key"] == "lotti_fiscali")
+    check("v579 lotti: alert disallineato resta, nessuna tranche inventata ne' nel registro ne' nell'esito",
+          _lotti_check579["status"] == "disallineato"
+          and "AAA qty: registro 90 vs righe 100" in _lotti_check579["note"]
+          and "nessuna tranche inventata" in _lotti_check579["note"]
+          and any(a.startswith("lotti_fiscali: disallineato") for a in _dq579["alerts"])
+          and _json579.loads((_root579 / "config" / "lotti_fiscali.json").read_text()) == _lotti579
+          and ud.parita_lotti({"AAA": {"qta": 100, "pmc": 10}}, _lotti579,
+                              righe=[{"ticker": "AAA", "qta": 100, "pmc": 10}])
+              == [("AAA", "qty", 90, 100)])
 
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
