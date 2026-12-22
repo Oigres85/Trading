@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "576",
- "snapshot": "2026-12-22T02:39:28Z",
+ "snapshot": "2026-12-22T03:03:41Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 51,
@@ -53,7 +53,7 @@
    "valore": "17 (-2,24% oggi)",
    "punteggio_lettura": 66,
    "mossa_relativa": 0.1,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 02:39 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 03:03 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -71,7 +71,7 @@
    "valore": "+0,64 pp a 1 mese",
    "punteggio_lettura": 49,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 02:39 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 03:03 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -95,7 +95,7 @@
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,27 pp · USD/JPY 161,72",
+   "valore": "spread 2,27 pp · USD/JPY 161,76",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
@@ -107,7 +107,7 @@
    "valore": "fear",
    "punteggio_lettura": 40,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 02:39 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 03:03 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -143,7 +143,7 @@
    "valore": "-2,59%",
    "punteggio_lettura": 40,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 02:39 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 21/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 03:03 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 21/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -152,7 +152,7 @@
    "valore": "volumi normali (RVol max 0,73×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 02:39 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 21/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 03:03 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 21/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "10.126 · +41,7% in 12 mesi",
    "punteggio_lettura": 40,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 02:39 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 21/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 21/12 (ieri) · il run delle 03:03 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 21/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -461,7 +461,7 @@
    "nome": "Righello dollaro (DXY)",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 106.25
+   "valore": 106.27
   },
   {
    "chiave": "momentum",
@@ -679,15 +679,15 @@
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0693",
-   "variazione": 0.12
+   "valore": "1.0691",
+   "variazione": 0.09
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURJPY=X",
    "nome": "EUR/JPY",
-   "valore": "172.89",
-   "variazione": 0.12
+   "valore": "172.88",
+   "variazione": 0.11
   },
   {
    "famiglia": "Materie e semiconduttori",
@@ -702,27 +702,27 @@
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:rame",
    "nome": "Rame",
-   "valore": 5.499,
+   "valore": 5.497,
    "variazione_1a_pct": 1.1,
-   "posizione_range_1a_pct": 17.5,
+   "posizione_range_1a_pct": 17.3,
    "data": "2026-12-21"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:petrolio",
    "nome": "Petrolio WTI",
-   "valore": 81.51,
-   "variazione_1a_pct": 40.5,
-   "posizione_range_1a_pct": 44.8,
+   "valore": 81.62,
+   "variazione_1a_pct": 40.7,
+   "posizione_range_1a_pct": 45,
    "data": "2026-12-21"
   },
   {
    "famiglia": "Materie e semiconduttori",
    "chiave": "mat:oro",
    "nome": "Oro",
-   "valore": 3634,
-   "variazione_1a_pct": -18.7,
-   "posizione_range_1a_pct": 6.6,
+   "valore": 3630,
+   "variazione_1a_pct": -18.8,
+   "posizione_range_1a_pct": 6.4,
    "data": "2026-12-21"
   },
   {
