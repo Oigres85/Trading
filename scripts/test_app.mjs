@@ -11396,6 +11396,14 @@ check("v571 EV/EBITDA: periodo diverso marcato in senior e breve, allineato no",
     if (lineaBreve.indexOf("AVVISO 10-Q SEC 2026-12-03") < 0) guai.push("breve senza avviso SEC");
     const lineaSenior = seniorTesto().split(String.fromCharCode(10)).find(x => x.indexOf("MU: €") === 0) || "";
     if (lineaSenior.indexOf("periodo diverso") < 0) guai.push("appendice senior senza marcatore EV");
+    /* v581 run2988: conto XBRL TTM alla data deposito sostituisce AVVISO,
+       ma EV/EBITDA aggregatore resta periodo diverso: marcatore nel breve */
+    per.MU.fondamentali_ttm = { ricavi: { al: "2026-12-03" }, ebit: { al: "2026-12-03" },
+                                ebitda: { al: "2026-12-03" } };
+    const lineaXbrl = buildCIOTextBreve().split(String.fromCharCode(10)).find(x => x.indexOf("- MU:") === 0) || "";
+    if (lineaXbrl.indexOf("conto XBRL TTM 2026-12-03") < 0) guai.push("breve XBRL senza conto TTM");
+    if (lineaXbrl.indexOf("EV periodo diverso") < 0) guai.push("breve XBRL senza marcatore EV periodo diverso");
+    delete per.MU.fondamentali_ttm;
     per.MU.deposito.periodo = "2026-08-31";
     const allineata = seniorRighe().find(r => r.tk === "MU");
     if (allineata.evPeriodoDiverso !== null)
