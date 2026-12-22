@@ -14229,8 +14229,12 @@ function buildCIOTextBreve() {
     const fond=secVoce.fondamentali_ttm||{};
     const xbrlAl=dataValida((fond.ebit||{}).al);
     const xbrlOk=xbrlAl&&(fond.ricavi||{}).al===xbrlAl&&(!secD||xbrlAl>=piuGiorni(secD,-7));
-    const conto=xbrlOk?` conto XBRL TTM ${xbrlAl}${(fond.ebitda||{}).al===xbrlAl?" EBITDA":""} SEC`
-      :contoD?` conto usato ${contoD}${secD&&secD>piuGiorni(contoD,7)?` AVVISO ${sec.forma||"10-Q"} SEC ${secD} non nei fondamentali`:""}`:" conto n.d.";
+    /* v581 fix run2988: con conto XBRL l'AVVISO Yahoo sparisce, ma
+       EV/EBITDA aggregatore resta sul conto vecchio (credito.conto_al):
+       marcatore periodo diverso esplicito anche nel breve, o emit blocca. */
+    const evDiverso=(r.evPeriodoDiverso&&Number.isFinite(r.evEbitda))?" EV periodo diverso":"";
+    const conto=(xbrlOk?` conto XBRL TTM ${xbrlAl} SEC`
+      :contoD?` conto usato ${contoD}${secD&&secD>piuGiorni(contoD,7)?` AVVISO ${sec.forma||"10-Q"} SEC ${secD} non nei fondamentali`:""}`:" conto n.d.")+evDiverso;
     const flag=r.flagTarget?` FLAG target fragile eps${fn(r.epsN,0)}/rating${Number.isFinite(r.ratingN)?fn(r.ratingN,0):"n.d."}${Number.isFinite(r.targetDisp)?` disp ${fn(r.targetDisp,1)}x`:""}`:"";
     const shortTxt=Number.isFinite(r.shortPct)?` short ${fn(r.shortPct,1)}%${r.flagShort?" ANOMALO FINRA":""}`:"";
     L.push(`- ${r.tk}: ${eur(r.v)}; ${fn(r.pesoPatr,1)}/${fn(r.pesoAz,1)}/${fn(r.rischio,1)}%; ${fn(r.prezzo,1)}/PMC${fn(r.pmc,1)}; ${plTxt}; tgt ${fn(r.target,0)} rev90 ${f(r.rev90,1)}%${flag}; RSI ${fn(r.rsi,0)} S/R ${fn(numero(r.tech.support),0)}/${fn(numero(r.tech.resistance),0)}; ${tag}${shortTxt};${conto}; trim. ${r.eventoChiuso?"chiusa "+(r.earnings||""):r.earnings||"n.d."}.`);
