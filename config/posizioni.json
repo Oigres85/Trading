@@ -1,19 +1,21 @@
 {
  "_nota": "Posizioni del CEO. NON e' la lista dei simboli da seguire: quella resta config/ui_watchlist.json. Questo file e' una SOVRAPPOSIZIONE.",
  "_fonte": "estratto del broker fornito dal CEO l'11/12/2026",
- "aggiornato": "2026-12-11",
+ "aggiornato": "2026-12-22",
  "posizioni": [
   {
    "ticker": "BTP-V28",
    "qta": 40000,
    "pmc": 100,
    "valuta": "EUR",
-   "carico_eur": 40102.4,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_eur": 40000.0,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "carico_qta": 40000,
    "carico_pmc": 100,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 100.0,
+   "carico_cambio_medio_fiscale": 1.0
   },
   {
    "ticker": "MU",
@@ -21,12 +23,14 @@
    "pmc": 87.63,
    "valuta": "USD",
    "carico_eur": 5901.01,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "cluster": "semiconduttori/memoria",
    "carico_qta": 70,
    "carico_pmc": 87.63,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 87.768,
+   "carico_cambio_medio_fiscale": 1.039
   },
   {
    "ticker": "AMD",
@@ -34,12 +38,14 @@
    "pmc": 153.916,
    "valuta": "USD",
    "carico_eur": 14326.07,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "cluster": "semiconduttori/memoria",
    "carico_qta": 100,
    "carico_pmc": 153.916,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 154.136,
+   "carico_cambio_medio_fiscale": 1.074
   },
   {
    "ticker": "NVDA",
@@ -47,12 +53,14 @@
    "pmc": 87.166704,
    "valuta": "USD",
    "carico_eur": 21953.03,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "cluster": "semiconduttori/memoria",
    "carico_qta": 270,
    "carico_pmc": 87.166704,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 87.557,
+   "carico_cambio_medio_fiscale": 1.072
   },
   {
    "ticker": "PLTR",
@@ -60,18 +68,28 @@
    "pmc": 113.5,
    "valuta": "USD",
    "carico_eur": 10012.35,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "carico_qta": 100,
    "carico_pmc": 113.5,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 113.65,
+   "carico_cambio_medio_fiscale": 1.134
   },
   {
    "ticker": "MRVL",
    "qta": 62,
    "pmc": 187.602581,
    "valuta": "USD",
-   "cluster": "semiconduttori/memoria"
+   "cluster": "semiconduttori/memoria",
+   "carico_eur": 10214.55,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
+   "carico_qta": 62,
+   "carico_pmc": 187.602581,
+   "carico_pmc_fiscale": 188.046,
+   "carico_cambio_medio_fiscale": 1.139,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-12-22"
   },
   {
    "ticker": "RGTI",
@@ -79,80 +97,114 @@
    "pmc": 22.147364,
    "valuta": "USD",
    "carico_eur": 12656.3,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "carico_qta": 663,
    "carico_pmc": 22.147364,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 22.307,
+   "carico_cambio_medio_fiscale": 1.16
   },
   {
    "ticker": "BE",
    "qta": 40,
    "pmc": 214,
    "valuta": "USD",
-   "carico_eur": 7411.89,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_eur": 7411.9,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "carico_qta": 40,
    "carico_pmc": 214,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 214.375,
+   "carico_cambio_medio_fiscale": 1.155
   },
   {
    "ticker": "SKHY",
    "qta": 45,
    "pmc": 139,
    "valuta": "USD",
-   "carico_eur": 5416.04,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_eur": 5416.05,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "cluster": "semiconduttori/memoria",
    "carico_qta": 45,
    "carico_pmc": 139,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 139.333,
+   "carico_cambio_medio_fiscale": 1.155
   },
   {
    "ticker": "MSTR",
    "qta": 318,
    "pmc": 124.98984,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 34959.52,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
+   "carico_qta": 318,
+   "carico_pmc": 124.98984,
+   "carico_pmc_fiscale": 125.477,
+   "carico_cambio_medio_fiscale": 1.137,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-12-22"
   },
   {
    "ticker": "CRWV",
    "qta": 325,
    "pmc": 68.808923,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 19715.05,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
+   "carico_qta": 325,
+   "carico_pmc": 68.808923,
+   "carico_pmc_fiscale": 69.032,
+   "carico_cambio_medio_fiscale": 1.134,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-12-22"
   },
   {
    "ticker": "WDC",
    "qta": 24,
    "pmc": 342,
    "valuta": "USD",
-   "carico_eur": 7331.49,
-   "carico_fonte": "stima BCE 02/11/2026 EUR/USD 1,1216, commissione stimata 15 USD inclusa",
+   "carico_eur": 7346.28,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "cluster": "semiconduttori/memoria",
    "carico_qta": 24,
    "carico_pmc": 342,
-   "carico_tipo": "stima_bce",
-   "carico_data": "2026-11-02"
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 342.52,
+   "carico_cambio_medio_fiscale": 1.117
   },
   {
    "ticker": "ORCL",
    "qta": 60,
    "pmc": 129.6,
    "valuta": "USD",
-   "carico_eur": 6971.29,
-   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto",
+   "carico_eur": 6936.66,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
    "carico_qta": 60,
    "carico_pmc": 129.6,
    "carico_tipo": "sella_contabile",
-   "carico_data": "2026-10-31"
+   "carico_data": "2026-12-22",
+   "carico_pmc_fiscale": 129.85,
+   "carico_cambio_medio_fiscale": 1.121
   },
   {
    "ticker": "ANT",
    "qta": 150,
    "pmc": 100.4,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 13714.4,
+   "carico_fonte": "Sella PortafoglioTempoReale 22/12/2026 controvalore-profitto fiscale",
+   "carico_qta": 150,
+   "carico_pmc": 100.4,
+   "carico_pmc_fiscale": 100.649,
+   "carico_cambio_medio_fiscale": 1.098,
+   "carico_tipo": "sella_contabile",
+   "carico_data": "2026-12-22"
   }
  ],
- "_carico_eur": "v578: carico fiscale EUR Sella 31/10/2026 con guardia carico_qta/carico_pmc/carico_tipo=sella_contabile; WDC stima_bce NON fiscale; assenti = spot NON fiscale finche tranche non documentate"
+ "_carico_eur": "v582: carico fiscale EUR Sella 22/12/2026 tutte le posizioni+BTP (BTP corso secco, rateo escluso), guardie qta/PMC e PMC fiscale/cambio medio fiscale; tranche singole non necessarie, carico totale noto"
 }

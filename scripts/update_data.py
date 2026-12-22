@@ -9581,6 +9581,20 @@ SCREENER_UNIVERSE = {
 
 
 
+def _carico_fiscale_coerente(p):
+    """v582: se PMC/cambio medio fiscale Sella presenti, carico_eur deve
+    approssimare qta*pmc_fiscale/cambio (PDF arrotonda cambio a 3 decimali,
+    tolleranza 1%). Assenti = guardia storica invariata."""
+    try:
+        pf, cf = p.get("carico_pmc_fiscale"), p.get("carico_cambio_medio_fiscale")
+        if pf is None and cf is None:
+            return True
+        atteso = float(p["carico_qta"]) * float(pf) / float(cf) / (100 if p.get("valuta") == "EUR" else 1)
+        return atteso > 0 and abs(atteso - float(p["carico_eur"])) <= 0.01 * float(p["carico_eur"])
+    except (TypeError, ValueError, KeyError, ZeroDivisionError):
+        return False
+
+
 def carico_riconciliato(p):
     """v578: carico_eur utilizzabile solo se tipo noto e qta/pmc coincidono col registro.
     Un trade successivo rende il carico stale: mai P&L fiscale silenziosamente falso."""
@@ -9588,7 +9602,8 @@ def carico_riconciliato(p):
         return (float(p["carico_eur"]) > 0 and p.get("carico_data") and p.get("carico_fonte")
                 and p.get("carico_tipo") in ("sella_contabile", "stima_bce")
                 and abs(float(p["qta"]) - float(p["carico_qta"])) < 1e-6
-                and abs(float(p["pmc"]) - float(p["carico_pmc"])) <= 1e-4)
+                and abs(float(p["pmc"]) - float(p["carico_pmc"])) <= 1e-4
+                and _carico_fiscale_coerente(p))
     except (TypeError, ValueError, KeyError):
         return False
 
@@ -9684,6 +9699,8 @@ def main():
                     r["carico_data"] = p.get("carico_data")
                     r["carico_qta"] = p.get("carico_qta")
                     r["carico_pmc"] = p.get("carico_pmc")
+                    r["carico_pmc_fiscale"] = p.get("carico_pmc_fiscale")
+                    r["carico_cambio_medio_fiscale"] = p.get("carico_cambio_medio_fiscale")
                 elif p.get("carico_eur") is not None:
                     r["carico_stale"] = True
                 prezzo = r.get("price")
@@ -9706,6 +9723,8 @@ def main():
                     btp["carico_data"] = btp_pos.get("carico_data")
                     btp["carico_qta"] = btp_pos.get("carico_qta")
                     btp["carico_pmc"] = btp_pos.get("carico_pmc")
+                    btp["carico_pmc_fiscale"] = btp_pos.get("carico_pmc_fiscale")
+                    btp["carico_cambio_medio_fiscale"] = btp_pos.get("carico_cambio_medio_fiscale")
                 elif btp_pos.get("carico_eur") is not None:
                     btp["carico_stale"] = True
                 if btp.get("carico_tipo") == "sella_contabile" and btp.get("carico_eur") is not None and btp.get("value") is not None:

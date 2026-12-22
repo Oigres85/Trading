@@ -4195,13 +4195,13 @@ check("v571 parita lotti senza righe: registro lotti vs posizioni bidirezionale 
                           {"ticker": "MSTR", "qty_totale": 263},
                           {"ticker": "ANT", "qty_totale": 150},
                           {"ticker": "CRWV", "qty_totale": 325}]}) == [("MSTR", "qty", 263, 318)])
-_dq569 = {c["key"]: c for c in ud.validate_macro({}, righe=[{"ticker": "MSTR", "qta": 318}])["checks"]}
-check("v569 validate: cboe_putcall_memoria e lotti_fiscali dichiarati (stale/disallineato)",
+_righe569=[{"ticker":v["ticker"],"qta":v["qta"],"pmc":v["pmc"]} for v in __import__("json").loads((ud.ROOT/"config"/"posizioni.json").read_text())["posizioni"] if v["ticker"]!="BTP-V28"]
+_dq569 = {c["key"]: c for c in ud.validate_macro({}, righe=_righe569)["checks"]}
+check("v582 validate: cboe_putcall_memoria dichiarato, lotti_fiscali ok Sella 22/12",
       _dq569["cboe_putcall_memoria"]["status"] in ("stale", "ok", "missing", "parziale")
       and _dq569["cboe_putcall_memoria"]["date"] == ud.ultima_seduta_memoria(
           ud.ROOT / "memoria" / "cboe_putcall.jsonl")
-      and _dq569["lotti_fiscali"]["status"] == "disallineato"
-      and "MSTR qty: registro 263 vs righe 318" in _dq569["lotti_fiscali"]["note"])
+      and _dq569["lotti_fiscali"]["status"] == "ok")
 import merge_alert_state as _mas569
 _u569 = _mas569.unisci(
     {"last_alerted": {"a": [1], "b": [2]}, "updated": "2026-12-20T08:00", "last_custom": "x"},
@@ -4309,9 +4309,8 @@ _righe_mu571 = [dict(r, qta=r["qta"] + 1) if r["ticker"] == "MU" else dict(r)
 _mm_mu571 = ud.parita_lotti(_pos571, _lotti571, righe=_righe_mu571)
 _righe_pmc571 = [dict(r, pmc=r["pmc"] + 1) if r["ticker"] == "NVDA" else dict(r)
                  for r in _righe_pos571]
-check("v571 parita 13 posizioni qty+PMC bidirezionale: reale solo MSTR, MU fuori dai 4 varia -> disallineato",
-      len(_pos571) == 13 and sorted(_mm571) == [("MSTR", "pmc", 138.72308, 124.98984),
-                                                ("MSTR", "qty", 263, 318)]
+check("v582 parita 13 posizioni qty+PMC bidirezionale: reale allineata MSTR 318, MU varia -> disallineato",
+      len(_pos571) == 13 and _mm571 == []
       and ("MU", "qty", _pos571["MU"]["qta"], _pos571["MU"]["qta"] + 1) in _mm_mu571
       and any(tk == "NVDA" and campo == "pmc"
               for tk, campo, _, _ in ud.parita_lotti(_pos571, _lotti571, righe=_righe_pmc571))
@@ -4514,12 +4513,13 @@ check("v575 fonti_prezzi primarie 0 con attese>0 -> degraded anche non configura
 # v578 carico_eur guardie/tax (esecuzione, non stringhe sorgente)
 import json as _json578, copy as _copy578
 _pos578={r["ticker"]:r for r in _json578.loads((Path(__file__).parent.parent/"config"/"posizioni.json").read_text())["posizioni"]}
-check("v578 carico config: tipo/data/qta/pmc coerenti, WDC stima_bce",
-      all(_pos578[t].get("carico_tipo")=="sella_contabile" and _pos578[t].get("carico_data")=="2026-10-31"
-          and _pos578[t]["carico_qta"]==_pos578[t]["qta"] and _pos578[t]["carico_pmc"]==_pos578[t]["pmc"]
-          for t in ["MU","AMD","NVDA","PLTR","RGTI","BE","SKHY","ORCL","BTP-V28"])
-      and _pos578["WDC"]["carico_tipo"]=="stima_bce"
-      and abs(_pos578["BE"]["carico_eur"]-7411.89)<0.01 and abs(_pos578["SKHY"]["carico_eur"]-5416.04)<0.01)
+check("v582 carico config Sella 22/12: tutte sella_contabile, guardie qta/pmc/fiscale",
+      all(v.get("carico_tipo")=="sella_contabile" and v.get("carico_data")=="2026-12-22"
+          and v["carico_qta"]==v["qta"] and v["carico_pmc"]==v["pmc"] and ud.carico_riconciliato(v)
+          for v in _pos578.values()) and len(_pos578)==14
+      and abs(_pos578["ANT"]["carico_eur"]-13714.40)<0.01 and abs(_pos578["MSTR"]["carico_eur"]-34959.52)<0.01
+      and abs(_pos578["WDC"]["carico_eur"]-7346.28)<0.01 and abs(_pos578["ORCL"]["carico_eur"]-6936.66)<0.01
+      and abs(_pos578["BTP-V28"]["carico_eur"]-40000.0)<0.01)
 _stale=_copy578.deepcopy(_pos578["MU"]); _stale["qta"]+=1
 _stale2=_copy578.deepcopy(_pos578["MU"]); _stale2["pmc"]+=1
 check("v578 guardia carico: qta/pmc mutati -> non riconciliato",
