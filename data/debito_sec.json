@@ -3999,7 +3999,96 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-11-02",
+   "fondamentali_ttm": {
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-25",
+       "forma": "10-K",
+       "valore": 2064000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-02",
+       "forma": "10-Q",
+       "valore": 1592000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-02",
+       "forma": "10-Q",
+       "valore": 1533000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 2123000000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": -39981000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "ricavi",
+     "ebit",
+     "ammortamenti"
+    ],
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-25",
+       "forma": "10-K",
+       "valore": -45154000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-02",
+       "forma": "10-Q",
+       "valore": -21582000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-02",
+       "forma": "10-Q",
+       "valore": -28878000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": -37858000000.0
+    },
+    "oneri": {
+     "al": "2025-12-31",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-25",
+       "forma": "10-K",
+       "valore": 66814000000.0
+      },
+      "ytd": null,
+      "ytd_precedente": null
+     },
+     "metodo": "10-K annuale (nessun YTD successivo depositato)",
+     "tag": "InterestExpense",
+     "valore": 66814000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "stantii": {
     "carta_commerciale": "2025-02-27"
    },
@@ -4010,7 +4099,7 @@
     "valore_pct": 6.02,
     "voce": "DebtWeightedAverageInterestRate"
    },
-   "versione": 502
+   "versione": 580
   },
   "INTC": {
    "carta_commerciale": {
@@ -4039,7 +4128,197 @@
      "LongTermDebt"
     ]
    },
-   "letto_il": "2026-10-30",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-27",
+       "da": "2024-12-29",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 10757000000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2025-12-28",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 8933000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2024-12-29",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 7971000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Depreciation",
+     "valore": 11719000000.0
+    },
+    "capex": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-27",
+       "da": "2024-12-29",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 14646000000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2025-12-28",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 10216000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2024-12-29",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 11158000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 13704000000.0
+    },
+    "ebit": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-27",
+       "da": "2024-12-29",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": -2214000000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2025-12-28",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 1182000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2024-12-29",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": -2794000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 1762000000.0
+    },
+    "ebitda": {
+     "al": "2026-09-26",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": 13481000000.0
+    },
+    "fcf": {
+     "al": "2026-09-26",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 3768000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "margine_ebitda_pct": 22.5,
+    "ocf": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-27",
+       "da": "2024-12-29",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 9697000000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2025-12-28",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 13184000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2024-12-29",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 5409000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 17472000000.0
+    },
+    "oneri": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-27",
+       "da": "2024-12-29",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 1091000000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2025-12-28",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 908000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2024-12-29",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 808000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 1191000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-27",
+       "da": "2024-12-29",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 52853000000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2025-12-28",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 46218000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2024-12-29",
+       "depositato": "2026-10-30",
+       "forma": "10-Q",
+       "valore": 39179000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "valore": 59892000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2025-12-27",
     "depositato": "2026-01-23",
@@ -4057,7 +4336,7 @@
    "stantii": {
     "tasso": "2020-01-24"
    },
-   "versione": 502
+   "versione": 580
   },
   "JPM": {
    "cik": 19617,
@@ -4071,12 +4350,123 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-11-03",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-13",
+       "forma": "10-K",
+       "valore": 8821000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 7584000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 6509000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "DepreciationAmortizationAndAccretionNet",
+     "valore": 9896000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "ebit",
+     "capex"
+    ],
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-13",
+       "forma": "10-K",
+       "valore": -147782000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": -203883000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": -267506000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": -84159000000.0
+    },
+    "oneri": {
+     "al": "2024-03-31",
+     "componenti": {
+      "annuale": {
+       "a": "2023-12-31",
+       "da": "2023-01-01",
+       "depositato": "2024-02-16",
+       "forma": "10-K",
+       "valore": 81321000000.0
+      },
+      "ytd": {
+       "a": "2024-03-31",
+       "da": "2024-01-01",
+       "depositato": "2024-05-01",
+       "forma": "10-Q",
+       "valore": 24356000000.0
+      },
+      "ytd_precedente": {
+       "a": "2023-03-31",
+       "da": "2023-01-01",
+       "depositato": "2024-05-01",
+       "forma": "10-Q",
+       "valore": 16293000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpense",
+     "valore": 89384000000.0
+    },
+    "ricavi": {
+     "al": "2025-12-31",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-13",
+       "forma": "10-K",
+       "valore": 182447000000.0
+      },
+      "ytd": null,
+      "ytd_precedente": null
+     },
+     "metodo": "10-K annuale (nessun YTD successivo depositato)",
+     "tag": "Revenues",
+     "valore": 182447000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "stantii": {
     "carta_commerciale": "2017-11-01",
     "scadenze": "2023-02-21"
    },
-   "versione": 502
+   "versione": 580
   },
   "LITE": {
    "cik": 1633978,
@@ -4090,11 +4480,201 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-11-17",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-27",
+       "da": "2025-06-29",
+       "depositato": "2026-08-17",
+       "forma": "10-K",
+       "valore": 128800000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2026-06-28",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 43600000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2025-06-29",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 27800000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Depreciation",
+     "valore": 144600000.0
+    },
+    "capex": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-27",
+       "da": "2025-06-29",
+       "depositato": "2026-08-17",
+       "forma": "10-K",
+       "valore": 451300000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2026-06-28",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 229800000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2025-06-29",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 76200000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 604900000.0
+    },
+    "ebit": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-27",
+       "da": "2025-06-29",
+       "depositato": "2026-08-17",
+       "forma": "10-K",
+       "valore": 524800000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2026-06-28",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 359800000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2025-06-29",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 6700000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 877900000.0
+    },
+    "ebitda": {
+     "al": "2026-09-26",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": 1022500000.0
+    },
+    "fcf": {
+     "al": "2026-09-26",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 356300000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "margine_ebitda_pct": 27.3,
+    "ocf": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-27",
+       "da": "2025-06-29",
+       "depositato": "2026-08-17",
+       "forma": "10-K",
+       "valore": 751400000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2026-06-28",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 267700000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2025-06-29",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 57900000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 961200000.0
+    },
+    "oneri": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-27",
+       "da": "2025-06-29",
+       "depositato": "2026-08-17",
+       "forma": "10-K",
+       "valore": 21800000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2026-06-28",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 2400000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2025-06-29",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 5700000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 18500000.0
+    },
+    "ricavi": {
+     "al": "2026-09-26",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-27",
+       "da": "2025-06-29",
+       "depositato": "2026-08-17",
+       "forma": "10-K",
+       "valore": 3014000000.0
+      },
+      "ytd": {
+       "a": "2026-09-26",
+       "da": "2026-06-28",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 1262600000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-27",
+       "da": "2025-06-29",
+       "depositato": "2026-11-03",
+       "forma": "10-Q",
+       "valore": 533800000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "valore": 3742800000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "stantii": {
     "scadenze": "2023-05-09"
    },
-   "versione": 502
+   "versione": 580
   },
   "LLY": {
    "carta_commerciale": {
@@ -4113,7 +4693,118 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-10-29",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-12",
+       "forma": "10-K",
+       "valore": 1997000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 1588000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 1411000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "DepreciationDepletionAndAmortization",
+     "valore": 2174000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "ebit",
+     "capex"
+    ],
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-12",
+       "forma": "10-K",
+       "valore": 16813000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 27420000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 13588000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 30645000000.0
+    },
+    "oneri": {
+     "al": "2025-12-31",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-12",
+       "forma": "10-K",
+       "valore": 895000000.0
+      },
+      "ytd": null,
+      "ytd_precedente": null
+     },
+     "metodo": "10-K annuale (nessun YTD successivo depositato)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 895000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-12",
+       "forma": "10-K",
+       "valore": 65179000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 67170000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 45887000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Revenues",
+     "valore": 86462000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "linee_disponibili": {
     "al": "2025-12-31",
     "valore": 10100000000.0,
@@ -4123,7 +4814,7 @@
     "scadenze": "2025-02-19",
     "tasso": "2025-02-19"
    },
-   "versione": 502
+   "versione": 580
   },
   "MA": {
    "cik": 1141391,
@@ -4137,7 +4828,197 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-10-29",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-11",
+       "forma": "10-K",
+       "valore": 1143000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 934000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 846000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "DepreciationAmortizationAndAccretionNet",
+     "valore": 1231000000.0
+    },
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-11",
+       "forma": "10-K",
+       "valore": 489000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 667000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 377000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 779000000.0
+    },
+    "ebit": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-11",
+       "forma": "10-K",
+       "valore": 18897000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 16356000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 13987000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 21266000000.0
+    },
+    "ebitda": {
+     "al": "2026-09-30",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": 22497000000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 16082000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "margine_ebitda_pct": 62.0,
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-11",
+       "forma": "10-K",
+       "valore": 17648000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 11859000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 12646000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 16861000000.0
+    },
+    "oneri": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-11",
+       "forma": "10-K",
+       "valore": 722000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 653000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 563000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 812000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-11",
+       "forma": "10-K",
+       "valore": 32791000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 27482000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-29",
+       "forma": "10-Q",
+       "valore": 23985000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Revenues",
+     "valore": 36288000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2025-12-31",
     "depositato": "2026-02-11",
@@ -4155,7 +5036,7 @@
    "stantii": {
     "equo": "2018-05-02"
    },
-   "versione": 502
+   "versione": 580
   },
   "MCD": {
    "carta_commerciale": {
@@ -4184,7 +5065,197 @@
      "DebtInstrumentCarryingAmount"
     ]
    },
-   "letto_il": "2026-11-06",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 457000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 340000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 333000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "DepreciationDepletionAndAmortization",
+     "valore": 464000000.0
+    },
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 3365000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 2401000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 2306000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 3460000000.0
+    },
+    "ebit": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 12393000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 9887000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 9237000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 13043000000.0
+    },
+    "ebitda": {
+     "al": "2026-09-30",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": 13507000000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 7491000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "margine_ebitda_pct": 48.6,
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 10551000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 8254000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 7854000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 10951000000.0
+    },
+    "oneri": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 1582000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 1217000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 1172000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpense",
+     "valore": 1627000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 26885000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 20773000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 19876000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Revenues",
+     "valore": 27782000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2025-12-31",
     "depositato": "2026-02-24",
@@ -4199,7 +5270,7 @@
      "oltre_5": 25130000000.0
     }
    },
-   "versione": 502
+   "versione": 580
   },
   "META": {
    "cik": 1326801,
@@ -4213,7 +5284,165 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-10-22",
+   "fondamentali_ttm": {
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-29",
+       "forma": "10-K",
+       "valore": 69691000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 83055000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 48308000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 104438000000.0
+    },
+    "ebit": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-29",
+       "forma": "10-K",
+       "valore": 83276000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 54635000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 58531000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 79380000000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 28649000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "ammortamenti (tag divergenti)",
+     "ebitda (ammortamenti assenti o data diversa)"
+    ],
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-29",
+       "forma": "10-K",
+       "valore": 115800000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 96873000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 79586000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 133087000000.0
+    },
+    "oneri": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-29",
+       "forma": "10-K",
+       "valore": 1090000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 2170000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 668000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseDebt",
+     "valore": 2592000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-29",
+       "forma": "10-K",
+       "valore": 200966000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 181712000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-22",
+       "forma": "10-Q",
+       "valore": 141073000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "valore": 241605000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2026-09-30",
     "depositato": "2026-10-22",
@@ -4227,7 +5456,7 @@
      "resto_esercizio": 0.0
     }
    },
-   "versione": 502
+   "versione": 580
   },
   "MRK": {
    "cik": 310158,
@@ -4241,7 +5470,164 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-11-04",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 3045000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 1906000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 1552000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Depreciation",
+     "valore": 3399000000.0
+    },
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 4112000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 2924000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 3079000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 3957000000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 14746000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "ebit"
+    ],
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 16472000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 15846000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 13615000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 18703000000.0
+    },
+    "oneri": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 1357000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 1550000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 946000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 1961000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-24",
+       "forma": "10-K",
+       "valore": 65011000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 50978000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-04",
+       "forma": "10-Q",
+       "valore": 48611000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Revenues",
+     "valore": 67378000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2025-12-31",
     "depositato": "2026-02-24",
@@ -4255,7 +5641,7 @@
      "entro_12_mesi": 2600000000.0
     }
    },
-   "versione": 502
+   "versione": 580
   },
   "MRNA": {
    "cik": 1682852,
@@ -4269,8 +5655,172 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-11-17",
-   "versione": 502
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-20",
+       "forma": "10-K",
+       "valore": 211000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 173000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 145000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "DepreciationDepletionAndAmortization",
+     "valore": 239000000.0
+    },
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-20",
+       "forma": "10-K",
+       "valore": 192000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 146000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 153000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 185000000.0
+    },
+    "ebit": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-20",
+       "forma": "10-K",
+       "valore": -3074000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": -2073000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": -2217000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": -2930000000.0
+    },
+    "ebitda": {
+     "al": "2026-09-30",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": -2691000000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": -1970000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "oneri"
+    ],
+    "margine_ebitda_pct": -106.6,
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-20",
+       "forma": "10-K",
+       "valore": -1873000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": -2715000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": -2803000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": -1785000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-20",
+       "forma": "10-K",
+       "valore": 1944000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 1847000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-06",
+       "forma": "10-Q",
+       "valore": 1266000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "valore": 2525000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
+   "versione": 580
   },
   "MRVL": {
    "cik": 1835632,
@@ -4471,7 +6021,197 @@
      "LongTermDebt"
     ]
    },
-   "letto_il": "2026-10-28",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-30",
+       "da": "2025-07-01",
+       "depositato": "2026-07-29",
+       "forma": "10-K",
+       "valore": 34300000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 11100000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 7100000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Depreciation",
+     "valore": 38300000000.0
+    },
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-30",
+       "da": "2025-07-01",
+       "depositato": "2026-07-29",
+       "forma": "10-K",
+       "valore": 115948000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 39367000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 19394000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 135921000000.0
+    },
+    "ebit": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-30",
+       "da": "2025-07-01",
+       "depositato": "2026-07-29",
+       "forma": "10-K",
+       "valore": 155237000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 45915000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 37961000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 163191000000.0
+    },
+    "ebitda": {
+     "al": "2026-09-30",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": 201491000000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 59957000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "margine_ebitda_pct": 58.2,
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-30",
+       "da": "2025-07-01",
+       "depositato": "2026-07-29",
+       "forma": "10-K",
+       "valore": 182935000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 58000000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 45057000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 195878000000.0
+    },
+    "oneri": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-30",
+       "da": "2025-07-01",
+       "depositato": "2026-07-29",
+       "forma": "10-K",
+       "valore": 3051000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 870000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 698000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 3223000000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2026-06-30",
+       "da": "2025-07-01",
+       "depositato": "2026-07-29",
+       "forma": "10-K",
+       "valore": 331839000000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 92279000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-07-01",
+       "depositato": "2026-10-28",
+       "forma": "10-Q",
+       "valore": 77673000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "valore": 346445000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2026-09-30",
     "depositato": "2026-10-28",
@@ -4488,7 +6228,7 @@
    "stantii": {
     "carta_commerciale": "2025-07-30"
    },
-   "versione": 502
+   "versione": 580
   },
   "MSTR": {
    "cik": 1050446,
@@ -4918,7 +6658,103 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-11-17",
+   "fondamentali_ttm": {
+    "ebit": {
+     "al": "2026-03-31",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-13",
+       "forma": "10-K",
+       "valore": 8280000000.0
+      },
+      "ytd": {
+       "a": "2026-03-31",
+       "da": "2026-01-01",
+       "depositato": "2026-04-23",
+       "forma": "10-Q",
+       "valore": 2208000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-03-31",
+       "da": "2025-01-01",
+       "depositato": "2026-04-23",
+       "forma": "10-Q",
+       "valore": 2256000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 8232000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "oneri",
+     "capex",
+     "ammortamenti",
+     "ebitda (ammortamenti assenti o data diversa)"
+    ],
+    "ocf": {
+     "al": "2026-03-31",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-13",
+       "forma": "10-K",
+       "valore": 12485000000.0
+      },
+      "ytd": {
+       "a": "2026-03-31",
+       "da": "2026-01-01",
+       "depositato": "2026-04-23",
+       "forma": "10-Q",
+       "valore": 2614000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-03-31",
+       "da": "2025-01-01",
+       "depositato": "2026-04-23",
+       "forma": "10-Q",
+       "valore": 2769000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 12330000000.0
+    },
+    "ricavi": {
+     "al": "2026-03-31",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-13",
+       "forma": "10-K",
+       "valore": 25800000000.0
+      },
+      "ytd": {
+       "a": "2026-03-31",
+       "da": "2026-01-01",
+       "depositato": "2026-04-23",
+       "forma": "10-Q",
+       "valore": 6100000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-03-31",
+       "da": "2025-01-01",
+       "depositato": "2026-04-23",
+       "forma": "10-Q",
+       "valore": 6000000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "valore": 25900000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2025-12-31",
     "depositato": "2026-02-13",
@@ -4935,7 +6771,7 @@
    "stantii": {
     "linee_disponibili": "2016-02-22"
    },
-   "versione": 502
+   "versione": 580
   },
   "NET": {
    "cik": 1477333,
@@ -4949,8 +6785,178 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-11-05",
-   "versione": 502
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "metodo": "somma voci D&A TTM XBRL, stessa data",
+     "tag": "Depreciation+AmortizationOfIntangibleAssets",
+     "valore": 231200000.0
+    },
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-26",
+       "forma": "10-K",
+       "valore": 315617000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 237001000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 230427000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 322191000.0
+    },
+    "ebit": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-26",
+       "forma": "10-K",
+       "valore": -207205000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": -335616000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": -157971000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": -384850000.0
+    },
+    "ebitda": {
+     "al": "2026-09-30",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": -153650000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 359479000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "ammortamenti (tag divergenti)"
+    ],
+    "margine_ebitda_pct": -5.6,
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-26",
+       "forma": "10-K",
+       "valore": 603114000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 491259000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 412703000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 681670000.0
+    },
+    "oneri": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-26",
+       "forma": "10-K",
+       "valore": 8766000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 9197000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 5879000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 12084000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-02-26",
+       "forma": "10-K",
+       "valore": 2167937000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 2118329000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-11-05",
+       "forma": "10-Q",
+       "valore": 1553430000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "valore": 2732836000.0
+    }
+   },
+   "letto_il": "2026-12-22",
+   "versione": 580
   },
   "NFLX": {
    "cik": 1065280,
@@ -4964,11 +6970,201 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-10-22",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 333389000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 306205000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 247406000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "DepreciationDepletionAndAmortization",
+     "valore": 392188000.0
+    },
+    "capex": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 688220000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 693540000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 448885000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 932875000.0
+    },
+    "ebit": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 13326603000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 12608207000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 10369940000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "OperatingIncomeLoss",
+     "valore": 15564870000.0
+    },
+    "ebitda": {
+     "al": "2026-09-30",
+     "metodo": "EBIT TTM XBRL + ammortamenti TTM XBRL, stessa data",
+     "tag": "OperatingIncomeLoss+ammortamenti",
+     "valore": 15957058000.0
+    },
+    "fcf": {
+     "al": "2026-09-30",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 11375063000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "margine_ebitda_pct": 32.1,
+    "ocf": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 10149273000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 10196296000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 8037631000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 12307938000.0
+    },
+    "oneri": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 776510000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 622463000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 542115000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "InterestExpenseNonoperating",
+     "valore": 856858000.0
+    },
+    "ricavi": {
+     "al": "2026-09-30",
+     "componenti": {
+      "annuale": {
+       "a": "2025-12-31",
+       "da": "2025-01-01",
+       "depositato": "2026-01-23",
+       "forma": "10-K",
+       "valore": 45183036000.0
+      },
+      "ytd": {
+       "a": "2026-09-30",
+       "da": "2026-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 37683871000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-09-30",
+       "da": "2025-01-01",
+       "depositato": "2026-10-21",
+       "forma": "10-Q",
+       "valore": 33132274000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "Revenues",
+     "valore": 49734633000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "stantii": {
     "scadenze": "2020-04-21"
    },
-   "versione": 502
+   "versione": 580
   },
   "NKE": {
    "cik": 320187,
@@ -4982,7 +7178,136 @@
     "n": 0,
     "voci": []
    },
-   "letto_il": "2026-10-18",
+   "fondamentali_ttm": {
+    "ammortamenti": {
+     "al": "2026-08-31",
+     "componenti": {
+      "annuale": {
+       "a": "2026-05-31",
+       "da": "2025-06-01",
+       "depositato": "2026-07-15",
+       "forma": "10-K",
+       "valore": 747000000.0
+      },
+      "ytd": {
+       "a": "2026-08-31",
+       "da": "2026-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 193000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-08-31",
+       "da": "2025-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 190000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "DepreciationDepletionAndAmortization",
+     "valore": 750000000.0
+    },
+    "capex": {
+     "al": "2026-08-31",
+     "componenti": {
+      "annuale": {
+       "a": "2026-05-31",
+       "da": "2025-06-01",
+       "depositato": "2026-07-15",
+       "forma": "10-K",
+       "valore": 684000000.0
+      },
+      "ytd": {
+       "a": "2026-08-31",
+       "da": "2026-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 199000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-08-31",
+       "da": "2025-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 207000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "valore": 676000000.0
+    },
+    "fcf": {
+     "al": "2026-08-31",
+     "metodo": "OCF TTM XBRL - capex TTM XBRL, stessa data",
+     "tag": "OCF-capex",
+     "valore": 2105000000.0
+    },
+    "fonte": "SEC EDGAR companyfacts XBRL 10-K/10-Q, TTM=10-K+YTD-YTD precedente",
+    "mancanti": [
+     "ebit",
+     "oneri"
+    ],
+    "ocf": {
+     "al": "2026-08-31",
+     "componenti": {
+      "annuale": {
+       "a": "2026-05-31",
+       "da": "2025-06-01",
+       "depositato": "2026-07-15",
+       "forma": "10-K",
+       "valore": 2868000000.0
+      },
+      "ytd": {
+       "a": "2026-08-31",
+       "da": "2026-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 135000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-08-31",
+       "da": "2025-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 222000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "valore": 2781000000.0
+    },
+    "ricavi": {
+     "al": "2026-08-31",
+     "componenti": {
+      "annuale": {
+       "a": "2026-05-31",
+       "da": "2025-06-01",
+       "depositato": "2026-07-15",
+       "forma": "10-K",
+       "valore": 46398000000.0
+      },
+      "ytd": {
+       "a": "2026-08-31",
+       "da": "2026-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 11213000000.0
+      },
+      "ytd_precedente": {
+       "a": "2025-08-31",
+       "da": "2025-06-01",
+       "depositato": "2026-10-02",
+       "forma": "10-Q",
+       "valore": 11720000000.0
+      }
+     },
+     "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "valore": 45891000000.0
+    }
+   },
+   "letto_il": "2026-12-22",
    "scadenze": {
     "al": "2026-05-31",
     "depositato": "2026-07-15",
@@ -4999,7 +7324,7 @@
    "stantii": {
     "carta_commerciale": "2015-07-23"
    },
-   "versione": 502
+   "versione": 580
   },
   "NOW": {
    "carta_commerciale": {
