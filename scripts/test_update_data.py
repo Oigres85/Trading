@@ -4509,6 +4509,17 @@ check("v575 flag analisti soglia eps_n<=5 o dispersione>3x (SKHY/MSTR)",
 check("v575 fonti_prezzi primarie 0 con attese>0 -> degraded anche non configurata",
       "if _attese and _copertura is not None and _copertura < 0.8:" in _SRC_UD_CODICE)
 
+# v577 carico_eur config posizioni da LIBRO.md
+import json as _json577
+_pos577={r["ticker"]:r for r in _json577.loads((Path(__file__).parent.parent/"config"/"posizioni.json").read_text())["posizioni"]}
+check("v577 carico_eur 9 posizioni Sella+BTP e WDC stima BCE, 4 incompleti assenti",
+      all(_pos577[t].get("carico_eur") for t in ["MU","AMD","NVDA","PLTR","RGTI","BE","SKHY","ORCL","BTP-V28","WDC"])
+      and all("carico_eur" not in _pos577[t] for t in ["ANT","CRWV","MRVL","MSTR"])
+      and abs(_pos577["BE"]["carico_eur"]-7411.89)<0.01
+      and abs(_pos577["SKHY"]["carico_eur"]-5416.04)<0.01
+      and "stima BCE" in _pos577["WDC"]["carico_fonte"]
+      and 'r["carico_eur"] = float(p["carico_eur"])' in _SRC_UD_CODICE)
+
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
       _TOT >= N_CHECKS_MINIMO)

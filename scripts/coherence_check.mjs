@@ -671,6 +671,27 @@ function c18_contributoLibroVsData() {
     + `${confronti} confronti entro 0,1pp`);
 }
 
+
+/* v577 C19 — coherence copre anche il pacchetto breve essenziale: budget,
+   snapshot, denominatori, RV5 vs data.json, VaR storico, niente RV20/DD5
+   nel breve (gate stress), termometro completo in appendice. */
+function c19_breve(testo, data, ctx) {
+  let breve = "";
+  try { breve = vm.runInContext("buildCIOTextBreve()", ctx); } catch (e) { flag("C19 breve", "buildCIOTextBreve errore: " + e.message); return; }
+  const guai = [];
+  if (breve.length < 4500 || breve.length > 6500) guai.push(`budget ${breve.length} char fuori 4500-6500`);
+  if (data.updated_at && !breve.includes(data.updated_at)) guai.push("snapshot breve != data.json");
+  const den = (data.totals || {}).denominatori || {};
+  if (den.patrimonio_eur != null && !breve.includes("patrimonio")) guai.push("denominatori assenti");
+  const t = data.termometro || {};
+  if (t.p_rv5 && !breve.includes("P(RV5>30%")) guai.push("RV5 assente nel breve");
+  if (breve.includes("P(RV20") || breve.includes("P(MaxDD5")) guai.push("RV20/DD5 nel breve nonostante gate stress");
+  if (!testo.includes("TERMOMETRO VOLATILITA")) guai.push("termometro completo assente in appendice");
+  if (data.totals && data.totals.var95_hist_pct != null && !breve.includes("VaR95 storico")) guai.push("VaR storico assente nel breve");
+  if (guai.length) flag("C19 breve incoerente", guai.join(" · "));
+  else ok(`C19 breve essenziale coerente (${breve.length} char, RV5 presente, RV20/DD5 solo appendice)`);
+}
+
 /* ---------------------------------- esecuzione ---------------------------------- */
 if (process.argv.includes("--solo-c18")) {
   c18_contributoLibroVsData();
@@ -683,7 +704,7 @@ if (process.argv.includes("--solo-c18")) {
   console.log(`COERENZA C18: ${PASSATI.length} controlli superati`);
   process.exit(0);
 }
-const { testo, altri, ctx } = generaPayload();
+const { testo, altri, ctx, data: generaPayloadData } = generaPayload();
 c1_valoriRipetuti(testo);
 c2_freschezza(testo);
 c3_somme(testo);
@@ -702,6 +723,7 @@ c15_numeriNellaTestata(testo, ctx);
 c16_stessoIntervalloDueVolte(testo);
 c17_verdettiSenzaRegola(testo);
 c18_contributoLibroVsData();
+c19_breve(testo, generaPayloadData, ctx);
 
 /* ---------- C16: la STESSA grandezza scritta con due valori diversi ----------
    ⚠⚠ Classe trovata sul campo, non teorizzata: il CEO incolla un pacchetto e dentro c'e' il

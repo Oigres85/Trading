@@ -11391,7 +11391,7 @@ check("v571 EV/EBITDA: periodo diverso marcato in senior e breve, allineato no",
     if (seniorEbitdaTxt(diversa).indexOf("periodo diverso") < 0)
       guai.push("seniorEbitdaTxt senza marcatore");
     const lineaBreve = buildCIOTextBreve().split(String.fromCharCode(10)).find(x => x.indexOf("- MU:") === 0) || "";
-    if (lineaBreve.indexOf("SEC 10-Q periodo 2026-12-03") < 0) guai.push("breve senza periodo SEC");
+    if (lineaBreve.indexOf("AVVISO 10-Q SEC 2026-12-03") < 0) guai.push("breve senza avviso SEC");
     const lineaSenior = seniorTesto().split(String.fromCharCode(10)).find(x => x.indexOf("MU: €") === 0) || "";
     if (lineaSenior.indexOf("periodo diverso") < 0) guai.push("appendice senior senza marcatore EV");
     per.MU.deposito.periodo = "2026-08-31";
@@ -11474,9 +11474,37 @@ check("v576 pacchetto essenziale gate budget/macro/igiene/fisco/antiprescrizione
   if(t.length<4500||t.length>6500) guai.push("budget "+t.length);
   if(t.split(String.fromCharCode(10)).length>75) guai.push("righe");
   for(const k of ["1 DENOMINATORI","2 MACRO","3 TERMOMETRO","4 CONCENTRAZIONE","5 POSIZIONI","6 EVENTI","7 ALERT","8 ARITMETICA"]) if(!t.includes(k)) guai.push("blocco "+k);
-  for(const k of ["FOMC","HY OAS","breadth","BCE","duration","DV01","condizionale lotti","26%","12,5%"]) if(!t.includes(k)) guai.push("manca "+k);
+  for(const k of ["FOMC","HY OAS","breadth","BCE","duration","DV01","NON fiscale","26%","12,5%"]) if(!t.includes(k)) guai.push("manca "+k);
   for(const k of ["SCHEDE EVENTO","EBITDA","P(RV20","P(MaxDD5","±10%","compra ora","vendi ora"]) if(t.includes(k)) guai.push("rumore "+k);
   return guai.length?guai.join(" · "):true;`));
+
+/* v577 — errori Gemini v576: P&L fiscale carico_eur, SEC onesto, VaR storico,
+   cluster FCF, microdati, eventi dedup/cronologici/45g */
+check("v577 breve fiscale/SEC/VaR/cluster/eventi", suVeriEsito(`
+  const rows=[...(DATA.portfolio||[]),...(DATA.watchlist||[])];
+  const salva=rows.map(r=>[r.carico_eur,r.carico_fonte]);
+  const carichi={MU:5901.01,AMD:14326.07,NVDA:21953.03,PLTR:10012.35,RGTI:12656.30,BE:7411.89,SKHY:5416.04,ORCL:6971.29,WDC:7331.49};
+  try{
+    for(const r of rows){ if(carichi[r.ticker]){r.carico_eur=carichi[r.ticker];r.carico_fonte=r.ticker==="WDC"?"stima BCE":"fotografia Sella";} else {delete r.carico_eur;delete r.carico_fonte;} }
+    const t=buildCIOTextBreve(); const guai=[];
+    const riga=tk=>t.split(String.fromCharCode(10)).find(x=>x.startsWith("- "+tk+":"))||"";
+    if(!/P&L -2,4%\\$ €[0-9.]+ fiscale/.test(riga("BE"))) guai.push("BE segno fiscale: "+riga("BE"));
+    if(!/P&L -6,9%\\$ €[0-9.]+ fiscale/.test(riga("SKHY"))) guai.push("SKHY segno fiscale: "+riga("SKHY"));
+    for(const tk of ["ANT","CRWV","MRVL","MSTR"]) if(!riga(tk).includes("EUR spot")||!riga(tk).includes("NON fiscale")) guai.push(tk+" spot non marcato");
+    if(!riga("MU").includes("conto usato 2026-08-31 AVVISO 10-Q SEC 2026-12-03")) guai.push("MU SEC onesto assente");
+    if(riga("MU").includes("SEC 10-Q periodo")) guai.push("MU etichetta SEC falsa residua");
+    if(!t.includes("VaR95 storico")||!t.includes("% azionario")) guai.push("VaR storico denominatore assente");
+    if(!t.includes("FCF<0 (")||!t.includes("27,2% azionario")) guai.push("cluster FCF vero assente");
+    if(!riga("CRWV").includes("mesi capex")||!riga("CRWV").includes("CDS")) guai.push("CRWV microdati assenti");
+    if(!riga("ANT").includes("ANOMALO")) guai.push("short ANT non flaggato");
+    if(!t.includes("percentile")||!t.includes("VIX/VIX3M")||!t.includes("scommesse eff.")) guai.push("micro macro assenti");
+    const ev=t.split(String.fromCharCode(10)).find(x=>x.startsWith("6 EVENTI"))||"";
+    if((ev.match(/FED\\\/FOMC/g)||[]).length!==1) guai.push("Fed dedup: "+ev);
+    if(ev.includes("MU 2026-12-17")||ev.includes("ORCL 2026-12-14")) guai.push("eventi chiusi in lista");
+    if(!t.includes("cedola corrente 4,50%")) guai.push("cedola BTP");
+    if(t.length>6500) guai.push("budget "+t.length);
+    return guai.length?guai.join(" · "):true;
+  } finally { rows.forEach((r,i)=>{r.carico_eur=salva[i][0];r.carico_fonte=salva[i][1];}); }`));
 
 let fail = 0;
 for (const [name, ok] of T) {

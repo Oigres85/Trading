@@ -9076,6 +9076,11 @@ def main():
                     continue
                 r["qta"] = p["qta"]
                 r["pmc"] = float(p["pmc"])   # v549: piena precisione dell'estratto, niente arrotondamento
+                # v577: carico fiscale EUR reale (fotografia Sella/LIBRO.md) quando noto;
+                # assente per ANT/CRWV/MRVL/MSTR finche' le tranche non sono documentate.
+                if p.get("carico_eur") is not None:
+                    r["carico_eur"] = float(p["carico_eur"])
+                    r["carico_fonte"] = p.get("carico_fonte")
                 prezzo = r.get("price")
                 if not prezzo:
                     # seguita ma non quotabile: quasi sempre un simbolo inesistente (refuso)
@@ -9089,6 +9094,9 @@ def main():
             if btp_pos and isinstance(btp, dict):
                 btp["qta"] = btp_pos["qta"]
                 btp["pmc"] = float(btp_pos["pmc"])   # v549: come sopra
+                if btp_pos.get("carico_eur") is not None:
+                    btp["carico_eur"] = float(btp_pos["carico_eur"])
+                    btp["carico_fonte"] = btp_pos.get("carico_fonte")
                 pz = btp.get("price") or btp.get("prezzo")
                 if pz:
                     btp["gain_pct_pos"] = round((float(pz) / float(btp_pos["pmc"]) - 1) * 100, 2)

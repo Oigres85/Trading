@@ -7,31 +7,41 @@
    "ticker": "BTP-V28",
    "qta": 40000,
    "pmc": 100,
-   "valuta": "EUR"
+   "valuta": "EUR",
+   "carico_eur": 40102.4,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "MU",
    "qta": 70,
    "pmc": 87.63,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 5901.01,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "AMD",
    "qta": 100,
    "pmc": 153.916,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 14326.07,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "NVDA",
    "qta": 270,
    "pmc": 87.166704,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 21953.03,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "PLTR",
    "qta": 100,
    "pmc": 113.5,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 10012.35,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "MRVL",
@@ -43,19 +53,25 @@
    "ticker": "RGTI",
    "qta": 663,
    "pmc": 22.147364,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 12656.3,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "BE",
    "qta": 40,
    "pmc": 214,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 7411.89,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "SKHY",
    "qta": 45,
    "pmc": 139,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 5416.04,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "MSTR",
@@ -73,13 +89,17 @@
    "ticker": "WDC",
    "qta": 24,
    "pmc": 342,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 7331.49,
+   "carico_fonte": "stima BCE 02/11/2026 EUR/USD 1,1216, commissione stimata 15 USD inclusa"
   },
   {
    "ticker": "ORCL",
    "qta": 60,
    "pmc": 129.6,
-   "valuta": "USD"
+   "valuta": "USD",
+   "carico_eur": 6971.29,
+   "carico_fonte": "fotografia Sella 31/10/2026 controvalore-profitto"
   },
   {
    "ticker": "ANT",
@@ -87,5 +107,6 @@
    "pmc": 100.4,
    "valuta": "USD"
   }
- ]
+ ],
+ "_carico_eur": "v577: carico fiscale EUR da LIBRO.md §1duodecies fotografia Sella 31/10/2026 (controvalore-profitto) per 8 azioni+BTP; WDC stima BCE registro §1decies; ANT/CRWV/MRVL/MSTR assente finche tranche non documentate"
 }

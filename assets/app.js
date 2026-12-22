@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "576";
+const BUILD_VERSION = "577";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -6329,6 +6329,16 @@ function termometroHtml() {
     + riga("P(drawdown NDX &le; -4% in 5 sedute)", t.p_dd5, "caveat calibrazione stress")
     + `<div class="disc-spiega">Probabilita' di volatilita'/coda, <b>non di direzione</b>: dice quanto puo' muoversi, non da che parte. Chiusura ${esc(t.asof || "n.d.")}${t.contesto ? ` · NDX ${esc(String(t.contesto.ndx))} · VIX ${esc(String(t.contesto.vix))} · VXN ${esc(String(t.contesto.vxn))}` : ""}. ${esc(t.caveat_stress || "")} DD20 assente: calibrazione in stress fuori gate.${scala}</div></div>`;
 }
+/* v577 — termometro completo in appendice macro_pack: RV5/RV20/DD5 con ancore,
+   stato e caveat; nel breve solo RV5 (gate stress). DD20 assente dichiarato. */
+function termometroTesto(){
+  const t=(typeof DATA!=="undefined"&&DATA)?DATA.termometro:null;
+  if(!t||!t.p_rv5) return "TERMOMETRO VOL/TAIL NDX: non calcolato nello snapshot, nessuna probabilita' pubblicata.";
+  const f=(v,d=1)=>Number.isFinite(v)?v.toFixed(d).replace(".",","):"n.d.";
+  const riga=(nome,b,cav)=>`${nome} ${f(b&&b.p*100)}% [base storica ${f(b&&b.base_storica*100)}%, solo-VXN ${f(b&&b.solo_vxn*100)}%]${cav?" caveat calibrazione stress (sottostima in stress, pavimento)":" primaria calibrata"}`;
+  const c=t.contesto||{};
+  return `TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 chiusura ${t.asof||"n.d."} (probabilita' vol/coda, NON direzione): ${riga("P(RV5>30% ann.)",t.p_rv5,false)}; ${riga("P(RV20>30% ann.)",t.p_rv20,true)}; ${riga("P(MaxDD5<=-4%)",t.p_dd5,true)}; DD20 assente per gate calibrazione stress. Stato: NDX ${f(numero(c.ndx),0)} VIX ${f(numero(c.vix))} VXN ${f(numero(c.vxn))} VIX/VIX3M ${f(numero((t.feature||{}).vix_ratio),2)} semi- ${f(numero(c.semineg))}% semi+ ${f(numero(c.semipos))}% stress ${c.stress?"si":"no"}. ${t.caveat_stress||""}`;
+}
 function renderMisureLibro() {
   const box=$("#misure-corpo"); if(!box) return;
   const nota=$("#misure-note");
@@ -6399,7 +6409,7 @@ function seniorRighe(){
     const shortPct=numero(si.pct_flottante);
     if (Number.isFinite(shortPct)&&(shortPct>40||(Number.isFinite(numero(si.regolamenti))&&numero(si.regolamenti)<=2)))
       flag.push("short interest anomalo/storia corta: verificare flottante e data FINRA prima dell'uso");
-    return {tk:r.ticker,v,qta:numero(r.qta??r.qty),pmc:numero(r.pmc),rsi:numero(r.rsi),tech:(r.tech_by_range||{}).m1||{},debitoNetto:numero(cr.debito_netto),fcf:numero(cr.fcf_ttm??cr.fcf),contoAlRaw:cr.conto_al||null,pesoPatr:totPatr?v/totPatr*100:null,pesoAz:totAz&&az.includes(r)?v/totAz*100:null,
+    return {tk:r.ticker,v,qta:numero(r.qta??r.qty),pmc:numero(r.pmc),caricoEur:numero(r.carico_eur),caricoFonte:r.carico_fonte||null,comb:r.combustione||{},rsi:numero(r.rsi),tech:(r.tech_by_range||{}).m1||{},debitoNetto:numero(cr.debito_netto),fcf:numero(cr.fcf_ttm??cr.fcf??(r.combustione||{}).fcf_ttm),contoAlRaw:cr.conto_al||null,pesoPatr:totPatr?v/totPatr*100:null,pesoAz:totAz&&az.includes(r)?v/totAz*100:null,
       rischio:numero(r.risk_contrib_pct),beta:numero(r.beta_ndx),corr:numero(r.avg_corr),
       imp10:v*0.10,imp20:v*0.20,rev90,rev7,epsN,flagAffidabilita:flag,
       su:an.su_30g,giu:an.giu_30g,target,prezzo,atrPct:numero(r.atr_pct),
@@ -6702,7 +6712,7 @@ function renderRischio() {
      non riproduce il numero accanto e' la classe v430. E gli esclusi si nominano qui,
      non solo nel pacchetto. */
   const ricRischio = riconciliazionePosizioni();
-  if (nota) nota.innerHTML = `Confronto (correlazione, drawdown, scommesse effettive) misurato su `
+  if (nota) nota.innerHTML = `Confronto (correlazione, drawdown, scommesse eff.) misurato su `
     + `<b>${pr.sedute} sedute</b> comuni, su <b>${pr.profili[0].n} nomi</b>`
     + (ricRischio.esclusiRischio.length
         ? ` — fuori ${ricRischio.esclusiRischio.map(x => `${esc(x.ticker)} (${esc(x.motivo)})`).join("; ")}`
@@ -6713,7 +6723,7 @@ function renderRischio() {
         : "")
     + `: denominatori diversi perche' i criteri differiscono (120 sedute comuni in pagina contro `
     + `matrice della pipeline), non perche' una misura ha perso un nome. `
-    + `Le <b>scommesse effettive</b> sono ${esc(FORMULA_EFFETTIVE)}: dicono quante decisioni indipendenti ci sono `
+    + `Le <b>scommesse eff.</b> sono ${esc(FORMULA_EFFETTIVE)}: dicono quante decisioni indipendenti ci sono `
     + `davvero dentro k posizioni. &#9888; Sono misure su una finestra passata, non previsioni, e non sono `
     + `un obiettivo: un libro di crescita concentrato ha per costruzione volatilit&agrave; e drawdown `
     + `superiori all'indice &mdash; il punto &egrave; sapere di quanto, non ridurli.`;
@@ -11585,7 +11595,7 @@ function buildHistoricalDigests() {
    di quella singola scelta, e nessun numero viene da fuori. */
 function profiliRischio() {
   /* ⚠⚠ v447 — IL DENOMINATORE SI NOMINA NELLA RIGA CHE LO USA. La riga pubblicava
-     "scommesse effettive 2,3 su 12 nomi" mentre il libro ne elenca 13: SKHY non ha abbastanza
+     "scommesse eff. 2,3 su 12 nomi" mentre il libro ne elenca 13: SKHY non ha abbastanza
      sedute in comune e resta fuori dalla misura. L'esclusione era dichiarata ALTROVE, in un
      altro blocco, e chi legge questa riga non ha modo di sapere che i 12 non sono i 13 di
      poche righe sopra — e' la classe dei denominatori non dichiarati che `coherence_check`
@@ -12216,7 +12226,7 @@ function misureLibro() {
 
      ⚠⚠ E NON TUTTE LE REGOLE SONO DISEGNABILI INSIEME. `valore` cambia UNITA' da riga a riga:
      percentuali dell'azionario (peso, prime tre, fattore, evento, autofinanziamento), un
-     CONTEGGIO (scommesse effettive: 2,3), delle SEDUTE (liquidita'), e una percentuale con un
+     CONTEGGIO (scommesse eff.: 2,3), delle SEDUTE (liquidita'), e una percentuale con un
      denominatore diverso (il drawdown e' sul valore del libro nel tempo, non sulla sua
      composizione). Metterle sullo stesso asse sarebbe la classe "denominatori non dichiarati"
      che `coherence_check` sorveglia da sempre. Nel grafico entrano SOLO le cinque che parlano
@@ -12318,7 +12328,7 @@ function contestoPortafoglio(tkCorrente) {
       + " ===\n"
       + "Le istruzioni sopra rimandano al libro, alla sua concentrazione, al contributo al rischio "
       + "di ciascuna posizione e alla disciplina di rischio: QUEI BLOCCHI NON CI SONO IN QUESTO "
-      + "PACCHETTO, e la ragione e' questa. Concentrazione, gruppo correlato, scommesse effettive e "
+      + "PACCHETTO, e la ragione e' questa. Concentrazione, gruppo correlato, scommesse eff. e "
       + "contributo al rischio sono misure fra posizioni: con "
       + (quante === 0 ? "nessuna" : "una sola") + " non esistono, non valgono zero.\n"
       + "⚠ Non e' un blocco andato perso ne' un giudizio sul libro: o il CEO non ha posizioni "
@@ -12861,7 +12871,7 @@ function contestoPortafoglio(tkCorrente) {
     }
     pr.profili.forEach(x => L.push(`- ${x.nome}: volatilita' annua ${pct1(x.vol)}% · drawdown massimo `
       + `${pct1(x.dd)}% (${x.sotto} sedute sott'acqua${x.recuperato ? ", recuperato" : ", NON recuperato"})`
-      + `${x.eff != null && !x.indice ? ` · scommesse effettive ${pct1(x.eff)} su ${x.n} nomi` : ""}`
+      + `${x.eff != null && !x.indice ? ` · scommesse eff. ${pct1(x.eff)} su ${x.n} nomi` : ""}`
       + ` — ${x.nota}`));
     L.push(`⚠ COME SI LEGGONO. La differenza fra due righe e' l'effetto di UNA scelta: "pesi uguali" `
       + `contro "pesi reali" isola quanto hanno reso le scelte di peso; "senza le prime tre" isola la `
@@ -14108,32 +14118,50 @@ function buildCIOTextBreve() {
   const tassi=Object.fromEntries(((M.tassi||{}).scadenze||[]).map(x=>[x.key,x]));
   const fw=M.fedwatch||{}, effr=fw.effr||{}, mov=fw.movimenti||{};
   const snap=String(DATA.updated_at||"").slice(0,10);
+  const hyHist=((M.credit||{}).history||[]).map(x=>numero(x.v)).filter(Number.isFinite);
+  const hyPct=hyHist.length&&Number.isFinite(numero((M.credit||{}).spread_hy))?hyHist.filter(v=>v<=numero(M.credit.spread_hy)).length/hyHist.length*100:null;
   const L=[`PACCHETTO ESSENZIALE v${BUILD_VERSION} — snapshot ${DATA.updated_at||"n.d."}; appendice: data/macro_pack.txt. Misure nude, nessuna regola imposta; fisco amministrato, minus assenti, niente rotazioni in perdita per ora.`,
-  `1 DENOMINATORI al centesimo: azionario €${fmtNum.format(den.azionarioEur||0)} + BTP €${fmtNum.format(den.btpEur||0)} + liquidita' €${fmtNum.format(den.cashEur||0)} = patrimonio €${fmtNum.format(den.patrimonioEur||0)}. BTP-V28 prezzo ${f(btp&&btp.prezzo,2)} cedola 4,10/4,50% scadenza ott-2028 duration mod. stimata 1,70 anni DV01 ~${eur((den.btpEur||0)*1.70/10000)}/bp (flussi noti, stima). EUR/USD ${f(numero(DATA.eurusd),4)} snapshot.`,
-  `2 MACRO datati: Fed EFFR ${f(effr.valore,2)}% ${effr.data||"n.d."}, FOMC ${fw.next_fomc||mov.date||"n.d."} rialzo prezzato ${f(numero(mov.hike_prob),0)}% (futures); tasso reale 10A ${ind("real10").value||"n.d."} ${ind("real10").date||""}, DGS10 ${f(tassi.a10&&tassi.a10.value,2)}% ${tassi.a10?tassi.a10.observation_date:""}; curva 10A-2A ${ind("curve").value||"n.d."} ${ind("curve").date||""}; PCE a/a ${ind("pce").value||"n.d."} ${ind("pce").date||""}, prossima uscita ${(((M.calendario_uscite||{}).per_chiave||{}).pce||{}).prossime?.[0]||"n.d."}; HY OAS ${f((M.credit||{}).spread_hy,2)}% CCC ${f((M.credit_ccc||{}).valore,2)}% ${(M.credit||{}).date||""}; VIX ${f((M.vix||{}).value,1)} ${(M.vix||{}).asof||""} VXN ${f(numero(((DATA.termometro||{}).contesto||{}).vxn),1)}; breadth SPY-RSP 1M ${f((M.breadth||{}).divergence_pp,2)}pp ${(M.breadth||{}).asof||""}; BCE ${f((M.bce||{}).tasso_rifinanziamento,2)}% ${(M.bce||{}).data||""}.`];
+  `1 DENOMINATORI al centesimo: azionario €${fmtNum.format(den.azionarioEur||0)} + BTP €${fmtNum.format(den.btpEur||0)} + liquidita' €${fmtNum.format(den.cashEur||0)} = patrimonio €${fmtNum.format(den.patrimonioEur||0)}. BTP-V28 prezzo ${f(btp&&btp.prezzo,2)} cedola corrente 4,50% (step 4,10/4,50) scadenza ott-2028 duration mod. stimata 1,70 anni DV01 ~${eur((den.btpEur||0)*1.70/10000)}/bp (flussi noti, stima). EUR/USD ${f(numero(DATA.eurusd),4)} snapshot.`,
+  `2 MACRO datati: Fed EFFR ${f(effr.valore,2)}% ${effr.data||"n.d."}, FOMC ${fw.next_fomc||mov.date||"n.d."} rialzo prezzato ${f(numero(mov.hike_prob),0)}% (futures); tasso reale 10A ${String(ind("real10").value||"n.d.").replace(".",",")} ${ind("real10").date||""}, DGS10 ${f(tassi.a10&&tassi.a10.value,2)}% ${tassi.a10?tassi.a10.observation_date:""}; curva 10A-2A ${String(ind("curve").value||"n.d.").replace(".",",")} ${ind("curve").date||""}; PCE a/a ${String(ind("pce").value||"n.d.").replace(".",",")} ${ind("pce").date||""}, prossima uscita ${(((M.calendario_uscite||{}).per_chiave||{}).pce||{}).prossime?.[0]||"n.d."}; HY OAS ${f((M.credit||{}).spread_hy,2)}% (percentile ${f(hyPct,0)} su storia snapshot) CCC ${f((M.credit_ccc||{}).valore,2)}% ${(M.credit||{}).date||""}; VIX ${f((M.vix||{}).value,1)} ${(M.vix||{}).asof||""} VXN ${f(numero(((DATA.termometro||{}).contesto||{}).vxn),1)} VIX/VIX3M ${f(numero(((DATA.termometro||{}).feature||{}).vix_ratio),2)}; breadth SPY-RSP 1M ${f((M.breadth||{}).divergence_pp,2)}pp ${(M.breadth||{}).asof||""}; BCE ${f((M.bce||{}).tasso_rifinanziamento,2)}% ${(M.bce||{}).data||""}.`];
   const t=DATA.termometro||{};
-  if(t.p_rv5) L.push(`3 TERMOMETRO vol NDX chiusura ${t.asof}: P(RV5>30% ann.) ${f(t.p_rv5.p*100,1)}% [base ${f(t.p_rv5.base_storica*100,1)}%, solo-VXN ${f(t.p_rv5.solo_vxn*100,1)}%] primaria calibrata, NON direzione; RV20/DD5 in appendice (gate stress). Beta libro ${f(numero(T.portfolio_beta_ndx),2)}, VaR95 1g ${f(numero(T.var95_1d_pct),1)}% ${eur(numero(T.var95_1d_eur))}, ES95 ${f(numero(T.es95_1d_pct),1)}% ${eur(numero(T.es95_1d_eur))}.`);
+  if(t.p_rv5) L.push(`3 TERMOMETRO vol NDX chiusura ${t.asof}: P(RV5>30% ann.) ${f(t.p_rv5.p*100,1)}% [base ${f(t.p_rv5.base_storica*100,1)}%, solo-VXN ${f(t.p_rv5.solo_vxn*100,1)}%] primaria calibrata, NON direzione; RV20/DD5 in appendice (gate stress). Beta libro ${f(numero(T.portfolio_beta_ndx),2)}, VaR95 storico 1g ${f(numero(T.var95_hist_pct??T.var95_1d_pct),1)}% azionario ${eur(numero(T.var95_hist_eur??T.var95_1d_eur))}, ES95 storico ${f(numero(T.es95_hist_pct??T.es95_1d_pct),1)}% azionario ${eur(numero(T.es95_hist_eur??T.es95_1d_eur))} (storico, come appendice).`);
   else L.push("3 TERMOMETRO vol NDX: non calcolato nello snapshot, nessuna probabilita' pubblicata.");
   const semi=["MU","AMD","NVDA","MRVL","WDC","SKHY"]; const semiV=az.filter(r=>semi.includes(r.tk)).reduce((a,r)=>a+r.v,0);
-  const credV=az.filter(r=>["CRWV","ORCL","MSTR","BE","ANT"].includes(r.tk)).reduce((a,r)=>a+r.v,0);
+  const fcfNeg=az.filter(r=>Number.isFinite(r.fcf)&&r.fcf<0);
+  const credV=fcfNeg.reduce((a,r)=>a+r.v,0);
+  const subset=az.filter(r=>Number.isFinite(r.rischio));
+  const wSum=subset.reduce((a,r)=>a+r.v,0);
+  const hh=wSum?subset.reduce((a,r)=>a+(r.v/wSum)**2,0):null;
+  const rho=numero(T.avg_pairwise_corr);
+  const eff=(hh&&Number.isFinite(rho))?1/((1-rho)*hh+rho):null;
   const top=[...az].filter(r=>Number.isFinite(r.rischio)).sort((a,b)=>b.rischio-a.rischio).slice(0,3);
-  L.push(`4 CONCENTRAZIONE: semiconduttori/memoria ${eur(semiV)} = ${f(semiV/den.patrimonioEur*100,1)}% patrimonio / ${f(semiV/den.azionarioEur*100,1)}% azionario; cluster credito/FCF ${eur(credV)} = ${f(credV/den.azionarioEur*100,1)}% azionario; corr. media ${f(numero(T.avg_pairwise_corr),2)}, rischio top ${top.map(r=>r.tk+" "+f(r.rischio,1)+"%").join(" · ")} (sottoinsieme storia sufficiente, ANT esclusa).`);
-  L.push("5 POSIZIONI azioni: valore; peso patr/az/rischio; prezzo vs PMC; P&L %$ e EUR (condizionale se lotti incompleti); target/rev90; RSI/supporto-resistenza 1M; tag cassa/credito; trimestrale.");
+  L.push(`4 CONCENTRAZIONE: semiconduttori/memoria ${eur(semiV)} = ${f(semiV/den.patrimonioEur*100,1)}% patrimonio / ${f(semiV/den.azionarioEur*100,1)}% azionario; FCF<0 (${fcfNeg.map(r=>r.tk).join("/")||"nessuno"}) ${eur(credV)} = ${f(credV/den.azionarioEur*100,1)}% azionario; fattore corr. ${f(numero(T.avg_pairwise_corr),2)}, scommesse eff. ${f(eff,2)} su ${subset.length} nomi, rischio top ${top.map(r=>r.tk+" "+f(r.rischio,1)+"%").join(" · ")} (sottoinsieme storia sufficiente, ANT esclusa).`);
+  L.push("5 POSIZIONI azioni: valore; peso patr/az/rischio; prezzo vs PMC; P&L %$/EUR fiscale carico Sella (4 incompleti: EUR spot NON fiscale); target/rev90/flag; RSI/S-R; cassa/FCF/CDS; conto usato/avviso 10-Q; trim.");
   const incompleti=new Set(["ANT","CRWV","MRVL","MSTR"]);
   for(const r of az){
     const plPct=(Number.isFinite(r.prezzo)&&r.pmc>0)?(r.prezzo/r.pmc-1)*100:null;
-    const plEur=Number.isFinite(plPct)?r.v-r.v/(1+plPct/100):null;
-    const tag=!Number.isFinite(r.debitoNetto)?"credito n.d.":r.debitoNetto<0?"cassa netta":(r.tk==="CRWV"||r.tk==="ORCL"?"debito alto":"debito netto");
+    const plSpot=Number.isFinite(plPct)?r.v-r.v/(1+plPct/100):null;
+    const plEur=Number.isFinite(r.caricoEur)?r.v-r.caricoEur:null;
+    const plTxt=Number.isFinite(plEur)?`P&L ${f(plPct,1)}%$ ${eur(plEur)} fiscale carico ${eur(r.caricoEur)}${/stima BCE/.test(r.caricoFonte||"")?" stima BCE":" Sella"}`:`P&L ${f(plPct,1)}%$; EUR spot ${eur(plSpot)} NON fiscale`;
+    let tag=!Number.isFinite(r.debitoNetto)?"credito n.d.":r.debitoNetto<0?"cassa netta":(r.tk==="CRWV"||r.tk==="ORCL"?"debito alto":"debito netto");
+    if(Number.isFinite(r.fcf)) tag+=r.fcf<0?" FCF<0":" FCF>0";
+    const mesi=numero((r.comb||{}).mesi_capex);
+    if((r.tk==="CRWV"||r.tk==="ORCL")&&Number.isFinite(mesi)) tag+=` cassa ${f(mesi,1)} mesi capex`;
+    if(Number.isFinite(r.cdsPb)) tag+=` CDS ${f(r.cdsPb,0)}bp`;
     const sec=(((M.debito_sec||{}).per_titolo||{})[r.tk]||{}).deposito||{};
-    const conto=sec.periodo&&(!r.contoAlRaw||sec.periodo>r.contoAlRaw)?` SEC ${sec.forma||""} periodo ${sec.periodo}`:(r.contoAlRaw?` conto ${r.contoAlRaw}`:"");
-    L.push(`- ${r.tk}: ${eur(r.v)}; ${f(r.pesoPatr,1)}/${f(r.pesoAz,1)}/${f(r.rischio,1)}%; ${f(r.prezzo,1)} vs PMC ${f(r.pmc,1)}; P&L ${f(plPct,1)}%$ ${eur(plEur)}${incompleti.has(r.tk)?" condizionale lotti":""}; target ${f(r.target,0)} rev90 ${f(r.rev90,1)}%; RSI ${f(r.rsi,0)} S/R ${f(numero(r.tech.support),0)}/${f(numero(r.tech.resistance),0)}; ${tag}${conto}; trim. ${r.earnings||"n.d."}.`);
+    const conto=r.contoAlRaw?` conto usato ${r.contoAlRaw}${sec.periodo&&sec.periodo>new Date(new Date(r.contoAlRaw+"T00:00:00Z").getTime()+7*86400000).toISOString().slice(0,10)?` AVVISO ${sec.forma||"10-Q"} SEC ${sec.periodo} non nei fondamentali`:""}`:" conto n.d.";
+    const flag=(r.flagAffidabilita||[]).length?` FLAG target fragile ${f(r.epsN,0)}an`:"";
+    const shortTxt=Number.isFinite(r.shortPct)?` short ${f(r.shortPct,1)}%${r.tk==="ANT"?" ANOMALO FINRA":""}`:"";
+    L.push(`- ${r.tk}: ${eur(r.v)}; ${f(r.pesoPatr,1)}/${f(r.pesoAz,1)}/${f(r.rischio,1)}%; ${f(r.prezzo,1)} vs PMC ${f(r.pmc,1)}; ${plTxt}; target ${f(r.target,0)} rev90 ${f(r.rev90,1)}%${flag}; RSI ${f(r.rsi,0)} S/R ${f(numero(r.tech.support),0)}/${f(numero(r.tech.resistance),0)}; ${tag}${shortTxt};${conto}; trim. ${r.eventoChiuso?"chiusa "+(r.earnings||""):r.earnings||"n.d."}.`);
   }
-  const bc=M.banche_centrali||{}; const eventi=[];
-  for(const [nome,v] of Object.entries(bc)){const d=(v.decisioni||[]).find(x=>x>=snap); if(d) eventi.push(nome.toUpperCase()+" "+d);}
-  if(fw.next_fomc) eventi.push("FOMC "+fw.next_fomc);
-  const pce=(((M.calendario_uscite||{}).per_chiave||{}).pce||{}).prossime?.[0]; if(pce) eventi.push("PCE/PIL "+pce);
-  const trim=az.filter(r=>r.earnings&&r.earnings>=snap).sort((a,b)=>a.earnings<b.earnings?-1:1).slice(0,6).map(r=>r.tk+" "+r.earnings);
-  L.push(`6 EVENTI: macro/banche centrali ${[...new Set(eventi)].join(" · ")||"n.d."}; trimestrali libro 45g ${trim.join(" · ")||"nessuna datata"}.`);
+  const bc=M.banche_centrali||{}; const evMap=new Map();
+  const limite45=new Date(new Date(snap+"T00:00:00Z").getTime()+45*86400000).toISOString().slice(0,10);
+  for(const [nome,v] of Object.entries(bc)){const d=(v.decisioni||[]).find(x=>x>=snap&&x<=limite45); if(d){const t=/fed|fomc/i.test(nome)?"FED/FOMC":nome.toUpperCase(); evMap.set(t+" "+d,{d,t});}}
+  if(fw.next_fomc&&fw.next_fomc>=snap&&fw.next_fomc<=limite45) evMap.set("FED/FOMC "+fw.next_fomc,{d:fw.next_fomc,t:"FED/FOMC"});
+  const pce=(((M.calendario_uscite||{}).per_chiave||{}).pce||{}).prossime?.find(x=>x>=snap&&x<=limite45); if(pce) evMap.set("PCE/PIL "+pce,{d:pce,t:"PCE/PIL"});
+  const eventi=[...evMap.values()].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t<b.t?-1:1).map(x=>x.t+" "+x.d);
+  const trim=az.filter(r=>r.earnings&&!r.eventoChiuso&&r.earnings>=snap&&r.earnings<=limite45).sort((a,b)=>a.earnings<b.earnings?-1:1).slice(0,8).map(r=>r.tk+" "+r.earnings);
+  L.push(`6 EVENTI 45g cronologico: macro/BC ${eventi.join(" · ")||"nessuno datato"}; trim. aperte ${trim.join(" · ")||"nessuna datata"} (chiuse escluse).`);
   const alerts=((DATA.data_quality||{}).alerts||[]).map(alertPubblico);
   const fonti={}; for(const r of [...(DATA.watchlist||[]),...(DATA.portfolio||[])]) fonti[r.price_src||"n.d."]=(fonti[r.price_src||"n.d."]||0)+1;
   L.push(`7 ALERT reali: ${alerts.join(" | ")||"nessuno bloccante"}; fonti prezzi ${Object.entries(fonti).map(([k,v])=>k+" "+v).join(" · ")}.`);
@@ -14159,7 +14187,7 @@ function buildCIOText() {
      e' l'unico collegamento per cui il CEO legge la macro.
      Il CEO ha chiesto che l'analisi abbia SEMPRE contenuti relativi al portafoglio: qui il
      contesto del libro e la disciplina di rischio entrano anche nel percorso macro. */
-  const libro = [contestoPortafoglio(null), misureTesto(), seniorTesto()].filter(Boolean).join("\n\n");
+  const libro = [contestoPortafoglio(null), termometroTesto(), misureTesto(), seniorTesto()].filter(Boolean).join("\n\n");
   const body = libro ? full + "\n\n" + libro : full;
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
@@ -15588,7 +15616,7 @@ function buildPromptTicker(tkGrezzo) {
 `2. GERARCHIA DELLE FONTI: vince il rango piu' alto. (1) FONTE PRIMARIA — societa' e filing SEC, l'unica valida per bilancio e guidance · (2) dati di mercato: Yahoo, stockanalysis, investing · (3) stampa finanziaria: Reuters, Bloomberg, WSJ, CNBC, FT · (4) aggregatori di consenso, dichiarando SEMPRE quanti analisti e a che data. NON SONO FONTI PER UN NUMERO e non si marcano [VERIFICATO]: Reddit, X, StockTwits, forum, blog anonimi, video, e ogni pagina che riporta una cifra senza dire da dove viene — se un numero lo trovi solo li', e' un dato che non hai. ⚠ ECCEZIONE UNICA E DICHIARATA: Reddit (r/wallstreetbets, r/stocks, r/investing) vale come SEGNALE DI POSIZIONAMENTO RETAIL — cosa il piccolo investitore sta guardando e da che parte sta — mai come fonte di un bilancio, di una guidance o di un prezzo. Va sempre etichettato [SENTIMENT RETAIL, non verificato] e non puo' sostenere da solo nessuna conclusione. Se il rango 2-4 contraddice il rango 1, vince l'1 e lo dici.`,
 `3. IL PREZZO DI RIFERIMENTO E' UNO SOLO: valore, data e ora, borsa. Distanze dai livelli, capitalizzazione, rendimento da inizio anno e upside si calcolano su QUELLO e lo dichiarano ("−6% dal riferimento"). Citare $476 nella scheda, $482 nel commento e "chiusura del 31/07" nella tecnica significa descrivere tre giorni diversi come se fossero oggi — e' successo, ed e' il modo piu' facile di sbagliare un ingresso. A mercato chiuso il riferimento e' l'ultima chiusura, e lo scrivi.`,
 `4. NIENTE [VERIFICATO] DERIVATO: vale su cio' che hai LETTO in una fonte, mai su cio' che hai ricavato. "Capitalizzazione 780-790 mld, ricavabile da 807 mld di due settimane fa piu' il calo" e' una stima: si scrive [STIMA] col calcolo accanto, oppure "n.d.". Ogni numero esterno porta fonte e data.`,
-`5. I NUMERI GIA' CALCOLATI QUI SI USANO COME SONO. Percentili, drawdown, correlazioni, scommesse effettive, VaR ed Expected Shortfall, copertura degli interessi, movimento implicito, distanze dai livelli e somme su dodici mesi sono gia' calcolati da questo sistema, sulle finestre che ogni riga dichiara. Non rifarli: da dati parziali otterresti numeri diversi dai nostri e li leggeresti come una contraddizione del pacchetto, che non c'e'. Se un calcolo ti sembra sbagliato, dillo indicando la riga e il perche' — non sostituirlo in silenzio con il tuo.`,
+`5. I NUMERI GIA' CALCOLATI QUI SI USANO COME SONO. Percentili, drawdown, correlazioni, scommesse eff., VaR ed Expected Shortfall, copertura degli interessi, movimento implicito, distanze dai livelli e somme su dodici mesi sono gia' calcolati da questo sistema, sulle finestre che ogni riga dichiara. Non rifarli: da dati parziali otterresti numeri diversi dai nostri e li leggeresti come una contraddizione del pacchetto, che non c'e'. Se un calcolo ti sembra sbagliato, dillo indicando la riga e il perche' — non sostituirlo in silenzio con il tuo.`,
 ``,
 /* ═══ v293 — LA CONSEGNA RISCRITTA SULLA RICHIESTA DEL CEO ═══════════════════════════════
    Testuale: "mi fornisce un quadro troppo lungo. Vorrei: breve quadro macro sulla base solo
@@ -15788,12 +15816,12 @@ function buildPromptTicker(tkGrezzo) {
 (giaDentro
   ? `· LA TESI REGGE IL RISCHIO CHE PORTA? Questa posizione aggiunge una scommessa NUOVA al libro,`
     + String.fromCharCode(10)
-    + `  oppure riscrive una che il libro ha gia'? Guarda le scommesse effettive e la correlazione col`
+    + `  oppure riscrive una che il libro ha gia'? Guarda le scommesse eff. e la correlazione col`
   : `· LA TESI REGGEREBBE IL RISCHIO CHE PORTA? Questo titolo NON e' nel libro: se ci entrasse,`
     + String.fromCharCode(10)
     + `  aggiungerebbe una scommessa NUOVA o riscriverebbe una che il libro ha gia'? Guarda le`
     + String.fromCharCode(10)
-    + `  scommesse effettive e la correlazione col`),
+    + `  scommesse eff. e la correlazione col`),
 `  gruppo: se sono due decisioni scritte otto volte, il rischio del singolo nome non e' il rischio.`,
 `· QUALE FATTO ROMPEREBBE PIU' POSIZIONI INSIEME? Nomina UN evento datato e osservabile che`,
 `  colpirebbe contemporaneamente i nomi correlati, e di' quali. Un rischio che colpisce un nome`,
