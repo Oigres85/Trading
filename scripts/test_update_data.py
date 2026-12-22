@@ -4746,7 +4746,7 @@ check("v579 ttm_xbrl non validabile -> None dichiarato, mai approssimato: voce i
       and (ud.ttm_xbrl({"facts": {"us-gaap": {_tag579: {"units": {"USD": [
           _fx579("2025-01-01", "2025-12-31", 1000, "10-K", "2026-02-01")]}}}}}, _tag579) or {}
           ).get("valore") == 1000
-      and "ttm_xbrl(" not in _SRC_UD_CODICE.replace("def ttm_xbrl(", ""))
+      and "fondamentali_xbrl(" in _SRC_UD_CODICE)  # v580: collegato via fondamentali
 
 # ttm_xbrl mai stantio (audit Antigravity): ann_max, YTD>ann_max, standalone
 def _facts579b(rows):
@@ -4776,6 +4776,32 @@ check("v579 ttm_xbrl 10-Q standalone piu' recente senza YTD alla stessa data -> 
       and _ttm579.get("valore") == 1180
       and ud.ttm_xbrl(_facts579b([
           _fx579("2025-01-01", "2025-12-31", True, "10-K", "2026-02-01")]), _tag579) is None)
+
+
+# v580 fondamentali XBRL collegati: fixture multi-voce, EBITDA stessa data
+def _voce580(ann, ytd, prev):
+    return {"units": {"USD": [_fx579("2025-01-01", "2025-12-31", ann, "10-K", "2026-02-01"),
+                              _fx579("2025-01-01", "2025-09-30", prev, "10-Q", "2026-11-01"),
+                              _fx579("2026-01-01", "2026-09-30", ytd, "10-Q", "2026-11-01")]}}
+_facts580 = {"facts": {"us-gaap": {
+    _tag579: _voce580(1000, 900, 720),                       # ricavi TTM 1180
+    "OperatingIncomeLoss": _voce580(200, 180, 140),          # EBIT 240
+    "DepreciationDepletionAndAmortization": _voce580(50, 45, 36),  # D&A 59
+    "NetCashProvidedByUsedInOperatingActivities": _voce580(300, 270, 216),
+    "PaymentsToAcquirePropertyPlantAndEquipment": _voce580(80, 90, 60),
+}}}
+_fond580 = ud.fondamentali_xbrl(_facts580)
+check("v580 fondamentali_xbrl: ricavi/EBIT/EBITDA/FCF TTM stessa data, margine, mancanti dichiarati",
+      (_fond580.get("ricavi") or {}).get("valore") == 1180
+      and (_fond580.get("ebit") or {}).get("valore") == 240
+      and (_fond580.get("ebitda") or {}).get("valore") == 299
+      and _fond580.get("margine_ebitda_pct") == 25.3
+      and (_fond580.get("fcf") or {}).get("valore") == 244
+      and "oneri" in (_fond580.get("mancanti") or [])
+      and ud.XBRL_VERSIONE == 580 and ud.XBRL_PER_RUN >= 11)
+check("v580 fondamentali ambigui/assenti: tag divergenti stessa data -> mancante dichiarato, mai scelto",
+      "ricavi (tag divergenti)" in (ud.fondamentali_xbrl({"facts": {"us-gaap": {
+          _tag579: _voce580(1000, 900, 720), "Revenues": _voce580(2000, 1800, 1440)}}}).get("mancanti") or []))
 
 # validate_macro: bool escluso dai gate numerici (True non e' 1.0/1%/score 1)
 _oggi579 = datetime.now(timezone.utc).date().isoformat()

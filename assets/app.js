@@ -11,7 +11,7 @@ const REPO = "Oigres85/Trading";
    La causa e' la classe dei registri copiati a mano — la stessa di C10 e degli orari di run:
    il numero vive in DUE posti (qui e nel ?v= di index.html) e nessuno verificava che
    combaciassero. Ora un check li confronta e la CI si rompe se divergono. */
-const BUILD_VERSION = "579";
+const BUILD_VERSION = "580";
 let DATA = null;
 let sparkRange = localStorage.getItem("pref_range") || "m1";   // 1G | 1M | 1A (preferenza ricordata)
 
@@ -4545,6 +4545,10 @@ const REGISTRO_BLOCCHI = {
   eurusd_fonte: ["Qualita' dati", "pacchetto", "Fonte EUR/USD"],
   eurusd_fallback: ["Qualita' dati", "pacchetto", "Fallback EUR/USD dichiarato"],
   eurusd_errore: ["Qualita' dati", "pacchetto", "Errore lettura EUR/USD"],
+  eurusd_data: ["Qualita' dati", "pacchetto", "Data EUR/USD"],
+  eurusd_letto_il: ["Qualita' dati", "pacchetto", "Lettura EUR/USD (timestamp)"],
+  eurusd_source_timestamp: ["Qualita' dati", "pacchetto", "Timestamp fonte EUR/USD"],
+  vxn: ["Volatilita' e opzioni", "pacchetto", "Volatilita' Nasdaq (VXN)"],
   fear_greed: ["Sentiment", "scheda", "Fear & Greed (CNN)"],
   vix: ["Volatilita' e opzioni", "scheda", "Volatilita' (VIX)"],
   fedwatch: ["Tassi e banche centrali", "scheda", "Attese sui tassi (FedWatch)"],
@@ -14215,9 +14219,18 @@ function buildCIOTextBreve() {
     if(eccezione&&Number.isFinite(r.cdsPb)) tag+=` CDS ${fn(r.cdsPb,0)}bp ${r.cdsData||""}`;
     const dil=numero((r.comb||{}).emissione_netta_pct);
     if(eccezione&&Number.isFinite(dil)) tag+=` dil. ${f(dil,2)}%`;
-    const sec=(((M.debito_sec||{}).per_titolo||{})[r.tk]||{}).deposito||{};
+    const secVoce=((M.debito_sec||{}).per_titolo||{})[r.tk]||{};
+    const sec=secVoce.deposito||{};
     const contoD=dataValida(r.contoAlRaw), secD=dataValida(sec.periodo);
-    const conto=contoD?` conto usato ${contoD}${secD&&secD>piuGiorni(contoD,7)?` AVVISO ${sec.forma||"10-Q"} SEC ${secD} non nei fondamentali`:""}`:" conto n.d.";
+    /* v580: fondamentali TTM XBRL depositati sostituiscono l'avviso Yahoo
+       stantio solo se ricavi+EBIT TTM validati alla data dell'ultimo
+       deposito (entro 7g): allora il conto e' quello SEC, dichiarato.
+       Altrimenti avviso onesto invariato; ANT/SKHY 20-F/6-K esclusi. */
+    const fond=secVoce.fondamentali_ttm||{};
+    const xbrlAl=dataValida((fond.ebit||{}).al);
+    const xbrlOk=xbrlAl&&(fond.ricavi||{}).al===xbrlAl&&(!secD||xbrlAl>=piuGiorni(secD,-7));
+    const conto=xbrlOk?` conto XBRL TTM ${xbrlAl}${(fond.ebitda||{}).al===xbrlAl?" EBITDA":""} SEC`
+      :contoD?` conto usato ${contoD}${secD&&secD>piuGiorni(contoD,7)?` AVVISO ${sec.forma||"10-Q"} SEC ${secD} non nei fondamentali`:""}`:" conto n.d.";
     const flag=r.flagTarget?` FLAG target fragile eps${fn(r.epsN,0)}/rating${Number.isFinite(r.ratingN)?fn(r.ratingN,0):"n.d."}${Number.isFinite(r.targetDisp)?` disp ${fn(r.targetDisp,1)}x`:""}`:"";
     const shortTxt=Number.isFinite(r.shortPct)?` short ${fn(r.shortPct,1)}%${r.flagShort?" ANOMALO FINRA":""}`:"";
     L.push(`- ${r.tk}: ${eur(r.v)}; ${fn(r.pesoPatr,1)}/${fn(r.pesoAz,1)}/${fn(r.rischio,1)}%; ${fn(r.prezzo,1)}/PMC${fn(r.pmc,1)}; ${plTxt}; tgt ${fn(r.target,0)} rev90 ${f(r.rev90,1)}%${flag}; RSI ${fn(r.rsi,0)} S/R ${fn(numero(r.tech.support),0)}/${fn(numero(r.tech.resistance),0)}; ${tag}${shortTxt};${conto}; trim. ${r.eventoChiuso?"chiusa "+(r.earnings||""):r.earnings||"n.d."}.`);
