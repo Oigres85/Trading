@@ -117,12 +117,11 @@ jobs:
       - name: Genera pacchetti macro breve+completo (data/macro_pack_breve.txt + data/macro_pack.txt)
         id: emitpack
         run: node scripts/emit_macro_pack.mjs
-        continue-on-error: true
       # v571: continue-on-error NON piu' muto — se emit cade, allarme Issue
       # (come red team): un pacchetto vecchio in silenzio e' la classe v390.
       # I dati committano comunque: il guasto e' nel generatore, non nei prezzi.
       - name: Allarme pacchetto macro non generato
-        if: steps.emitpack.outcome == 'failure'
+        if: failure() && steps.emitpack.outcome == 'failure'
         run: >-
           python scripts/notify_alerts.py --custom
           "EMIT MACRO PACK FALLITO sul run dati — data/macro_pack.txt NON e'
@@ -139,9 +138,8 @@ jobs:
       - name: Coerenza payload (coherence_check, incl. C18 libro vs data)
         id: coherence
         run: node scripts/coherence_check.mjs
-        continue-on-error: true
       - name: Allarme coerenza payload
-        if: steps.coherence.outcome == 'failure'
+        if: failure() && steps.coherence.outcome == 'failure'
         run: >-
           python scripts/notify_alerts.py --custom
           "COHERENCE CHECK FALLITO sul run dati — il payload si contraddice
@@ -152,6 +150,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # v580: fx_check sui dati freschi, BLOCCANTE (prima mai in CI dati)
+      - name: Gate valuta (fx_check, dati freschi)
+        id: fxgate
+        run: node scripts/fx_check.mjs
       # ⚠ v390 — IL PASSO "Log verdetti e track record" E' STATO RITIRATO.
       # `log_verdict.mjs` chiamava `decisionVerdict()` e `marketLinkText()`, rimosse con il
       # motore predittivo (v200, tolto perche' MISURATO: hit-rate 29%, sette punti peggio del
@@ -174,9 +176,8 @@ jobs:
       - name: Red team invarianti motore (dati freschi)
         id: redteam
         run: node scripts/redteam.mjs
-        continue-on-error: true
       - name: Allarme red team
-        if: steps.redteam.outcome == 'failure'
+        if: failure() && steps.redteam.outcome == 'failure'
         # block scalar (>-): il messaggio contiene ": " che in uno scalare YAML piano
         # invalida il file (successo il 11/07: workflow rotto = dati fermi una notte)
         run: >-
