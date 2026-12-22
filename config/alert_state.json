@@ -2,22 +2,12 @@
  "last_alerted": {
   "stops": [],
   "dq": [
-   "lotti_fiscali",
-   "prezzi_seduta"
+   "lotti_fiscali"
   ],
   "squeeze": [],
   "shock": [],
   "shock_dettaglio": []
  },
- "updated": "2026-12-22T01:11:40Z",
- "last_custom": {
-  "EMIT MACRO PACK": {
-   "sig": "2026-12-22|EMIT MACRO PACK FALLITO sul run dati \u2014 data/macro_pack.txt NON e' stato rigenerato e resta quello del run precedente. I ",
-   "run": "50940976567.1"
-  },
-  "COHERENCE CHECK": {
-   "sig": "2026-12-22|COHERENCE CHECK FALLITO sul run dati \u2014 il payload si contraddice (possibile C18: contributo rischio libro.json vs data/p",
-   "run": "50940976567.1"
-  }
- }
+ "updated": "2026-12-22T02:09:10Z",
+ "last_custom": {}
 }
