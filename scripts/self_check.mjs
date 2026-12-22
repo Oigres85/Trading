@@ -243,6 +243,12 @@ const SUITE = [
      riusano la calibrazione scaduta, le convenzioni nuove contro il libro) -> 1144 */
   { file: "test_analisi_libro.py", cmd: "python3", minimo: 1144, firma: /\d+\/\d+ CHECK OK/ },
   { file: "coherence_check.mjs", cmd: "node",    minimo: null, firma: /COERENZA PAYLOAD: \d+ controlli/ },
+  /* v579 audit: test_termometro.py esisteva ma nessuna suite lo eseguiva — una
+     suite mai lanciata marcisce in silenzio. Registrata qui (self_check gira in
+     CI): usa ok() invece di check(), quindi il pavimento conta quelli, con
+     margine sotto i punti di chiamata attuali (alcuni ok() girano in ciclo,
+     il rapporto stampa più controlli dei punti di chiamata). */
+  { file: "test_termometro.py", cmd: "python3", minimo: 28, conta: /\bok\(/g, firma: /test_termometro: \d+\/\d+/ },
   { file: "fx_check.mjs",        cmd: "node",    minimo: null, firma: /GATE VALUTA:/ },
 ];
 
@@ -253,7 +259,7 @@ for (const s of SUITE) {
 
   /* quanti controlli contiene: se una modifica ne fa sparire un blocco, qui si vede. */
   if (s.minimo != null) {
-    const n = (testo.match(/\bcheck\(/g) || []).length;
+    const n = (testo.match(s.conta || /\bcheck\(/g) || []).length;
     check(`${s.file}: contiene almeno ${s.minimo} controlli (ne ha ${n})`, n >= s.minimo);
   }
 

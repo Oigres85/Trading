@@ -17,6 +17,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { validaBreve } from "./valida_breve.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const VERBOSE = process.argv.includes("--verbose");
@@ -672,39 +673,19 @@ function c18_contributoLibroVsData() {
 }
 
 
-/* v577 C19 — coherence copre anche il pacchetto breve essenziale: budget,
-   snapshot, denominatori, RV5 vs data.json, VaR storico, niente RV20/DD5
-   nel breve (gate stress), termometro completo in appendice. */
+/* v579 C19 — il breve si valida col validatore CONDIVISO (scripts/valida_breve.mjs)
+   sopra la fonte unica scripts/snapshot_view.mjs: budget/righe, spie, igiene,
+   gate stress RV20/DD5, e riconciliazione numerica COMPLETA — snapshot_id esatto,
+   EUR/USD, tutti i denominatori + somma interna, RV5 p/base/solo-VXN, beta,
+   VaR/ES storici % ed € (parametrico travestito nominato), fallback dichiarati,
+   termometro completo in appendice. Prima C19 leggeva solo patrimonio/RV5-p/VaR-%:
+   ES, base/solo-VXN e gli altri denominatori non erano riconciliati da nessuno. */
 function c19_breve(testo, data, ctx) {
   let breve = "";
   try { breve = vm.runInContext("buildCIOTextBreve()", ctx); } catch (e) { flag("C19 breve", "buildCIOTextBreve errore: " + e.message); return; }
-  const guai = [];
-  if (breve.length < 4500 || breve.length > 6500) guai.push(`budget ${breve.length} char fuori 4500-6500`);
-  if (data.updated_at && !breve.includes(data.updated_at)) guai.push("snapshot breve != data.json");
-  const numIt = x => { const v = parseFloat(String(x).replace(/\./g, "").replace(",", ".")); return Number.isFinite(v) ? v : null; };
-  const den = (data.totals || {}).denominatori || {};
-  const mPatr = breve.match(/= patrimonio €([\d.,]+)/);
-  if (den.patrimonio_eur != null) {
-    if (!mPatr) guai.push("patrimonio numerico assente nel breve");
-    else if (Math.abs(numIt(mPatr[1]) - den.patrimonio_eur) > 1) guai.push(`patrimonio breve ${mPatr[1]} != data.json ${den.patrimonio_eur}`);
-  }
-  const t = data.termometro || {};
-  if (t.p_rv5 && t.p_rv5.p != null) {
-    const m = breve.match(/P\(RV5>30% ann\.\) ([\d,]+)%/);
-    if (!m) guai.push("RV5 numerica assente nel breve");
-    else if (Math.abs(numIt(m[1]) - t.p_rv5.p * 100) > 0.15) guai.push(`RV5 breve ${m[1]}% != data.json ${(t.p_rv5.p * 100).toFixed(1)}%`);
-    if (!testo.includes("TERMOMETRO VOLATILITA")) guai.push("termometro completo assente in appendice");
-  } else if (!breve.includes("non calcolato")) guai.push("termometro assente senza fallback dichiarato nel breve");
-  if (breve.includes("P(RV20") || breve.includes("P(MaxDD5")) guai.push("RV20/DD5 nel breve nonostante gate stress");
-  const varH = (data.totals || {}).var95_hist_pct;
-  const mVar = breve.match(/VaR95 storico 1g ([\d,]+)%/);
-  if (varH != null) {
-    if (!mVar) guai.push("VaR storico numerico assente nel breve");
-    else if (Math.abs(numIt(mVar[1]) - varH) > 0.15) guai.push(`VaR breve ${mVar[1]}% != data.json ${varH}%`);
-  } else if (mVar) guai.push("VaR storico nel breve ma assente in data.json (fallback parametrico?)");
-  if (/undefined|\bNaN\b|€-\d|n,d\./.test(breve)) guai.push("igiene breve: undefined/NaN/€-/n,d.");
-  if (guai.length) flag("C19 breve incoerente", guai.join(" · "));
-  else ok(`C19 breve essenziale coerente numerico (${breve.length} char, patrimonio/RV5/VaR riconciliati, RV20/DD5 solo appendice)`);
+  const esito = validaBreve(breve, data, { appendice: testo });
+  if (!esito.ok) flag("C19 breve incoerente", esito.problemi.join(" · "));
+  else ok(`C19 breve essenziale coerente numerico completo (${esito.misure.char} char, snapshot ${esito.misure.snapshotId}, denominatori/RV5/VaR/ES riconciliati, RV20/DD5 solo appendice)`);
 }
 
 /* ---------------------------------- esecuzione ---------------------------------- */

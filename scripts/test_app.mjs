@@ -8,6 +8,8 @@ import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { validaBreve } from "./valida_breve.mjs";
+import { vistaSnapshot, estraiNumeriBreve } from "./snapshot_view.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(join(ROOT, "assets", "app.js"), "utf8");
@@ -11404,19 +11406,25 @@ check("v571 EV/EBITDA: periodo diverso marcato in senior e breve, allineato no",
     if (salva.dep === undefined) delete per.MU; else per.MU = salva.dep;
   }`));
 
-/* v571 fix run #2962 — alert lotti_fiscali con qty/PMC nel breve pubblico:
-   emit cadeva sulla guardia "PMC" e il pacchetto restava quello vecchio.
-   Nel breve solo chiave+stato, niente valori di carico. */
-check("v571 run2962: breve senza PMC/valori lotti, alert dichiarato", suVeriEsito(`
+/* v571 fix run #2962 + v579 audit Gemini/Claude — alert lotti_fiscali:
+   appendice pubblica solo chiave+stato (guardia PMC emit), breve NOMINA
+   ticker/qty/PMC registro vs righe e i totali alternativi calcolabili con
+   prezzo/FX/patrimonio snapshot (nessuna tranche inventata). */
+check("v579 lotti nominato: MSTR qty/PMC e patrimonio alternativo nel breve, appendice stripped", suVeriEsito(`
   const salva = DATA.data_quality;
   try {
     DATA.data_quality = Object.assign({}, salva || {}, { alerts: [
       "lotti_fiscali: disallineato — MSTR qty: registro 263 vs righe 318; MSTR pmc: registro 138.72308 vs righe 124.98984 — parita' qty+PMC su 13 posizioni"] });
     const breve = buildCIOTextBreve();
     const guai = [];
-    if (breve.indexOf("vs PMC") < 0) guai.push("PMC posizioni assente nel breve v576");
-    if (breve.indexOf("138.72308") >= 0 || breve.indexOf("124.98984") >= 0) guai.push("valori carico nel breve");
-    if (breve.indexOf("lotti_fiscali: disallineato") < 0) guai.push("alert lotti assente");
+    if (breve.indexOf("lotti_fiscali disallineato MSTR qty registro 263 vs righe 318, PMC registro 138,72 vs righe 124,99") < 0)
+      guai.push("alert lotti non nominato: " + (breve.split(String.fromCharCode(10)).find(x => x.indexOf("7 ALERT") === 0) || ""));
+    const righe = seniorRighe(); const mstr = righe.find(r => r.tk === "MSTR");
+    const altPatr = righe.denominatori.patrimonioEur - mstr.v + 263 * mstr.prezzo / DATA.eurusd;
+    if (breve.indexOf("se registro MSTR €") < 0 || breve.indexOf("patrimonio €" + fmtNum.format(Math.round(altPatr))) < 0)
+      guai.push("patrimonio alternativo assente/errato, atteso €" + fmtNum.format(Math.round(altPatr)));
+    if (alertPubblico(DATA.data_quality.alerts[0]).indexOf("263") >= 0)
+      guai.push("appendice alertPubblico non piu' stripped");
     return guai.length ? guai.join(" · ") : true;
   } finally { DATA.data_quality = salva; }`));
 
@@ -11517,7 +11525,7 @@ check("v578 breve P0 ermetico: fiscale guardie/WDC/SEC/VaR/eventi/igiene", suVer
     if(riga("ANT").includes("FLAG target fragile")) guai.push("ANT flag target semantica");
     const ev=t.split(String.fromCharCode(10)).find(x=>x.startsWith("6 EVENTI"))||"";
     if((ev.match(/FED\\/FOMC/g)||[]).length!==1) guai.push("FOMC dedup finestra: "+ev);
-    if(!ev.includes("PCE 2026-12-23")||!ev.includes("PCE 2027-01-20")||!ev.includes("CPI 2027-01-12")) guai.push("eventi filter tutte: "+ev);
+    if(!ev.includes("PCE 2026-12-23")||!ev.includes("PCE 2027-01-20")||!ev.includes("CPI prossima 2027-01-12")||!ev.includes("NFP prossima n.d. in calendario")) guai.push("eventi filter tutte: "+ev);
     if(t.length>6500) guai.push("budget "+t.length);
     if(/n,d\\.|€-|undefined|NaN/.test(t)) guai.push("igiene breve");
     DATA.termometro=null; DATA.totals={...(DATA.totals||{}),var95_hist_pct:null};
@@ -11537,6 +11545,198 @@ check("v578 breve P0 ermetico: fiscale guardie/WDC/SEC/VaR/eventi/igiene", suVer
     for(const a of s.rows){const r=byTk(a[0]);if(!r)continue;[r.price,r.pmc,r.qta,r.carico_eur,r.carico_fonte,r.carico_tipo,r.carico_data,r.carico_qta,r.carico_pmc,r.cluster,r.credito,r.combustione,r.cds,r.short_interest,r.analisti,r.earnings_date,r.earnings_stato]=a.slice(1);}
     DATA.updated_at=s.upd;DATA.totals=s.tot;DATA.termometro=s.term;DATA.macro=s.macro;
   }`));
+
+/* v579 audit Gemini 6,8/Claude 5,0 — breve: seduta prezzi, shock attivo,
+   caveat MSTR capex BTC/tesoreria, deb12m CRWV/MSTR, FLAG con rating.n,
+   BTP rateo/duration stima, CPI/NFP prossima o assenza dichiarata.
+   Ogni ramo presente E assente, ermetico su copie dei dati veri. */
+check("v579 breve audit: seduta/shock/MSTR/deb12m/FLAG-rating/rateo/CPI-NFP presenti e assenze dichiarate", suVeriEsito(`
+  const guai = [];
+  const rigaTk = (t, tk) => t.split(String.fromCharCode(10)).find(x => x.indexOf("- " + tk + ":") === 0) || "";
+  const rows = [...(DATA.portfolio || []), ...(DATA.watchlist || [])];
+  const byTk = tk => rows.find(r => r.ticker === tk);
+  /* presenti dai dati veri */
+  let t = buildCIOTextBreve();
+  const chk = ((DATA.data_quality || {}).checks || []).find(c => c.key === "prezzi_seduta");
+  if (chk && t.indexOf("prezzi seduta " + chk.date) < 0) guai.push("seduta prezzi assente");
+  if (t.indexOf("rateo netto") < 0 || t.indexOf("corso secco") < 0 || t.indexOf("duration mod. stimata") < 0)
+    guai.push("rateo/duration BTP assenti");
+  const mstr = rigaTk(t, "MSTR"), crwv = rigaTk(t, "CRWV"), mu = rigaTk(t, "MU");
+  if (mstr.indexOf("immateriali/tesoreria BTC: mesi/autonomia n.s.") < 0) guai.push("caveat MSTR: " + mstr);
+  if (mstr.indexOf("mesi capex") >= 0) guai.push("MSTR mesi capex fuorviante residuo");
+  const deb = tk => (((DATA.macro.debito_sec || {}).per_titolo || {})[tk] || {}).scadenze || {};
+  for (const [tk, riga] of [["MSTR", mstr], ["CRWV", crwv]]) {
+    const v = (deb(tk).voci || {}).entro_12_mesi;
+    if (Number.isFinite(v) && riga.indexOf("deb12m $") < 0) guai.push(tk + " deb12m assente: " + riga);
+  }
+  const muRow = byTk("MU");
+  if (muRow && muRow.rating && mu.indexOf("eps" + muRow.analisti.eps_n + "/rating" + muRow.rating.n) < 0)
+    guai.push("FLAG MU senza eps/rating: " + mu);
+  if (t.length > 6500) guai.push("budget " + t.length);
+  /* shock: attivo stampato, inattivo silenzio */
+  DATA.macro.shock_alert = { active: true, threshold: -2, sources: [{ src: "KOSPI (Asia)", chg: -3.5 }] };
+  t = buildCIOTextBreve();
+  if (t.indexOf("SHOCK attivo KOSPI (Asia) -3,50%") < 0 || t.indexOf("prezzi pre-shock") < 0) guai.push("shock attivo assente");
+  DATA.macro.shock_alert = { active: false, threshold: -2, sources: [{ src: "KOSPI (Asia)", chg: -3.5 }] };
+  if (buildCIOTextBreve().indexOf("SHOCK attivo") >= 0) guai.push("shock inattivo stampato");
+  /* calendario: prossima anche oltre 45g; vuote = assenza dichiarata */
+  DATA.macro.calendario_uscite = { per_chiave: { cpi: { prossime: ["2027-03-10"] }, nfp: { prossime: ["2027-02-05"] }, unemp: { prossime: [] } } };
+  t = buildCIOTextBreve();
+  if (t.indexOf("CPI prossima 2027-03-10") < 0 || t.indexOf("NFP prossima 2027-02-05") < 0) guai.push("CPI/NFP prossime assenti");
+  DATA.macro.calendario_uscite = { per_chiave: { cpi: { prossime: [] }, nfp: { prossime: [] }, unemp: { prossime: [] } } };
+  if (buildCIOTextBreve().indexOf("CPI/NFP prossime n.d. in calendario") < 0) guai.push("assenza CPI/NFP non dichiarata");
+  /* assenze compatte: rateo, deb12m, rating, seduta */
+  const btp = byTk("BTP-V28"); if (btp) btp.rateo_netto = null;
+  DATA.macro.debito_sec = { per_titolo: {} };
+  if (muRow) muRow.rating = null;
+  DATA.data_quality = Object.assign({}, DATA.data_quality || {},
+    { checks: (((DATA.data_quality || {}).checks) || []).filter(c => c.key !== "prezzi_seduta") });
+  for (const r of rows) r.price_asof = null;
+  t = buildCIOTextBreve();
+  if (t.indexOf("rateo n.d. (inclusione nel controvalore non nota)") < 0) guai.push("rateo n.d. non dichiarato");
+  if ((t.match(/deb12m n\.d\./g) || []).length < 2) guai.push("deb12m n.d. CRWV/MSTR non dichiarati");
+  if (rigaTk(t, "MU").indexOf("/ratingn.d.") < 0) guai.push("rating n.d. non dichiarato: " + rigaTk(t, "MU"));
+  if (t.indexOf("prezzi seduta n.d.") < 0) guai.push("seduta n.d. non dichiarata");
+  if (t.length > 6500) guai.push("budget assenze " + t.length);
+  return guai.length ? guai.join(" · ") : true;`));
+
+/* ═══ v579 FAULT INJECTION T1-T10 — il validatore condiviso deve MORDERE ═══════════════
+   valida_breve.mjs + snapshot_view.mjs sono la fonte unica di coherence C19, emit e
+   redteam: se un guasto iniettato passa, passano tutti e tre i gate insieme. Ogni T
+   inietta UN guasto nel breve generato dai dati veri (o nel data.json contro cui si
+   riconcilia) e pretende che il problema NOMINI quel guasto; T0 è il controllo
+   positivo. Anti-dormiente: se la mutazione non cambia il testo, il check fallisce
+   invece di passare per assenza del fenomeno. */
+{
+  const breveVero = suVeri(`return buildCIOTextBreve();`);
+  const appendiceVera = suVeri(`return buildCIOText();`);
+  const vista = vistaSnapshot(reale);
+  const letto = estraiNumeriBreve(typeof breveVero === "string" ? breveVero : "");
+  const it1 = (v) => v.toFixed(1).replace(".", ",");
+  const itInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const inietta = (nome, breveMutato, dataMutato, atteso) => {
+    if (typeof breveVero !== "string" || !breveVero) return no(`${nome}: breve vero non generato`);
+    if (breveMutato === breveVero && dataMutato === reale)
+      return no(`${nome}: mutazione dormiente, testo e dati invariati`);
+    const esito = validaBreve(breveMutato, dataMutato, { appendice: appendiceVera });
+    if (esito.ok) return no(`${nome}: guasto iniettato NON rilevato`);
+    if (!esito.problemi.some((x) => atteso.test(x)))
+      return no(`${nome}: rilevato ma non nominato (${esito.problemi.join(" · ")})`);
+    return true;
+  };
+  check("v579 T0 controllo positivo: breve vero riconcilia completo (snapshot/denominatori/RV5/VaR/ES/scommesse-vol-DD)",
+    typeof breveVero === "string" && validaBreve(breveVero, reale, { appendice: appendiceVera }).ok);
+  check("v579 T1 fault injection: snapshot_id stantio nel breve viene nominato",
+    inietta("T1", String(breveVero).replace(vista.snapshotId, "2026-01-01T00:00:00Z"), reale, /snapshot breve .* != data\.json/));
+  check("v579 T2 fault injection: patrimonio alterato di 10.000 € nel breve viene nominato",
+    inietta("T2", String(breveVero).replace(/= patrimonio €[\d.,]+/,
+      `= patrimonio €${itInt(vista.denominatori.patrimonioEur + 10000)}`), reale, /patrimonio:|somma denominatori/));
+  check("v579 T3 fault injection: P(RV5) alterata di 5pp nel breve viene nominata",
+    inietta("T3", String(breveVero).replace(/P\(RV5>30% ann\.\) [\d,]+%/,
+      `P(RV5>30% ann.) ${it1(letto.rv5.pPct + 5)}%`), reale, /P\(RV5\):/));
+  check("v579 T4 fault injection: VaR parametrico travestito da storico viene nominato",
+    (() => {
+      const dataMutato = JSON.parse(JSON.stringify(reale));
+      dataMutato.totals.var95_hist_pct = null; dataMutato.totals.var95_hist_eur = null;
+      const breveMutato = String(breveVero).replace(/VaR95 storico 1g [\d,]+%/,
+        `VaR95 storico 1g ${it1(vista.rischio.var95Param.pct)}%`);
+      return inietta("T4", breveMutato, dataMutato, /travestito da storico/);
+    })());
+  check("v579 T5 fault injection: ES95 storico € alterato di 5.000 € viene nominato (prima non riconciliato da nessuno)",
+    inietta("T5", String(breveVero).replace(/(ES95 storico [\d,]+% azionario €)[\d.,]+/,
+      `$1${itInt(letto.es95Hist.eur + 5000)}`), reale, /ES95 storico €:/));
+  check("v579 T6 fault injection: RV20 nel breve (gate stress) e prescrizione vengono nominate",
+    inietta("T6", `${breveVero} P(RV20>30% ann.) 36,8% COMPRA ~10`, reale, /RV20\/DD5 nel breve/)
+    && validaBreve(`${breveVero} P(RV20>30% ann.) 36,8% COMPRA ~10`, reale, { appendice: appendiceVera })
+      .problemi.some((x) => /prescrizione/.test(x)));
+  /* T7-T10: audit Antigravity v579 — gate di ASSENZA. Il difetto comune: un
+     numero senza sorgente, o un'assenza senza dichiarazione, passava in
+     silenzio perché vicino() ignorava l'atteso null e l'ES non aveva il suo
+     fallback dichiarato. */
+  check("v579 T7 fault injection: stampato con atteso null, ES assente non dichiarato e coppia pct/eur incompleta vengono nominati",
+    (() => {
+      const senzaBeta = JSON.parse(JSON.stringify(reale));
+      senzaBeta.totals.portfolio_beta_ndx = null;
+      const senzaEs = JSON.parse(JSON.stringify(reale));
+      senzaEs.totals.es95_hist_pct = null; senzaEs.totals.es95_hist_eur = null;
+      const esMuto = String(breveVero).replace(/ES95 storico [\d,]+% azionario €[\d.,]+/, "ES95 storico ");
+      const esDichiarato = String(breveVero).replace(/ES95 storico [\d,]+% azionario €[\d.,]+/, "ES95 storico n.d.");
+      const coppiaRotta = JSON.parse(JSON.stringify(reale));
+      coppiaRotta.totals.es95_hist_pct = null; /* eur resta: coppia a metà */
+      return inietta("T7", breveVero, senzaBeta, /beta libro: stampato .* ma assente in data\.json/)
+        && inietta("T7", esMuto, senzaEs, /ES95 storico assente senza fallback dichiarato/)
+        && validaBreve(esDichiarato, senzaEs, { appendice: appendiceVera }).ok
+        && inietta("T7", esDichiarato, coppiaRotta, /ES95 storico: coppia incompleta in data\.json \(pct null, eur /);
+    })());
+  check("v579 T8 fault injection: igiene valuta-negativo ($-100, € -100) e appendice omessa con RV5 presente vengono nominate",
+    inietta("T8", `${breveVero} $-100 € -100`, reale, /igiene: contiene valuta-negativo/)
+    && validaBreve(breveVero, reale).problemi
+      .some((x) => /appendice assente: termometro completo .* non verificabile/.test(x)));
+  check("v579 T9 fault injection: RV5/ES fuori dalla riga 3 TERMOMETRO non coprono l'assenza sulla riga vera",
+    (() => {
+      const rv5Altrove = String(breveVero).replace(
+        /P\(RV5>30% ann\.\) [\d,]+% \[base [\d,]+%, solo-VXN [\d,]+%\] primaria/, "non calcolato")
+        + `\nP(RV5>30% ann.) ${it1(letto.rv5.pPct)}% [base ${it1(letto.rv5.basePct)}%, solo-VXN ${it1(letto.rv5.soloVxnPct)}%]`;
+      const esAltrove = String(breveVero).replace(/ES95 storico [\d,]+% azionario €[\d.,]+/, "ES95 storico ")
+        + `\nES95 storico ${it1(letto.es95Hist.pct)}% azionario €${itInt(letto.es95Hist.eur)}`;
+      return inietta("T9", rv5Altrove, reale, /RV5 numerica assente nel breve/)
+        && inietta("T9", esAltrove, reale, /ES95 storico numerico assente nel breve/);
+    })());
+  check("v579 T10 fault injection: EUR/USD inglese 1.123 si legge 1.123, non 1123 (gruppo-migliaia)",
+    (() => {
+      const dataFx = JSON.parse(JSON.stringify(reale));
+      dataFx.eurusd = 1.123;
+      const breveFx = String(breveVero).replace(/EUR\/USD [\d.,]+ snapshot/, "EUR/USD 1.123 snapshot");
+      return breveFx !== breveVero
+        && estraiNumeriBreve(breveFx).eurusd === 1.123
+        && validaBreve(breveFx, dataFx, { appendice: appendiceVera }).ok;
+    })());
+  /* T11-T13: scommesse/vol/DD oggi-max canonici (profiloLibroSnapshot).
+     Il breve prima stampava 1,57 su 12 (rho pipeline), appendice 1,7 su 11
+     (sparks): ora una derivazione sola e C19 la riconcilia se stampata. */
+  const it2 = (v) => v.toFixed(2).replace(".", ",");
+  check("v579 T11 fault injection: scommesse alterate e denominatore alterato vengono nominati",
+    (() => {
+      if (!letto.libro) return no("T11: scommesse non stampate nel breve vero, check dormiente");
+      const effFalsa = String(breveVero).replace(
+        `scommesse effettive ${it2(letto.libro.eff)} su`,
+        `scommesse effettive ${it2(letto.libro.eff + 0.5)} su`);
+      const denFalso = String(breveVero).replace(
+        `su ${letto.libro.n}/${letto.libro.inLibro} nomi`,
+        `su ${letto.libro.n}/${letto.libro.inLibro + 1} nomi`);
+      return inietta("T11", effFalsa, reale, /scommesse effettive:/)
+        && inietta("T11", denFalso, reale, /denominatore scommesse:/);
+    })());
+  check("v579 T12 fault injection: vol/DD oggi/DD max/sedute alterati vengono nominati",
+    (() => {
+      if (!letto.libro || letto.libro.volPct == null) return no("T12: vol/DD non stampati nel breve vero, check dormiente");
+      const volFalsa = String(breveVero).replace(`vol annua ${it1(letto.libro.volPct)}%`,
+        `vol annua ${it1(letto.libro.volPct + 5)}%`);
+      const ddFalso = String(breveVero).replace(
+        `DD oggi/max ${it1(letto.libro.ddOggiPct)}/${it1(letto.libro.ddMaxPct)}% (${letto.libro.sedute} sedute)`,
+        `DD oggi/max ${it1(letto.libro.ddOggiPct - 5)}/${it1(letto.libro.ddMaxPct + 5)}% (${letto.libro.sedute + 10} sedute)`);
+      const esitoDd = validaBreve(ddFalso, reale, { appendice: appendiceVera });
+      return inietta("T12", volFalsa, reale, /vol annua libro:/)
+        && inietta("T12", ddFalso, reale, /DD oggi libro:/)
+        && esitoDd.problemi.some((x) => /DD max libro:/.test(x))
+        && esitoDd.problemi.some((x) => /sedute vol\/DD:/.test(x));
+    })());
+  check("v579 T13 fault injection: n.d. falso e scommesse senza sorgente nominati; omesse senza dichiarazione = nessun gate (se stampate)",
+    (() => {
+      if (!letto.libro) return no("T13: scommesse non stampate nel breve vero, check dormiente");
+      const ndFalso = String(breveVero).replace(/corr\. media [\d,]+, scommesse effettive [\d,]+ su \d+\/\d+ nomi \(esclusi [^)]+\), vol annua [\d,]+% DD oggi\/max -?[\d,]+\/-?[\d,]+% \(\d+ sedute\)/,
+        "scommesse/vol/DD n.d. (storia <120 sedute o <4 nomi)");
+      const senzaSorgente = JSON.parse(JSON.stringify(reale));
+      for (const r of [...(senzaSorgente.watchlist || []), ...(senzaSorgente.portfolio || [])])
+        if (r.sparks && Array.isArray(r.sparks.m6)) r.sparks.m6 = r.sparks.m6.slice(-10);
+      const omesse = String(breveVero).replace(/corr\. media [\d,]+, scommesse effettive [\d,]+ su \d+\/\d+ nomi \(esclusi [^)]+\), vol annua [\d,]+% DD oggi\/max -?[\d,]+\/-?[\d,]+% \(\d+ sedute\)/,
+        "misure libro omesse");
+      return ndFalso !== breveVero && omesse !== breveVero
+        && inietta("T13", ndFalso, reale, /dichiarati n\.d\. nel breve ma calcolabili/)
+        && inietta("T13", breveVero, senzaSorgente, /scommesse effettive stampate .* ma non calcolabili in data\.json/)
+        && validaBreve(omesse, reale, { appendice: appendiceVera }).ok;
+    })());
+}
 
 let fail = 0;
 for (const [name, ok] of T) {

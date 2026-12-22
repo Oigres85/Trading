@@ -2144,6 +2144,126 @@ def _importi(facts, tag):
     return usd or tutti
 
 
+def ttm_xbrl(facts, tag, unita=None):
+    """TTM di una voce di FLUSSO dai fatti XBRL companyfacts, funzione PURA.
+
+    Formula: esercizio 10-K + YTD corrente (10-Q, dall'inizio del nuovo
+    esercizio) - YTD dello stesso periodo dell'esercizio precedente.
+    Valuta del codice esistente: debito_xbrl/_fatti_xbrl leggono solo voci
+    istantanee del debito (scadenze, tasso, equo) e ignorano `start`, quindi
+    NON possono dare un TTM; questa funzione e' il pezzo mancante, ma non e'
+    ancora collegata a debito_sec ne' a nessun campo pubblicato: finche' un
+    consumatore non la valida su un companyfacts reale, nessun numero TTM
+    XBRL esce nel payload (dichiarato, non silenzioso).
+
+    Validazione (se una manca ritorna None, mai un TTM approssimato):
+    - solo fatti di durata (start+end) in 10-K/10-Q e loro /A; le voci
+      istantanee (debito) e i trimestri singoli non sono YTD e restano fuori;
+    - unita' unica: quella chiesta, o USD se presente, o l'unica dichiarata;
+      piu' unita' senza USD = ambiguo -> None;
+    - stesso periodo depositato piu' volte (comparativi, /A): vale il deposito
+      piu' recente; valori in conflitto a parita' di data di deposito -> None;
+    - esercizio annuale di 300-400 giorni (52/53 settimane incluse; un
+      esercizio corto da cambio di calendario non e' una base TTM);
+    - YTD corrente che parte entro 10 giorni dalla fine dell'esercizio e dura
+      60-300 giorni; YTD precedente che parte entro 10 giorni dall'inizio
+      dell'esercizio, con durata entro 14 giorni da quella corrente.
+    Mai stantio (audit Antigravity): la base e' SOLO l'esercizio piu' recente
+    (ann_max) e l'YTD deve finire dopo ann_max; una terna piu' vecchia non
+    vince mai su un 10-K successivo. E se il periodo piu' recente depositato
+    e' un 10-Q standalone (trimestre singolo) senza un YTD che finisca alla
+    stessa data, il TTM a quella data non e' calcolabile -> None, non il TTM
+    del trimestre prima presentato come corrente. Un trimestre singolo che
+    finisce alla stessa data dell'YTD (il Q3 nel 10-Q Q3) non blocca nulla.
+    Se l'ultimo fatto e' l'esercizio annuale e non c'e' YTD successivo, il TTM
+    e' l'esercizio stesso, dichiarato nel metodo.
+    Ritorna {valore, unita, al, metodo, componenti:{annuale, ytd, ytd_precedente}}
+    con periodo/forma/deposito di ogni componente, per l'audit."""
+    def _data(v):
+        try:
+            return datetime.fromisoformat(str(v)[:10]).date()
+        except Exception:  # noqa: BLE001
+            return None
+
+    grezzi = []
+    for f, u in _fatti_xbrl(facts, tag, unita):
+        ini, fin = _data(f.get("start")), _data(f.get("end"))
+        if isinstance(f.get("val"), bool):   # True non e' un importo di 1
+            continue
+        try:
+            val = float(f["val"])
+        except (TypeError, ValueError, KeyError):
+            continue
+        if ini is None or fin is None or fin <= ini or not math.isfinite(val):
+            continue
+        grezzi.append({"start": ini, "end": fin, "val": val, "unita": u,
+                       "form": f.get("form"), "filed": str(f.get("filed") or "")})
+    if not grezzi:
+        return None
+    unita_viste = {g["unita"] for g in grezzi}
+    if unita is None:
+        if "USD" in unita_viste:
+            unita = "USD"
+        elif len(unita_viste) == 1:
+            unita = next(iter(unita_viste))
+        else:
+            return None
+    # dedup per periodo: comparativi e rettifiche (/A) ridepositano lo stesso
+    # periodo; vale l'ultimo deposito, un conflitto coevo non si arbitra.
+    per_periodo = {}
+    for g in grezzi:
+        if g["unita"] != unita:
+            continue
+        k = (g["start"], g["end"])
+        prec = per_periodo.get(k)
+        if prec is None or g["filed"] > prec["filed"]:
+            per_periodo[k] = g
+        elif g["filed"] == prec["filed"] and g["val"] != prec["val"]:
+            return None
+    voci = sorted(per_periodo.values(), key=lambda g: (g["end"], g["start"]))
+    annuali = [g for g in voci if str(g["form"]).startswith("10-K")
+               and 300 <= (g["end"] - g["start"]).days <= 400]
+    if not annuali:
+        return None
+
+    def _comp(g):
+        return {"da": g["start"].isoformat(), "a": g["end"].isoformat(),
+                "valore": g["val"], "forma": g["form"], "depositato": g["filed"] or None}
+
+    # Mai stantio: base = ann_max (l'esercizio piu' recente) e basta. Prima il
+    # loop provava ogni YTD contro ogni annuale: con un 10-K 2026 gia'
+    # depositato restituiva la terna al Q3 2026 su base 2025, e con un 10-Q
+    # standalone piu' recente dell'YTD restituiva il TTM del trimestre prima.
+    ann = max(annuali, key=lambda g: g["end"])
+    ultimo_end = max(g["end"] for g in voci)
+    # YTD valido solo se finisce DOPO ann_max e alla data del periodo piu'
+    # recente depositato: se l'ultimo periodo e' uno standalone senza YTD
+    # alla stessa data, qui non entra nessun candidato e si ritorna None.
+    ytd_candidati = [g for g in voci if str(g["form"]).startswith("10-Q")
+                     and 60 <= (g["end"] - g["start"]).days <= 300
+                     and g["end"] > ann["end"] and g["end"] == ultimo_end
+                     and 0 <= (g["start"] - ann["end"]).days <= 10]
+    for ytd in ytd_candidati:
+        durata_ytd = (ytd["end"] - ytd["start"]).days
+        prev = [g for g in voci
+                if abs((g["start"] - ann["start"]).days) <= 10
+                and abs((g["end"] - g["start"]).days - durata_ytd) <= 14
+                and g["end"] < ann["end"]]
+        if len(prev) != 1:
+            continue
+        return {"valore": ann["val"] + ytd["val"] - prev[0]["val"],
+                "unita": unita, "al": ytd["end"].isoformat(),
+                "metodo": "10-K annuale + YTD corrente - YTD esercizio precedente (companyfacts)",
+                "componenti": {"annuale": _comp(ann), "ytd": _comp(ytd),
+                               "ytd_precedente": _comp(prev[0])}}
+    # nessun periodo successivo all'ultimo esercizio: il TTM e' l'esercizio chiuso
+    if not any(g["end"] > ann["end"] for g in voci):
+        return {"valore": ann["val"], "unita": unita, "al": ann["end"].isoformat(),
+                "metodo": "10-K annuale (nessun YTD successivo depositato)",
+                "componenti": {"annuale": _comp(ann), "ytd": None, "ytd_precedente": None}}
+    return None
+
+
 def debito_xbrl(facts):
     """Le voci del debito dai fatti XBRL depositati (companyfacts). Ogni voce porta la data a cui si riferisce e il
     deposito da cui viene; una voce che la societa' non dichiara in forma non dimensionale manca, e si dice."""
@@ -4739,17 +4859,26 @@ def fetch_macro():
     except Exception as e:  # noqa: BLE001
         print(f"!! fear&greed: {e}", file=sys.stderr)
 
-    # VIX
-    try:
-        h = yf.Ticker("^VIX").history(period="3mo")["Close"]
-        macro["vix"] = {
-            "value": round(float(h.iloc[-1]), 2),
-            "change_pct": round((float(h.iloc[-1]) / float(h.iloc[-2]) - 1) * 100, 2),
-            "spark": [round(float(c), 2) for c in h.tail(30)],
-            "asof": bar_asof(h),          # v261: la barra da cui viene, non il run
-        }
-    except Exception as e:  # noqa: BLE001
-        print(f"!! vix: {e}", file=sys.stderr)
+    # VIX e VXN, stessa fonte e stessa forma: il VXN viveva solo nel
+    # termometro (CBOE EOD, asof comune) senza una data sua accanto al VIX
+    # macro (Yahoo, barra anche intraday) — date miste non dichiarate.
+    # Ora entrambi portano value/asof/fonte e validate_macro flagga la
+    # coppia se le barre divergono di oltre 1 seduta.
+    for _chiave_vol, _simbolo_vol in (("vix", "^VIX"), ("vxn", "^VXN")):
+        try:
+            h = yf.Ticker(_simbolo_vol).history(period="3mo")["Close"].dropna()
+            if len(h) < 1:
+                raise ValueError(f"{_simbolo_vol}: nessuna barra")
+            macro[_chiave_vol] = {
+                "value": round(float(h.iloc[-1]), 2),
+                "change_pct": (round((float(h.iloc[-1]) / float(h.iloc[-2]) - 1) * 100, 2)
+                               if len(h) > 1 else None),
+                "spark": [round(float(c), 2) for c in h.tail(30)],
+                "asof": bar_asof(h),      # v261: la barra da cui viene, non il run
+                "fonte": f"yahoo:{_simbolo_vol} history Close",
+            }
+        except Exception as e:  # noqa: BLE001
+            print(f"!! {_chiave_vol}: {e}", file=sys.stderr)
 
     # FedWatch (tassi impliciti dai futures Fed Funds 30-day) — v512: il calcolo vive in fedwatch_da
     try:
@@ -7695,6 +7824,131 @@ def parita_lotti(posizioni, lotti, righe=None):
     return out
 
 
+EURUSD_FALLBACK = 1.08
+EURUSD_RANGE = (0.5, 2.5)   # plausibilita' larga: fuori di qui e' spazzatura API, non un cambio
+
+
+def _timestamp_iso(valore):
+    """Timestamp sorgente -> (ISO UTC, data ISO) o (None, None). Accetta epoch
+    (secondi, Yahoo regularMarketTime), datetime e stringhe ISO/data. Un
+    timestamp illeggibile NON diventa la data del run: resta assente e
+    dichiarato, perche' un FX datato col giorno di lettura ma spacciato per
+    data di mercato e' esattamente il falso fresco da evitare."""
+    if valore is None or isinstance(valore, bool):
+        return None, None
+    try:
+        if isinstance(valore, (int, float)):
+            if not math.isfinite(valore) or valore <= 0:
+                return None, None
+            dt = datetime.fromtimestamp(float(valore), timezone.utc)
+        elif isinstance(valore, datetime):
+            dt = valore if valore.tzinfo else valore.replace(tzinfo=timezone.utc)
+            dt = dt.astimezone(timezone.utc)
+        else:
+            s = str(valore).strip()
+            if not s:
+                return None, None
+            if len(s) == 10:
+                d = datetime.fromisoformat(s).date()
+                return None, d.isoformat()   # solo data: nessun orario inventato
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            dt = dt.astimezone(timezone.utc)
+    except Exception:  # noqa: BLE001
+        return None, None
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ"), dt.date().isoformat()
+
+
+def _data_iso(valore):
+    """Prima data ISO valida in un campo asof/data/timestamp, o None."""
+    _ts, d = _timestamp_iso(valore)
+    return d
+
+
+def sedute_tra(data_a, data_b):
+    """Sedute (giorni feriali) fra due date ISO: venerdi'->lunedi' = 1,
+    venerdi'->martedi' = 2, stessa data = 0. Festivita' ignorate e
+    dichiarato: e' un'approssimazione per il flag di divergenza VIX/VXN
+    (>1 seduta), non un calendario di borsa. None se una data manca."""
+    da, db = _data_iso(data_a), _data_iso(data_b)
+    if not da or not db:
+        return None
+    from datetime import date as _date, timedelta as _td
+    lo = _date.fromisoformat(min(da, db))
+    hi = _date.fromisoformat(max(da, db))
+    n, d = 0, lo
+    while d < hi:
+        d += _td(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n
+
+
+def leggi_eurusd(leggi=None, adesso=None):
+    """EUR/USD per le conversioni in euro: MAI muto e MAI senza data. Prima
+    un'eccezione Yahoo diventava 1.08 in silenzio e totali EUR, VaR/ES in
+    euro e tax_est uscivano come se il cambio fosse di mercato; e anche il
+    cambio letto non portava nessuna data, quindi un valore congelato dalla
+    fonte era indistinguibile da uno fresco. Ora il ripiego resta (la
+    pipeline non muore per un cambio), ma porta fonte, flag, errore e
+    `eurusd_letto_il` (istante di lettura); se la fonte espone il suo
+    timestamp (Yahoo regularMarketTime, best-effort: fast_info non lo ha)
+    escono anche `eurusd_source_timestamp` ed `eurusd_data`, altrimenti
+    restano None DICHIARATI nella fonte, mai sostituiti dalla data del run.
+    `leggi` si sostituisce nei test e puo' ritornare un numero, una coppia
+    (valore, timestamp) o un dict {valore, timestamp|regularMarketTime|data}.
+    Ritorna {valore, eurusd_fonte, eurusd_fallback, eurusd_errore,
+    eurusd_data, eurusd_source_timestamp, eurusd_letto_il}."""
+    letto_il = (adesso or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    letto_il = letto_il.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if leggi is None:
+        def leggi():
+            t = yf.Ticker("EURUSD=X")
+            prezzo = t.fast_info.last_price
+            ts = None
+            try:   # best-effort: se info non risponde il prezzo resta, il ts no
+                ts = (t.info or {}).get("regularMarketTime")
+            except Exception:  # noqa: BLE001
+                ts = None
+            return {"valore": prezzo, "timestamp": ts}
+    try:
+        grezzo = leggi()
+        ts_grezzo = None
+        if isinstance(grezzo, dict):
+            ts_grezzo = next((grezzo[k] for k in
+                              ("timestamp", "source_timestamp", "regularMarketTime",
+                               "eurusd_source_timestamp", "data", "eurusd_data", "asof")
+                              if grezzo.get(k) is not None), None)
+            grezzo = next((grezzo[k] for k in
+                           ("valore", "value", "last_price", "price", "eurusd")
+                           if grezzo.get(k) is not None), None)
+        elif isinstance(grezzo, (tuple, list)) and len(grezzo) == 2:
+            grezzo, ts_grezzo = grezzo
+        if isinstance(grezzo, bool):
+            raise ValueError(f"EUR/USD booleano, non una misura: {grezzo}")
+        v = float(grezzo)
+        if not math.isfinite(v) or not EURUSD_RANGE[0] <= v <= EURUSD_RANGE[1]:
+            raise ValueError(f"EUR/USD implausibile: {v}")
+    except Exception as e:  # noqa: BLE001
+        return {"valore": EURUSD_FALLBACK,
+                "eurusd_fonte": f"fallback costante {EURUSD_FALLBACK} (Yahoo EURUSD=X non letto)",
+                "eurusd_fallback": True,
+                "eurusd_errore": f"{type(e).__name__}: {e}"[:160],
+                "eurusd_data": None, "eurusd_source_timestamp": None,
+                "eurusd_letto_il": letto_il}
+    ts_iso, data_iso = _timestamp_iso(ts_grezzo)
+    fonte = "yahoo:EURUSD=X fast_info.last_price"
+    fonte += (f"; source_timestamp {ts_iso or data_iso}" if (ts_iso or data_iso)
+              else "; timestamp sorgente non disponibile dalla fonte "
+                   "(fast_info senza orario, regularMarketTime non letto): "
+                   "data di mercato non dichiarata, vale eurusd_letto_il")
+    return {"valore": v, "eurusd_fonte": fonte,
+            "eurusd_fallback": False, "eurusd_errore": None,
+            "eurusd_data": data_iso, "eurusd_source_timestamp": ts_iso,
+            "eurusd_letto_il": letto_il}
+
+
 def validate_macro(macro, righe=None):
     """DATA ASSERTIONS (post-incidente margin debt congelato): valida il macro PRIMA che
     finisca nel payload AI. Due famiglie di regole:
@@ -7719,6 +7973,12 @@ def validate_macro(macro, righe=None):
         if status != "ok":
             alerts.append(f"{key}: {status}{' — ' + note if note else ''}")
 
+    def _num(v):
+        # bool e' sottoclasse di int: True passava come EUR/USD 1.0, fedfunds
+        # 1%, score 1 e usciva "ok" (audit Antigravity). Un bool, un NaN o un
+        # infinito non sono una misura: fuori dai gate numerici, come _finite_pos.
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
     # --- margin debt: fonte giusta + fresco + plausibile ---
     md = macro.get("margin_debt")
     if not md:
@@ -7726,10 +7986,10 @@ def validate_macro(macro, righe=None):
     elif md.get("unreliable"):
         add("margin_debt", md.get("date"), 90, "unreliable",
             f"serie {md.get('series')} ≠ FINRA (misura diversa): NON usare per decisioni di leva")
-    elif md.get("value", 0) < 800_000:
+    elif not _num(md.get("value")) or md["value"] < 800_000:
         md["unreliable"] = True
         add("margin_debt", md.get("date"), 90, "implausible",
-            f"${md.get('value'):,}M < $800 mld nel 2026 = dato spazzatura")
+            f"valore {md.get('value')!r} non numerico o < $800 mld nel 2026 = dato spazzatura")
     else:
         a = age_of(md.get("date"))
         add("margin_debt", md.get("date"), 90,
@@ -7738,7 +7998,7 @@ def validate_macro(macro, righe=None):
         # v496 — la variazione annua e la sua distribuzione vengono dal FILE STORICO FINRA (xlsx): la
         # tabella della pagina copre 12 mesi e non le permette. Se il file non e' stato letto il buco
         # deve suonare, non sparire (v389: un try/except per-fonte spegne una funzionalita' in silenzio).
-        _st_ok = md.get("yoy") is not None and md.get("yoy_rango") is not None
+        _st_ok = _num(md.get("yoy")) and _num(md.get("yoy_rango"))
         add("margin_debt_storico", md.get("date"), 90, "ok" if _st_ok else "missing",
             "" if _st_ok else "variazione annua o sua distribuzione non calcolabili: storico FINRA (xlsx) non letto")
 
@@ -7760,11 +8020,15 @@ def validate_macro(macro, righe=None):
         a = age_of(i.get("date"))
         # threshold: un'inflazione a 0% o un PMI fuori [25,75] = spazzatura API → nullo
         num = None
-        try:
-            num = float(re.sub(r"[^\d.\-]", "", str(i.get("value"))))
-        except Exception:  # noqa: BLE001
-            pass
-        if k in ("cpi", "pce") and num == 0:
+        if not isinstance(i.get("value"), bool):
+            try:
+                num = float(re.sub(r"[^\d.\-]", "", str(i.get("value"))))
+            except Exception:  # noqa: BLE001
+                pass
+        if isinstance(i.get("value"), bool):
+            i["value"] = "n.d."
+            add(k, i.get("date"), MAX_AGE[k], "implausible", "valore booleano, non una misura: nullato")
+        elif k in ("cpi", "pce") and num == 0:
             i["value"] = "n.d."
             add(k, i.get("date"), MAX_AGE[k], "implausible", "inflazione 0% = spazzatura API, valore nullato")
         elif k == "umich" and num is not None and not 30 <= num <= 120:
@@ -7773,23 +8037,123 @@ def validate_macro(macro, righe=None):
         else:
             add(k, i.get("date"), MAX_AGE[k], "ok" if (a is not None and a <= MAX_AGE[k]) else "stale")
 
-    # --- VIX: alta frequenza, deve esserci ed essere plausibile a ogni run ---
-    vix = macro.get("vix") or {}
-    v = vix.get("value")
-    if v is None:
-        add("vix", None, 2, "missing")
-    elif not 5 <= v <= 150:
-        vix["value"] = None
-        add("vix", None, 2, "implausible", f"VIX {v} fuori range [5,150], nullato")
+    # --- EUR/USD: il cambio delle conversioni in euro, col suo fallback dichiarato ---
+    # Un 1.08 muto (eccezione Yahoo ingoiata) faceva sembrare di mercato totali EUR,
+    # VaR/ES in euro e tax_est calcolati su una costante: ora il fallback e' un alert.
+    # E il cambio letto deve essere DATATO: prima il check timbrava `today`
+    # qualunque fosse la data vera del cambio, quindi un FX congelato dalla
+    # fonte usciva fresco per costruzione. Ora la data del check e' quella
+    # sorgente (eurusd_data/source_timestamp) se la fonte la espone, altrimenti
+    # l'istante di lettura dichiarato (eurusd_letto_il) con l'assenza del
+    # timestamp sorgente scritta nella nota; senza nessuna delle due, missing.
+    _fx_v, _fx_fonte = macro.get("eurusd"), macro.get("eurusd_fonte")
+    _fx_fb = macro.get("eurusd_fallback")
+    _fx_ts = macro.get("eurusd_source_timestamp")
+    _fx_data = _data_iso(macro.get("eurusd_data")) or _data_iso(_fx_ts)
+    _fx_letto = macro.get("eurusd_letto_il")
+    _fx_letto_data = _data_iso(_fx_letto)
+    if _fx_fb:
+        add("eurusd", _fx_letto_data, None, "degraded",
+            f"fallback EUR/USD {_fx_v}: cambio NON letto ({macro.get('eurusd_errore') or _fx_fonte}); "
+            "costante di ripiego usata per totali EUR, VaR/ES in euro e tax_est — "
+            f"valori in euro condizionali, non di mercato; tentativo letto_il {_fx_letto or 'n.d.'}")
+    elif _fx_v is None or not _fx_fonte or _fx_fb is None:
+        add("eurusd", None, None, "missing",
+            "eurusd/eurusd_fonte/eurusd_fallback non dichiarati in macro: "
+            "conversione in euro senza provenienza")
+    elif not _num(_fx_v) or not EURUSD_RANGE[0] <= _fx_v <= EURUSD_RANGE[1]:
+        add("eurusd", _fx_data or _fx_letto_data, None, "implausible",
+            f"EUR/USD {_fx_v} fuori range {EURUSD_RANGE} (fonte {_fx_fonte})")
+    elif _fx_data:
+        _fx_age = age_of(_fx_data)
+        _fx_sedute = sedute_tra(_fx_data, today.isoformat())
+        _fx_futuro = _fx_data > today.isoformat()
+        add("eurusd", _fx_data, 4,
+            "degraded" if _fx_futuro else
+            "ok" if (_fx_sedute is not None and _fx_sedute <= 1) else "stale",
+            f"fonte {_fx_fonte}; eurusd_data {_fx_data}"
+            + (f", source_timestamp {_fx_ts}" if _fx_ts else
+               ", source_timestamp non disponibile (solo data sorgente)")
+            + f", letto_il {_fx_letto or 'n.d.'}"
+            + (f"; data sorgente FUTURA rispetto al run ({today.isoformat()}): "
+               "timestamp incoerente, cambio non databile" if _fx_futuro else
+               f"; eta' sorgente {_fx_age} giorni / {_fx_sedute} sedute"
+               + ("" if (_fx_sedute is not None and _fx_sedute <= 1) else
+                  ": cambio fermo a oltre 1 seduta, conversioni EUR su FX datato")))
+    elif _fx_letto_data:
+        _fx_letto_sedute = sedute_tra(_fx_letto_data, today.isoformat())
+        add("eurusd", _fx_letto_data, 4,
+            "degraded" if _fx_letto_data > today.isoformat() else
+            "ok" if (_fx_letto_sedute is not None and _fx_letto_sedute <= 1) else "stale",
+            f"fonte {_fx_fonte}; eurusd_data/source_timestamp non disponibili dalla "
+            f"fonte (dichiarato, non inventati): cambio datato solo dall'istante di "
+            f"lettura eurusd_letto_il {_fx_letto} ({_fx_letto_sedute} sedute fa), "
+            "freschezza di mercato non verificabile")
     else:
-        add("vix", today.isoformat(), 2, "ok")
+        add("eurusd", None, None, "missing",
+            f"EUR/USD {_fx_v} senza data: eurusd_data, eurusd_source_timestamp ed "
+            f"eurusd_letto_il assenti (fonte {_fx_fonte}): conversione in euro "
+            "non databile, un cambio congelato sarebbe indistinguibile da uno fresco")
+
+    # --- VIX/VXN: alta frequenza, plausibili e DATATI dalla loro barra ---
+    # Prima il check VIX timbrava `today` e usciva ok con qualunque asof:
+    # un VIX fermo da una settimana e un VXN di un'altra seduta si leggevano
+    # come una coppia coerente di oggi (date miste). Ora ogni indice porta
+    # la data della sua barra, l'eta' si misura in sedute (venerdi' letto
+    # lunedi' = 1, fisiologico; oltre = stale) e la coppia ha un check suo:
+    # divergenza >1 seduta fra VIX e VXN = degraded dichiarato.
+    _vol_date = {}
+    for _nome, _chiave in (("VIX", "vix"), ("VXN", "vxn")):
+        _blocco = macro.get(_chiave) if isinstance(macro.get(_chiave), dict) else {}
+        _val = _blocco.get("value")
+        _asof = _data_iso(_blocco.get("asof") or _blocco.get("data")
+                          or _blocco.get("date"))
+        _vol_date[_chiave] = _asof
+        if _val is None:
+            add(_chiave, _asof, 4, "missing",
+                f"{_nome} non letto in questo run: assenza dichiarata, non volatilita' neutrale")
+        elif not _num(_val) or not 5 <= _val <= 150:
+            _blocco["value"] = None
+            add(_chiave, _asof, 4, "implausible",
+                f"{_nome} {_val} fuori range [5,150], nullato")
+        elif not _asof:
+            add(_chiave, None, 4, "stale",
+                f"{_nome} {_val} senza data della barra (asof assente): "
+                "non databile, non e' un valore di oggi per costruzione")
+        elif _asof > today.isoformat():
+            add(_chiave, _asof, 4, "degraded",
+                f"{_nome} {_val} con asof {_asof} FUTURO rispetto al run "
+                f"({today.isoformat()}): data incoerente")
+        else:
+            _eta_sedute = sedute_tra(_asof, today.isoformat())
+            add(_chiave, _asof, 4,
+                "ok" if (_eta_sedute is not None and _eta_sedute <= 1) else "stale",
+                f"{_nome} {_val} asof {_asof} ({_eta_sedute} sedute fa, "
+                f"fonte {_blocco.get('fonte') or _blocco.get('source') or 'n.d.'})"
+                + ("" if (_eta_sedute is not None and _eta_sedute <= 1) else
+                   ": barra ferma a oltre 1 seduta"))
+    _div_vol = sedute_tra(_vol_date.get("vix"), _vol_date.get("vxn"))
+    if _div_vol is None:
+        add("vix_vxn_date", _vol_date.get("vix") or _vol_date.get("vxn"), None,
+            "missing",
+            f"coerenza date VIX/VXN non verificabile: VIX asof "
+            f"{_vol_date.get('vix') or 'n.d.'}, VXN asof {_vol_date.get('vxn') or 'n.d.'} "
+            "— la coppia non va letta come stessa seduta")
+    else:
+        add("vix_vxn_date", max(_vol_date["vix"], _vol_date["vxn"]), None,
+            "ok" if _div_vol <= 1 else "degraded",
+            f"VIX asof {_vol_date['vix']}, VXN asof {_vol_date['vxn']}: "
+            f"divergenza {_div_vol} sedute"
+            + (" (entro 1 seduta)" if _div_vol <= 1 else
+               " (>1 seduta: date miste, VIX e VXN non descrivono la stessa "
+               "seduta e il loro confronto/ratio e' condizionale)"))
 
     # --- Fed Funds: il tasso resta valido fino al prossimo FOMC, ma la rilevazione dev'esserci ---
     fm = macro.get("fed_market") or {}
     r = fm.get("current_rate")
     if r is None:
         add("fedfunds", fm.get("rate_date"), 60, "missing")
-    elif not 0 < r < 10:
+    elif not _num(r) or not 0 < r < 10:
         fm["current_rate"] = None
         add("fedfunds", fm.get("rate_date"), 60, "implausible", f"tasso {r}% fuori range, nullato")
     else:
@@ -7804,8 +8168,8 @@ def validate_macro(macro, righe=None):
         add("fedwatch", None, 5, "missing", "blocco assente: contratto del mese in corso non letto")
     else:
         efq = fwq.get("effr") or {}
-        persi = [c.get("simbolo") for c in (fwq.get("contratti") or []) if c.get("prezzo") is None]
-        if efq.get("valore") is None:
+        persi = [c.get("simbolo") for c in (fwq.get("contratti") or []) if not _num(c.get("prezzo"))]
+        if not _num(efq.get("valore")):
             add("fedwatch", None, 5, "missing", "EFFR giornaliero non letto (NY Fed e FRED): la catena non si calcola")
         else:
             aq = age_of(efq.get("data"))
@@ -7836,7 +8200,7 @@ def validate_macro(macro, righe=None):
     # v510 — IL FEAR & GREED NON ERA SORVEGLIATO: un blocco che il pacchetto pubblica e nessun check guarda (v390).
     #   Massimo 5 giorni dalla rilevazione (convenzione: un venerdi' letto il mercoledi' dopo, o un fine settimana lungo)
     _fg = macro.get("fear_greed") or {}
-    if _fg.get("score") is None:
+    if not _num(_fg.get("score")):
         add("fear_greed", None, 5, "missing", "CNN non letta in questo run: il sentiment manca, non e' neutrale")
     else:
         _a_fg = age_of(_fg.get("asof"))
@@ -7861,7 +8225,8 @@ def validate_macro(macro, righe=None):
 
     # --- valutazione mercato (forward P/E, S&P P/E): se mancano il quadro leva è monco ---
     for k, obj in (("forward_pe", macro.get("forward_pe")), ("sp500_pe", macro.get("sp500_pe"))):
-        val = (obj or {}).get("value") or (obj or {}).get("current")
+        val = next((x for x in ((obj or {}).get("value"), (obj or {}).get("current"))
+                    if _num(x) and x), None)
         # v164: si timbrava today.isoformat() a prescindere → age_days sempre 0 e max_age=40 MAI
         # attivabile: un valore carry-forward fino a 45 giorni passava come "rilevato oggi, ok" e
         # guidava l'escalation "RISCHIO SISTEMICO ELEVATO". Ora si usa la data REALE del dato.
@@ -7934,7 +8299,7 @@ def validate_macro(macro, righe=None):
     cb = macro.get("credito_banche") or {}
     for _k, _max in (("sloos", 200), ("nfci", 30)):   # SLOOS e' trimestrale, NFCI settimanale
         _v = cb.get(_k)
-        if not _v:
+        if not isinstance(_v, dict) or not _num(_v.get("valore")):
             add(f"credito_{_k}", None, _max, "missing", "serie non disponibile in questo run")
         else:
             _a = age_of(_v.get("data"))
@@ -7943,7 +8308,7 @@ def validate_macro(macro, righe=None):
 
     # v465 — la fonte nasce sorvegliata (v390): giornaliera, 5 giorni coprono un ponte festivo
     _cc = macro.get("credit_ccc")
-    if not _cc:
+    if not isinstance(_cc, dict) or not _num(_cc.get("valore")):
         add("credito_ccc", None, 5, "missing", "spread CCC non disponibile in questo run")
     else:
         _a = age_of(_cc.get("data"))
@@ -8010,7 +8375,7 @@ def validate_macro(macro, righe=None):
                if _dsec.get("in_attesa") else ""))
 
     bce = macro.get("bce") or {}
-    if not bce.get("tasso_rifinanziamento"):
+    if not _num(bce.get("tasso_rifinanziamento")) or not bce["tasso_rifinanziamento"]:
         add("bce", None, 10, "missing", "BCE non raggiungibile: nessun tasso in euro in questo run")
     else:
         _a = age_of(bce.get("data"))
@@ -8115,33 +8480,91 @@ def validate_macro(macro, righe=None):
                 and not re.search(r"[\^=]|\-", str(r.get("ticker") or ""))]
         _prim_usd = sum(1 for r in _usd if r.get("price_src") in ("twelvedata", "tiingo"))
         _configurata = bool(_fo.get("twelvedata_configurata") or _fo.get("tiingo_configurata"))
-        try:
-            _risparmiate = int(_fo.get("twelvedata_risparmiate_gate_quota")
-                               or _fo.get("twelvedata_risparmiate_gate_intraday") or 0)
-        except (TypeError, ValueError):
-            _risparmiate = 0
-        _attese = max(len(_usd) - min(_risparmiate, len(_usd)), 0)
+        # v579 — Twelve a zero righe con Yahoo effettiva NON e' ok per il solo
+        # fatto che il gate quota dichiari risparmi: attese=0 scusa solo se e'
+        # DICHIARATO esplicitamente (twelvedata_chiamate_attese=0 in
+        # fonti_operative, scritto da main) E i contatori sono coerenti con
+        # quel risparmio totale (risparmiate == simboli USD, chiamate/
+        # successi/fallimenti tutti 0). Prima attese=0 era solo DERIVATO da
+        # risparmiate>=simboli: un contatore gonfiato, chiamate fallite o la
+        # dichiarazione assente uscivano comunque «ok» con Yahoo totale.
+        def _contatore(_k):
+            _v = _fo.get(_k)
+            return int(_v) if (_num(_v) and float(_v).is_integer()) else None
+        _chiamate = _contatore("twelvedata_chiamate")
+        _successi = _contatore("twelvedata_successi")
+        _fallimenti = _contatore("twelvedata_fallimenti")
+        _attese_dich = _contatore("twelvedata_chiamate_attese")
+        _risp_quota = _contatore("twelvedata_risparmiate_gate_quota")
+        _risp_intra = _contatore("twelvedata_risparmiate_gate_intraday")
+        _risparmiate = _risp_quota if _risp_quota is not None else (
+            _risp_intra if _risp_intra is not None else 0)
+        _attese = max(len(_usd) - min(max(_risparmiate, 0), len(_usd)), 0)
         _copertura = (_prim_usd / _attese) if _attese else None
-        if _attese and _copertura is not None and _copertura < 0.8:
+        _zero_dichiarato = (_attese_dich == 0 and _risparmiate == len(_usd)
+                            and _chiamate == 0 and _successi == 0
+                            and _fallimenti == 0)
+        _incoerenze = []
+        if (_risp_quota is not None and _risp_intra is not None
+                and _risp_quota != _risp_intra):
+            _incoerenze.append(f"risparmiate quota {_risp_quota} != intraday {_risp_intra}")
+        if _risparmiate < 0 or _risparmiate > len(_usd):
+            _incoerenze.append(f"risparmiate {_risparmiate} fuori dal perimetro "
+                               f"di {len(_usd)} simboli USD")
+        if _attese_dich is not None and _attese_dich != _attese:
+            _incoerenze.append(f"chiamate attese dichiarate {_attese_dich} != "
+                               f"attese calcolate {_attese}")
+        if any(_c is not None and _c < 0 for _c in (_chiamate, _successi, _fallimenti)):
+            _incoerenze.append("contatori Twelve negativi")
+        if (None not in (_chiamate, _successi, _fallimenti)
+                and _successi + _fallimenti > _chiamate):
+            _incoerenze.append(f"successi+fallimenti {_successi}+{_fallimenti} "
+                               f"> chiamate {_chiamate}")
+        if not _attese and len(_usd) and not _zero_dichiarato:
+            _incoerenze.append(
+                "attese=0 NON dichiarato/coerente (serve "
+                "twelvedata_chiamate_attese=0 con risparmiate=simboli USD e "
+                f"chiamate/successi/fallimenti=0; qui attese_dichiarate="
+                f"{_attese_dich if _attese_dich is not None else 'n.d.'}, "
+                f"risparmiate={_risparmiate}/{len(_usd)}, chiamate="
+                f"{_chiamate if _chiamate is not None else 'n.d.'}, successi="
+                f"{_successi if _successi is not None else 'n.d.'}, fallimenti="
+                f"{_fallimenti if _fallimenti is not None else 'n.d.'})")
+        _twelve_zero_yahoo = (_fonti.get("twelvedata", 0) == 0
+                              and _fonti.get("yahoo", 0) > 0)
+        if _incoerenze:
             _stato_fp = "degraded"
-        elif _prim_righe or (_risparmiate and not _attese) or (
-                _configurata and _attese and _copertura is not None and _copertura >= 0.8):
+        elif _attese and _copertura is not None and _copertura < 0.8:
+            _stato_fp = "degraded"
+        elif not _attese and _zero_dichiarato:
             _stato_fp = "ok"
+        elif _attese and _copertura is not None and _copertura >= 0.8:
+            _stato_fp = "ok"
+        elif _twelve_zero_yahoo and len(_usd):
+            _stato_fp = "degraded"
         else:
             _stato_fp = "stale"
         add("fonti_prezzi", today.isoformat(), None, _stato_fp,
             f"Twelve Data righe {_fonti.get('twelvedata', 0)} configurata={bool(_fo.get('twelvedata_configurata'))} "
             f"chiamate={_fo.get('twelvedata_chiamate', 'n.d.')} successi={_fo.get('twelvedata_successi', 'n.d.')} "
             f"fallimenti={_fo.get('twelvedata_fallimenti', 'n.d.')} "
-            f"risparmiate_gate_quota={_risparmiate}; "
+            f"risparmiate_gate_quota={_risparmiate} "
+            f"chiamate_attese_dichiarate={_attese_dich if _attese_dich is not None else 'n.d.'}; "
             f"Tiingo righe {_fonti.get('tiingo', 0)} configurata={bool(_fo.get('tiingo_configurata'))}; "
+            f"Yahoo righe {_fonti.get('yahoo', 0)}; "
             f"copertura primaria {_prim_usd}/{_attese} chiamate attese "
             f"({len(_usd)} simboli USD, {_risparmiate} risparmiate dal gate quota)"
             + (f" ({_copertura*100:.0f}%)" if _copertura is not None else "")
-            + ("; DEGRADED: copertura primaria <80% delle chiamate attese, Yahoo effettiva sulla maggioranza"
+            + (f"; DEGRADED: incoerenza fonti_prezzi — {'; '.join(_incoerenze)}"
+               + ("; Twelve Data zero righe e Yahoo fonte effettiva: il risparmio "
+                  "gate quota da solo non basta a dichiarare ok"
+                  if _twelve_zero_yahoo else "")
+               if _incoerenze else
+               "; DEGRADED: copertura primaria <80% delle chiamate attese, Yahoo effettiva sulla maggioranza"
                if _stato_fp == "degraded" else
-               "; risparmio quota dichiarato (chiusura definitiva in PREV_DATA), "
-               "nessuna chiamata attesa, Yahoo dichiarato" if _risparmiate and not _attese else
+               "; attese=0 dichiarato e coerente: risparmio quota totale "
+               "(chiusura definitiva in PREV_DATA), nessuna chiamata attesa, "
+               "Yahoo dichiarato" if not _attese and _zero_dichiarato else
                "; fonte primaria operativa" if _prim_righe else
                "; nessuna primaria operativa in questo snapshot: Yahoo e' la fonte effettiva/fallback dichiarato"))
 
@@ -8822,23 +9245,70 @@ def compute_risk_metrics(rows, watch_rows=None):
       del portafoglio (per la watchlist: vs le posizioni possedute → filtro d'ingresso);
     - MCR: contributo Euler al rischio, quota % della varianza del NAV a quote
       costanti attribuibile a ogni posizione (Cov(c_i, r_NAV)/Var(r_NAV)).
-    Ritorna {"sharpe", "portfolio_beta_ndx", "avg_pairwise_corr"} e annota le row in place."""
-    series, weights = {}, {}
-    for r in rows:
+    Ritorna {"sharpe", "portfolio_beta_ndx", "avg_pairwise_corr", ...} e annota le row
+    in place. La BASE esce sempre col numero (denominatore non dichiarato = numero
+    non interpretabile): n_nomi/nomi_inclusi/nomi_esclusi col motivo, denominatore
+    (controvalore MTM dei soli inclusi; BTP, liquidita' ed esclusi fuori), finestra
+    (intersezione delle date) e copertura del beta. Se il calcolo non parte ritorna
+    comunque la base con le metriche a None e il motivo, mai un None muto."""
+    series, weights, esclusi = {}, {}, []
+    for r in rows or []:
+        tk = r.get("ticker")
         rs, ds = r.get("_ret_series"), r.get("_ret_dates")
         val = r.get("value") if r.get("value") is not None else r.get("controvalore")
-        if rs and ds and val and len(rs) == len(ds) and len(rs) >= 60:
-            series[r["ticker"]] = pd.Series(rs, index=pd.to_datetime(ds))
-            weights[r["ticker"]] = float(val)
+        try:
+            val = float(val) if val is not None else None
+        except (TypeError, ValueError):
+            val = None
+        if not (rs and ds and len(rs) == len(ds) and len(rs) >= 60):
+            esclusi.append({"ticker": tk, "motivo": "serie log-rendimenti assente, "
+                            "date non allineate o <60 sedute"})
+        elif not val or val <= 0 or not math.isfinite(val):
+            esclusi.append({"ticker": tk, "motivo": "controvalore assente o non positivo"})
+        else:
+            if tk in series:
+                esclusi.append({"ticker": tk, "motivo": "riga duplicata: resta l'ultima"})
+            series[tk] = pd.Series(rs, index=pd.to_datetime(ds))
+            weights[tk] = val
+
+    def _base(inclusi, df=None, motivo=None):
+        fin = {"finestra_sedute": int(df.shape[0]) if df is not None and df.shape[0] else None,
+               "finestra_da": str(df.index[0].date()) if df is not None and df.shape[0] else None,
+               "finestra_a": str(df.index[-1].date()) if df is not None and df.shape[0] else None}
+        base = {"denominatore": "controvalore MTM corrente delle sole posizioni incluse "
+                                "(pesi normalizzati a 100% sugli inclusi); BTP, liquidita' "
+                                "e nomi esclusi fuori dal denominatore; VaR/ES % su questo "
+                                "comparto, conversione EUR in totals sull'azionario USD totale",
+                "denominatore_valore_incluso": round(sum(weights[t] for t in inclusi), 2) if inclusi else None,
+                "n_nomi": len(inclusi), "nomi_inclusi": list(inclusi),
+                "n_esclusi": len(esclusi), "nomi_esclusi": list(esclusi),
+                **fin,
+                "finestra_definizione": "intersezione delle date dei log-rendimenti dei nomi "
+                                        "inclusi, minimo 60 sedute"}
+        if motivo:
+            base["motivo_non_calcolato"] = motivo
+        return base
+
+    def _non_calcolato(inclusi, df, motivo):
+        base = _base(inclusi, df, motivo)
+        return {"sharpe": None, "sortino": None, "portfolio_beta_ndx": None,
+                "avg_pairwise_corr": None, "var95_1d_pct": None, "es95_1d_pct": None,
+                "var95_hist_pct": None, "es95_hist_pct": None,
+                "metodo_rischio": None, "base_rischio": base,
+                **{k: base[k] for k in
+                   ("denominatore", "denominatore_valore_incluso", "n_nomi", "nomi_inclusi",
+                    "n_esclusi", "nomi_esclusi", "finestra_sedute", "finestra_da", "finestra_a")}}
+
     if not series:
-        return None
+        return _non_calcolato([], None, "nessuna posizione con serie >=60 sedute e controvalore")
     df = pd.DataFrame(series).dropna()
     if df.shape[0] < 60 or df.shape[1] < 1:
-        return None
+        return _non_calcolato(list(series), df,
+                              f"intersezione delle serie {df.shape[0]} sedute (<60): rischio non calcolato")
     tickers = list(df.columns)
     w = np.array([weights[t] for t in tickers], dtype=float)
     if w.sum() <= 0:
-        return None
+        return _non_calcolato(tickers, df, "controvalore incluso non positivo")
     w = w / w.sum()
 
     def _naive(ix):
@@ -8980,10 +9450,27 @@ def compute_risk_metrics(rows, watch_rows=None):
     # non era pubblicato da nessuna parte, mentre il blocco del drawdown nel pacchetto dichiara
     # le proprie "~125 sedute". Due misure di rischio dello stesso libro, affiancate, su finestre
     # diverse e una sola dichiarata: è la classe "denominatori non dichiarati" fra due blocchi.
+    # base esplicita: chi e' dentro il denominatore, chi ne e' fuori e perche',
+    # su quale finestra; il beta di portafoglio si rinormalizza sui soli beta noti,
+    # quindi anche la sua copertura in peso/nomi va dichiarata, non assorbita.
+    base = _base(tickers, df)
+    base["beta_n_nomi"] = len(known)
+    base["beta_nomi_esclusi"] = [t for t in tickers if betas.get(t) is None]
+    base["beta_copertura_peso_pct"] = round(sum(x[0] for x in known) * 100, 2) if known else None
+    base["corr_n_coppie"] = len(tickers) * (len(tickers) - 1) // 2
     return {"sharpe": sharpe, "sortino": sortino, "portfolio_beta_ndx": port_beta,
             "avg_pairwise_corr": avg_pairwise,
-            "finestra_sedute": int(df.shape[0]),
-            "finestra_da": str(df.index[0].date()), "finestra_a": str(df.index[-1].date()),
+            "finestra_sedute": base["finestra_sedute"],
+            "finestra_da": base["finestra_da"], "finestra_a": base["finestra_a"],
+            "denominatore": base["denominatore"],
+            "denominatore_valore_incluso": base["denominatore_valore_incluso"],
+            "n_nomi": base["n_nomi"], "nomi_inclusi": base["nomi_inclusi"],
+            "n_esclusi": base["n_esclusi"], "nomi_esclusi": base["nomi_esclusi"],
+            "beta_n_nomi": base["beta_n_nomi"],
+            "beta_nomi_esclusi": base["beta_nomi_esclusi"],
+            "beta_copertura_peso_pct": base["beta_copertura_peso_pct"],
+            "corr_n_coppie": base["corr_n_coppie"],
+            "base_rischio": base,
             "var95_1d_pct": var95_1d_pct, "es95_1d_pct": es95_1d_pct,
             "var95_hist_pct": var95_hist_pct, "es95_hist_pct": es95_hist_pct,
             "metodo_rischio": "NAV quote costanti Σq_i·P_i,t; log-rendimenti intersezione "
@@ -9229,10 +9716,19 @@ def main():
     # v551: stop ratchet rimosso; ATR/supporti restano misure descrittive.
 
 
-    try:
-        eurusd = float(yf.Ticker("EURUSD=X").fast_info.last_price)
-    except Exception:  # noqa: BLE001
-        eurusd = 1.08
+    # EUR/USD mai muto: il fallback 1.08 resta solo dichiarato (macro + alert qualita')
+    _fx = leggi_eurusd()
+    eurusd = _fx["valore"]
+    macro["eurusd"] = round(eurusd, 4)
+    macro["eurusd_fonte"] = _fx["eurusd_fonte"]
+    macro["eurusd_fallback"] = _fx["eurusd_fallback"]
+    macro["eurusd_errore"] = _fx["eurusd_errore"]
+    macro["eurusd_data"] = _fx["eurusd_data"]
+    macro["eurusd_source_timestamp"] = _fx["eurusd_source_timestamp"]
+    macro["eurusd_letto_il"] = _fx["eurusd_letto_il"]
+    if _fx["eurusd_fallback"]:
+        print(f"!! EUR/USD fallback {eurusd}: {_fx['eurusd_errore']} — conversioni EUR condizionali",
+              file=sys.stderr)
 
     # ═══ v549 — I TOTALI SUL PERIMETRO VERO ═════════════════════════════════════════════
     # `equities` e' vuoto da quando le azioni vivono in watchlist con qta/pmc/controvalore
@@ -9330,12 +9826,23 @@ def main():
 
     _predictions = fetch_predictions()
     _ora_run = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # v579: attese DICHIARATE, stesso perimetro USD di validate_macro
+    # (fetch_symbol.riserva_possibile): senza questa dichiarazione un
+    # Twelve a zero righe con Yahoo totale non puo' uscire ok dal solo
+    # risparmio gate quota; attese=0 dichiarato+coerente e' l'unica scusa.
+    _simboli_usd = sum(1 for r in list(watchlist) + list(equities)
+                       if str(r.get("currency") or "USD") == "USD"
+                       and not re.search(r"[\^=]|\-", str(r.get("ticker") or "")))
+    _chiamate_attese = max(_simboli_usd - min(max(_TD_RISPARMIATE[0], 0),
+                                              _simboli_usd), 0)
     macro["fonti_operative"] = {
         "twelvedata_configurata": bool(os.environ.get("TWELVE_DATA_API_KEY")),
         "twelvedata_chiamate": _TD_CALLS[0], "twelvedata_successi": _TD_OK[0],
         "twelvedata_fallimenti": _TD_FAIL[0],
         "twelvedata_risparmiate_gate_quota": _TD_RISPARMIATE[0],
         "twelvedata_risparmiate_gate_intraday": _TD_RISPARMIATE[0],
+        "twelvedata_simboli_usd": _simboli_usd,
+        "twelvedata_chiamate_attese": _chiamate_attese,
         "twelvedata_nota_quota": ("v572: chiamata risparmiata quando PREV_DATA ha gia' la "
                                   "chiusura dell'ultima seduta completa (intraday, pre/post, "
                                   "weekend); copertura sulle chiamate attese, risparmio qui"),
@@ -9377,6 +9884,11 @@ def main():
         "portfolio_state": _portfolio_state,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "eurusd": round(eurusd, 4),
+        "eurusd_fonte": _fx["eurusd_fonte"],
+        "eurusd_fallback": _fx["eurusd_fallback"],
+        "eurusd_data": _fx["eurusd_data"],
+        "eurusd_source_timestamp": _fx["eurusd_source_timestamp"],
+        "eurusd_letto_il": _fx["eurusd_letto_il"],
         "totals": {
             "usd_value": round(usd_value, 2),
             "usd_gain": round(usd_value - usd_cost, 2),
@@ -9415,6 +9927,12 @@ def main():
             "finestra_sedute": risk.get("finestra_sedute"),
             "finestra_da": risk.get("finestra_da"), "finestra_a": risk.get("finestra_a"),
             "metodo_rischio": risk.get("metodo_rischio"),
+            # base del rischio pubblicata col numero: denominatore, n nomi,
+            # esclusi col motivo, finestra, copertura beta (compute_risk_metrics)
+            "base_rischio": risk.get("base_rischio"),
+            "rischio_n_nomi": risk.get("n_nomi"),
+            "rischio_nomi_esclusi": risk.get("nomi_esclusi"),
+            "rischio_denominatore": risk.get("denominatore"),
             # correlazione media tra le coppie di posizioni (diversificazione interna)
             "avg_pairwise_corr": risk.get("avg_pairwise_corr"),
             # VaR/ES parametrici 1g 95% sul comparto azionario (il BTP non ha serie):
