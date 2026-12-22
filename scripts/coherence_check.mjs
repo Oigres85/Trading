@@ -429,7 +429,7 @@ function c12_fattiSopravvissuti(t) {
      ⚠ L'ECCEZIONE E' PARTE DELLA REGOLA: Fear & Greed (CNN) e Financial Health sono indici
      PUBBLICATI da terzi, nativamente espressi su 0-100. Quelli sono il DATO, non un nostro
      giudizio, e vietarli sarebbe togliere informazione vera per rispettare la forma. */
-  const ESTERNI = /Fear (&|&amp;) Greed|Financial Health|CNN|F&G/i;
+  const ESTERNI = /Fear (&|&amp;) Greed|Financial Health|CNN|F&G|GF Score|GuruFocus|Google News/i; // v578: score terzi in titoli news attribuiti, non nostri
   const punteggi = t.split(String.fromCharCode(10))
     .filter(r => /[0-9]{1,3}\s*\/\s*100/.test(r) && !ESTERNI.test(r));
   if (punteggi.length) flag("C12bis punteggio 0-100 nostro tornato nel payload",
@@ -681,15 +681,30 @@ function c19_breve(testo, data, ctx) {
   const guai = [];
   if (breve.length < 4500 || breve.length > 6500) guai.push(`budget ${breve.length} char fuori 4500-6500`);
   if (data.updated_at && !breve.includes(data.updated_at)) guai.push("snapshot breve != data.json");
+  const numIt = x => { const v = parseFloat(String(x).replace(/\./g, "").replace(",", ".")); return Number.isFinite(v) ? v : null; };
   const den = (data.totals || {}).denominatori || {};
-  if (den.patrimonio_eur != null && !breve.includes("patrimonio")) guai.push("denominatori assenti");
+  const mPatr = breve.match(/= patrimonio €([\d.,]+)/);
+  if (den.patrimonio_eur != null) {
+    if (!mPatr) guai.push("patrimonio numerico assente nel breve");
+    else if (Math.abs(numIt(mPatr[1]) - den.patrimonio_eur) > 1) guai.push(`patrimonio breve ${mPatr[1]} != data.json ${den.patrimonio_eur}`);
+  }
   const t = data.termometro || {};
-  if (t.p_rv5 && !breve.includes("P(RV5>30%")) guai.push("RV5 assente nel breve");
+  if (t.p_rv5 && t.p_rv5.p != null) {
+    const m = breve.match(/P\(RV5>30% ann\.\) ([\d,]+)%/);
+    if (!m) guai.push("RV5 numerica assente nel breve");
+    else if (Math.abs(numIt(m[1]) - t.p_rv5.p * 100) > 0.15) guai.push(`RV5 breve ${m[1]}% != data.json ${(t.p_rv5.p * 100).toFixed(1)}%`);
+    if (!testo.includes("TERMOMETRO VOLATILITA")) guai.push("termometro completo assente in appendice");
+  } else if (!breve.includes("non calcolato")) guai.push("termometro assente senza fallback dichiarato nel breve");
   if (breve.includes("P(RV20") || breve.includes("P(MaxDD5")) guai.push("RV20/DD5 nel breve nonostante gate stress");
-  if (!testo.includes("TERMOMETRO VOLATILITA")) guai.push("termometro completo assente in appendice");
-  if (data.totals && data.totals.var95_hist_pct != null && !breve.includes("VaR95 storico")) guai.push("VaR storico assente nel breve");
+  const varH = (data.totals || {}).var95_hist_pct;
+  const mVar = breve.match(/VaR95 storico 1g ([\d,]+)%/);
+  if (varH != null) {
+    if (!mVar) guai.push("VaR storico numerico assente nel breve");
+    else if (Math.abs(numIt(mVar[1]) - varH) > 0.15) guai.push(`VaR breve ${mVar[1]}% != data.json ${varH}%`);
+  } else if (mVar) guai.push("VaR storico nel breve ma assente in data.json (fallback parametrico?)");
+  if (/undefined|\bNaN\b|€-\d|n,d\./.test(breve)) guai.push("igiene breve: undefined/NaN/€-/n,d.");
   if (guai.length) flag("C19 breve incoerente", guai.join(" · "));
-  else ok(`C19 breve essenziale coerente (${breve.length} char, RV5 presente, RV20/DD5 solo appendice)`);
+  else ok(`C19 breve essenziale coerente numerico (${breve.length} char, patrimonio/RV5/VaR riconciliati, RV20/DD5 solo appendice)`);
 }
 
 /* ---------------------------------- esecuzione ---------------------------------- */
@@ -720,8 +735,9 @@ c12_fattiSopravvissuti(testo);
 c13_seduteMiste(testo, ctx);
 c14_codaAZero(testo);
 c15_numeriNellaTestata(testo, ctx);
-c16_stessoIntervalloDueVolte(testo);
-c17_verdettiSenzaRegola(testo);
+let breveC19 = ""; try { breveC19 = vm.runInContext("buildCIOTextBreve()", ctx); } catch (e) {}
+c16_stessoIntervalloDueVolte(testo + "\n" + breveC19);
+c17_verdettiSenzaRegola(testo + "\n" + breveC19);
 c18_contributoLibroVsData();
 c19_breve(testo, generaPayloadData, ctx);
 

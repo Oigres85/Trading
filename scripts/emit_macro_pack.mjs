@@ -134,11 +134,15 @@ for (const spia of ["SITUAZIONE PATRIMONIALE", "IL SUO LIBRO", "quote a carico",
   for (const tk of evDiversi) {
     const rigaBreve = pacchettoBreve.split("\n").find(x => x.startsWith(`- ${tk}:`)) || "";
     const rigaAppendice = pacchetto.split("\n").find(x => x.startsWith(`${tk}: €`)) || "";
-    if (!rigaAppendice.includes("periodo diverso")) {
+    if (!rigaAppendice.includes("periodo diverso") || (rigaBreve && !/AVVISO .* SEC .* non nei fondamentali|periodo diverso/.test(rigaBreve))) {
       console.error(`✗ EV/EBITDA periodo diverso non marcato per ${tk} (breve/appendice)`);
       process.exit(1);
     }
   }
+}
+/* v578: igiene breve in emit (prima solo appendice): niente NaN/undefined/€-/n,d. */
+for (const [nome, re] of [["undefined", /undefined/], ["NaN", /\bNaN\b/], ["euro-negativo", /€-\d/], ["n,d.", /n,d\./], ["prescrizione", /\b(COMPRA|VENDI) ~|stop trailing/i]]) {
+  if (re.test(pacchettoBreve)) { console.error(`✗ pacchetto breve contiene ${nome}`); process.exit(1); }
 }
 writeFileSync(join(ROOT, "data", "indicatori.json"), registro + "\n");
 console.log(`✓ data/indicatori.json — ${registroObj.denominatori.schede_visibili} schede visibili, `

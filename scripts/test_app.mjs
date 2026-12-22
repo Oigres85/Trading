@@ -3593,7 +3593,7 @@ check("v340 schede: la scheda MacroQuant non stampa piu' punteggi, e non li usa 
 check("v341 il pacchetto macro non porta punteggi 0-100 calcolati da noi", suVeri(`
   const t = buildCIOText();
   if (!t || t.length < 5000) return false;          // non e' il pacchetto: check a vuoto
-  const ESTERNI = /Fear (&|&amp;) Greed|Financial Health|CNN|F&G/i;
+  const ESTERNI = /Fear (&|&amp;) Greed|Financial Health|CNN|F&G|GF Score|GuruFocus|Google News/i;
   for (const riga of t.split(String.fromCharCode(10))) {
     /* ⚠ niente regex con escape qui dentro: in un template literal passato a vm si mangiano
        un livello, ed e' gia' costato sei volte in questo progetto. Si conta a mano. */
@@ -4593,7 +4593,7 @@ check("v349 premessa: l'elenco delle serie storiche coincide con quelle consegna
 check("v350 posizioni: una posizione senza prezzo viene DICHIARATA, non contata come a posto", (() => {
   const py = readFileSync(join(ROOT, "scripts", "update_data.py"), "utf8");
   const i = py.indexOf('p = per_tk.pop(');
-  const corpo = py.slice(i, i + 1200);
+  const corpo = py.slice(i, i + 2400); // v578: blocco carico guardie allungato
   /* non basta che il campo esista: l'incremento non deve avvenire senza prezzo */
   return corpo.includes("senza_prezzo.append") && corpo.includes("if not prezzo:")
       && py.includes('"senza_prezzo": sorted(senza_prezzo)');
@@ -11133,8 +11133,8 @@ check("v558 lifecycle trimestrale passata ex post, niente fra -1", suVeri(`
   const t=testoTrimestrale("2026-12-14");
   return t.indexOf("pubblicata")>=0 && t.indexOf("ex post")>=0 && t.indexOf("fra -")<0;`));
 check("v558 sanita ANT-like: revisioni deboli n.d. e short anomalo flaggato", suVeri(`
-  const r=seniorRighe().find(x=>x.ticker==="ANT");
-  return !r || ((r.rev7==null || r.flagAffidabilita) && (!r.shortPct || r.shortPct<=40 || r.flagAffidabilita));`));
+  const r=seniorRighe().find(x=>x.tk==="ANT");
+  return !!r && ((r.rev7==null || r.flagAffidabilita.length) && (!r.shortPct || r.shortPct<=40 || r.flagShort));`));
 check("v558 token rimovibile e diario senza tetto silenzioso", suVeri(`
   return typeof dimenticaTokenGitHub==="function";`));
 
@@ -11480,31 +11480,63 @@ check("v576 pacchetto essenziale gate budget/macro/igiene/fisco/antiprescrizione
 
 /* v577 — errori Gemini v576: P&L fiscale carico_eur, SEC onesto, VaR storico,
    cluster FCF, microdati, eventi dedup/cronologici/45g */
-check("v577 breve fiscale/SEC/VaR/cluster/eventi", suVeriEsito(`
+check("v578 breve P0 ermetico: fiscale guardie/WDC/SEC/VaR/eventi/igiene", suVeriEsito(`
   const rows=[...(DATA.portfolio||[]),...(DATA.watchlist||[])];
-  const salva=rows.map(r=>[r.carico_eur,r.carico_fonte]);
-  const carichi={MU:5901.01,AMD:14326.07,NVDA:21953.03,PLTR:10012.35,RGTI:12656.30,BE:7411.89,SKHY:5416.04,ORCL:6971.29,WDC:7331.49};
+  const byTk=tk=>rows.find(r=>r.ticker===tk);
+  const salva=JSON.stringify({rows:rows.map(r=>[r.ticker,r.price,r.pmc,r.qta,r.carico_eur,r.carico_fonte,r.carico_tipo,r.carico_data,r.carico_qta,r.carico_pmc,r.cluster,r.credito,r.combustione,r.cds,r.short_interest,r.analisti,r.earnings_date,r.earnings_stato]),
+    upd:DATA.updated_at,tot:DATA.totals,term:DATA.termometro,macro:DATA.macro});
   try{
-    for(const r of rows){ if(carichi[r.ticker]){r.carico_eur=carichi[r.ticker];r.carico_fonte=r.ticker==="WDC"?"stima BCE":"fotografia Sella";} else {delete r.carico_eur;delete r.carico_fonte;} }
+    DATA.updated_at="2026-12-22T03:03:00Z";
+    const setCarico=(tk,eur,tipo)=>{const r=byTk(tk);r.carico_eur=eur;r.carico_tipo=tipo;r.carico_data="2026-10-31";r.carico_qta=r.qta;r.carico_pmc=r.pmc;r.carico_fonte=tipo;};
+    const be=byTk("BE"); be.price=97.6; be.pmc=100; setCarico("BE",1000,"sella_contabile");
+    const wdc=byTk("WDC"); setCarico("WDC",1000,"stima_bce");
+    const mu=byTk("MU"); setCarico("MU",1000,"sella_contabile"); mu.qta=mu.qta+1;
+    for(const tk of ["ANT","CRWV","MRVL","MSTR"]){const r=byTk(tk);delete r.carico_eur;delete r.carico_tipo;}
+    for(const r of rows) if(r.qta>0&&!r.carico_eur&&!["ANT","CRWV","MRVL","MSTR"].includes(r.ticker)) setCarico(r.ticker,1000,"sella_contabile");
+    be.cluster="semiconduttori/memoria";
+    const crwv=byTk("CRWV"); crwv.credito={...(crwv.credito||{}),fcf_ttm:-100,debt_netto:100,debito_netto:100,conto_al:"2026-09-30"};
+    crwv.combustione={...(crwv.combustione||{}),fcf_ttm:-100,mesi_capex:1.8,liquidita:250,emissione_netta_pct:4.82};
+    crwv.cds={stato:"quotato",pb:1158,data:"2026-12-21"};
+    const ant=byTk("ANT"); ant.short_interest={pct_flottante:49.1,regolamenti:10}; ant.analisti={eps_n:20,target_mediana:ant.price,target_max:ant.price*1.1,target_min:ant.price*0.9,affidabilita:[]};
+    DATA.totals={...(DATA.totals||{}),var95_hist_pct:6.15,var95_hist_eur:15742,es95_hist_pct:8.96,es95_hist_eur:22934,var95_1d_pct:7.08};
+    DATA.macro={...(DATA.macro||{}),debito_sec:{per_titolo:{MU:{deposito:{periodo:"2026-12-03",forma:"10-Q"}}}},
+      banche_centrali:{Fed:{decisioni:["2027-01-27","2027-01-28"]},BCE:{decisioni:["2027-01-15"]}},
+      fedwatch:{...((DATA.macro||{}).fedwatch||{}),next_fomc:"2027-01-27"},
+      calendario_uscite:{per_chiave:{pce:{prossime:["2026-12-23","2027-01-20"]},cpi:{prossime:["2027-01-12"]}}}};
+    mu.credito={...(mu.credito||{}),conto_al:"2026-08-31"};
     const t=buildCIOTextBreve(); const guai=[];
     const riga=tk=>t.split(String.fromCharCode(10)).find(x=>x.startsWith("- "+tk+":"))||"";
-    if(!/P&L -2,4%\\$ €[0-9.]+ fiscale/.test(riga("BE"))) guai.push("BE segno fiscale: "+riga("BE"));
-    if(!/P&L -6,9%\\$ €[0-9.]+ fiscale/.test(riga("SKHY"))) guai.push("SKHY segno fiscale: "+riga("SKHY"));
-    for(const tk of ["ANT","CRWV","MRVL","MSTR"]) if(!riga(tk).includes("EUR spot")||!riga(tk).includes("NON fiscale")) guai.push(tk+" spot non marcato");
-    if(!riga("MU").includes("conto usato 2026-08-31 AVVISO 10-Q SEC 2026-12-03")) guai.push("MU SEC onesto assente");
-    if(riga("MU").includes("SEC 10-Q periodo")) guai.push("MU etichetta SEC falsa residua");
-    if(!t.includes("VaR95 storico")||!t.includes("% azionario")) guai.push("VaR storico denominatore assente");
-    if(!t.includes("FCF<0 (")||!t.includes("27,2% azionario")) guai.push("cluster FCF vero assente");
-    if(!riga("CRWV").includes("mesi capex")||!riga("CRWV").includes("CDS")) guai.push("CRWV microdati assenti");
-    if(!riga("ANT").includes("ANOMALO")) guai.push("short ANT non flaggato");
-    if(!t.includes("percentile")||!t.includes("VIX/VIX3M")||!t.includes("scommesse eff.")) guai.push("micro macro assenti");
+    if(!riga("BE").includes("P&L -2,4%$ +")||!riga("BE").includes("fiscale carico")) guai.push("BE fiscale segno+: "+riga("BE"));
+    if(!riga("WDC").includes("stima BCE")||!riga("WDC").includes("NON fiscale")||riga("WDC").includes("fiscale carico")) guai.push("WDC stima: "+riga("WDC"));
+    if(!riga("MU").includes("NON fiscale (carico non riconciliato")) guai.push("MU guardia qta: "+riga("MU"));
+    for(const tk of ["ANT","CRWV","MRVL","MSTR"]) if(!riga(tk).includes("EUR spot")||!riga(tk).includes("NON fiscale")) guai.push(tk+" spot");
+    if(!riga("MU").includes("conto usato 2026-08-31 AVVISO 10-Q SEC 2026-12-03")) guai.push("MU SEC: "+riga("MU"));
+    if(!t.includes("VaR95 storico 1g 6,2%")&&!t.includes("VaR95 storico 1g 6,1%")) guai.push("VaR storico numerico");
+    if(!riga("CRWV").includes("mesi capex")||!riga("CRWV").includes("autonomia")||!riga("CRWV").includes("CDS 1158bp")) guai.push("CRWV eccezione: "+riga("CRWV"));
+    if(!riga("ANT").includes("ANOMALO FINRA")) guai.push("ANT short tipizzato");
+    if(riga("ANT").includes("FLAG target fragile")) guai.push("ANT flag target semantica");
     const ev=t.split(String.fromCharCode(10)).find(x=>x.startsWith("6 EVENTI"))||"";
-    if((ev.match(/FED\\\/FOMC/g)||[]).length!==1) guai.push("Fed dedup: "+ev);
-    if(ev.includes("MU 2026-12-17")||ev.includes("ORCL 2026-12-14")) guai.push("eventi chiusi in lista");
-    if(!t.includes("cedola corrente 4,50%")) guai.push("cedola BTP");
+    if((ev.match(/FED\\/FOMC/g)||[]).length!==1) guai.push("FOMC dedup finestra: "+ev);
+    if(!ev.includes("PCE 2026-12-23")||!ev.includes("PCE 2027-01-20")||!ev.includes("CPI 2027-01-12")) guai.push("eventi filter tutte: "+ev);
     if(t.length>6500) guai.push("budget "+t.length);
+    if(/n,d\\.|€-|undefined|NaN/.test(t)) guai.push("igiene breve");
+    DATA.termometro=null; DATA.totals={...(DATA.totals||{}),var95_hist_pct:null};
+    const t2=buildCIOTextBreve();
+    if(!t2.includes("non calcolato")||!t2.includes("Beta libro")||!t2.includes("nessun fallback parametrico")) guai.push("fallback termometro/VaR: "+t2.split(String.fromCharCode(10))[3]);
+    if(/VaR95 storico 1g 7,1%/.test(t2)) guai.push("VaR parametrico travestito");
+    const tt=termometroTesto(); if(!tt.includes("non calcolato")) guai.push("termometroTesto fallback");
+    DATA.termometro={asof:"2026-12-18",p_rv5:{p:0.2,base_storica:0.19,solo_vxn:0.25},p_rv20:{p:null,base_storica:null,solo_vxn:null},p_dd5:{p:0.18,base_storica:0.12,solo_vxn:0.15},contesto:{}};
+    const tt2=termometroTesto();
+    if(tt2.includes("P(RV20>30% ann.) 0,0%")||!tt2.includes("P(RV20>30% ann.) n.d.")) guai.push("null termometro: "+tt2);
+    if(tt2.includes("pavimento")) guai.push("pavimento residuo");
+    be.credito={...(be.credito||{}),conto_al:"n.d."};
+    const t3=buildCIOTextBreve(); if(!t3.includes("conto n.d.")) guai.push("data invalida conto");
     return guai.length?guai.join(" · "):true;
-  } finally { rows.forEach((r,i)=>{r.carico_eur=salva[i][0];r.carico_fonte=salva[i][1];}); }`));
+  } finally {
+    const s=JSON.parse(salva);
+    for(const a of s.rows){const r=byTk(a[0]);if(!r)continue;[r.price,r.pmc,r.qta,r.carico_eur,r.carico_fonte,r.carico_tipo,r.carico_data,r.carico_qta,r.carico_pmc,r.cluster,r.credito,r.combustione,r.cds,r.short_interest,r.analisti,r.earnings_date,r.earnings_stato]=a.slice(1);}
+    DATA.updated_at=s.upd;DATA.totals=s.tot;DATA.termometro=s.term;DATA.macro=s.macro;
+  }`));
 
 let fail = 0;
 for (const [name, ok] of T) {

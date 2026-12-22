@@ -9014,6 +9014,36 @@ SCREENER_UNIVERSE = {
 
 
 
+def carico_riconciliato(p):
+    """v578: carico_eur utilizzabile solo se tipo noto e qta/pmc coincidono col registro.
+    Un trade successivo rende il carico stale: mai P&L fiscale silenziosamente falso."""
+    try:
+        return (float(p["carico_eur"]) > 0 and p.get("carico_data") and p.get("carico_fonte")
+                and p.get("carico_tipo") in ("sella_contabile", "stima_bce")
+                and abs(float(p["qta"]) - float(p["carico_qta"])) < 1e-6
+                and abs(float(p["pmc"]) - float(p["carico_pmc"])) <= 1e-4)
+    except (TypeError, ValueError, KeyError):
+        return False
+
+
+def tax_est_posizioni(righe, eurusd, btp):
+    """v578: imposta stimata per posizione su carico Sella riconciliato, solo plus
+    (minus assenti dichiarate, nessuna compensazione aggregata). Stime/spot esclusi."""
+    tax = 0.0; coperte = []
+    for r, val_usd, _q in righe:
+        if r.get("carico_tipo") == "sella_contabile" and carico_riconciliato({**r, "qta": r.get("qta") or _q}):
+            gain = val_usd / eurusd - float(r["carico_eur"])
+            if gain > 0:
+                tax += TAX_STOCK * gain
+            coperte.append(r.get("ticker"))
+    if isinstance(btp, dict) and btp.get("carico_tipo") == "sella_contabile" and carico_riconciliato(btp):
+        gain = float(btp["value"]) - float(btp["carico_eur"])
+        if gain > 0:
+            tax += TAX_BTP * gain
+        coperte.append(btp.get("ticker"))
+    return tax, coperte
+
+
 def main():
     # snapshot del run PRECEDENTE (ratchet stop, carry-forward margin debt, metrics_history)
     global PREV_DATA
@@ -9078,9 +9108,17 @@ def main():
                 r["pmc"] = float(p["pmc"])   # v549: piena precisione dell'estratto, niente arrotondamento
                 # v577: carico fiscale EUR reale (fotografia Sella/LIBRO.md) quando noto;
                 # assente per ANT/CRWV/MRVL/MSTR finche' le tranche non sono documentate.
-                if p.get("carico_eur") is not None:
+                if p.get("cluster"):
+                    r["cluster"] = p["cluster"]
+                if carico_riconciliato(p):
                     r["carico_eur"] = float(p["carico_eur"])
                     r["carico_fonte"] = p.get("carico_fonte")
+                    r["carico_tipo"] = p.get("carico_tipo")
+                    r["carico_data"] = p.get("carico_data")
+                    r["carico_qta"] = p.get("carico_qta")
+                    r["carico_pmc"] = p.get("carico_pmc")
+                elif p.get("carico_eur") is not None:
+                    r["carico_stale"] = True
                 prezzo = r.get("price")
                 if not prezzo:
                     # seguita ma non quotabile: quasi sempre un simbolo inesistente (refuso)
@@ -9094,19 +9132,29 @@ def main():
             if btp_pos and isinstance(btp, dict):
                 btp["qta"] = btp_pos["qta"]
                 btp["pmc"] = float(btp_pos["pmc"])   # v549: come sopra
-                if btp_pos.get("carico_eur") is not None:
+                if carico_riconciliato(btp_pos):
                     btp["carico_eur"] = float(btp_pos["carico_eur"])
                     btp["carico_fonte"] = btp_pos.get("carico_fonte")
+                    btp["carico_tipo"] = btp_pos.get("carico_tipo")
+                    btp["carico_data"] = btp_pos.get("carico_data")
+                    btp["carico_qta"] = btp_pos.get("carico_qta")
+                    btp["carico_pmc"] = btp_pos.get("carico_pmc")
+                elif btp_pos.get("carico_eur") is not None:
+                    btp["carico_stale"] = True
+                if btp.get("carico_tipo") == "sella_contabile" and btp.get("carico_eur") is not None and btp.get("value") is not None:
+                    btp["gain_fiscale_eur"] = round(float(btp["value"]) - float(btp["carico_eur"]), 2)
                 pz = btp.get("price") or btp.get("prezzo")
                 if pz:
                     btp["gain_pct_pos"] = round((float(pz) / float(btp_pos["pmc"]) - 1) * 100, 2)
                 attaccate += 1
             orfane = sorted(per_tk.keys())
+            _carico_stale = sorted({str(r.get("ticker")) for r in watchlist + ([btp] if isinstance(btp, dict) else []) if isinstance(r, dict) and r.get("carico_stale")})
             macro["posizioni"] = {
                 "quante": attaccate,
                 "aggiornato": pos_raw.get("aggiornato"),
                 "fonte": pos_raw.get("_fonte"),
                 "non_seguite": orfane,
+                "carico_stale": _carico_stale,
                 # ⚠ v350 — seguite ma senza prezzo: il caso del simbolo inesistente. Vanno
                 # dichiarate a valle o la posizione sparisce senza che nulla protesti.
                 "senza_prezzo": sorted(senza_prezzo),
@@ -9214,11 +9262,11 @@ def main():
     _btp_qta = float(btp.get("qta") or BTP["nominal"])
     _btp_pmc = float(btp.get("pmc") or BTP["pmc"])
     total_eur = usd_value / eurusd + btp["value"]
-    cost_eur = usd_cost / eurusd + _btp_qta * _btp_pmc / 100
+    _btp_carico = float(btp["carico_eur"]) if btp.get("carico_tipo") == "sella_contabile" and btp.get("carico_eur") is not None else _btp_qta * _btp_pmc / 100
+    cost_eur = usd_cost / eurusd + _btp_carico
 
-    # stima tasse sul capital gain (solo plusvalenze)
-    stock_gain_eur = (usd_value - usd_cost) / eurusd
-    tax = TAX_STOCK * max(0, stock_gain_eur) + TAX_BTP * max(0, btp["gain"])
+    # v578: stima tasse per posizione su carico fiscale riconciliato (no compensazione)
+    tax, _tax_coperte = tax_est_posizioni(_pos_usd, eurusd, btp)
     eur_gain = total_eur - cost_eur
 
     # asset allocation dettagliata (valore in EUR per posizione, con settore)
@@ -9353,6 +9401,8 @@ def main():
             "eur_gain": round(eur_gain, 2),
             "eur_gain_pct": round((total_eur / cost_eur - 1) * 100, 2) if cost_eur else None,
             "tax_est": round(tax, 2),
+            "tax_est_copertura": _tax_coperte,
+            "tax_est_nota": "per posizione su carico Sella riconciliato, solo plus; stime BCE/spot escluse; eur_gain resta a costo spot (perimetro misto, non fiscale)",
             "eur_gain_net": round(eur_gain - tax, 2),
             "portfolio_sharpe_ratio": portfolio_sharpe,
             # Sortino = Sharpe con la sola downside deviation (rischio "vero")

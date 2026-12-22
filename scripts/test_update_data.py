@@ -4509,16 +4509,26 @@ check("v575 flag analisti soglia eps_n<=5 o dispersione>3x (SKHY/MSTR)",
 check("v575 fonti_prezzi primarie 0 con attese>0 -> degraded anche non configurata",
       "if _attese and _copertura is not None and _copertura < 0.8:" in _SRC_UD_CODICE)
 
-# v577 carico_eur config posizioni da LIBRO.md
-import json as _json577
-_pos577={r["ticker"]:r for r in _json577.loads((Path(__file__).parent.parent/"config"/"posizioni.json").read_text())["posizioni"]}
-check("v577 carico_eur 9 posizioni Sella+BTP e WDC stima BCE, 4 incompleti assenti",
-      all(_pos577[t].get("carico_eur") for t in ["MU","AMD","NVDA","PLTR","RGTI","BE","SKHY","ORCL","BTP-V28","WDC"])
-      and all("carico_eur" not in _pos577[t] for t in ["ANT","CRWV","MRVL","MSTR"])
-      and abs(_pos577["BE"]["carico_eur"]-7411.89)<0.01
-      and abs(_pos577["SKHY"]["carico_eur"]-5416.04)<0.01
-      and "stima BCE" in _pos577["WDC"]["carico_fonte"]
-      and 'r["carico_eur"] = float(p["carico_eur"])' in _SRC_UD_CODICE)
+# v578 carico_eur guardie/tax (esecuzione, non stringhe sorgente)
+import json as _json578, copy as _copy578
+_pos578={r["ticker"]:r for r in _json578.loads((Path(__file__).parent.parent/"config"/"posizioni.json").read_text())["posizioni"]}
+check("v578 carico config: tipo/data/qta/pmc coerenti, WDC stima_bce",
+      all(_pos578[t].get("carico_tipo")=="sella_contabile" and _pos578[t].get("carico_data")=="2026-10-31"
+          and _pos578[t]["carico_qta"]==_pos578[t]["qta"] and _pos578[t]["carico_pmc"]==_pos578[t]["pmc"]
+          for t in ["MU","AMD","NVDA","PLTR","RGTI","BE","SKHY","ORCL","BTP-V28"])
+      and _pos578["WDC"]["carico_tipo"]=="stima_bce"
+      and abs(_pos578["BE"]["carico_eur"]-7411.89)<0.01 and abs(_pos578["SKHY"]["carico_eur"]-5416.04)<0.01)
+_stale=_copy578.deepcopy(_pos578["MU"]); _stale["qta"]+=1
+_stale2=_copy578.deepcopy(_pos578["MU"]); _stale2["pmc"]+=1
+check("v578 guardia carico: qta/pmc mutati -> non riconciliato",
+      ud.carico_riconciliato(_pos578["MU"]) and not ud.carico_riconciliato(_stale) and not ud.carico_riconciliato(_stale2)
+      and not ud.carico_riconciliato({**_pos578["MU"],"carico_tipo":None}))
+_righe578=[({"ticker":"AAA","qta":10,"pmc":100,"carico_eur":1000,"carico_tipo":"sella_contabile","carico_data":"2026-10-31","carico_fonte":"Sella","carico_qta":10,"carico_pmc":100},2000.0,10),
+           ({"ticker":"BBB","qta":10,"pmc":100,"carico_eur":1000,"carico_tipo":"sella_contabile","carico_data":"2026-10-31","carico_fonte":"Sella","carico_qta":10,"carico_pmc":100},500.0,10),
+           ({"ticker":"WDC","qta":10,"pmc":100,"carico_eur":1000,"carico_tipo":"stima_bce","carico_data":"2026-11-02","carico_fonte":"stima","carico_qta":10,"carico_pmc":100},5000.0,10)]
+_tax578,_cop578=ud.tax_est_posizioni(_righe578,1.0,{"ticker":"BTP-V28","value":40716,"qta":40000,"pmc":100,"carico_eur":40102.40,"carico_tipo":"sella_contabile","carico_data":"2026-10-31","carico_fonte":"Sella","carico_qta":40000,"carico_pmc":100})
+check("v578 tax per posizione: perdita non compensa, WDC stima escluso, BTP su carico",
+      abs(_tax578-(0.26*1000+0.125*(40716-40102.40)))<0.01 and _cop578==["AAA","BBB","BTP-V28"])
 
 _TOT = len(ESEGUITI)
 check("v254 la suite non ha perso check per strada (soglia minima %d)" % N_CHECKS_MINIMO,
