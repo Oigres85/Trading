@@ -14290,7 +14290,48 @@ function buildCIOTextBreve() {
   const fonti={}; for(const r of [...(DATA.watchlist||[]),...(DATA.portfolio||[])]) fonti[r.price_src||"n.d."]=(fonti[r.price_src||"n.d."]||0)+1;
   L.push(`7 ALERT: ${shockTxt}${alerts.join(" | ")||"nessuno bloccante"}; fonti prezzi ${Object.entries(fonti).map(([k,v])=>k+" "+v).join(" · ")}.`);
   L.push(`8 ARITMETICA CAPITALE (no size): liq. ${eur(den.cashEur)}=${fn(den.cashEur/den.patrimonioEur*100,2)}% patr.; €5.000→beta ~${fn(5000/den.patrimonioEur*numero(T.portfolio_beta_ndx),3)}; imposta plus az. 26%, BTP 12,5%; domande: tesi/KPI, alternativa QQQ/SMH/BTP/cash/nulla netto fisco, invalidazione.`);
-  return L.join("\n");
+  /* v583 fix run #3001 (breve 8232 > 6500, emit bloccato): alert/eventi/
+     FLAG sono a lunghezza libera e senza tetto — in una notte con molti
+     check stale il breve esplode e la pipeline non pubblica. Compattazione
+     a gradini SOLO oltre budget, in ordine di sacrificio: dettaglio alert
+     (chiave+testa, intero in appendice), FLAG/short/rev90, carico/data,
+     RSI S/R. Mai toccati: denominatori, RV5/base/solo-VXN, beta, VaR/ES,
+     scommesse, €/pesi/P&L fiscale, credito eccezione, EV periodo diverso,
+     shock, CPI/NFP. */
+  let testo=L.join("\n");
+  if(testo.length>6500){
+    const righeC=testo.split("\n");
+    const iAlert=righeC.findIndex(x=>x.startsWith("7 ALERT:"));
+    if(iAlert>=0){
+      const testa=shockTxt?`7 ALERT: ${shockTxt}`:"7 ALERT: ";
+      const chiavi=alerts.map(a=>{const s=String(a);const k=s.split(":")[0].slice(0,40);return s.length>90?k+": "+s.slice(k.length+1,90).trim()+"…":s;});
+      righeC[iAlert]=testa+(chiavi.join(" | ")||"nessuno bloccante")+` (dettaglio alert in appendice); fonti prezzi ${Object.entries(fonti).map(([k,v])=>k+" "+v).join(" · ")}.`;
+    }
+    testo=righeC.join("\n");
+  }
+  if(testo.length>6500){
+    testo=testo.replace(/ FLAG target fragile eps[\d.,]+\/rating(?:[\d.,]+|n\.d\.)(?: disp [\d.,]+x)?/g," FLAG")
+      .replace(/ short [\d.,]+%( ANOMALO FINRA)?/g,"")
+      .replace(/ rev90 [+-]?[\d.,]+%/g,"")
+      .replace(/ \(pct\.le [^)]*\)/g," (pct.le in app.)");
+  }
+  if(testo.length>6500){
+    testo=testo.replace(/ fiscale carico €[\d.]+@[\d-]+/g," fiscale")
+      .replace(/; RSI [\d.,]+ S\/R [\d.,]+\/[\d.,]+/g,"")
+      .replace(/; domande: tesi\/KPI, alternativa QQQ\/SMH\/BTP\/cash\/nulla netto fisco, invalidazione\./g,"; domande in app.");
+  }
+  if(testo.length>6500){
+    const righeC=testo.split("\n");
+    const iAlert=righeC.findIndex(x=>x.startsWith("7 ALERT:"));
+    if(iAlert>=0){
+      const chiavi=alerts.map(a=>String(a).split(":")[0].slice(0,40));
+      righeC[iAlert]=`7 ALERT: ${shockTxt}${chiavi.join(" | ")||"nessuno bloccante"} (dettaglio in appendice); fonti prezzi ${Object.entries(fonti).map(([k,v])=>k+" "+v).join(" · ")}.`;
+    }
+    const iEv=righeC.findIndex(x=>x.startsWith("6 EVENTI"));
+    if(iEv>=0&&righeC[iEv].length>420) righeC[iEv]=righeC[iEv].slice(0,420).replace(/ · [^·]*$/,"")+" … (eventi in app.).";
+    testo=righeC.join("\n");
+  }
+  return testo;
 }
 function buildCIOText() {
   /* v256 — IL PACCHETTO È MACRO. Prima era: timbro + brief sul NAV + testata + correlazioni

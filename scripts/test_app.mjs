@@ -11495,6 +11495,20 @@ check("v576 pacchetto essenziale gate budget/macro/igiene/fisco/antiprescrizione
   for(const k of ["SCHEDE EVENTO","EBITDA","P(RV20","P(MaxDD5","±10%","compra ora","vendi ora"]) if(t.includes(k)) guai.push("rumore "+k);
   return guai.length?guai.join(" · "):true;`));
 
+/* v583 fix run #3001: 20 alert lunghi iniettati (breve grezzo >8000) —
+   compattazione a gradini deve rientrare in budget senza perdere blocchi,
+   denominatori, RV5, VaR, chiavi alert. */
+check("v583 breve compattazione fault alert lunghi budget", suVeriEsito(`
+  const salvaDQ=DATA.data_quality;
+  try{
+    DATA.data_quality={...(salvaDQ||{}),alerts:Array.from({length:20},(_,i)=>"check_stale_"+i+": stale — dettaglio molto lungo ".repeat(6)+"fine "+i)};
+    const t=buildCIOTextBreve(); const guai=[];
+    if(t.length>6500) guai.push("budget "+t.length);
+    for(const k of ["1 DENOMINATORI","3 TERMOMETRO","P(RV5","VaR95","7 ALERT","check_stale_0","check_stale_19","8 ARITMETICA"]) if(!t.includes(k)) guai.push("manca "+k);
+    if(/undefined|NaN|n,d\\./.test(t)) guai.push("igiene");
+    return guai.length?guai.join(" · "):true;
+  } finally { DATA.data_quality=salvaDQ; }`));
+
 /* v577 — errori Gemini v576: P&L fiscale carico_eur, SEC onesto, VaR storico,
    cluster FCF, microdati, eventi dedup/cronologici/45g */
 check("v578 breve P0 ermetico: fiscale guardie/WDC/SEC/VaR/eventi/igiene", suVeriEsito(`
