@@ -3,8 +3,8 @@
  "sedute": 115,
  "finestra_da": "2026-07-13",
  "metodo_rischio": "NAV quote costanti Σq_i·P_i,t; log-rendimenti intersezione sedute come update_data; fonti Yahoo indipendenti (là Twelve Data primaria)",
- "generato": "2026-12-23T21:11:46+00:00",
- "quota_azionaria": 0.8468,
+ "generato": "2026-12-23T23:43:04+00:00",
+ "quota_azionaria": 0.8467,
  "posizioni_al": "2026-12-22",
  "posizioni_giorni": 1,
  "sedute_scartate": {},
@@ -15,7 +15,7 @@
   "ANT": "storia corta"
  },
  "volatilita": 0.6806,
- "volatilita_matrice_pesi_finali": 0.6904,
+ "volatilita_matrice_pesi_finali": 0.6905,
  "drawdown_max": -0.4469,
  "drawdown_oggi": -0.334,
  "scommesse_effettive": 1.58,
@@ -63,7 +63,7 @@
   "MSTR": 0.0902,
   "CRWV": 0.1,
   "WDC": 0.0337,
-  "ORCL": 0.0193
+  "ORCL": 0.0194
  },
  "volatilita_nome": {
   "MU": 0.892,
@@ -256,12 +256,12 @@
   "PLTR": 207.83,
   "MRVL": 164.58,
   "RGTI": 10.66,
-  "BE": 217.42,
+  "BE": 217.51,
   "SKHY": 127.49,
   "MSTR": 61.41,
   "CRWV": 55.74,
   "WDC": 362.62,
-  "ORCL": 117.83,
+  "ORCL": 117.82,
   "ANT": 152.91
  },
  "carico": {
