@@ -6879,18 +6879,21 @@ check("v396 nel calendario entrano SOLO gli appuntamenti confermati", suVeri(`
 
 /* ⚠ gli esclusi si NOMINANO: chi legge non deve confondere "nessuna uscita prevista" con "il
    sistema non sa quando esce". E' la classe delle notizie contate e poi nascoste (v393). */
-check("v396 il pacchetto nomina gli indicatori per cui la data non e' disponibile", suVeri(`
+check("v396 il pacchetto nomina gli indicatori per cui la data non e' disponibile", suVeriEsito(`
+  const _d396=new Date(); _d396.setDate(_d396.getDate()+3);
+  const _k396=(DATA.macro.indicators||[])[0].key;
+  DATA.macro.calendario_uscite={per_chiave:{[_k396]:{prossime:[_d396.toISOString().slice(0,10)],passate:[]}}};
   const p = buildPrompt();
   const r = p.split(String.fromCharCode(10)).find(x => x.indexOf("IN USCITA NELLE PROSSIME") >= 0);
   if (!r) return false;
   const senza = (DATA.macro.indicators || [])
     .filter(i => { const c = cadenzaDato(i.key, i.date); return c && !c.prossimo; })
     .map(i => i.label);
-  if (!senza.length) return false;                      // il check non starebbe misurando
-  return r.indexOf("TUTTE DATE STIMATE") < 0
-      && r.indexOf("APPUNTAMENTI CONFERMATI") >= 0
-      && r.indexOf("NON E' DISPONIBILE") >= 0
-      && senza.every(n => r.indexOf(n) >= 0);`));
+  if (!senza.length) return "senza vuoto";
+  const persi=senza.filter(n=>r.indexOf(n)<0);
+  return (r.indexOf("TUTTE DATE STIMATE")<0 && r.indexOf("APPUNTAMENTI CONFERMATI")>=0
+      && r.indexOf("NON E' DISPONIBILE")>=0 && !persi.length) ? true
+      : "persi:"+persi.join(",")+" riga:"+r.slice(0,300);`));
 
 /* ═══ v397 — QUATTRO BUCHI TROVATI LEGGENDO IL PACCHETTO DI CRWV COME IL SUO DESTINATARIO ══
    Tutti e quattro hanno la stessa forma: il sistema AVEVA il dato e non lo consegnava, oppure
@@ -8335,6 +8338,10 @@ check("v414 la quota di cash istituzionale dichiara il denominatore che la ripro
    ⚠ L'invariante e' nei DUE VERSI, come il gate pagina↔pacchetto della v406: un gate che
    controlla solo la presenza invecchia da solo alla prima classe nuova di esclusione. */
 check("v414 nessuna uscita in finestra sparisce dal calendario senza essere nominata", suVeriEsito(`
+  const _salvaCal414=DATA.macro.calendario_uscite;
+  const _d414=new Date(); _d414.setDate(_d414.getDate()+3);
+  const _iso414=_d414.toISOString().slice(0,10);
+  DATA.macro.calendario_uscite={per_chiave:Object.fromEntries((DATA.macro.indicators||[]).map(i=>[i.key,{prossime:[_iso414],passate:[]}]))};
   const p = buildPrompt();
   const i = p.indexOf("- IN USCITA NELLE PROSSIME");
   if (i < 0) return "la riga del calendario non compare nel pacchetto";
