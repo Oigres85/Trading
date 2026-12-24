@@ -3,19 +3,19 @@
  "sedute": 117,
  "finestra_da": "2026-07-13",
  "metodo_rischio": "NAV quote costanti Σq_i·P_i,t; log-rendimenti intersezione sedute come update_data; fonti Yahoo indipendenti (là Twelve Data primaria)",
- "generato": "2026-12-24T15:33:59+00:00",
- "quota_azionaria": 0.8481,
+ "generato": "2026-12-24T16:06:41+00:00",
+ "quota_azionaria": 0.8482,
  "posizioni_al": "2026-12-22",
  "posizioni_giorni": 2,
  "sedute_scartate": {},
  "esclusi": {
-  "ANT": 0.0877
+  "ANT": 0.0878
  },
  "perche_esclusi": {
   "ANT": "storia corta"
  },
  "volatilita": 0.677,
- "volatilita_matrice_pesi_finali": 0.6857,
+ "volatilita_matrice_pesi_finali": 0.6859,
  "drawdown_max": -0.4469,
  "drawdown_oggi": -0.3266,
  "scommesse_effettive": 1.58,
@@ -26,15 +26,15 @@
  "pesi": {
   "MU": 0.2174,
   "AMD": 0.1965,
-  "NVDA": 0.1542,
-  "PLTR": 0.0835,
-  "MRVL": 0.0405,
+  "NVDA": 0.1547,
+  "PLTR": 0.0834,
+  "MRVL": 0.0404,
   "RGTI": 0.0287,
-  "BE": 0.0348,
+  "BE": 0.0347,
   "SKHY": 0.0228,
-  "MSTR": 0.0835,
-  "CRWV": 0.0743,
-  "WDC": 0.0349,
+  "MSTR": 0.083,
+  "CRWV": 0.0746,
+  "WDC": 0.035,
   "ORCL": 0.0288
  },
  "pesi_medi_finestra": {
@@ -54,7 +54,7 @@
  "contributo_rischio": {
   "MU": 0.2482,
   "AMD": 0.193,
-  "NVDA": 0.137,
+  "NVDA": 0.1371,
   "PLTR": 0.0332,
   "MRVL": 0.0485,
   "RGTI": 0.0285,
@@ -68,13 +68,13 @@
  "volatilita_nome": {
   "MU": 0.884,
   "AMD": 0.839,
-  "NVDA": 0.666,
+  "NVDA": 0.667,
   "PLTR": 0.65,
   "MRVL": 0.926,
   "RGTI": 0.969,
   "BE": 1.124,
   "SKHY": 1.004,
-  "MSTR": 0.871,
+  "MSTR": 0.87,
   "CRWV": 1.129,
   "WDC": 0.884,
   "ORCL": 0.654
@@ -103,7 +103,7 @@
    "RGTI": 0.65,
    "BE": 0.7,
    "SKHY": 0.72,
-   "MSTR": 0.33,
+   "MSTR": 0.34,
    "CRWV": 0.7,
    "WDC": 0.71,
    "ORCL": 0.59
@@ -194,7 +194,7 @@
   },
   "MSTR": {
    "MU": 0.38,
-   "AMD": 0.33,
+   "AMD": 0.34,
    "NVDA": 0.47,
    "PLTR": 0.46,
    "MRVL": 0.41,
@@ -250,19 +250,19 @@
   }
  },
  "prezzi": {
-  "MU": 774.78,
-  "AMD": 490.08,
-  "NVDA": 142.47,
-  "PLTR": 208.35,
-  "MRVL": 162.8,
+  "MU": 774.54,
+  "AMD": 490.1,
+  "NVDA": 142.95,
+  "PLTR": 207.92,
+  "MRVL": 162.55,
   "RGTI": 10.8,
-  "BE": 217.0,
-  "SKHY": 126.42,
-  "MSTR": 65.48,
-  "CRWV": 57.03,
-  "WDC": 362.57,
-  "ORCL": 119.75,
-  "ANT": 159.82
+  "BE": 216.15,
+  "SKHY": 126.57,
+  "MSTR": 65.07,
+  "CRWV": 57.28,
+  "WDC": 363.73,
+  "ORCL": 119.65,
+  "ANT": 160.1
  },
  "carico": {
   "MU": 87.63,
