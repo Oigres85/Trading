@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "580",
- "snapshot": "2026-12-24T19:23:54Z",
+ "snapshot": "2026-12-24T19:42:46Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 59,
@@ -44,7 +44,7 @@
    "valore": "14,82 (-5,48% oggi)",
    "punteggio_lettura": 70,
    "mossa_relativa": 0.2,
-   "cadenza": "rilevazione al run delle 19:23 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 19:42 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -71,7 +71,7 @@
    "valore": "+1,12 pp a 1 mese",
    "punteggio_lettura": 47,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:23 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 19:42 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -95,7 +95,7 @@
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,26 pp · USD/JPY 161,9",
+   "valore": "spread 2,26 pp · USD/JPY 161,93",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
@@ -107,7 +107,7 @@
    "valore": "neutral",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:23 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
+   "cadenza": "rilevazione al run delle 19:42 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run",
    "stato": "scheda visibile"
   },
   {
@@ -143,16 +143,16 @@
    "valore": "-1,51%",
    "punteggio_lettura": 44,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:23 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 24/12/2026 · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 19:42 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 24/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
    "chiave": "froth",
    "nome": "Schiuma sugli ETF a leva",
-   "valore": "volumi normali (RVol max 0,62×)",
+   "valore": "volumi normali (RVol max 0,65×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:23 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 24/12/2026 · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 19:42 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 24/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "9743 · +35,2% in 12 mesi",
    "punteggio_lettura": 35,
    "mossa_relativa": null,
-   "cadenza": "rilevazione al run delle 19:23 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 24/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
+   "cadenza": "rilevazione al run delle 19:42 del 24/12 (meno di un'ora fa) · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · dato di mercato, si aggiorna a ogni run · asof reale 24/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -553,14 +553,14 @@
    "nome": "EUR/USD snapshot",
    "famiglia": "Valute",
    "stato": "pacchetto",
-   "valore": 1.0714
+   "valore": 1.0709
   },
   {
    "chiave": "eurusd_fonte",
    "nome": "Fonte EUR/USD",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-24T19:21:12Z"
+   "valore": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-24T19:40:07Z"
   },
   {
    "chiave": "eurusd_fallback",
@@ -588,14 +588,14 @@
    "nome": "Timestamp fonte EUR/USD",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-24T19:21:12Z"
+   "valore": "2026-12-24T19:40:07Z"
   },
   {
    "chiave": "eurusd_letto_il",
    "nome": "Lettura EUR/USD (timestamp)",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-24T19:21:52Z"
+   "valore": "2026-12-24T19:40:37Z"
   },
   {
    "chiave": "_news_titoli",
@@ -735,15 +735,15 @@
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0714",
-   "variazione": 0.1
+   "valore": "1.0708",
+   "variazione": 0.04
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURJPY=X",
    "nome": "EUR/JPY",
-   "valore": "173.37",
-   "variazione": 0.25
+   "valore": "173.34",
+   "variazione": 0.23
   },
   {
    "famiglia": "Materie e semiconduttori",
