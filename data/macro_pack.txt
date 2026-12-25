@@ -1,4 +1,4 @@
-⟦ BUILD v580 · generato 25/12/2026 15:36 ⟧
+⟦ BUILD v580 · generato 25/12/2026 16:12 ⟧
 
 Sei il motore di sintesi per un fondo growth privato speculativo di lungo termine. Obiettivo dichiarato dal CEO: far crescere il più possibile il portafoglio. La dashboard è solo fonte di lettura di dati datati e provenienziati; Investing.com, quando disponibile, è controllo incrociato per calendario, consenso analisti, tecnica e notizie. Nessuna regola, soglia, tetto o gate imposto dal sistema decide al posto del CEO.
 
@@ -28,10 +28,10 @@ SENIOR ANALYST v554
 - Gemini secondo analista avversario sullo stesso pacchetto/prompt quando attivo; API non attiva senza chiave sicura a Muse, nessuna chiave nella dashboard. Alert solo materiali. Revisione capitale trimestrale senza regole imposte.
 
 
-DATI AL 25/12/2026, 15:36:00 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 10:36, fase: REGULAR — festività USA non considerate) · CONTESTO — NON anticipatori: la sessione USA e' aperta, quindi questi dati sono gia' dentro i prezzi live: KOSPI +0,44% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +0,43% · Fut S&P +0,53% · BTC +0,17% [24/7] · SESSIONE USA APERTA: i prezzi live hanno priorità; gli ordini limite sono eseguibili oggi.
+DATI AL 25/12/2026, 16:12:50 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 11:12, fase: REGULAR — festività USA non considerate) · CONTESTO — NON anticipatori: la sessione USA e' aperta, quindi questi dati sono gia' dentro i prezzi live: KOSPI +0,44% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +0,43% · Fut S&P +0,53% · BTC +0,34% [24/7] · SESSIONE USA APERTA: i prezzi live hanno priorità; gli ordini limite sono eseguibili oggi.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 25/12/2026, 15:36:00 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-24 — 1 giorno fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile. ⚠ MA NON TUTTE: 1 quotazioni su 69 sono ancora alla barra di 2026-12-23, perche' le barre arrivano a scaglioni. Ciascuna riga dichiara la propria data: fra loro NON sono prezzate allo stesso istante (PREZZI DA SEDUTE DIVERSE negli aggregati che le sommano).
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 25/12/2026, 16:12:50 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-24 — 1 giorno fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile. ⚠ MA NON TUTTE: 1 quotazioni su 69 sono ancora alla barra di 2026-12-23, perche' le barre arrivano a scaglioni. Ciascuna riga dichiara la propria data: fra loro NON sono prezzate allo stesso istante (PREZZI DA SEDUTE DIVERSE negli aggregati che le sommano).
 · PROVENIENZA PREZZI: yahoo 73 · Borsa Italiana, prezzo di riferimento 1 (righe) · TRIMESTRALI: yahoo-calendar (data attesa, non confermata dall'emittente) 61 · confermata IR: Micron IR, comunicato 2026-11-19: risultati Q1 FY2027 il 17/12/2026 dopo la chiusura, call 14:30 MT https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026 1 · confermata IR: Oracle, comunicato 2026-12-07: risultati Q2 FY2027 il 14/12/2026 dopo la chiusura, call 16:00 CT https://www.prnewswire.com/news-releases/oracle-sets-the-date-for-its-second-quarter-fiscal-year-2027-earnings-announcement-302958203.html 1 · assenza dichiarata: nessuna data confermata IR/EDGAR nota al 2026-12-11 1 · incrocio: Investing (calendario) e SEC 8-K passato in macro.sec_calendario.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): novembre 2026 · Inflazione PCE (a/a): novembre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): novembre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): dicembre 2026 · Curva 10A-2A: 24/12/2026 · Curva 10A-3M: 24/12/2026 · Treasury USA 30A: 22/12/2026 · Tasso reale 10A (TIPS): 22/12/2026 · Inflazione attesa 10A (breakeven): 24/12/2026 · Manifattura Philly Fed (al posto dell'ISM): dicembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
@@ -71,11 +71,11 @@ QUADRO MACRO:
 - STAGIONALITA' DEL NASDAQ 100 E CICLO ELETTORALE (^NDX, barre mensili (yfinance, auto_adjust), campione 1985-2025, 10 anni di midterm; il 2026 e' un anno di midterm): dicembre -1,19% negli anni di midterm contro +1,69% su tutti gli anni, 30% di mesi positivi, esiti da -11,8% a +17,8% · gennaio -0,32% negli anni di midterm contro +2,52% su tutti gli anni, 50% di mesi positivi, esiti da -9,8% a +8,7% · febbraio +0,84% negli anni di midterm contro +0,59% su tutti gli anni, 50% di mesi positivi, esiti da -12,3% a +11,5%. ⚠ Dieci osservazioni per mese: dove la media e' +3,9% i singoli anni vanno da -8,7% a +18,9%, cioe' la media sta fra esiti opposti. E' il conto di cosa e' successo, non una previsione — serve a sapere quando un movimento e' ordinario per il periodo, non a dedurne uno.
 - MATERIE PRIME E SEMICONDUTTORI: Semiconduttori (SOX) 9743 (asof reale 24/12/2026) (-0,9% nell'ultima seduta) — +35,2% in un anno, e sta al 35% dell'intervallo annuale 7083–14.635 · Rame 5,46 $/lb (asof reale 24/12/2026) (+0,81% nell'ultima seduta) — -5,4% in un anno, e sta al 15% dell'intervallo annuale 5,22–6,8 · Petrolio WTI 80,93 $ (asof reale 24/12/2026) (-0,44% nell'ultima seduta) — +42,6% in un anno, e sta al 44% dell'intervallo annuale 55,99–112,95 · Oro 3647 $/oz (asof reale 24/12/2026) (+0,78% nell'ultima seduta) — -19,9% in un anno, e sta al 7% dell'intervallo annuale 3515–5318. Sono due grandezze diverse: la variazione dice quanto si e' mosso in dodici mesi, la posizione nell'intervallo dice dove sta oggi fra il minimo e il massimo dello stesso periodo — un metallo puo' essere salito molto e stare a meta' strada. Nessuna delle due dice se il prezzo sia caro: rame alto = domanda industriale, petrolio alto = inflazione dal lato dei costi, e sono due segni opposti sullo stesso numero.
 - TITOLI MACRO — 2 dentro le ultime 8 ORE (fonti: CNBC Economia, Bloomberg · lette e senza voci macro in questo run: MarketWatch) · 3 pubblicate DOPO l'ultima chiusura USA del 2026-12-24, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
-    · [Bloomberg, 4h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool
+    · [Bloomberg, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool
       A prolonged war in Iran was expected to send oil prices soaring past $150 a barrel, with potentially devastating consequences for the global economy. So why hasn’t that happened? Javier Blas joins Stacey Vanek Smith and Max Chafkin on the Everybody’s Business podcast to discuss the critical role strategic oil reserves 
-    · [Bloomberg, 4h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] China’s Central Bank Flags Bond-Market Risks After Yields Slide
+    · [Bloomberg, 5h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] China’s Central Bank Flags Bond-Market Risks After Yields Slide
       China’s central bank highlighted risks in the bond market, saying it would closely monitor irrational trading by major investors — a sign of growing unease after a rally pushed yields to a record low.
-    · [Bloomberg, 15h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Japan to Cut 2-Year Sales, Boost Retail Bonds For FY 2027
+    · [Bloomberg, 16h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Japan to Cut 2-Year Sales, Boost Retail Bonds For FY 2027
       Japan aims to reduce issuance of two-year bonds, ramp up retail bond sales and boost sales of discount bills under a finance ministry plan for the next fiscal year starting April.
 - BofA Bear-Market Signposts: 1 accesi su 4 CALCOLABILI da una fonte — accesi: Inasprimento criteri di prestito. ⚠ Gli altri 6 campanelli sono COSTANTI di riferimento, non misure: 5 di essi risultano accesi (Aspettative sui prezzi azionari · Aspettative crescita utili LT · Volume operazioni M&A · Regola del 20 (P/E + CPI) · Divario titoli costosi/economici) ma nessuna riga di codice puo' spegnerli. Il totale "6/10" che si legge altrove NON e' un conteggio: e' un pavimento, perche' non puo' scendere sotto il numero delle costanti accese. Il numero misurato da una fonte e' 1 su 4.
 - Forward P/E S&P 500 [FORWARD, fonte: WSJ (estimate), ⚠ CARRY-FORWARD dal run precedente (rilevato 2026-12-09, 17g fa) — la fonte era irraggiungibile: pesalo come dato DATATO, non odierno — metodologia DIVERSA dal trailing: il rapporto fra i due non è un tasso di crescita implicito]: 18,7× (Elevato — ⚠ l'etichetta viene da bande FISSE, convenzione di lettura e non un dato di questo file: oltre 22 "Estremo", oltre 18 "Elevato", oltre 14 "Normale", sotto "Conveniente"; l'etichetta non porta nessuna informazione in piu' del numero). ⚠ La media storica del multiplo prospettico della STESSA fonte non e' in questi dati: un confronto con una media va fatto sulla fonte che la pubblica, con la sua finestra. Valutazioni tese, e la leva va letta CON IL SUO ORIZZONTE: il livello alto dice quanto carburante c'e', ma il verso cambia col periodo che si guarda — i tre orizzonti stanno nella riga LEVA DEGLI OPERATORI qui sotto, e non concordano.
@@ -134,10 +134,9 @@ STRUTTURA DELLE MEDIE dove il breve e il lungo NON concordano (l'unico posto in 
 
 MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment speculativo macro — accelerazioni repentine sulle aspettative tassi Fed pesano di più):
 - Will Bitcoin dip to $40,000 by December 31, 2026?: 4% [Δ7g —]
-- Will the price of Bitcoin be above $50,000 on December 25?: 8% [Δ7g —]
-- Will Bitcoin reach $57,500 in December?: 6% [Δ7g —]
-- Will Bitcoin reach $52,500 in December?: 34% [Δ7g —]
-⚠ 2 mercati esclusi perche' quotano sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
+- Will Bitcoin reach $52,500 in December?: 36% [Δ7g —]
+- Will Bitcoin reach $52,000 December 21-27?: 20% [Δ7g —]
+⚠ 3 mercati esclusi perche' quotano sopra il 98% o sotto il 2%: una probabilita' a quel punto non e' un'attesa, e' un esito gia' noto, e in mezzo alle altre si legge come un consenso schiacciante.
 
 === IL LIBRO SU CUI QUESTO QUADRO MACRO ATTERRA — E' L'OGGETTO DELL'ANALISI, NON UN CONTORNO ===
 Pesi sul solo comparto AZIONARIO, che e' il denominatore con cui le posizioni si confrontano fra loro. ⚠ MA NON E' IL PATRIMONIO: l'azionario vale l'84,7% del totale, accanto a liquidita' (al 2026-12-17) e titoli di Stato. Ogni misura di rischio piu' sotto e' calcolata sull'azionario: sul patrimonio intero va moltiplicata per 0,85. Gli importi assoluti, se servono, sono aritmetica dichiarata su liquidita' e fisco noti.
@@ -160,9 +159,9 @@ TECNICA E FONDAMENTALI DI OGNI POSIZIONE (gia' calcolati dal sistema sulle barre
 - NVDA: medie: +3,12% dalla 20, -15,08% dalla 50, -28,21% dalla 200 · RSI 47,4 · -41,6% dal massimo 52s · forza relativa 1M -18,9 pp vs SOX · ampiezza tipica di seduta 6,1% · P/E prospettico 8,5× · ricavi +103,2% a/a · trimestrale fra 61 giorni (2027-02-24)
 - ANT: RSI 58 · -3% dal massimo 52s · forza relativa 1M +88,5 pp vs SP500 · ampiezza tipica di seduta 8,9% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi +1126,9% a/a
 - MSTR: medie: -0,46% dalla 20, -34% dalla 50, -46,99% dalla 200 · RSI 40,7 · -66,5% dal massimo 52s · forza relativa 1M -21,8 pp vs NDX · ampiezza tipica di seduta 8,9% · P/E prospettico 3,8× · ricavi -2,5% a/a · trimestrale fra 41 giorni (2027-02-04)
-- PLTR: medie: +11,3% dalla 20, +15,27% dalla 50, +30,99% dalla 200 · RSI 68,7 · -2,2% dal massimo 52s · forza relativa 1M +22,3 pp vs NDX · ampiezza tipica di seduta 3,8% · P/E prospettico 81,1× · ricavi +95,9% a/a · trimestrale fra 38 giorni (2027-02-01)
+- PLTR: medie: +11,3% dalla 20, +15,27% dalla 50, +30,99% dalla 200 · RSI 68,7 · -2,2% dal massimo 52s · forza relativa 1M +22,3 pp vs NDX · ampiezza tipica di seduta 3,8% · P/E prospettico 81,8× · ricavi +95,9% a/a · trimestrale fra 38 giorni (2027-02-01)
 - CRWV: medie: +17,08% dalla 20, +10,95% dalla 50, -31,64% dalla 200 · RSI 58,3 · -58,7% dal massimo 52s · forza relativa 1M +30,7 pp vs SP500 · ampiezza tipica di seduta 8,7% · utile atteso NEGATIVO (nessun multiplo prospettico) · ricavi +168,2% a/a · trimestrale fra 62 giorni (2027-02-25)
-- MRVL: medie: +3,05% dalla 20, -6,5% dalla 50, -18,38% dalla 200 · RSI 49,5 · -51,3% dal massimo 52s · forza relativa 1M +11,8 pp vs SOX · ampiezza tipica di seduta 7,2% · P/E prospettico 18,5× · ricavi +52,1% a/a · trimestrale fra 69 giorni (2027-03-04)
+- MRVL: medie: +3,05% dalla 20, -6,5% dalla 50, -18,38% dalla 200 · RSI 49,5 · -51,3% dal massimo 52s · forza relativa 1M +11,8 pp vs SOX · ampiezza tipica di seduta 7,2% · P/E prospettico 18,6× · ricavi +52,1% a/a · trimestrale fra 69 giorni (2027-03-04)
 - WDC: medie: +9,13% dalla 20, +10,64% dalla 50, -15,87% dalla 200 · RSI 57,3 · -55% dal massimo 52s · forza relativa 1M +28,2 pp vs SP500 · ampiezza tipica di seduta 6,3% · P/E prospettico 9,1× · ricavi +55,5% a/a · trimestrale fra 34 giorni (2027-01-28)
 - BE: medie: +6,09% dalla 20, +7,5% dalla 50, -7,04% dalla 200 · RSI 55,4 · -39,5% dal massimo 52s · forza relativa 1M +32,6 pp vs SP500 · ampiezza tipica di seduta 7,7% · P/E prospettico 39,4× · ricavi +138,1% a/a · trimestrale fra 41 giorni (2027-02-04)
 - ORCL: medie: +11,09% dalla 20, +2,73% dalla 50, -18,51% dalla 200 · RSI 58,2 · -51,7% dal massimo 52s · forza relativa 1M +6,4 pp vs SP500 · ampiezza tipica di seduta 5,2% · P/E prospettico 11× · ricavi +37,6% a/a · trimestrale pubblicata il 2026-12-14 (11 giorni fa): evento chiuso, da leggere ex post; prossima data n.d. finche' una fonte non la dichiara
@@ -201,51 +200,54 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
 ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli. Sono qui per dirti di cosa si sta parlando e da dove partire, NON per sostituire la ricerca che questo pacchetto ti impone — la tua e' piu' fresca di questa, che arriva col giro della pipeline.
 ⚠ COSA SIGNIFICA L'ETICHETTA [TICKER]: e' il feed DELLA FONTE per quel titolo, non una garanzia che l'articolo parli di lui. I feed dei fornitori includono spesso pezzi su concorrenti, fornitori e sul comparto — su questo run alcune voci sono di quel tipo. Il titolo dell'articolo dice di chi parla davvero, e una voce su un'altra societa' resta informativa per il canale, non attribuibile al nome sotto cui compare.
 ⚠⚠ E QUESTE NON SONO NOTIZIE SU NOMI SEPARATI: i titoli del gruppo correlato (correlazione misurata sopra 0.35) si muovono insieme, quindi una notizia su uno di loro vale per il PESO DEL GRUPPO (91,3% dell'azionario) e non per il peso del nome che la porta. Chi sta nel gruppo e chi no e' scritto nel blocco CONCENTRAZIONE qui sopra.
-  [AMD] · [Google News, 0h fa] Intel Is Up 55% This Year but Has Slipped 4% Over the Past Month as Chip Export Fights Heat Up. Can INTC Stock Hit $70 in 2027? - The Globe and Mail
+  [AMD] · [Google News, 0h fa] $10,000 in AMD Became $22,460 in 2026. The Same in Nvidia Is $7,600 - 24/7 Wall St.
+      $10,000 in AMD Became $22,460 in 2026. The Same in Nvidia Is $7,600 24/7 Wall St.
+  [AMD] · [Google News, 1h fa] Intel Is Up 55% This Year but Has Slipped 4% Over the Past Month as Chip Export Fights Heat Up. Can INTC Stock Hit $70 in 2027? - The Globe and Mail
       Intel Is Up 55% This Year but Has Slipped 4% Over the Past Month as Chip Export Fights Heat Up. Can INTC Stock Hit $70 in 2027? The Globe and Mail
-  [AMD] · [Google News, 1h fa] Advanced Micro Devices (AMD) Positioned to Benefit from Expanding GPU Opportunities - Yahoo Finance
-      Advanced Micro Devices (AMD) Positioned to Benefit from Expanding GPU Opportunities Yahoo Finance
-  [BE] · [Google News, 17h fa] This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet - Yahoo Finance
+  [BE] · [Google News, 18h fa] This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet - Yahoo Finance
       This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet Yahoo Finance
-  [BE] · [Google News, 17h fa] This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet - Stocktwits
-      This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet Stocktwits
+  [BE] · [Google News, 18h fa] Bloom Energy (BE) Stock Dips While Market Gains: Key Facts - Yahoo Finance
+      Bloom Energy (BE) Stock Dips While Market Gains: Key Facts Yahoo Finance
   [CRWV] · [Google News, 3h fa] CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? - Yahoo Finance
       CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? Yahoo Finance
   [CRWV] · [Google News, 3h fa] CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? - The Motley Fool
       CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? The Motley Fool
-  [MSTR] · [Google News, 0h fa] Strategy Is Bleeding With Bitcoin While Bears Scream Collapse—I Can’t Stop Buying the Torque - Yahoo Finance
+  [MRVL] · [Google News, 4h fa] Marvell Still Down 38% Over 3 Months Despite Recent Rebound: KeyBanc Analyst Expects 120% Gains Within 12 Months - 24/7 Wall St.
+      Marvell Still Down 38% Over 3 Months Despite Recent Rebound: KeyBanc Analyst Expects 120% Gains Within 12 Months 24/7 Wall St.
+  [MRVL] · [Google News, 6h fa] Trump Will Sign the Chip Bill. Lumentum’s $115 Billion Marvell Deal Still Needs Beijing’s Approval - Yahoo Finance
+      Trump Will Sign the Chip Bill. Lumentum’s $115 Billion Marvell Deal Still Needs Beijing’s Approval Yahoo Finance
+  [MSTR] · [Google News, 1h fa] Strategy Is Bleeding With Bitcoin While Bears Scream Collapse—I Can’t Stop Buying the Torque - The Globe and Mail
+      Strategy Is Bleeding With Bitcoin While Bears Scream Collapse—I Can’t Stop Buying the Torque The Globe and Mail
+  [MSTR] · [Google News, 1h fa] Strategy Is Bleeding With Bitcoin While Bears Scream Collapse—I Can’t Stop Buying the Torque - Yahoo Finance
       Strategy Is Bleeding With Bitcoin While Bears Scream Collapse—I Can’t Stop Buying the Torque Yahoo Finance
-  [MSTR] · [Google News, 4h fa] Strategy Inc. (MSTR) Stock Gets a Festive Lift. Here’s What’s Happening - Yahoo Finance
-      Strategy Inc. (MSTR) Stock Gets a Festive Lift. Here’s What’s Happening Yahoo Finance
-  [MU] · [Google News, 5h fa] Nvidia and Micron Can't Make AI Chips Without These 2 Growth Stocks. Here's Why They Could Soar in 2027. - The Globe and Mail
+  [MU] · [Google News, 6h fa] Nvidia and Micron Can't Make AI Chips Without These 2 Growth Stocks. Here's Why They Could Soar in 2027. - The Globe and Mail
       Nvidia and Micron Can't Make AI Chips Without These 2 Growth Stocks. Here's Why They Could Soar in 2027. The Globe and Mail
-  [MU] · [Google News, 10h fa] Do Longer Contracts Make Micron Stock a Buy? - Nasdaq
+  [MU] · [Google News, 11h fa] Do Longer Contracts Make Micron Stock a Buy? - Nasdaq
       Do Longer Contracts Make Micron Stock a Buy? Nasdaq
-  [NVDA] · [Google News, 1h fa] SpaceX Is Reportedly Buying $250 Billion Worth of Artificial Intelligence (AI) Chips From Nvidia. Here's Why I Don't Like The Deal. - The Globe and Mail
+  [NVDA] · [Google News, 2h fa] SpaceX Is Reportedly Buying $250 Billion Worth of Artificial Intelligence (AI) Chips From Nvidia. Here's Why I Don't Like The Deal. - The Globe and Mail
       SpaceX Is Reportedly Buying $250 Billion Worth of Artificial Intelligence (AI) Chips From Nvidia. Here's Why I Don't Like The Deal. The Globe and Mail
-  [NVDA] · [Google News, 2h fa] An Nvidia Director Sold $1.39 Billion of Stock in 2026, and His Timing Was Nearly Perfect - The Globe and Mail
+  [NVDA] · [Google News, 3h fa] An Nvidia Director Sold $1.39 Billion of Stock in 2026, and His Timing Was Nearly Perfect - The Globe and Mail
       An Nvidia Director Sold $1.39 Billion of Stock in 2026, and His Timing Was Nearly Perfect The Globe and Mail
   [ORCL] · [Google News, 1h fa] Oracle employees who earned $1M+ in 2025 are leaving as OpenAI deal risks mount - Yahoo Finance
       Oracle employees who earned $1M+ in 2025 are leaving as OpenAI deal risks mount Yahoo Finance
-  [ORCL] · [Google News, 1h fa] Oracle staffers who made $1M+ in 2025 now say they can earn more as junior engineers elsewhere as stock drops 62% - moneywise.com
+  [ORCL] · [Google News, 2h fa] Oracle staffers who made $1M+ in 2025 now say they can earn more as junior engineers elsewhere as stock drops 62% - moneywise.com
       Oracle staffers who made $1M+ in 2025 now say they can earn more as junior engineers elsewhere as stock drops 62% moneywise.com
+  [PLTR] · [Google News, 1h fa] Peter Thiel Bought $122 Million of Palantir Stock 5 Weeks Ago. He’s Up $55 Million - The Globe and Mail
+      Peter Thiel Bought $122 Million of Palantir Stock 5 Weeks Ago. He’s Up $55 Million The Globe and Mail
   [PLTR] · [Google News, 1h fa] Peter Thiel Bought $122 Million of Palantir Stock 5 Weeks Ago. He’s Up $55 Million - 24/7 Wall St.
       Peter Thiel Bought $122 Million of Palantir Stock 5 Weeks Ago. He’s Up $55 Million 24/7 Wall St.
-  [PLTR] · [Google News, 2h fa] Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction - Yahoo Finance
-      Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction Yahoo Finance
   [RGTI] · [Google News, 2h fa] Rigetti Stock (RGTI) Is Still a Leap of Faith, Even with 10x Revenue Growth - The Globe and Mail
       Rigetti Stock (RGTI) Is Still a Leap of Faith, Even with 10x Revenue Growth The Globe and Mail
-  [RGTI] · [Google News, 18h fa] Should Investors Buy Rigetti Computing Stock in 2027? - The Globe and Mail
+  [RGTI] · [Google News, 19h fa] Should Investors Buy Rigetti Computing Stock in 2027? - The Globe and Mail
       Should Investors Buy Rigetti Computing Stock in 2027? The Globe and Mail
-  [SKHY] · [Google News, 2h fa] SK Hynix’s Buyback Is Done. Next: $10 Billion for an AI Fund With No Named Targets. Bad Sign for Holders? - Yahoo Finance
+  [SKHY] · [Google News, 3h fa] SK Hynix’s Buyback Is Done. Next: $10 Billion for an AI Fund With No Named Targets. Bad Sign for Holders? - Yahoo Finance
       SK Hynix’s Buyback Is Done. Next: $10 Billion for an AI Fund With No Named Targets. Bad Sign for Holders? Yahoo Finance
   [SKHY] · [Google News, 6h fa] SK Hynix Lines Up $10B For AI And Chips Push, Completes $15B Buyback Ahead Of Deadline - Stocktwits
       SK Hynix Lines Up $10B For AI And Chips Push, Completes $15B Buyback Ahead Of Deadline Stocktwits
-  [WDC] · [Google News, 2h fa] Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction - The Globe and Mail
+  [WDC] · [Google News, 3h fa] Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction - The Globe and Mail
       Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction The Globe and Mail
-  [WDC] · [Google News, 2h fa] Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction - 24/7 Wall St.
+  [WDC] · [Google News, 3h fa] Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction - 24/7 Wall St.
       Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction 24/7 Wall St.
-⚠ NON LETTI in questo run (nessuno dei canali ha risposto): MRVL. Per questi titoli l'assenza di notizie qui NON e' un'informazione: e' un buco della raccolta.
 
 TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 chiusura 2026-12-24 (probabilita' vol/coda, NON direzione): P(RV5>30% ann.) 9,3% [base storica 20,0%, solo-VXN 15,8%] primaria calibrata; P(RV20>30% ann.) 25,5% [base storica 20,1%, solo-VXN 16,4%] caveat calibrazione stress peggiore; P(MaxDD5<=-4%) 11,9% [base storica 12,8%, solo-VXN 11,7%] caveat calibrazione stress peggiore; DD20 assente per gate calibrazione stress. Stato: NDX 28004 VIX 14,8 VXN 20,1 VIX/VIX3M 0,79 semi- 22,8% semi+ 24,5% stress si. RV20/DD5: calibrazione in stress (VIX>25 o NDX<SMA200) peggiore (ECE raw slice 5-6pp): probabilita' da leggere con caveat, non letterali in stress. RV5 calibrata anche nelle slice.
 
