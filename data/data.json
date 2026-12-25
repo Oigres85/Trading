@@ -101,13 +101,13 @@
    "at": ""
   }
  },
- "updated_at": "2026-12-25T23:25:45Z",
+ "updated_at": "2026-12-25T23:53:03Z",
  "eurusd": 1.0704,
  "eurusd_fonte": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-25T22:29:10Z",
  "eurusd_fallback": false,
  "eurusd_data": "2026-12-25",
  "eurusd_source_timestamp": "2026-12-25T22:29:10Z",
- "eurusd_letto_il": "2026-12-25T23:23:46Z",
+ "eurusd_letto_il": "2026-12-25T23:51:04Z",
  "totals": {
   "usd_value": 270526.34,
   "usd_gain": 79831.9,
@@ -256,8 +256,8 @@
    "cds": {
     "stato": "quotato",
     "codice": "ITALY",
-    "entita": "ITALY",
-    "contratto": "SNRFOR.USD.XR14",
+    "entita": "Rep Italy",
+    "contratto": "SNRFOR.USD.CR14",
     "cedola_pb": 25,
     "prezzo": 98.558,
     "punti": 1.44,
@@ -2146,7 +2146,7 @@
       "positivi_pct": 52,
       "campione": 42,
       "peggio": -20.6,
-      "meglio": 31.2
+      "meglio": 31.3
      },
      {
       "mese": 4,
@@ -4581,7 +4581,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "AMD",
-    "entita": "AMD",
+    "entita": "Advanced Micro Devices Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 98.6248,
@@ -6339,7 +6339,7 @@
      "ytd": -24.6,
      "a3": 187.69,
      "a5": 385.07,
-     "a10": 5316.73
+     "a10": 5316.72
     },
     "stagionalita": [
      {
@@ -6647,7 +6647,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "NVIDIA",
-    "entita": "NVIDIA",
+    "entita": "NVIDIA Corp",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 98.723,
@@ -15097,8 +15097,8 @@
    "cds": {
     "stato": "quotato",
     "codice": "SKHYN",
-    "entita": "SKHYN",
-    "contratto": "SNRFOR.USD.XR14",
+    "entita": "SK hynix Inc",
+    "contratto": "SNRFOR.USD.CR14",
     "cedola_pb": 100,
     "prezzo": 101.9805,
     "punti": -1.98,
@@ -18702,7 +18702,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "COREWEI",
-    "entita": "COREWEI",
+    "entita": "COREWEAVE INC",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 500,
     "prezzo": 80.8083,
@@ -18822,35 +18822,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 49976.44,
+   "price": 49944.74,
    "price_asof": "2026-12-25",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 1.6,
+   "change_pct": 1.54,
    "pe": null,
    "ath": 126198.07,
    "ath_dist_pct": -60.4,
    "sma200_dist_pct": -27.0,
-   "sma50_dist_pct": -11.7,
+   "sma50_dist_pct": -11.8,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -48.9,
+   "w52_dist_pct": -49.0,
    "day_high": 50582.84,
    "day_low": 49099.43,
    "support": 42477.93,
    "resistance": 51023.45,
    "rsi": 49.4,
-   "volume": 26463307776,
-   "vol_ratio": 0.75,
+   "volume": 25669363712,
+   "vol_ratio": 0.73,
    "atr_14": 2784.59,
-   "atr_pct": 5.57,
+   "atr_pct": 5.58,
    "sparks": {
     "w1": [
      44984.32,
      47983.52,
      46998.79,
      49187.5,
-     49976.44
+     49944.74
     ],
     "m6": [
      77083.41,
@@ -18978,7 +18978,7 @@
      47983.52,
      46998.79,
      49187.5,
-     49976.44
+     49944.74
     ],
     "all": [
      386.94,
@@ -19128,7 +19128,7 @@
      83553.85,
      77434.75,
      59535.66,
-     49976.44
+     49944.74
     ],
     "m1": [
      45358.29,
@@ -19152,7 +19152,7 @@
      47983.52,
      46998.79,
      49187.5,
-     49976.44
+     49944.74
     ],
     "m3": [
      84011.97,
@@ -19220,7 +19220,7 @@
      47983.52,
      46998.79,
      49187.5,
-     49976.44
+     49944.74
     ],
     "y1": [
      87234.74,
@@ -19296,7 +19296,7 @@
      46876.63,
      44234.39,
      46406.33,
-     49976.44
+     49944.74
     ],
     "d1": [
      49159.31,
@@ -19438,7 +19438,10 @@
      49864.58,
      49845.91,
      49988.48,
-     49986.93
+     49986.93,
+     49832.13,
+     49880.39,
+     49944.74
     ]
    },
    "earnings_date": null,
@@ -19451,9 +19454,9 @@
    "sharpe_1y": -1.01,
    "sortino_1y": -1.31,
    "sharpe_6m": -2.02,
-   "sortino_6m": -2.43,
+   "sortino_6m": -2.44,
    "prepost": null,
-   "prezzo_limite_aggiustato": 49976.44,
+   "prezzo_limite_aggiustato": 49944.74,
    "risk_reward": "1:0.2",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -19469,22 +19472,22 @@
     "w1": {
      "support": 44472.09,
      "resistance": 50582.84,
-     "change_pct": 11.1
+     "change_pct": 11.03
     },
     "m1": {
      "support": 40863.93,
      "resistance": 53516.57,
-     "change_pct": 10.18
+     "change_pct": 10.11
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -40.51
+     "change_pct": -40.55
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -34.0
+     "change_pct": -34.05
     }
    },
    "financials": [],
@@ -19510,55 +19513,55 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 49976.44,
+     "prezzo": 49944.74,
      "medie": {
       "sma10": {
-       "liv": 46704.76,
-       "dist_pct": 7.01
+       "liv": 46701.59,
+       "dist_pct": 6.94
       },
       "ema10": {
-       "liv": 47608.23,
-       "dist_pct": 4.97
+       "liv": 47602.47,
+       "dist_pct": 4.92
       },
       "sma20": {
-       "liv": 46875.18,
-       "dist_pct": 6.62
+       "liv": 46873.6,
+       "dist_pct": 6.55
       },
       "ema20": {
-       "liv": 48629.11,
-       "dist_pct": 2.77
+       "liv": 48626.09,
+       "dist_pct": 2.71
       },
       "sma30": {
-       "liv": 49876.94,
-       "dist_pct": 0.2
+       "liv": 49875.89,
+       "dist_pct": 0.14
       },
       "ema30": {
-       "liv": 50923.44,
-       "dist_pct": -1.86
+       "liv": 50921.39,
+       "dist_pct": -1.92
       },
       "sma50": {
-       "liv": 56607.03,
-       "dist_pct": -11.71
+       "liv": 56606.39,
+       "dist_pct": -11.77
       },
       "ema50": {
-       "liv": 55687.75,
-       "dist_pct": -10.26
+       "liv": 55686.51,
+       "dist_pct": -10.31
       },
       "sma100": {
-       "liv": 69297.52,
-       "dist_pct": -27.88
+       "liv": 69297.21,
+       "dist_pct": -27.93
       },
       "ema100": {
-       "liv": 62755.4,
-       "dist_pct": -20.36
+       "liv": 62754.78,
+       "dist_pct": -20.41
       },
       "sma200": {
-       "liv": 68446.01,
-       "dist_pct": -26.98
+       "liv": 68445.85,
+       "dist_pct": -27.03
       },
       "ema200": {
-       "liv": 67774.29,
-       "dist_pct": -26.26
+       "liv": 67773.98,
+       "dist_pct": -26.31
       }
      },
      "medie_battute": 5,
@@ -19566,18 +19569,18 @@
      "oscillatori": {
       "rsi14": 49.4,
       "macd": {
-       "linea": -2329.57,
-       "segnale": -3523.03,
-       "istogramma": 1193.46
+       "linea": -2332.1,
+       "segnale": -3523.53,
+       "istogramma": 1191.44
       },
-      "stoch_k": 92.5,
-      "stoch_d": 79.9,
-      "williams_r": -7.5,
-      "cci20": 38.9,
+      "stoch_k": 92.1,
+      "stoch_d": 79.7,
+      "williams_r": -7.9,
+      "cci20": 38.8,
       "adx14": 34.9,
       "di_su": 23.9,
       "di_giu": 24.0,
-      "momentum10": 5742.05
+      "momentum10": 5710.34
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -20070,19 +20073,19 @@
       "o": 49192.81,
       "h": 50582.84,
       "l": 49099.43,
-      "c": 49976.44
+      "c": 49944.74
      }
     ],
     "performance": {
-     "s1": 7.69,
-     "m1": -5.28,
-     "m3": -39.74,
-     "m6": -36.2,
-     "a1": -35.2,
-     "ytd": -43.68,
-     "a3": 18.24,
-     "a5": 7.93,
-     "a10": 5085.66
+     "s1": 7.62,
+     "m1": -5.34,
+     "m3": -39.78,
+     "m6": -36.24,
+     "a1": -35.24,
+     "ytd": -43.71,
+     "a3": 18.17,
+     "a5": 7.86,
+     "a10": 5082.37
     },
     "stagionalita": [
      {
@@ -20195,9 +20198,9 @@
      }
     ]
    },
-   "rs_1m": 7.0,
+   "rs_1m": 6.9,
    "rs_bench": "sp500",
-   "rs_ndx_1m": 3.4,
+   "rs_ndx_1m": 3.3,
    "beta_ndx": 0.61,
    "avg_corr": 0.32,
    "max_corr": 0.76,
@@ -37015,7 +37018,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "AMZN",
-    "entita": "AMZN",
+    "entita": "Amazon Com Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 100.7364,
@@ -40912,7 +40915,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "ALPHINC",
-    "entita": "ALPHINC",
+    "entita": "Alphabet Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 100.6989,
@@ -45212,8 +45215,8 @@
    "cds": {
     "stato": "quotato",
     "codice": "TAISEM",
-    "entita": "TAISEM",
-    "contratto": "SNRFOR.USD.XR14",
+    "entita": "Taiwan Semicon Mfg Co Ltd",
+    "contratto": "SNRFOR.USD.CR14",
     "cedola_pb": 100,
     "prezzo": 101.5541,
     "punti": -1.55,
@@ -48844,7 +48847,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "INTC",
-    "entita": "INTC",
+    "entita": "Intel Corp",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 98.211,
@@ -50346,7 +50349,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "SPACEXP",
-    "entita": "SPACEXP",
+    "entita": "SPACE EXPL TECH CORP",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 92.4802,
@@ -52264,7 +52267,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "TESLINC",
-    "entita": "TESLINC",
+    "entita": "Tesla Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 96.0219,
@@ -53920,7 +53923,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "CONSENAG",
-    "entita": "CONSENAG",
+    "entita": "Constellation Energy Generation LLC",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 101.0895,
@@ -55922,7 +55925,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "NFLX",
-    "entita": "NFLX",
+    "entita": "Netflix Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 102.0753,
@@ -57826,7 +57829,7 @@
      "ytd": -0.52,
      "a3": 26.98,
      "a5": 44.58,
-     "a10": 741.62
+     "a10": 741.63
     },
     "stagionalita": [
      {
@@ -58121,7 +58124,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "MSFT",
-    "entita": "MSFT",
+    "entita": "Microsoft Corp",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 102.504,
@@ -60331,7 +60334,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "APLINC",
-    "entita": "APLINC",
+    "entita": "Apple Inc.",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 102.485,
@@ -62214,7 +62217,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "METAPL",
-    "entita": "METAPL",
+    "entita": "META PLATFORMS INC",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 99.7365,
@@ -67844,7 +67847,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "BROINC",
-    "entita": "BROINC",
+    "entita": "BROADCOM INC",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 97.2014,
@@ -69686,7 +69689,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.64,
+      "mediana": 1.63,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -72687,7 +72690,7 @@
      89.67,
      84.81,
      81.51,
-     76.14,
+     76.13,
      71.27,
      77.61,
      69.12,
@@ -74190,7 +74193,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "ORCLE",
-    "entita": "ORCLE",
+    "entita": "Oracle Cop",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 89.9735,
@@ -76394,7 +76397,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "MCD",
-    "entita": "MCD",
+    "entita": "McDONALDS Corp",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 103.5535,
@@ -90918,7 +90921,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "XOM",
-    "entita": "XOM",
+    "entita": "Exxon Mobil Corp",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 102.7253,
@@ -93137,7 +93140,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "CVX",
-    "entita": "CVX",
+    "entita": "Chevron Corp",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 102.8455,
@@ -95073,7 +95076,7 @@
      {
       "mese": 2,
       "media": 1.49,
-      "mediana": 1.76,
+      "mediana": 1.75,
       "positivi_pct": 67,
       "campione": 42,
       "peggio": -20.5,
@@ -95353,7 +95356,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "COP",
-    "entita": "COP",
+    "entita": "ConocoPhillips",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 103.304,
@@ -97226,7 +97229,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "ABBVINC",
-    "entita": "ABBVINC",
+    "entita": "ABBVIE INC",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 103.1175,
@@ -102175,7 +102178,7 @@
      284.33,
      290.47,
      309.08,
-     312.51,
+     312.5,
      301.63,
      299.71,
      266.92,
@@ -103639,7 +103642,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "AMGN",
-    "entita": "AMGN",
+    "entita": "Amgen Inc.",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 103.271,
@@ -109116,7 +109119,7 @@
      {
       "mese": 12,
       "media": 1.11,
-      "mediana": 2.91,
+      "mediana": 2.92,
       "positivi_pct": 78,
       "campione": 18,
       "peggio": -21.7,
@@ -109305,10 +109308,7 @@
    "rs_ndx_1m": -5.7,
    "cds": {
     "stato": "assente",
-    "verificato": "2026-10-17",
-    "candidati": [
-     "PHILIP"
-    ]
+    "verificato": "2026-10-17"
    },
    "short_interest": {
     "stato": "misurato",
@@ -109945,7 +109945,7 @@
      250.07,
      268.43,
      324.5,
-     348.61,
+     348.6,
      345.54,
      336.45,
      329.49,
@@ -111177,7 +111177,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -111447,7 +111447,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "DE",
-    "entita": "DE",
+    "entita": "Deere & Co",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 103.6252,
@@ -113658,7 +113658,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "THWALT",
-    "entita": "THWALT",
+    "entita": "Walt Disney Co.",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 103.1363,
@@ -115872,7 +115872,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "PFE",
-    "entita": "PFE",
+    "entita": "Pfizer Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 103.0401,
@@ -116374,7 +116374,7 @@
      198.48,
      203.34,
      209.18,
-     219.97,
+     219.96,
      216.5,
      207.38,
      196.24,
@@ -117891,7 +117891,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "GS",
-    "entita": "GS",
+    "entita": "Goldman Sachs Gp Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 101.479,
@@ -120078,7 +120078,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "JPM",
-    "entita": "JPM",
+    "entita": "JPMorgan Chase & Co",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 102.4058,
@@ -120567,7 +120567,7 @@
      303.29,
      302.1,
      302.93,
-     322.36,
+     322.37,
      334.78,
      338.05,
      334.1,
@@ -120595,7 +120595,7 @@
      391.48,
      390.13,
      352.49,
-     374.71,
+     374.72,
      388.22,
      416.14,
      425.58,
@@ -122632,7 +122632,7 @@
      27.21,
      26.54,
      27.08,
-     26.91,
+     26.9,
      26.52,
      26.65,
      27.5,
@@ -126003,7 +126003,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "DELLN",
-    "entita": "DELLN",
+    "entita": "Dell Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 99.7965,
@@ -131774,7 +131774,10 @@
    "rs_ndx_1m": -8.6,
    "cds": {
     "stato": "assente",
-    "verificato": "2026-10-17"
+    "verificato": "2026-10-17",
+    "candidati": [
+     "NOVO BCO SA"
+    ]
    },
    "short_interest": {
     "stato": "misurato",
@@ -133912,7 +133915,7 @@
    "cds": {
     "stato": "quotato",
     "codice": "NXTENG",
-    "entita": "NXTENG",
+    "entita": "NextEra Energy Cap Hldgs Inc",
     "contratto": "SNRFOR.USD.XR14",
     "cedola_pb": 100,
     "prezzo": 101.6288,
@@ -162753,7 +162756,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 63
+     "score": 65
     },
     {
      "label": "Treasury 10A",
@@ -168046,14 +168049,14 @@
   "cds": {
    "fonte": "ICE Clear Credit — prezzi di fine giornata dei CDS a 5 anni (pubblici, gratuiti)",
    "url": "https://www.ice.com/api/cds-settlement-prices/icc-single-names",
-   "letto": false,
-   "errore": "HTTP 403",
+   "letto": true,
+   "errore": null,
    "data": "2026-12-24",
    "date": {
-    "2026-12-24": 444
+    "2026-12-24": 707
    },
    "scadenza": "2031-12-20",
-   "entita_ice": null,
+   "entita_ice": 707,
    "tasso_pct": 4.14,
    "tasso_fonte": "EFFR del 2026-12-23 (NY Fed), proxy della curva SOFR della convenzione ISDA",
    "recupero": 0.4,
@@ -168062,8 +168065,8 @@
     "HY": {
      "serie": 47,
      "versione": 1,
-     "cedola": 500,
      "prezzo": 105.9748,
+     "cedola": 500,
      "data": "2026-12-24",
      "pb": 349.1,
      "var": {
@@ -168080,8 +168083,8 @@
     "IG": {
      "serie": 47,
      "versione": 1,
-     "cedola": 100,
      "prezzo": 101.9333,
+     "cedola": 100,
      "data": "2026-12-24",
      "pb": 56.5,
      "var": {
@@ -168124,7 +168127,12 @@
      "2026-10-22": "data.json del run delle 20:59 UTC (commit 20f3175)"
     }
    },
-   "unione": null,
+   "unione": {
+    "nuove": [],
+    "completate": {},
+    "difformi": 0,
+    "fuori_ordine": []
+   },
    "verificato": "2026-10-17",
    "sessione": null,
    "assenti": [
@@ -168284,7 +168292,7 @@
   "eurusd_errore": null,
   "eurusd_data": "2026-12-25",
   "eurusd_source_timestamp": "2026-12-25T22:29:10Z",
-  "eurusd_letto_il": "2026-12-25T23:23:46Z",
+  "eurusd_letto_il": "2026-12-25T23:51:04Z",
   "_news_titoli": {
    "per_titolo": {
     "AMD": [
@@ -168449,21 +168457,28 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTUpJSVhTajF5anJpcnY2Qm1QVGpRa1NqNXB5M1lLQkhHdzQxQWRTNmctaTJGanlZRjV1WUhRaXJXWWlGTXhWYkN4NXRMVGc4RTY2MU5CMUJJMWxOOW5USHhOQ3ljTUNBRWRJRGZ3VklJTFIyWmJycmRKbjlkSzgwcktydzB1Mm9vVjEtUzdKNDZ2ZjVkXzRJ?oc=5"
      },
      {
-      "titolo": "CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? - The Motley Fool",
-      "riassunto": "CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? The Motley Fool",
-      "fonte": "Google News",
-      "quando": "2026-12-25T12:44:01Z",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTUVWY19ZQVNpRXNiUzZEZTByUFlaNktPTl8tTS1CblZ4cmY2MEIwRTlpRU9ub1FrU0VIWDl0aU0xZG04WTBCMnprczVidTVCM1QzVEtzMWZpYnA4NndMRmdfSzhMaXNFMENleU43ZGFrUEJfRUNGeDRhdDVwSVBwUzBMYktiZWNUMEtZajcycENDZFlYWFdNaDUzWUFaZHc5RjFsblRkX0tiRm9VTURGQXZkdw?oc=5"
-     },
-     {
       "titolo": "CRWV vs. NBIS: One Neocloud Stock Offers 155% Upside Heading into 2027, While the Other Sees 77% - TipRanks",
       "riassunto": "CRWV vs. NBIS: One Neocloud Stock Offers 155% Upside Heading into 2027, While the Other Sees 77% TipRanks",
       "fonte": "Google News",
       "quando": "2026-12-25T12:35:24Z",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSXV6UzZ6bThmeFRuMndkbW1DWTRQNW1ObS1yYTA5LWxEZnBRYUNTWVJtcW42Q2l0Z0I0cGpUOE9rR29tbW1UdFZ1UlZuU1BkZW13ZDNTX0RJMUctT0pxTE1CYnZKWkgwa0NkazJDVzB6ajk2amNfUUhlSmx4QThrTmFZTm5ETkdNZ1dsWkZ5S1F3RGtzMTl2UVRISnNXbUZfTi0yNWh0T282TE5HZEs4eTRGSl9LTXpmSWVLTGRR?oc=5"
+     },
+     {
+      "titolo": "CoreWeave’s Capacity Is “3x More Than Every Neocloud Combined,” Cantor Says. Scale Should Help It Win the Financing Squeeze - Yahoo Finance",
+      "riassunto": "CoreWeave’s Capacity Is “3x More Than Every Neocloud Combined,” Cantor Says. Scale Should Help It Win the Financing Squeeze Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-25T12:17:55Z",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeDVqM2ZoY3VDZnVBVHpYX1dRVmp3VUl2NDVSZnI4a2FEa0lCNzZpSlpUNGNHMkxVXzg2QzJSSXJrRHppd3RhZ2tyQ0E0WlVFd1RTOHNpOEI2YlBkVlQ3VXZ4RURWR1VzSDZ1OFM5cFRoNlNzQUxSZ0xvbUxqVVZnVW9Tc2RMcGRXeFFyRjlRclMtT1YyNnRpV0JuOGExdw?oc=5"
      }
     ],
     "MRVL": [
+     {
+      "titolo": "How NIST Post Quantum Certification Will Impact Marvell Stock - Simply Wall St",
+      "riassunto": "How NIST Post Quantum Certification Will Impact Marvell Stock Simply Wall St",
+      "fonte": "Google News",
+      "quando": "2026-12-25T23:11:29Z",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNRFFZSjhPOUphbFNvVDRpbGxyZEdSQzNCSzhrMXg1ZmFsYVFDUjhDaG1tdVNDN2lZU1BQalJPWmVKb1dsUXM3eFo5d2tMVFNkMHhWdU8wVkpRNHl5NUJ1N1duNmJnTVZYVVY0Z1ZycG8wakd3TUlXQ1pfazQ5cDNjUjVUdVhkZHpXR0dVWGRlVF90WmJvd0hQMks1dFlZRjVtQUV4LTZNWDc4NnUzN1FSeDcyTjVvN1FZMS1iM29zcDMyYXlQcld5WlpCeFNaRHQzRkExQ291ODlzSHfSAeABQVVfeXFMTmoxZXJZTHJhNUlOSTV4NXUzY0ZKQk8ybFk4ZVBLV3ZkcVhobGJ"
+     },
      {
       "titolo": "Marvell Still Down 38% Over 3 Months Despite Recent Rebound: KeyBanc Analyst Expects 120% Gains Within 12 Months - 24/7 Wall St.",
       "riassunto": "Marvell Still Down 38% Over 3 Months Despite Recent Rebound: KeyBanc Analyst Expects 120% Gains Within 12 Months 24/7 Wall St.",
@@ -168498,13 +168513,6 @@
       "fonte": "Google News",
       "quando": "2026-12-24T19:31:11Z",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRVhiRkh6TTQ5ZE84Uy1qM3FZcW05aDVaY0lRZTIwSlhXaHNZZ2JHdnBDQ2ttZGlCU2lZX2p3RzRVZ1NFRmo2Q1BLeXM2UEJmS0NWYzNURUFHZFdvV3V6c2Jpb3ZmYzFkRHZ0NUxiYnlHb2U1YlZvalEtdEpVbThvUlllOG5vR00yOFhqOGczNUJtU0lZVjcyTFQ4dzFNdw?oc=5"
-     },
-     {
-      "titolo": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 - Yahoo Finance",
-      "riassunto": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 Yahoo Finance",
-      "fonte": "Google News",
-      "quando": "2026-12-24T19:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdlh1eUw5bHlhVktONnNHUHdMUTNTT21FS1JHbnlldEtsUWlrMGpad0RzTXhTRjVoX0pyR0lsQk93cmRuUzQ3bTdtWmdWTzJIV0gwNmxUdGNfMW9nS2dxcDY5V1R4NXVxU2UxZm1WSDdTb2dHdm9Bbi1HOWRTZzJnQV84R21Ybi16OEc4eVJrdnliVTNnQmVRMGEyOVo?oc=5"
      }
     ],
     "MSTR": [
@@ -168553,11 +168561,18 @@
     ],
     "MU": [
      {
-      "titolo": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? - Yahoo Finance",
-      "riassunto": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? Yahoo Finance",
+      "titolo": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? - The Globe and Mail",
+      "riassunto": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? The Globe and Mail",
       "fonte": "Google News",
-      "quando": "2026-12-25T19:26:02Z",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYnZDczlpdDRjZDZ0dlRrTmVUaXAzUVJQMmJPak5LbzNFSzVOaVF1YW9ROVNTcDFpaktEbW1BdlY2bnB1TnUyMHp6aWZQbmNJemFSVTlqVFNuck43MDlXX0QxOXpxMmJNSEtNd0pZSnE3LUQ4M2Itdl91TDJvSjRKaXFNeHNfZFlRN0wzdHlfd1dKMVBxOFE?oc=5"
+      "quando": "2026-12-25T19:35:18Z",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQLWZPbmQ3bFVNeVZrMnUyUDhjeGRfMFRZUzdpVUFRa05LVDgtc0ZNbERmbG9QV3FpMlNzcGtGdzBUTmlHVkZOMUoyc24yTWY2Uy1Ja1FhNDU0ZkVNMU1QY1VpVGNFS1VrSGlaM05jLV92NDctekNFbjVacTYzNGtRSVhsUElobHdZdGtMR2NFNXdzaUtxVXVEUG1XS3JXX2Y2eTItb3FlYVhYeHZDYXNUYm9xbjU3Q0N3QjluRkdIZUtGT090dml3dmt5Q2w5TlppQUFNRHZ6VndpXzE5U09Oa18xYl9tcW9SZjVxLXB3?oc=5"
+     },
+     {
+      "titolo": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? - The Motley Fool",
+      "riassunto": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? The Motley Fool",
+      "fonte": "Google News",
+      "quando": "2026-12-25T19:06:02Z",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZi1vVlZvcjd5QlUzZ254cXdKZldja2dqZ0VjQkNMN0ZUcmZodzAtbXg4OV80OVcwZXZIOThXSmhtYWNhVllOdC1ETGFOX3M0cmRienB3b1Y0TnhDWVRNU29GU0JKS0FYYndqTzFPdjFna1JrQmxyNnIydlpZN3o2OTl1RnpTZFlMcVVEV3RBVE96NVloa3BOaXMzSkZSdFpSSUpmT205MjR2MmVyYzhtbHRYT2ZQUQ?oc=5"
      },
      {
       "titolo": "Micron: Don't Believe The Pricing Projections (NASDAQ:MU) - Seeking Alpha",
@@ -168586,19 +168601,19 @@
       "fonte": "Google News",
       "quando": "2026-12-25T05:17:01Z",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaU5fUDZoSUdibE1vd2xyc1B2Z1JHNnhmcEhXVXl2WEwyRlBaQWN5RUFyQVNMdVRYbklsNnJGOXh2d1QxY2ktUVV5ZkowSVkzWi1SSGRWLThKR3d5dl8yb2F1b3RSeVRGVVFxdWpmTFA5V0dzeGRiREJPMGZ2N01pZ2xLNGYzdTNBNUNUaGd5UQ?oc=5"
-     },
-     {
-      "titolo": "Stock Market: Micron, Advanced Micro Devices Among Top IBD 50 Performers In 2026 - Investor's Business Daily",
-      "riassunto": "Stock Market: Micron, Advanced Micro Devices Among Top IBD 50 Performers In 2026 Investor's Business Daily",
-      "fonte": "Google News",
-      "quando": "2026-12-24T16:53:00Z",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTXQxWG5OWUpGaWNpcDlGazZmNlZTNW1NbEloa1JBWEdreHNKT1hrMXJZUjhGNFhWMUZERGRTZndYczQ0VUhWbGtZQVhORDVxSjNiMjVLWVh2VFczdkZCMTBDNkF3SG40dWQ2QzdRNmJZb3lnOEZHQU9XOHZQYjBxX3Nod2VuNHNqN3g0UVpLTUFtQQ?oc=5"
      }
     ],
     "NVDA": [
      {
+      "titolo": "Prediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia) - The Motley Fool",
+      "riassunto": "Prediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia) The Motley Fool",
+      "fonte": "Google News",
+      "quando": "2026-12-25T22:05:01Z",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRExmbUZCSmlIOWY0Ql84dzJEQVVBeVUxeTVlRmNQQ2tHSXBmMklqZ3dncVFMMV80cVBVNUw3RzctUC1TT3hiY0tZVy1qWnc1UjVsRUU1NFIwQW82VHFuOUJsVU1HRkg2OTBfd2Izc1BsNE5aUU5ETnhtTDZKanhvUnU2MDMxQTFCTlYzdGZUTmlLeGxCSVFWRW05Yi0tOTRTZzlzOUxsYjlKR3BmWncwWTAtUnRJNnhqc0NLMkZqZ0hiYUY2bmIxQXBCdkdMQ1l3UWNJ?oc=5"
+     },
+     {
       "titolo": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History - Yahoo Finance",
-      "riassunto": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History Yahoo FinanceCould Nvidia Stock Really Fall to $62 a Share? The Motley FoolPrediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia) The Motley Fool",
+      "riassunto": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History Yahoo FinanceIs Nvidia Stock a Buy Right Now? Yahoo FinanceCould Nvidia Stock Really Fall to $62 a Share? The Motley Fool",
       "fonte": "Google News",
       "quando": "2026-12-25T20:28:02Z",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdDZGWjJPYmdIMmxhOHBITGpCa0VobzVmWXU2T19zSzVlNGF1RGs0dVRmbkhJMGZIdGlXdmpLalZmTTdtenRDdWxiTnlZWVFTVlR3Q0N6MUpFWG9ZX3ZsdjBMdHBLNmRuSWdqTmJEOGREbVU4Uk41RjFqMXN4OWw3RzlUT3Y3OW16MlBsaVY5SHRwYTVITXdOMWI2eFpVVnc?oc=5"
@@ -168616,13 +168631,6 @@
       "fonte": "Google News",
       "quando": "2026-12-25T18:17:00Z",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5"
-     },
-     {
-      "titolo": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia - The Motley Fool",
-      "riassunto": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia The Motley Fool",
-      "fonte": "Google News",
-      "quando": "2026-12-25T17:43:01Z",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMFZwbDFGVmNIMGVSVG9RRElsSUVyc0ZXVkNWakRabFVMNU5VaHJmUzg1cHNVeGFsR2I5OXJjdk9vNlhoZnlMQUhaRnZLVXYwb1VVVnpmRWVlWWs2emliNERWNllXN0d3TTZySnkwTjZNMXd2VEdueGwxR1BmM3ZpOGd3UllKT0lKb3h1LXhLdGFoV3I1UVYtYzd0TQ?oc=5"
      },
      {
       "titolo": "How to Play Nvidia Stock as Jensen Huang Unveils a Major New Business Model for Its AI Chips - Barchart.com",
@@ -168787,6 +168795,13 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOamFVM1dFazBSOVlKWXVPaDVLWG5jdHZVMkYxRkR2WWZlQ3k1cGRRSTJCQ3NMeHk1ZVozcEtMeFo3YWRnb0JyZEhIWkNRWEpNa0hxTUQ3aTYybzk4TDlPaXZleFBMUmd3Q1VINmgyQU9QLXo4X0hKcFVySTNrUFg4S0R4Sm5FU0hTWnhXSVkxcXNCOFNscmhIUk84Vnpjb3JfZVpEcFc0MlI?oc=5"
      },
      {
+      "titolo": "US-China extend trade truce, SK Hynix commits $10B to AI, SpaceX admits slowing Ukraine Starlink - Yahoo Finance",
+      "riassunto": "US-China extend trade truce, SK Hynix commits $10B to AI, SpaceX admits slowing Ukraine Starlink Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-24T15:21:05Z",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQaV9FRFZibDhWWkNrOFYzV2RWbjFPNmxJVkVoS3FLdUF2TF9NT3UxVTF3Qm1QVGV1M1dKeV82WXJRLXVYMUdMLVpaWm9uRmFGb1ZLblhhUTRwZ2VVV0VaYTRuaEwwV04xWUpsYW4wdXJZRXdPcVdLYXFYa1NNT1o4bjlvWktPM0NjdnpGTnpmUk1TRFlITjJQbEM5eEw4UlBSbzJKRmNWcEVUWWdfNlFhSHF1X0pOODgzTGszVW9uZ1NrdGFBQWh4QlZFRWFSRnUxYnJxV1RDVQ?oc=5"
+     },
+     {
       "titolo": "Micron’s Wolfspeed Deal Bolsters Its AI Central Banker Ambitions - Barron's",
       "riassunto": "Micron’s Wolfspeed Deal Bolsters Its AI Central Banker Ambitions Barron's",
       "fonte": "Google News",
@@ -168806,13 +168821,6 @@
       "fonte": "Google News",
       "quando": "2026-12-24T14:43:07Z",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMVBuTmh3TG1ZaDVqUDBmeG9QMU1YNFNWV080QWZ3TXRVbU44VERkZGdXWW1OakNCdVFxLTdfUHVYbEozcHBDanhVdDRWWk1DWlF5ZDl4ZGhmSVNZS2I2RTJiMXVpWDN1Nk9fZlV6YUQ2NWxrajBicVNjZXM4aFZaWmdyMURRN0V2TDJ0cndaQzNldzhMX3h1TkpjOEF1V3Q1cmJJLXVHY2tlZ3c4dTBFT3dnNzDSAboBQVVfeXFMTXBmdGxIREtMU3I1Qi1oRkZudHRoZTFmV0N1cVo5THJXV19HS2JKMlc1cWt5MkFGOGtXT2xDb2xtZkN1LVAyYl93ZG9PMkhfanUzdFJ"
-     },
-     {
-      "titolo": "Opinion: “Big Short” Trio Sees SK Hynix “Finally Break Out, Even as US Tech Stalls” in 2027. Why Not Micron? - TIKR.com",
-      "riassunto": "Opinion: “Big Short” Trio Sees SK Hynix “Finally Break Out, Even as US Tech Stalls” in 2027. Why Not Micron? TIKR.com",
-      "fonte": "Google News",
-      "quando": "2026-12-24T14:29:36Z",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNbHpkbU9vdUswZGhNbGJfN0xSNFhRdS1RV0RmQmhyR2dxZTdTcUt3cUtIaVZUMk9XWURJUldkaGItbTM1UmVXa1JJb1hXYmtyQjduWTBLel9XUjR0ZGxBOHRsWWpZUmMxenVXTC1iUzBjal9hSlFiRGNGM29Pbi1YYUtOTkprRVZJX2FrYXpyS05HV2c2cThFZEpVUjdHVHlYQWFiWDIzRFlOdzY3MWdXZ0ZVV1VmTk53bEY3blJpYkZIZnU5QkxWOTlSYS1tT2tDRkNvdHRB?oc=5"
      }
     ],
     "WDC": [
@@ -168883,7 +168891,7 @@
     "Google News"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-25T23:25:44Z"
+   "letto_il": "2026-12-25T23:53:02Z"
   },
   "fonti_operative": {
    "twelvedata_configurata": true,
@@ -168905,17 +168913,17 @@
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-25T23:25:44Z"
+    "letto_il": "2026-12-25T23:53:03Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-25T23:25:44Z"
+    "letto_il": "2026-12-25T23:53:03Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-25T23:25:44Z"
+    "letto_il": "2026-12-25T23:53:03Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -169085,21 +169093,28 @@
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTUpJSVhTajF5anJpcnY2Qm1QVGpRa1NqNXB5M1lLQkhHdzQxQWRTNmctaTJGanlZRjV1WUhRaXJXWWlGTXhWYkN4NXRMVGc4RTY2MU5CMUJJMWxOOW5USHhOQ3ljTUNBRWRJRGZ3VklJTFIyWmJycmRKbjlkSzgwcktydzB1Mm9vVjEtUzdKNDZ2ZjVkXzRJ?oc=5"
     },
     {
-     "titolo": "CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? - The Motley Fool",
-     "riassunto": "CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap? The Motley Fool",
-     "fonte": "Google News",
-     "quando": "2026-12-25T12:44:01Z",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTUVWY19ZQVNpRXNiUzZEZTByUFlaNktPTl8tTS1CblZ4cmY2MEIwRTlpRU9ub1FrU0VIWDl0aU0xZG04WTBCMnprczVidTVCM1QzVEtzMWZpYnA4NndMRmdfSzhMaXNFMENleU43ZGFrUEJfRUNGeDRhdDVwSVBwUzBMYktiZWNUMEtZajcycENDZFlYWFdNaDUzWUFaZHc5RjFsblRkX0tiRm9VTURGQXZkdw?oc=5"
-    },
-    {
      "titolo": "CRWV vs. NBIS: One Neocloud Stock Offers 155% Upside Heading into 2027, While the Other Sees 77% - TipRanks",
      "riassunto": "CRWV vs. NBIS: One Neocloud Stock Offers 155% Upside Heading into 2027, While the Other Sees 77% TipRanks",
      "fonte": "Google News",
      "quando": "2026-12-25T12:35:24Z",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSXV6UzZ6bThmeFRuMndkbW1DWTRQNW1ObS1yYTA5LWxEZnBRYUNTWVJtcW42Q2l0Z0I0cGpUOE9rR29tbW1UdFZ1UlZuU1BkZW13ZDNTX0RJMUctT0pxTE1CYnZKWkgwa0NkazJDVzB6ajk2amNfUUhlSmx4QThrTmFZTm5ETkdNZ1dsWkZ5S1F3RGtzMTl2UVRISnNXbUZfTi0yNWh0T282TE5HZEs4eTRGSl9LTXpmSWVLTGRR?oc=5"
+    },
+    {
+     "titolo": "CoreWeave’s Capacity Is “3x More Than Every Neocloud Combined,” Cantor Says. Scale Should Help It Win the Financing Squeeze - Yahoo Finance",
+     "riassunto": "CoreWeave’s Capacity Is “3x More Than Every Neocloud Combined,” Cantor Says. Scale Should Help It Win the Financing Squeeze Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-25T12:17:55Z",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeDVqM2ZoY3VDZnVBVHpYX1dRVmp3VUl2NDVSZnI4a2FEa0lCNzZpSlpUNGNHMkxVXzg2QzJSSXJrRHppd3RhZ2tyQ0E0WlVFd1RTOHNpOEI2YlBkVlQ3VXZ4RURWR1VzSDZ1OFM5cFRoNlNzQUxSZ0xvbUxqVVZnVW9Tc2RMcGRXeFFyRjlRclMtT1YyNnRpV0JuOGExdw?oc=5"
     }
    ],
    "MRVL": [
+    {
+     "titolo": "How NIST Post Quantum Certification Will Impact Marvell Stock - Simply Wall St",
+     "riassunto": "How NIST Post Quantum Certification Will Impact Marvell Stock Simply Wall St",
+     "fonte": "Google News",
+     "quando": "2026-12-25T23:11:29Z",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNRFFZSjhPOUphbFNvVDRpbGxyZEdSQzNCSzhrMXg1ZmFsYVFDUjhDaG1tdVNDN2lZU1BQalJPWmVKb1dsUXM3eFo5d2tMVFNkMHhWdU8wVkpRNHl5NUJ1N1duNmJnTVZYVVY0Z1ZycG8wakd3TUlXQ1pfazQ5cDNjUjVUdVhkZHpXR0dVWGRlVF90WmJvd0hQMks1dFlZRjVtQUV4LTZNWDc4NnUzN1FSeDcyTjVvN1FZMS1iM29zcDMyYXlQcld5WlpCeFNaRHQzRkExQ291ODlzSHfSAeABQVVfeXFMTmoxZXJZTHJhNUlOSTV4NXUzY0ZKQk8ybFk4ZVBLV3ZkcVhobGJ"
+    },
     {
      "titolo": "Marvell Still Down 38% Over 3 Months Despite Recent Rebound: KeyBanc Analyst Expects 120% Gains Within 12 Months - 24/7 Wall St.",
      "riassunto": "Marvell Still Down 38% Over 3 Months Despite Recent Rebound: KeyBanc Analyst Expects 120% Gains Within 12 Months 24/7 Wall St.",
@@ -169134,13 +169149,6 @@
      "fonte": "Google News",
      "quando": "2026-12-24T19:31:11Z",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRVhiRkh6TTQ5ZE84Uy1qM3FZcW05aDVaY0lRZTIwSlhXaHNZZ2JHdnBDQ2ttZGlCU2lZX2p3RzRVZ1NFRmo2Q1BLeXM2UEJmS0NWYzNURUFHZFdvV3V6c2Jpb3ZmYzFkRHZ0NUxiYnlHb2U1YlZvalEtdEpVbThvUlllOG5vR00yOFhqOGczNUJtU0lZVjcyTFQ4dzFNdw?oc=5"
-    },
-    {
-     "titolo": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 - Yahoo Finance",
-     "riassunto": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 Yahoo Finance",
-     "fonte": "Google News",
-     "quando": "2026-12-24T19:00:00Z",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdlh1eUw5bHlhVktONnNHUHdMUTNTT21FS1JHbnlldEtsUWlrMGpad0RzTXhTRjVoX0pyR0lsQk93cmRuUzQ3bTdtWmdWTzJIV0gwNmxUdGNfMW9nS2dxcDY5V1R4NXVxU2UxZm1WSDdTb2dHdm9Bbi1HOWRTZzJnQV84R21Ybi16OEc4eVJrdnliVTNnQmVRMGEyOVo?oc=5"
     }
    ],
    "MSTR": [
@@ -169189,11 +169197,18 @@
    ],
    "MU": [
     {
-     "titolo": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? - Yahoo Finance",
-     "riassunto": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? Yahoo Finance",
+     "titolo": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? - The Globe and Mail",
+     "riassunto": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? The Globe and Mail",
      "fonte": "Google News",
-     "quando": "2026-12-25T19:26:02Z",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYnZDczlpdDRjZDZ0dlRrTmVUaXAzUVJQMmJPak5LbzNFSzVOaVF1YW9ROVNTcDFpaktEbW1BdlY2bnB1TnUyMHp6aWZQbmNJemFSVTlqVFNuck43MDlXX0QxOXpxMmJNSEtNd0pZSnE3LUQ4M2Itdl91TDJvSjRKaXFNeHNfZFlRN0wzdHlfd1dKMVBxOFE?oc=5"
+     "quando": "2026-12-25T19:35:18Z",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQLWZPbmQ3bFVNeVZrMnUyUDhjeGRfMFRZUzdpVUFRa05LVDgtc0ZNbERmbG9QV3FpMlNzcGtGdzBUTmlHVkZOMUoyc24yTWY2Uy1Ja1FhNDU0ZkVNMU1QY1VpVGNFS1VrSGlaM05jLV92NDctekNFbjVacTYzNGtRSVhsUElobHdZdGtMR2NFNXdzaUtxVXVEUG1XS3JXX2Y2eTItb3FlYVhYeHZDYXNUYm9xbjU3Q0N3QjluRkdIZUtGT090dml3dmt5Q2w5TlppQUFNRHZ6VndpXzE5U09Oa18xYl9tcW9SZjVxLXB3?oc=5"
+    },
+    {
+     "titolo": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? - The Motley Fool",
+     "riassunto": "Micron Is Up 225% in the Past Year. Has the Window to Buy the Stock Closed? The Motley Fool",
+     "fonte": "Google News",
+     "quando": "2026-12-25T19:06:02Z",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZi1vVlZvcjd5QlUzZ254cXdKZldja2dqZ0VjQkNMN0ZUcmZodzAtbXg4OV80OVcwZXZIOThXSmhtYWNhVllOdC1ETGFOX3M0cmRienB3b1Y0TnhDWVRNU29GU0JKS0FYYndqTzFPdjFna1JrQmxyNnIydlpZN3o2OTl1RnpTZFlMcVVEV3RBVE96NVloa3BOaXMzSkZSdFpSSUpmT205MjR2MmVyYzhtbHRYT2ZQUQ?oc=5"
     },
     {
      "titolo": "Micron: Don't Believe The Pricing Projections (NASDAQ:MU) - Seeking Alpha",
@@ -169222,19 +169237,19 @@
      "fonte": "Google News",
      "quando": "2026-12-25T05:17:01Z",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaU5fUDZoSUdibE1vd2xyc1B2Z1JHNnhmcEhXVXl2WEwyRlBaQWN5RUFyQVNMdVRYbklsNnJGOXh2d1QxY2ktUVV5ZkowSVkzWi1SSGRWLThKR3d5dl8yb2F1b3RSeVRGVVFxdWpmTFA5V0dzeGRiREJPMGZ2N01pZ2xLNGYzdTNBNUNUaGd5UQ?oc=5"
-    },
-    {
-     "titolo": "Stock Market: Micron, Advanced Micro Devices Among Top IBD 50 Performers In 2026 - Investor's Business Daily",
-     "riassunto": "Stock Market: Micron, Advanced Micro Devices Among Top IBD 50 Performers In 2026 Investor's Business Daily",
-     "fonte": "Google News",
-     "quando": "2026-12-24T16:53:00Z",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTXQxWG5OWUpGaWNpcDlGazZmNlZTNW1NbEloa1JBWEdreHNKT1hrMXJZUjhGNFhWMUZERGRTZndYczQ0VUhWbGtZQVhORDVxSjNiMjVLWVh2VFczdkZCMTBDNkF3SG40dWQ2QzdRNmJZb3lnOEZHQU9XOHZQYjBxX3Nod2VuNHNqN3g0UVpLTUFtQQ?oc=5"
     }
    ],
    "NVDA": [
     {
+     "titolo": "Prediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia) - The Motley Fool",
+     "riassunto": "Prediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia) The Motley Fool",
+     "fonte": "Google News",
+     "quando": "2026-12-25T22:05:01Z",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRExmbUZCSmlIOWY0Ql84dzJEQVVBeVUxeTVlRmNQQ2tHSXBmMklqZ3dncVFMMV80cVBVNUw3RzctUC1TT3hiY0tZVy1qWnc1UjVsRUU1NFIwQW82VHFuOUJsVU1HRkg2OTBfd2Izc1BsNE5aUU5ETnhtTDZKanhvUnU2MDMxQTFCTlYzdGZUTmlLeGxCSVFWRW05Yi0tOTRTZzlzOUxsYjlKR3BmWncwWTAtUnRJNnhqc0NLMkZqZ0hiYUY2bmIxQXBCdkdMQ1l3UWNJ?oc=5"
+    },
+    {
      "titolo": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History - Yahoo Finance",
-     "riassunto": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History Yahoo FinanceCould Nvidia Stock Really Fall to $62 a Share? The Motley FoolPrediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia) The Motley Fool",
+     "riassunto": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History Yahoo FinanceIs Nvidia Stock a Buy Right Now? Yahoo FinanceCould Nvidia Stock Really Fall to $62 a Share? The Motley Fool",
      "fonte": "Google News",
      "quando": "2026-12-25T20:28:02Z",
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdDZGWjJPYmdIMmxhOHBITGpCa0VobzVmWXU2T19zSzVlNGF1RGs0dVRmbkhJMGZIdGlXdmpLalZmTTdtenRDdWxiTnlZWVFTVlR3Q0N6MUpFWG9ZX3ZsdjBMdHBLNmRuSWdqTmJEOGREbVU4Uk41RjFqMXN4OWw3RzlUT3Y3OW16MlBsaVY5SHRwYTVITXdOMWI2eFpVVnc?oc=5"
@@ -169252,13 +169267,6 @@
      "fonte": "Google News",
      "quando": "2026-12-25T18:17:00Z",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX1M0NHk3Qk0tbEFFVDRyU0RlTW14NWdfbjR4dUZ2b2dQdWV4ZkNvVGt1dlp0eGVwaUY2UV91ZFdfcmF0ai1iWDBLOEZ4UGFNM1BmTjRmT2JsZDNIaUwtWldMSkZlV1FIcHgwaGpvSW9Ec2ttYk5qWW1kVmFWMlY0WUNHWnFQUXJrdVpkaGZLVUdTazV0cUhXUVNLMW5QUQ?oc=5"
-    },
-    {
-     "titolo": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia - The Motley Fool",
-     "riassunto": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia The Motley Fool",
-     "fonte": "Google News",
-     "quando": "2026-12-25T17:43:01Z",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMFZwbDFGVmNIMGVSVG9RRElsSUVyc0ZXVkNWakRabFVMNU5VaHJmUzg1cHNVeGFsR2I5OXJjdk9vNlhoZnlMQUhaRnZLVXYwb1VVVnpmRWVlWWs2emliNERWNllXN0d3TTZySnkwTjZNMXd2VEdueGwxR1BmM3ZpOGd3UllKT0lKb3h1LXhLdGFoV3I1UVYtYzd0TQ?oc=5"
     },
     {
      "titolo": "How to Play Nvidia Stock as Jensen Huang Unveils a Major New Business Model for Its AI Chips - Barchart.com",
@@ -169423,6 +169431,13 @@
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOamFVM1dFazBSOVlKWXVPaDVLWG5jdHZVMkYxRkR2WWZlQ3k1cGRRSTJCQ3NMeHk1ZVozcEtMeFo3YWRnb0JyZEhIWkNRWEpNa0hxTUQ3aTYybzk4TDlPaXZleFBMUmd3Q1VINmgyQU9QLXo4X0hKcFVySTNrUFg4S0R4Sm5FU0hTWnhXSVkxcXNCOFNscmhIUk84Vnpjb3JfZVpEcFc0MlI?oc=5"
     },
     {
+     "titolo": "US-China extend trade truce, SK Hynix commits $10B to AI, SpaceX admits slowing Ukraine Starlink - Yahoo Finance",
+     "riassunto": "US-China extend trade truce, SK Hynix commits $10B to AI, SpaceX admits slowing Ukraine Starlink Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-24T15:21:05Z",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQaV9FRFZibDhWWkNrOFYzV2RWbjFPNmxJVkVoS3FLdUF2TF9NT3UxVTF3Qm1QVGV1M1dKeV82WXJRLXVYMUdMLVpaWm9uRmFGb1ZLblhhUTRwZ2VVV0VaYTRuaEwwV04xWUpsYW4wdXJZRXdPcVdLYXFYa1NNT1o4bjlvWktPM0NjdnpGTnpmUk1TRFlITjJQbEM5eEw4UlBSbzJKRmNWcEVUWWdfNlFhSHF1X0pOODgzTGszVW9uZ1NrdGFBQWh4QlZFRWFSRnUxYnJxV1RDVQ?oc=5"
+    },
+    {
      "titolo": "Micron’s Wolfspeed Deal Bolsters Its AI Central Banker Ambitions - Barron's",
      "riassunto": "Micron’s Wolfspeed Deal Bolsters Its AI Central Banker Ambitions Barron's",
      "fonte": "Google News",
@@ -169442,13 +169457,6 @@
      "fonte": "Google News",
      "quando": "2026-12-24T14:43:07Z",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMVBuTmh3TG1ZaDVqUDBmeG9QMU1YNFNWV080QWZ3TXRVbU44VERkZGdXWW1OakNCdVFxLTdfUHVYbEozcHBDanhVdDRWWk1DWlF5ZDl4ZGhmSVNZS2I2RTJiMXVpWDN1Nk9fZlV6YUQ2NWxrajBicVNjZXM4aFZaWmdyMURRN0V2TDJ0cndaQzNldzhMX3h1TkpjOEF1V3Q1cmJJLXVHY2tlZ3c4dTBFT3dnNzDSAboBQVVfeXFMTXBmdGxIREtMU3I1Qi1oRkZudHRoZTFmV0N1cVo5THJXV19HS2JKMlc1cWt5MkFGOGtXT2xDb2xtZkN1LVAyYl93ZG9PMkhfanUzdFJ"
-    },
-    {
-     "titolo": "Opinion: “Big Short” Trio Sees SK Hynix “Finally Break Out, Even as US Tech Stalls” in 2027. Why Not Micron? - TIKR.com",
-     "riassunto": "Opinion: “Big Short” Trio Sees SK Hynix “Finally Break Out, Even as US Tech Stalls” in 2027. Why Not Micron? TIKR.com",
-     "fonte": "Google News",
-     "quando": "2026-12-24T14:29:36Z",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNbHpkbU9vdUswZGhNbGJfN0xSNFhRdS1RV0RmQmhyR2dxZTdTcUt3cUtIaVZUMk9XWURJUldkaGItbTM1UmVXa1JJb1hXYmtyQjduWTBLel9XUjR0ZGxBOHRsWWpZUmMxenVXTC1iUzBjal9hSlFiRGNGM29Pbi1YYUtOTkprRVZJX2FrYXpyS05HV2c2cThFZEpVUjdHVHlYQWFiWDIzRFlOdzY3MWdXZ0ZVV1VmTk53bEY3blJpYkZIZnU5QkxWOTlSYS1tT2tDRkNvdHRB?oc=5"
     }
    ],
    "WDC": [
@@ -169519,7 +169527,7 @@
    "Google News"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-25T23:25:44Z"
+  "letto_il": "2026-12-25T23:53:02Z"
  },
  "predictions": [
   {
@@ -169534,7 +169542,7 @@
   },
   {
    "question": "Will Bitcoin reach $52,000 December 21-27?",
-   "yes": 26,
+   "yes": 27,
    "link": "https://polymarket.com/event/will-bitcoin-reach-52k-december-21-27-2026"
   },
   {
@@ -249170,7 +249178,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "fonte yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-25T22:29:10Z; eurusd_data 2026-12-25, source_timestamp 2026-12-25T22:29:10Z, letto_il 2026-12-25T23:23:46Z; eta' sorgente 0 giorni / 0 sedute"
+    "note": "fonte yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-25T22:29:10Z; eurusd_data 2026-12-25, source_timestamp 2026-12-25T22:29:10Z, letto_il 2026-12-25T23:51:04Z; eta' sorgente 0 giorni / 0 sedute"
    },
    {
     "key": "vix",
@@ -249282,7 +249290,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "18 voci, la piu' recente di 12 ore"
+    "note": "18 voci, la piu' recente di 13 ore"
    },
    {
     "key": "sec_calendario",
@@ -249322,7 +249330,7 @@
     "age_days": 1,
     "max_age": 5,
     "status": "ok",
-    "note": "ICE non letto in questo run (HTTP 403): vale l'ultimo giorno raccolto"
+    "note": ""
    },
    {
     "key": "short_interest",
@@ -249394,7 +249402,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-25T23:25:44Z"
+    "note": "64 elementi letti il 2026-12-25T23:53:03Z"
    },
    {
     "key": "blocco_predictions",
@@ -249402,7 +249410,7 @@
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-25T23:25:44Z"
+    "note": "6 elementi letti il 2026-12-25T23:53:03Z"
    },
    {
     "key": "blocco_futures",
@@ -249410,7 +249418,7 @@
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-25T23:25:44Z"
+    "note": "2 elementi letti il 2026-12-25T23:53:03Z"
    },
    {
     "key": "snapshot_eta",
@@ -249438,6 +249446,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-25T23:25:45Z"
+  "generated_at": "2026-12-25T23:53:04Z"
  }
 }
