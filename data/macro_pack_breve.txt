@@ -1,4 +1,4 @@
-PACCHETTO ESSENZIALE v580 — snapshot 2026-12-25T20:27:14Z; prezzi seduta 2026-12-24; appendice data/macro_pack.txt; misure nude, fisco amministrato, minus assenti.
+PACCHETTO ESSENZIALE v580 — snapshot 2026-12-25T21:18:14Z; prezzi seduta 2026-12-24; appendice data/macro_pack.txt; misure nude, fisco amministrato, minus assenti.
 1 DENOMINATORI al centesimo: azionario €252.455,19 + BTP €40.696 + liquidita' €5000 = patrimonio €298.151,19. BTP-V28 101,74 ced. 4,50% (step 4,10/4,50) scad. ott-2028 rateo netto 0,8560/100 escluso (corso secco), duration mod. stimata 1,70a DV01 ~€7/bp. EUR/USD 1,0716 snapshot.
 2 MACRO: EFFR 4,14% 2026-12-23, FOMC 2027-01-27 rialzo 86% fut.; reale10A 2,86 2026-12-22, DGS10 5,02% 2026-12-22; curva10-2 0,19 2026-12-24; PCE a/a 3,80 2026-11-01; HY OAS 3,55% (pct.le 92/260 oss. 2025-12-29..2026-12-23) CCC 13,32% 2026-12-23; VIX 14,8 2026-12-24 VXN 20,1 VIX/VIX3M 0,79; breadth SPY-RSP 1M +1,12pp 2026-12-24; BCE 2,90% 2026-12-25.
 3 TERMOMETRO vol NDX chius. 2026-12-24: P(RV5>30% ann.) 9,3% [base 20,0%, solo-VXN 15,8%] primaria, NON direzione (RV20/DD5 app.). Beta libro 2,29, VaR95 storico 1g 6,1% azionario €15.501, ES95 storico 9,0% azionario €22.620
@@ -18,5 +18,5 @@ PACCHETTO ESSENZIALE v580 — snapshot 2026-12-25T20:27:14Z; prezzi seduta 2026-
 - RGTI: €6670; 2,2/2,6/2,8%; 10,8/PMC22,1; P&L -51,3%$ -€5987 fiscale carico €12.656@2026-12-22; tgt 17 rev90 +7,3% FLAG target fragile eps10/rating13 disp 5,6x; RSI 50 S/R 7/14; cassa netta FCF<0 cassa >60 mesi capex autonomia liq/|FCF|41,4m dil. +10,33% short 22,4%; conto XBRL TTM 2026-09-30 SEC; trim. 2027-03-04.
 - SKHY: €5225; 1,8/2,1/2,9%; 124,4/PMC139,0; P&L -10,5%$ -€191 fiscale carico €5416@2026-12-22; tgt 238 rev90 +16,2% FLAG target fragile eps5/rating14 disp 3,1x; RSI 47 S/R 102/142; cassa netta FCF>0; conto usato 2026-09-30; trim. 2027-01-27.
 6 EVENTI 45g cronol.: macro/BC BOJ 2027-01-22 · FED/FOMC 2027-01-27 · BCE 2027-02-04 · BOE 2027-02-04; CPI/NFP prossime n.d. in calendario; trim. aperte SKHY 2027-01-27 · WDC 2027-01-28 · PLTR 2027-02-01 · AMD 2027-02-02 · MSTR 2027-02-04 · BE 2027-02-04 (no chiuse).
-7 ALERT: nessuno bloccante; fonti prezzi yahoo 73 · Borsa Italiana, prezzo di riferimento 1.
+7 ALERT: nessuno bloccante; fonti prezzi twelvedata 63 · yahoo 10 · Borsa Italiana, prezzo di riferimento 1.
 8 ARITMETICA CAPITALE (no size): liq. €5000=1,68% patr.; €5.000→beta ~0,038; imposta plus az. 26%, BTP 12,5%; domande: tesi/KPI, alternativa QQQ/SMH/BTP/cash/nulla netto fisco, invalidazione.
