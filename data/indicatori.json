@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "580",
- "snapshot": "2026-12-25T11:56:03Z",
+ "snapshot": "2026-12-25T15:36:00Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 59,
@@ -53,7 +53,7 @@
    "valore": "14,82 (-5,48% oggi)",
    "punteggio_lettura": 70,
    "mossa_relativa": 0.2,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 11:56 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 15:36 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -71,7 +71,7 @@
    "valore": "+1,12 pp a 1 mese",
    "punteggio_lettura": 47,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 11:56 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 15:36 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -107,7 +107,7 @@
    "valore": "neutral",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 11:56 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 15:36 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -143,7 +143,7 @@
    "valore": "-1,51%",
    "punteggio_lettura": 44,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 11:56 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 15:36 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -152,7 +152,7 @@
    "valore": "volumi normali (RVol max 0,46×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 11:56 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 15:36 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "9743 · +35,2% in 12 mesi",
    "punteggio_lettura": 35,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 11:56 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 15:36 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -341,7 +341,7 @@
    "nome": "Sentiment globale (composito: componenti gia' in scheda)",
    "famiglia": "Compositi",
    "stato": "escluso",
-   "valore": 71
+   "valore": 69
   },
   {
    "chiave": "buffett",
@@ -595,7 +595,7 @@
    "nome": "Lettura EUR/USD (timestamp)",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-25T11:54:04Z"
+   "valore": "2026-12-25T15:33:45Z"
   },
   {
    "chiave": "_news_titoli",
