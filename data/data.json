@@ -101,13 +101,13 @@
    "at": ""
   }
  },
- "updated_at": "2026-12-24T23:23:53Z",
+ "updated_at": "2026-12-25T00:01:13Z",
  "eurusd": 1.07,
  "eurusd_fonte": "yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-24T22:29:10Z",
  "eurusd_fallback": false,
  "eurusd_data": "2026-12-24",
  "eurusd_source_timestamp": "2026-12-24T22:29:10Z",
- "eurusd_letto_il": "2026-12-24T23:21:46Z",
+ "eurusd_letto_il": "2026-12-24T23:59:05Z",
  "totals": {
   "usd_value": 270526.34,
   "usd_gain": 79831.9,
@@ -6337,7 +6337,7 @@
      "a1": -23.65,
      "a3": 187.69,
      "a5": 385.07,
-     "a10": 5316.72
+     "a10": 5316.73
     },
     "stagionalita": [
      {
@@ -18814,35 +18814,35 @@
    "currency": "USD",
    "valuta_bilancio": "USD",
    "price_src": "yahoo",
-   "price": 49078.42,
+   "price": 49284.84,
    "price_asof": "2026-12-24",
    "price_asof_arretrata_da": null,
    "price_live": false,
-   "change_pct": 4.42,
+   "change_pct": 4.86,
    "pe": null,
    "ath": 126198.07,
-   "ath_dist_pct": -61.1,
-   "sma200_dist_pct": -28.4,
-   "sma50_dist_pct": -14.1,
+   "ath_dist_pct": -60.9,
+   "sma200_dist_pct": -28.1,
+   "sma50_dist_pct": -13.7,
    "w52_high": 97860.6,
    "w52_low": 40863.93,
-   "w52_dist_pct": -49.8,
+   "w52_dist_pct": -49.6,
    "day_high": 49840.77,
    "day_low": 46905.84,
    "support": 40863.93,
    "resistance": 51023.45,
-   "rsi": 47.1,
-   "volume": 33324521472,
-   "vol_ratio": 0.94,
+   "rsi": 47.6,
+   "volume": 33726904320,
+   "vol_ratio": 0.95,
    "atr_14": 2877.76,
-   "atr_pct": 5.86,
+   "atr_pct": 5.84,
    "sparks": {
     "w1": [
      46406.33,
      44984.32,
      47983.52,
      46998.79,
-     49078.42
+     49284.84
     ],
     "m6": [
      78335.19,
@@ -18970,7 +18970,7 @@
      44984.32,
      47983.52,
      46998.79,
-     49078.42
+     49284.84
     ],
     "all": [
      386.94,
@@ -19120,7 +19120,7 @@
      83553.85,
      77434.75,
      59535.66,
-     49078.42
+     49284.84
     ],
     "m1": [
      52760.89,
@@ -19144,7 +19144,7 @@
      44984.32,
      47983.52,
      46998.79,
-     49078.42
+     49284.84
     ],
     "m3": [
      82941.0,
@@ -19212,7 +19212,7 @@
      44984.32,
      47983.52,
      46998.79,
-     49078.42
+     49284.84
     ],
     "y1": [
      87611.96,
@@ -19288,7 +19288,7 @@
      50420.13,
      45696.64,
      47046.84,
-     49078.42
+     49284.84
     ],
     "d1": [
      47062.59,
@@ -19430,7 +19430,11 @@
      48891.72,
      49168.89,
      49052.54,
-     49178.64
+     49178.64,
+     49032.11,
+     49241.53,
+     49294.02,
+     49277.28
     ]
    },
    "earnings_date": null,
@@ -19442,10 +19446,10 @@
    "beta": null,
    "sharpe_1y": -1.04,
    "sortino_1y": -1.35,
-   "sharpe_6m": -1.75,
-   "sortino_6m": -2.16,
+   "sharpe_6m": -1.73,
+   "sortino_6m": -2.14,
    "prepost": null,
-   "prezzo_limite_aggiustato": 49078.42,
+   "prezzo_limite_aggiustato": 49284.84,
    "risk_reward": "1:0.3",
    "risk_reward_base": "ultima chiusura",
    "sector": "Altro",
@@ -19461,22 +19465,22 @@
     "w1": {
      "support": 44472.09,
      "resistance": 49840.77,
-     "change_pct": 5.76
+     "change_pct": 6.2
     },
     "m1": {
      "support": 40863.93,
      "resistance": 59564.38,
-     "change_pct": -6.98
+     "change_pct": -6.59
     },
     "m3": {
      "support": 40863.93,
      "resistance": 84840.05,
-     "change_pct": -40.83
+     "change_pct": -40.58
     },
     "y1": {
      "support": 40863.93,
      "resistance": 87363.76,
-     "change_pct": -36.37
+     "change_pct": -36.1
     }
    },
    "financials": [],
@@ -19502,74 +19506,74 @@
    },
    "tv": {
     "tecnica": {
-     "prezzo": 49078.42,
+     "prezzo": 49284.84,
      "medie": {
       "sma10": {
-       "liv": 46119.65,
-       "dist_pct": 6.42
+       "liv": 46140.29,
+       "dist_pct": 6.82
       },
       "ema10": {
-       "liv": 47062.13,
-       "dist_pct": 4.28
+       "liv": 47099.66,
+       "dist_pct": 4.64
       },
       "sma20": {
-       "liv": 46521.82,
-       "dist_pct": 5.5
+       "liv": 46532.14,
+       "dist_pct": 5.92
       },
       "ema20": {
-       "liv": 48476.9,
-       "dist_pct": 1.24
+       "liv": 48496.56,
+       "dist_pct": 1.63
       },
       "sma30": {
-       "liv": 50220.03,
-       "dist_pct": -2.27
+       "liv": 50226.91,
+       "dist_pct": -1.88
       },
       "ema30": {
-       "liv": 50981.71,
-       "dist_pct": -3.73
+       "liv": 50995.03,
+       "dist_pct": -3.35
       },
       "sma50": {
-       "liv": 57124.16,
-       "dist_pct": -14.08
+       "liv": 57128.29,
+       "dist_pct": -13.73
       },
       "ema50": {
-       "liv": 55916.59,
-       "dist_pct": -12.23
+       "liv": 55924.68,
+       "dist_pct": -11.87
       },
       "sma100": {
-       "liv": 69558.17,
-       "dist_pct": -29.44
+       "liv": 69560.24,
+       "dist_pct": -29.15
       },
       "ema100": {
-       "liv": 63011.66,
-       "dist_pct": -22.11
+       "liv": 63015.75,
+       "dist_pct": -21.79
       },
       "sma200": {
-       "liv": 68511.04,
-       "dist_pct": -28.36
+       "liv": 68512.07,
+       "dist_pct": -28.06
       },
       "ema200": {
-       "liv": 67961.88,
-       "dist_pct": -27.79
+       "liv": 67963.94,
+       "dist_pct": -27.48
       }
      },
      "medie_battute": 4,
      "medie_totali": 12,
      "oscillatori": {
-      "rsi14": 47.1,
+      "rsi14": 47.6,
       "macd": {
-       "linea": -2765.09,
-       "segnale": -3823.13,
-       "istogramma": 1058.04
+       "linea": -2748.62,
+       "segnale": -3819.84,
+       "istogramma": 1071.21
       },
-      "stoch_k": 89.6,
-      "stoch_d": 70.3,
-      "williams_r": -10.4,
-      "cci20": 24.1,
+      "stoch_k": 92.4,
+      "stoch_d": 71.2,
+      "williams_r": -7.6,
+      "cci20": 24.8,
       "adx14": 37.5,
       "di_su": 22.9,
       "di_giu": 25.0,
-      "momentum10": 3381.78
+      "momentum10": 3588.2
      },
      "_come": "medie e oscillatori calcolati da noi sulla barra giornaliera Yahoo (auto_adjust=True) con le formule standard: RSI e ADX di Wilder, MACD 12/26/9, stocastico 14/3, CCI 20, Williams %R 14"
     },
@@ -20062,19 +20066,19 @@
       "o": 47000.47,
       "h": 49840.77,
       "l": 46905.84,
-      "c": 49078.42
+      "c": 49284.84
      }
     ],
     "performance": {
-     "s1": 4.32,
-     "m1": -16.63,
-     "m3": -40.04,
-     "m6": -32.8,
-     "a1": -34.69,
-     "ytd": -44.69,
-     "a3": 16.12,
-     "a5": 5.99,
-     "a10": 4992.48
+     "s1": 4.76,
+     "m1": -16.28,
+     "m3": -39.79,
+     "m6": -32.52,
+     "a1": -34.42,
+     "ytd": -44.46,
+     "a3": 16.61,
+     "a5": 6.43,
+     "a10": 5013.9
     },
     "stagionalita": [
      {
@@ -20187,9 +20191,9 @@
      }
     ]
    },
-   "rs_1m": -10.2,
+   "rs_1m": -9.8,
    "rs_bench": "sp500",
-   "rs_ndx_1m": -13.8,
+   "rs_ndx_1m": -13.4,
    "beta_ndx": 0.61,
    "avg_corr": 0.32,
    "max_corr": 0.76,
@@ -48780,7 +48784,7 @@
       "positivi_pct": 60,
       "campione": 42,
       "peggio": -45.3,
-      "meglio": 24.5
+      "meglio": 24.6
      },
      {
       "mese": 11,
@@ -57964,7 +57968,7 @@
      "a1": -2.71,
      "a3": 26.98,
      "a5": 44.58,
-     "a10": 741.63
+     "a10": 741.62
     },
     "stagionalita": [
      {
@@ -69820,7 +69824,7 @@
      {
       "mese": 7,
       "media": 5.06,
-      "mediana": 1.64,
+      "mediana": 1.63,
       "positivi_pct": 53,
       "campione": 32,
       "peggio": -21.6,
@@ -71926,7 +71930,7 @@
      {
       "mese": 4,
       "media": 0.33,
-      "mediana": 1.43,
+      "mediana": 1.42,
       "positivi_pct": 55,
       "campione": 42,
       "peggio": -16.0,
@@ -77348,8 +77352,8 @@
    "rating": {
     "key": "buy",
     "n": 8,
-    "target": 114.25,
-    "upside_pct": 68.9
+    "target": 114.3,
+    "upside_pct": 69.0
    },
    "analisti": {
     "eps_ora": 2.3542,
@@ -77363,9 +77367,9 @@
     "eps_min": 1.48,
     "eps_max": 3.86,
     "eps_n": 18,
-    "target_min": 81.73,
-    "target_max": 168.03,
-    "target_mediana": 118.24,
+    "target_min": 81.77,
+    "target_max": 168.1,
+    "target_mediana": 118.29,
     "affidabilita": []
    },
    "eps": 0.66,
@@ -77402,7 +77406,7 @@
     "debt_to_equity": 13.949,
     "dividend_yield": 0.0025,
     "price_to_book": null,
-    "target_mean": 114.2524,
+    "target_mean": 114.3003,
     "fcf": null,
     "gross_margin": 0.3383,
     "enterprise_value": null,
@@ -95918,7 +95922,7 @@
      123.58,
      115.79,
      115.57,
-     127.36,
+     127.35,
      140.21,
      140.59,
      129.75,
@@ -95935,7 +95939,7 @@
      140.26,
      150.21,
      160.86,
-     166.39,
+     166.38,
      149.99,
      148.7,
      158.18,
@@ -104264,7 +104268,7 @@
      223.31,
      213.76,
      219.13,
-     226.19,
+     226.2,
      215.24,
      231.26,
      231.51,
@@ -110105,7 +110109,7 @@
      250.07,
      268.43,
      324.5,
-     348.6,
+     348.61,
      345.54,
      336.46,
      329.49,
@@ -111336,7 +111340,7 @@
       "mese": 3,
       "media": 2.44,
       "mediana": 0.97,
-      "positivi_pct": 57,
+      "positivi_pct": 55,
       "campione": 42,
       "peggio": -11.2,
       "meglio": 20.5
@@ -116531,7 +116535,7 @@
      198.48,
      203.34,
      209.18,
-     219.97,
+     219.96,
      216.5,
      207.38,
      196.24,
@@ -120598,7 +120602,7 @@
      92.55,
      88.23,
      93.48,
-     103.23,
+     103.24,
      98.0,
      96.6,
      92.52,
@@ -120722,7 +120726,7 @@
      303.29,
      302.1,
      302.93,
-     322.36,
+     322.37,
      334.78,
      338.05,
      334.1,
@@ -122786,7 +122790,7 @@
      27.21,
      26.54,
      27.08,
-     26.91,
+     26.9,
      26.52,
      26.65,
      27.5,
@@ -143913,8 +143917,8 @@
    {
     "key": "EURJPY=X",
     "label": "EUR/JPY",
-    "value": "173.10",
-    "change_pct": 0.09,
+    "value": "173.23",
+    "change_pct": 0.16,
     "suffix": "%"
    }
   ],
@@ -145998,13 +146002,6 @@
      "url": "https://www.marketwatch.com/story/this-new-1-000-tax-break-is-another-great-reason-to-donate-on-giving-tuesday-and-beyond-b5491de2?mod=mw_rss_topstories"
     },
     {
-     "titolo": "Stocks pare gains after final inflation print of the year",
-     "riassunto": "Jonathan Ferro, Lisa Abramowicz and Annmarie Hordern speak daily with leaders and decision makers from Wall Street to Washington and beyond. No other program better positions investors and executives for the trading day than \"Bloomberg Surveillance.\" (Source: Bloomberg)",
-     "fonte": "Bloomberg",
-     "quando": "2026-12-24T14:38:22Z",
-     "url": "https://www.bloomberg.com/news/videos/2026-12-24/stocks-pare-gains-after-final-inflation-print-of-the-year"
-    },
-    {
      "titolo": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
      "riassunto": "South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.",
      "fonte": "CNBC Economia",
@@ -146115,6 +146112,13 @@
      "fonte": "CNBC Economia",
      "quando": "2026-12-14T13:08:20Z",
      "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html"
+    },
+    {
+     "titolo": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
+     "riassunto": "India's retail inflation is expected to remain above the central bank's threshold of 6% for three consecutive quarters, and could lead to two more rate hikes.",
+     "fonte": "CNBC Economia",
+     "quando": "2026-12-14T11:07:32Z",
+     "url": "https://www.cnbc.com/2026/12/14/india-inflation-november-food-oil.html"
     }
    ],
    "fonti": [
@@ -162865,7 +162869,7 @@
    "us10": 5.03,
    "jp10": 2.77,
    "spread": 2.25,
-   "usdjpy": 161.94,
+   "usdjpy": 161.93,
    "usdjpy_chg_1m": 1.84,
    "boj_rate": null,
    "boj_rate_date": "2023-12-01",
@@ -162902,7 +162906,7 @@
     },
     {
      "label": "Bitcoin",
-     "score": 95
+     "score": 98
     },
     {
      "label": "Treasury 10A",
@@ -168438,7 +168442,7 @@
   "eurusd_errore": null,
   "eurusd_data": "2026-12-24",
   "eurusd_source_timestamp": "2026-12-24T22:29:10Z",
-  "eurusd_letto_il": "2026-12-24T23:21:46Z",
+  "eurusd_letto_il": "2026-12-24T23:59:05Z",
   "_news_titoli": {
    "per_titolo": {
     "AMD": [
@@ -168531,11 +168535,11 @@
     ],
     "BE": [
      {
-      "titolo": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet - TradingView",
-      "riassunto": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet TradingView",
+      "titolo": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet - Yahoo Finance",
+      "riassunto": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet Yahoo Finance",
       "fonte": "Google News",
       "quando": "2026-12-24T22:36:22Z",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRjlZSnI1NmtNRXpLSk5fNDBaSDFWRktraGM0M05GaGdGaEJDcmRha0xWZFJpVkxmelJTVDUwbXFYV3p4V01NbXo3Rk9scG5xak1YNDV3ZS16RVR1N2lyR044RV9SbGRZZkdZN2JVa3BVc29GUHlYS3h4YkpkdVVfbmhZb1VHVnN6ZVpMZXpVX1Fkc3c4RHlQdjJ0VWNaMXpTcEFpWjF2b0EtcGNrdDJ2NFdyQjlPLUtrQU5ZY0RLdjdfS3d0Tko0VWF0c3BzczRPMWJiRFZIN1o4bXA3d1E?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaEtBVlZBajEyOVJiME9hTDJqVllSVW9GVDlrMXBnYnJjSjJPT01DeExaVUx4VTMySWRIbXlCVmZXckJVQ0U0bmZJT1BPblJSdmtNbnpCRE5mTkJVcDFxU0VLR09lejFWcWdydlA1ZDhodC1zLXBMT1l5eXhacFFEUXJKM0xQMUtkemhZSTk4WV9ZOVlSSnhGQVdRN0ZLNkU?oc=5"
      },
      {
       "titolo": "Bloom Energy (BE) Stock Dips While Market Gains: Key Facts - Yahoo Finance",
@@ -168640,13 +168644,6 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaTVoUjNWclRlWTdyX2I2VVNtaGYzbm9sUFZzN1hSdkdmMlByM3BNb2tCQ3p2U3hBSlRvTmg0SDdIYVZIZW9VQ0d0TWdqREVrWFR6ZF9tUEJHNmlqNGpseTVWMWZ3MW5Qdnpkc0JtYW41enNkanNiUk1WWTdBYlg3NnZkcTdRTG5ZVXY3ckVB?oc=5"
      },
      {
-      "titolo": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 - Yahoo Finance Singapore",
-      "riassunto": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 Yahoo Finance Singapore",
-      "fonte": "Google News",
-      "quando": "2026-12-24T19:00:00Z",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZkx5RTIyYkNvYzZOSmRhcjUtT28zWlRHakVZVXE1WnVIRW5mNUltYk9aUXZHeDB4LWVYTXIzQlpPZ0NxZjBqRXVNaDdnTnY0TlFxUWVmTERzUm9zSFdNNnlJYVRNRDZlVjdNZ1Q4OUVsY2ltUGR4M1F3S1BLY2lQejZycHFMelk?oc=5"
-     },
-     {
       "titolo": "Post Quantum Security Approval Might Change The Case For Investing In Marvell Stock (MRVL) - Yahoo Finance",
       "riassunto": "Post Quantum Security Approval Might Change The Case For Investing In Marvell Stock (MRVL) Yahoo Finance",
       "fonte": "Google News",
@@ -168659,6 +168656,13 @@
       "fonte": "Google News",
       "quando": "2026-12-24T16:00:04Z",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYzRIWFJybC0wYU9XTTV4dTdrUkFieWc4LUNFM0FPRExJbG1LUllKWF9uLUhadmh6RU9oaWNNNlhraWQ5SVMyZ3hPVmlrRE1TXzROeW8wWkZHS3BaU0o2MHRRVmxWbExWb1hEZXFCUFdiWVJjOUJfQm1iemwyYks0TWQyZExjaElSUmJMTHljZm5lSGVJdG1DaUhfNWZJQQ?oc=5"
+     },
+     {
+      "titolo": "Lumentum Is Up 75% in 2026 and Marvell Is Up 94%: Take Profits, or Hold On? - Yahoo Finance",
+      "riassunto": "Lumentum Is Up 75% in 2026 and Marvell Is Up 94%: Take Profits, or Hold On? Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-24T12:18:01Z",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTDdEejlNbV9vemlTQWxHUFlBV3g2X25tRmlpR3J4cTRsd3RiMzAwOGtaZWYyZUtibnNJcDVOZTFVRnJZRFRJcG1Lb1FWaWowRmh4cnRQVE5SQy1KNWloaVplWUlUbzJKRHBHb2UwVGdkOXhWV1FUWmoxWXg5YTJTQ1FHTWM5ZDNlV3k2c3ZkVEtXbTFDSFBz?oc=5"
      }
     ],
     "MSTR": [
@@ -168714,11 +168718,11 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTFVsSjNXV0h0SFdzSmFvU2FQX0VMTTQ0OFFjY19aVll0eUFZYVFiSVJ4Ul9wZkYtOGN6c2NHcjlQN0N6akxuU3BETllhcUFJU2RsUElrOVlOb09NVzJhRElkSThac0hyRURZa3VPT1ZGUXpUczB3aU5iWU82Z2F4SDZvM2RXNkItTnlvbERMQkVqMnAwcVE?oc=5"
      },
      {
-      "titolo": "Here's What a $10,000 Investment Made in Micron Today Could Be Worth by the End of 2027 - The Globe and Mail",
-      "riassunto": "Here's What a $10,000 Investment Made in Micron Today Could Be Worth by the End of 2027 The Globe and Mail",
+      "titolo": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now - The Globe and Mail",
+      "riassunto": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now The Globe and Mail",
       "fonte": "Google News",
-      "quando": "2026-12-24T20:17:46Z",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPbVJ4NnVrUjRuN3NwMmg1dWFQSlJVTV9Va2o0cDRqN04tOGFyNXJTUjdqTFpUeDMwR0JvTnc0a01GOFZPQmpmcURYbjB5aW51UFBlVG53eHJGdUJ5UnVreHBxUU82Wi05TnVHT2lQNXhDb1VCZ3hMY3ZCclRpTTN0TEtBODNRVjk5UE42Mkhqb19iWFp3MVpEZW9VamlsLU1NMm8tejF5R0VEM2QxUk9NNkpWS1NicjlCWWxXSWhsNzNqQXBEMjFUcXNLdUdRYmtlMTNnQWUzeXZHZFFWWDRNdlZGMUVlbjFBVDFFRXY4U21iQVJVaS1MajU5Q3ZuQQ?oc=5"
+      "quando": "2026-12-24T19:14:11Z",
+      "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNMWtwcGZtajhRcFFlRUdOQ0tzdzB1NVVGMHJIdTJwUXZZeTJZcFJjLW5Ea2kwVmk0UC1FVm9ZcUFET3EtSENwVDNOaDFKdWlRdWpsN3NsS0VGUUlYQ3JuN0ZBM211UTFxTm5paU5WTE9wSWlfLWdCSE9QZTJVekJOTk5yRFVCb042SHBBTDB4WHRIUVBXQkNnWE02LWFsSlhtU0hTRTlrOXIyTlR4YzNVZlNNdEpWRERpUTFfc01sZUN6RjI5d2pvQ0hOM29tdC1MR0RZUnlXNVVKcmFfR3VSUU0wMTh5MnpSR2FRV3ByNzJmMnBjTjczTXMyN1JFdDc3MFRjNzNGbVRVR19"
      },
      {
       "titolo": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now - The Motley Fool",
@@ -168751,18 +168755,32 @@
     ],
     "NVDA": [
      {
-      "titolo": "Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins? - TIKR.com",
-      "riassunto": "Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins? TIKR.com",
+      "titolo": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree - The Globe and Mail",
+      "riassunto": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree The Globe and Mail",
       "fonte": "Google News",
-      "quando": "2026-12-24T19:33:42Z",
-      "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPeC1PWFN0VlkxNkNDTmc2V2tuZXN6UzRNSGxIQmVKUzc1dFd5TDZqa1pydG5BRUk5SHFZTG42WXpwLW9fdGMtVXFfdVFUb2FDU0xESGxxTndVTE9OUnFPS0ZmVE9MVEFLakliX2JrV1p6NUwzX2NoaEYta19fcWNhbGlURVBYNTV1WTVGT0xCaER5UEhHaEs5ZXpmZUluZmtqdUFkUEs0aHlEQkNWTHh0NzZRSzZEUFZxZWJ4QUhEemtXc2N0d3g4RnlnTHlEbi1jcUl6OXJDQS1LREpZRTZqcFlHT2JKSjlIOWxJSWZHOUhZZ3R1VFRFQWxoQ0N3NG5KOGJTVExsamNOa0l"
+      "quando": "2026-12-24T22:55:22Z",
+      "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNb1ZrRVdLR1paSXZZTXBpVjd1bUlOcEk1NUY1eGM5cVdtWVJqVmpSRUdLbnBwcWhQaUhES3l0NzJnV0cyS3p5ekl3S3NRS05GMFQydHJ1OUtkZUlNU2xJRktTalZGN3M3bzRJMTJRWHF3dU1RemE0SHpoVXdOV0NUbS1NV18tQ2cyWUN6R1Q4UXNYSThWeDJQeUl0b1R3Y01hTnFyc1FKaUxtdDFoN1NfSm03d1RuWGhCTkFDMW1oaXltRFI1VkxORUliMkFWUGRod1N6QTNxdGJ4Um9id01VTV85c3pIMnhnQ28wbU9UZWJFUFdCTGVHQzNZNElGRmhGTXRLWElHbUtHd2h"
      },
      {
-      "titolo": "Broadcom Seen As 'Winner' In AI Race With Nvidia - Investor's Business Daily",
-      "riassunto": "Broadcom Seen As 'Winner' In AI Race With Nvidia Investor's Business Daily",
+      "titolo": "Nvidia Stock’s Recovery Is an Uphill Battle - Barron's",
+      "riassunto": "Nvidia Stock’s Recovery Is an Uphill Battle Barron's",
       "fonte": "Google News",
-      "quando": "2026-12-24T18:11:00Z",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYXZTNmFMU0RxYk9hUzViNWFCUExNT01ZcFM0UHZ0OGNuUWJqSFl4dlYxM3lRcmJnc2R6M3QzTXRrQ3RmaGU3bzVTeUNxR19kbWh0Q2JBVXd5ckVHQUE5bkF0a0lBWWNWN1pkb0tva2FFSWZQdFVXSEN0d3BaTlZkb2JWRks2azdNRFQ0LTBxVl95ZVpfWmZiSg?oc=5"
+      "quando": "2026-12-24T20:31:28Z",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX3FmZHJHYjd1OVBLNzlFYTJsa2txWHFjclNKMld2NXlWRHV5LVRydG9waWx4TDFaczh2QzRiTDE5cEJnX29XODhoRGdrWnYzLWJybEVXLWFFSnpqUzlWSVNFd1FNNl85bkVHN3NBeW96dUoyYUo2QWF3SElWZnM2QWVsMA?oc=5"
+     },
+     {
+      "titolo": "How Nvidia tumbled from its perch as the world’s most valuable company — in one chart - MarketWatch",
+      "riassunto": "How Nvidia tumbled from its perch as the world’s most valuable company — in one chart MarketWatch",
+      "fonte": "Google News",
+      "quando": "2026-12-24T18:08:00Z",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbXZOM2tWTGNCQjE4NUtxQUNzd1dXSnhZTXI2RGRDVkNXUklwbTZQQ0tKUTFGUURtU1FISVltTW5ELWU1aGZYZ1lnUkhfZDNuM0VsbkNXY0RLOExEdWR6TmloRlJJbTJIcDVueE5SRkVTclBJMW9jN1NIVGpGajYxb2sxbDg5dmVFYVZPNV9CZ1YyTEdzME5IQ0VtelRzVG9PdG5NVXpadnp2ZDlpbmROLW1KcGlmU2JhYjRDWEE0YlY?oc=5"
+     },
+     {
+      "titolo": "Nvidia Stock Soared 33% in January 2023. Did the Rally Last All Year? - Yahoo Finance",
+      "riassunto": "Nvidia Stock Soared 33% in January 2023. Did the Rally Last All Year? Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-24T17:45:02Z",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQczhOajdJVDhrcjFDdHJKMVQ3RWJYa3U4NVV6YWRRWGRiakY5M0xhSUs1YWhOVWk2M1dvRnc2eW8xZ2FtU19QaW1IRHBlYzNCMWp2TmlxOFRSeEM4TlVlVFNLbGR1RFpQRnV4SVVmZ3VaZnRSRjlLLVlZREFvLVB6Ym1wV19ETW5CeE4xZTlTOXpfS0RMQmRlM2hIMA?oc=5"
      },
      {
       "titolo": "Nvidia Stock Climbs as Chipmaker Scores Crucial Court Victory - TradingView",
@@ -168777,20 +168795,6 @@
       "fonte": "Google News",
       "quando": "2026-12-24T16:23:00Z",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdzcyLU5hc05BTVVucGVkOW5tZlBhTTMtUkpXSjdldWtfNzhwS0JqVm94X2liaXBnVG5Vb0lKOEpBS3h0STU5YURDVXFvN3VaUlJwZW5TNWtiQTE5V0lndG9KN2tTQXVNYjNnV0JuUGRWVnBOenJ6UXppeHNCYXNubE9TQ0hYLTV2aTUwMU9hdldvUlU?oc=5"
-     },
-     {
-      "titolo": "4 Reasons Nvidia’s Biggest Fan on Wall Street Cut His Stock Target - Barron's",
-      "riassunto": "4 Reasons Nvidia’s Biggest Fan on Wall Street Cut His Stock Target Barron's",
-      "fonte": "Google News",
-      "quando": "2026-12-24T15:07:00Z",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5EdnBVVEs0bVZzODFfZm5MNy1wQldVTjJBVGtOR3Q4TnlldWdEUFNlZVJ2QVR1QkV3SklpWHNHNkg2cm0yYlVfNXVkelhqOGU3QU9aczBaUjBKbWgwQjhlTXgtTUcwS0o2empsWnJ0dzRVdEFMUzN0UzRVZw?oc=5"
-     },
-     {
-      "titolo": "'Obsolete in 15 Minutes,' Says Donald Trump of NVIDIA's Blackwell Chips. The Stock Has Surged 15% in a Week as He Pushes Back on a Chip Export Bill - 24/7 Wall St.",
-      "riassunto": "'Obsolete in 15 Minutes,' Says Donald Trump of NVIDIA's Blackwell Chips. The Stock Has Surged 15% in a Week as He Pushes Back on a Chip Export Bill 24/7 Wall St.",
-      "fonte": "Google News",
-      "quando": "2026-12-24T14:53:00Z",
-      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNS0dmZXRRNjRTeUdnLVkzVjJ4akdGRXlycWNoZ3dLQmtvT3lRTjNVUWtOeUpGU2pIZW1iZkZaS2tFMFVSV3BIdUthSWJaNjVHcWxaeWdlRm12SnJ2MURQY2lvNEdTX1Job2ExUVRVSmNoVEhRZGd5UkMtZjJWMDNfcFhTV1V6MEZqTjJWcXVxRnVHc25ad2dFX2ppWFBmMVZHNVNHSXdDQWdhamZLTHlJTlF0SC04RUJfekNqUjl0TG5OMFh6Qk9JQ2llRFkwemNvM3ZXV3hfSXFrRzJmNTJEbjZzUzJqSEZOcWYxbi1rR1NhLVVYeEFOU2JGWE5NZjRtQzlrQTFiSnFvTTF"
      }
     ],
     "ORCL": [
@@ -168911,18 +168915,18 @@
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORGtRTWc3S25JUWRQMF9wMlRkM2Q3bHNkTjJpZkg4T2pyWjVSa2VjUGI4WldFaUFVWGlyM2hPeEZEOC1iT3NBNlJTT2duN3ZpcEdyc2EwZ0hGUnN2Ujhfc0F2TzJwa2NqVmRvSTQ1N1pleXAtNHNOeFgtcW1mdlV3dzBscExqWGxidUpaY1M5N1M5VzR3aDg3Ug?oc=5"
      },
      {
-      "titolo": "Rigetti Stock (RGTI) Falls 6.4%, Costs 183 Times Its Sales - FourWeekMBA",
-      "riassunto": "Rigetti Stock (RGTI) Falls 6.4%, Costs 183 Times Its Sales FourWeekMBA",
-      "fonte": "Google News",
-      "quando": "2026-12-24T14:51:55Z",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE92S05yWEFuRmRtVmhNeTFZRF9mN21WbndvOC1zUDl5dDR2TXNoZ3pGU0luN0Q3S1M3TWFLc0loYWlROU5aVWd4cEpMeXR0aVFHU2ctMFNaMzRMQmVnNTBlbHJ6SkVnSzU0cVRNdTVyU3IweFItb1pwTTV6U3Q?oc=5"
-     },
-     {
       "titolo": "Rigetti Stock (RGTI) Is Still a Leap of Faith, Even with 10x Revenue Growth - TipRanks",
       "riassunto": "Rigetti Stock (RGTI) Is Still a Leap of Faith, Even with 10x Revenue Growth TipRanks",
       "fonte": "Google News",
       "quando": "2026-12-24T13:39:31Z",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOajlWTjE1cVZOZVllZzVlbDdIYkFTQTZTQl80YVdJOHN5S1lPc1JKWnk1dmN6cThKUnpLVzBsd2lnVTZzODNoZ3R5bjJYZlpMOWVwLWs2aXBaZjVfbWhSMjRGdEg3YllTQXQ0cElVSFBVemVzcFE4ZFprYmNOMVVDVmJ0b2ZhYjVnQW9pdW1IeVNUMklOQkRYc0tlT2VoQzgxc2VKc2RMdGM4U2RnOC0w?oc=5"
+     },
+     {
+      "titolo": "Brokers Suggest Investing in Rigetti Computing (RGTI): Read This Before Placing a Bet - Yahoo Finance",
+      "riassunto": "Brokers Suggest Investing in Rigetti Computing (RGTI): Read This Before Placing a Bet Yahoo Finance",
+      "fonte": "Google News",
+      "quando": "2026-12-24T13:30:03Z",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTVJybUxVMTlndFdhMkxHVFVoRVJ4RnRyd1lCMVNDc3hWdGthMjNRTjhfV0lUT3ZFakwzcEQwTTNhSkFuSVB6YTdLNGNySlRLdWtPelR0N2xRUnZicVdZekt5NUhVNTI4cDhOQjNmdW1rZnB6OXFlMlprT3dkVEsyWkVFWk85blNoTmFrNVdkWDdKZmpMaVh5MkJuZHg3RlFCS3ZQNXQ0clNUdWx0?oc=5"
      }
     ],
     "SKHY": [
@@ -169037,7 +169041,7 @@
     "Google News"
    ],
    "finestra_giorni": 14,
-   "letto_il": "2026-12-24T23:23:52Z"
+   "letto_il": "2026-12-25T00:01:12Z"
   },
   "fonti_operative": {
    "twelvedata_configurata": true,
@@ -169059,17 +169063,17 @@
    "options": {
     "presente": true,
     "conteggio": 64,
-    "letto_il": "2026-12-24T23:23:52Z"
+    "letto_il": "2026-12-25T00:01:12Z"
    },
    "predictions": {
     "presente": true,
     "conteggio": 6,
-    "letto_il": "2026-12-24T23:23:52Z"
+    "letto_il": "2026-12-25T00:01:12Z"
    },
    "futures": {
     "presente": true,
     "conteggio": 2,
-    "letto_il": "2026-12-24T23:23:52Z"
+    "letto_il": "2026-12-25T00:01:12Z"
    },
    "fonti": "memoria/FONTI.md (registro v553: licenza, ritardo, stato)"
   }
@@ -169167,11 +169171,11 @@
    ],
    "BE": [
     {
-     "titolo": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet - TradingView",
-     "riassunto": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet TradingView",
+     "titolo": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet - Yahoo Finance",
+     "riassunto": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet Yahoo Finance",
      "fonte": "Google News",
      "quando": "2026-12-24T22:36:22Z",
-     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRjlZSnI1NmtNRXpLSk5fNDBaSDFWRktraGM0M05GaGdGaEJDcmRha0xWZFJpVkxmelJTVDUwbXFYV3p4V01NbXo3Rk9scG5xak1YNDV3ZS16RVR1N2lyR044RV9SbGRZZkdZN2JVa3BVc29GUHlYS3h4YkpkdVVfbmhZb1VHVnN6ZVpMZXpVX1Fkc3c4RHlQdjJ0VWNaMXpTcEFpWjF2b0EtcGNrdDJ2NFdyQjlPLUtrQU5ZY0RLdjdfS3d0Tko0VWF0c3BzczRPMWJiRFZIN1o4bXA3d1E?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaEtBVlZBajEyOVJiME9hTDJqVllSVW9GVDlrMXBnYnJjSjJPT01DeExaVUx4VTMySWRIbXlCVmZXckJVQ0U0bmZJT1BPblJSdmtNbnpCRE5mTkJVcDFxU0VLR09lejFWcWdydlA1ZDhodC1zLXBMT1l5eXhacFFEUXJKM0xQMUtkemhZSTk4WV9ZOVlSSnhGQVdRN0ZLNkU?oc=5"
     },
     {
      "titolo": "Bloom Energy (BE) Stock Dips While Market Gains: Key Facts - Yahoo Finance",
@@ -169276,13 +169280,6 @@
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaTVoUjNWclRlWTdyX2I2VVNtaGYzbm9sUFZzN1hSdkdmMlByM3BNb2tCQ3p2U3hBSlRvTmg0SDdIYVZIZW9VQ0d0TWdqREVrWFR6ZF9tUEJHNmlqNGpseTVWMWZ3MW5Qdnpkc0JtYW41enNkanNiUk1WWTdBYlg3NnZkcTdRTG5ZVXY3ckVB?oc=5"
     },
     {
-     "titolo": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 - Yahoo Finance Singapore",
-     "riassunto": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027 Yahoo Finance Singapore",
-     "fonte": "Google News",
-     "quando": "2026-12-24T19:00:00Z",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZkx5RTIyYkNvYzZOSmRhcjUtT28zWlRHakVZVXE1WnVIRW5mNUltYk9aUXZHeDB4LWVYTXIzQlpPZ0NxZjBqRXVNaDdnTnY0TlFxUWVmTERzUm9zSFdNNnlJYVRNRDZlVjdNZ1Q4OUVsY2ltUGR4M1F3S1BLY2lQejZycHFMelk?oc=5"
-    },
-    {
      "titolo": "Post Quantum Security Approval Might Change The Case For Investing In Marvell Stock (MRVL) - Yahoo Finance",
      "riassunto": "Post Quantum Security Approval Might Change The Case For Investing In Marvell Stock (MRVL) Yahoo Finance",
      "fonte": "Google News",
@@ -169295,6 +169292,13 @@
      "fonte": "Google News",
      "quando": "2026-12-24T16:00:04Z",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYzRIWFJybC0wYU9XTTV4dTdrUkFieWc4LUNFM0FPRExJbG1LUllKWF9uLUhadmh6RU9oaWNNNlhraWQ5SVMyZ3hPVmlrRE1TXzROeW8wWkZHS3BaU0o2MHRRVmxWbExWb1hEZXFCUFdiWVJjOUJfQm1iemwyYks0TWQyZExjaElSUmJMTHljZm5lSGVJdG1DaUhfNWZJQQ?oc=5"
+    },
+    {
+     "titolo": "Lumentum Is Up 75% in 2026 and Marvell Is Up 94%: Take Profits, or Hold On? - Yahoo Finance",
+     "riassunto": "Lumentum Is Up 75% in 2026 and Marvell Is Up 94%: Take Profits, or Hold On? Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-24T12:18:01Z",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTDdEejlNbV9vemlTQWxHUFlBV3g2X25tRmlpR3J4cTRsd3RiMzAwOGtaZWYyZUtibnNJcDVOZTFVRnJZRFRJcG1Lb1FWaWowRmh4cnRQVE5SQy1KNWloaVplWUlUbzJKRHBHb2UwVGdkOXhWV1FUWmoxWXg5YTJTQ1FHTWM5ZDNlV3k2c3ZkVEtXbTFDSFBz?oc=5"
     }
    ],
    "MSTR": [
@@ -169350,11 +169354,11 @@
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTFVsSjNXV0h0SFdzSmFvU2FQX0VMTTQ0OFFjY19aVll0eUFZYVFiSVJ4Ul9wZkYtOGN6c2NHcjlQN0N6akxuU3BETllhcUFJU2RsUElrOVlOb09NVzJhRElkSThac0hyRURZa3VPT1ZGUXpUczB3aU5iWU82Z2F4SDZvM2RXNkItTnlvbERMQkVqMnAwcVE?oc=5"
     },
     {
-     "titolo": "Here's What a $10,000 Investment Made in Micron Today Could Be Worth by the End of 2027 - The Globe and Mail",
-     "riassunto": "Here's What a $10,000 Investment Made in Micron Today Could Be Worth by the End of 2027 The Globe and Mail",
+     "titolo": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now - The Globe and Mail",
+     "riassunto": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now The Globe and Mail",
      "fonte": "Google News",
-     "quando": "2026-12-24T20:17:46Z",
-     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPbVJ4NnVrUjRuN3NwMmg1dWFQSlJVTV9Va2o0cDRqN04tOGFyNXJTUjdqTFpUeDMwR0JvTnc0a01GOFZPQmpmcURYbjB5aW51UFBlVG53eHJGdUJ5UnVreHBxUU82Wi05TnVHT2lQNXhDb1VCZ3hMY3ZCclRpTTN0TEtBODNRVjk5UE42Mkhqb19iWFp3MVpEZW9VamlsLU1NMm8tejF5R0VEM2QxUk9NNkpWS1NicjlCWWxXSWhsNzNqQXBEMjFUcXNLdUdRYmtlMTNnQWUzeXZHZFFWWDRNdlZGMUVlbjFBVDFFRXY4U21iQVJVaS1MajU5Q3ZuQQ?oc=5"
+     "quando": "2026-12-24T19:14:11Z",
+     "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNMWtwcGZtajhRcFFlRUdOQ0tzdzB1NVVGMHJIdTJwUXZZeTJZcFJjLW5Ea2kwVmk0UC1FVm9ZcUFET3EtSENwVDNOaDFKdWlRdWpsN3NsS0VGUUlYQ3JuN0ZBM211UTFxTm5paU5WTE9wSWlfLWdCSE9QZTJVekJOTk5yRFVCb042SHBBTDB4WHRIUVBXQkNnWE02LWFsSlhtU0hTRTlrOXIyTlR4YzNVZlNNdEpWRERpUTFfc01sZUN6RjI5d2pvQ0hOM29tdC1MR0RZUnlXNVVKcmFfR3VSUU0wMTh5MnpSR2FRV3ByNzJmMnBjTjczTXMyN1JFdDc3MFRjNzNGbVRVR19"
     },
     {
      "titolo": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now - The Motley Fool",
@@ -169387,18 +169391,32 @@
    ],
    "NVDA": [
     {
-     "titolo": "Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins? - TIKR.com",
-     "riassunto": "Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins? TIKR.com",
+     "titolo": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree - The Globe and Mail",
+     "riassunto": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree The Globe and Mail",
      "fonte": "Google News",
-     "quando": "2026-12-24T19:33:42Z",
-     "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPeC1PWFN0VlkxNkNDTmc2V2tuZXN6UzRNSGxIQmVKUzc1dFd5TDZqa1pydG5BRUk5SHFZTG42WXpwLW9fdGMtVXFfdVFUb2FDU0xESGxxTndVTE9OUnFPS0ZmVE9MVEFLakliX2JrV1p6NUwzX2NoaEYta19fcWNhbGlURVBYNTV1WTVGT0xCaER5UEhHaEs5ZXpmZUluZmtqdUFkUEs0aHlEQkNWTHh0NzZRSzZEUFZxZWJ4QUhEemtXc2N0d3g4RnlnTHlEbi1jcUl6OXJDQS1LREpZRTZqcFlHT2JKSjlIOWxJSWZHOUhZZ3R1VFRFQWxoQ0N3NG5KOGJTVExsamNOa0l"
+     "quando": "2026-12-24T22:55:22Z",
+     "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNb1ZrRVdLR1paSXZZTXBpVjd1bUlOcEk1NUY1eGM5cVdtWVJqVmpSRUdLbnBwcWhQaUhES3l0NzJnV0cyS3p5ekl3S3NRS05GMFQydHJ1OUtkZUlNU2xJRktTalZGN3M3bzRJMTJRWHF3dU1RemE0SHpoVXdOV0NUbS1NV18tQ2cyWUN6R1Q4UXNYSThWeDJQeUl0b1R3Y01hTnFyc1FKaUxtdDFoN1NfSm03d1RuWGhCTkFDMW1oaXltRFI1VkxORUliMkFWUGRod1N6QTNxdGJ4Um9id01VTV85c3pIMnhnQ28wbU9UZWJFUFdCTGVHQzNZNElGRmhGTXRLWElHbUtHd2h"
     },
     {
-     "titolo": "Broadcom Seen As 'Winner' In AI Race With Nvidia - Investor's Business Daily",
-     "riassunto": "Broadcom Seen As 'Winner' In AI Race With Nvidia Investor's Business Daily",
+     "titolo": "Nvidia Stock’s Recovery Is an Uphill Battle - Barron's",
+     "riassunto": "Nvidia Stock’s Recovery Is an Uphill Battle Barron's",
      "fonte": "Google News",
-     "quando": "2026-12-24T18:11:00Z",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYXZTNmFMU0RxYk9hUzViNWFCUExNT01ZcFM0UHZ0OGNuUWJqSFl4dlYxM3lRcmJnc2R6M3QzTXRrQ3RmaGU3bzVTeUNxR19kbWh0Q2JBVXd5ckVHQUE5bkF0a0lBWWNWN1pkb0tva2FFSWZQdFVXSEN0d3BaTlZkb2JWRks2azdNRFQ0LTBxVl95ZVpfWmZiSg?oc=5"
+     "quando": "2026-12-24T20:31:28Z",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX3FmZHJHYjd1OVBLNzlFYTJsa2txWHFjclNKMld2NXlWRHV5LVRydG9waWx4TDFaczh2QzRiTDE5cEJnX29XODhoRGdrWnYzLWJybEVXLWFFSnpqUzlWSVNFd1FNNl85bkVHN3NBeW96dUoyYUo2QWF3SElWZnM2QWVsMA?oc=5"
+    },
+    {
+     "titolo": "How Nvidia tumbled from its perch as the world’s most valuable company — in one chart - MarketWatch",
+     "riassunto": "How Nvidia tumbled from its perch as the world’s most valuable company — in one chart MarketWatch",
+     "fonte": "Google News",
+     "quando": "2026-12-24T18:08:00Z",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbXZOM2tWTGNCQjE4NUtxQUNzd1dXSnhZTXI2RGRDVkNXUklwbTZQQ0tKUTFGUURtU1FISVltTW5ELWU1aGZYZ1lnUkhfZDNuM0VsbkNXY0RLOExEdWR6TmloRlJJbTJIcDVueE5SRkVTclBJMW9jN1NIVGpGajYxb2sxbDg5dmVFYVZPNV9CZ1YyTEdzME5IQ0VtelRzVG9PdG5NVXpadnp2ZDlpbmROLW1KcGlmU2JhYjRDWEE0YlY?oc=5"
+    },
+    {
+     "titolo": "Nvidia Stock Soared 33% in January 2023. Did the Rally Last All Year? - Yahoo Finance",
+     "riassunto": "Nvidia Stock Soared 33% in January 2023. Did the Rally Last All Year? Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-24T17:45:02Z",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQczhOajdJVDhrcjFDdHJKMVQ3RWJYa3U4NVV6YWRRWGRiakY5M0xhSUs1YWhOVWk2M1dvRnc2eW8xZ2FtU19QaW1IRHBlYzNCMWp2TmlxOFRSeEM4TlVlVFNLbGR1RFpQRnV4SVVmZ3VaZnRSRjlLLVlZREFvLVB6Ym1wV19ETW5CeE4xZTlTOXpfS0RMQmRlM2hIMA?oc=5"
     },
     {
      "titolo": "Nvidia Stock Climbs as Chipmaker Scores Crucial Court Victory - TradingView",
@@ -169413,20 +169431,6 @@
      "fonte": "Google News",
      "quando": "2026-12-24T16:23:00Z",
      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdzcyLU5hc05BTVVucGVkOW5tZlBhTTMtUkpXSjdldWtfNzhwS0JqVm94X2liaXBnVG5Vb0lKOEpBS3h0STU5YURDVXFvN3VaUlJwZW5TNWtiQTE5V0lndG9KN2tTQXVNYjNnV0JuUGRWVnBOenJ6UXppeHNCYXNubE9TQ0hYLTV2aTUwMU9hdldvUlU?oc=5"
-    },
-    {
-     "titolo": "4 Reasons Nvidia’s Biggest Fan on Wall Street Cut His Stock Target - Barron's",
-     "riassunto": "4 Reasons Nvidia’s Biggest Fan on Wall Street Cut His Stock Target Barron's",
-     "fonte": "Google News",
-     "quando": "2026-12-24T15:07:00Z",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5EdnBVVEs0bVZzODFfZm5MNy1wQldVTjJBVGtOR3Q4TnlldWdEUFNlZVJ2QVR1QkV3SklpWHNHNkg2cm0yYlVfNXVkelhqOGU3QU9aczBaUjBKbWgwQjhlTXgtTUcwS0o2empsWnJ0dzRVdEFMUzN0UzRVZw?oc=5"
-    },
-    {
-     "titolo": "'Obsolete in 15 Minutes,' Says Donald Trump of NVIDIA's Blackwell Chips. The Stock Has Surged 15% in a Week as He Pushes Back on a Chip Export Bill - 24/7 Wall St.",
-     "riassunto": "'Obsolete in 15 Minutes,' Says Donald Trump of NVIDIA's Blackwell Chips. The Stock Has Surged 15% in a Week as He Pushes Back on a Chip Export Bill 24/7 Wall St.",
-     "fonte": "Google News",
-     "quando": "2026-12-24T14:53:00Z",
-     "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNS0dmZXRRNjRTeUdnLVkzVjJ4akdGRXlycWNoZ3dLQmtvT3lRTjNVUWtOeUpGU2pIZW1iZkZaS2tFMFVSV3BIdUthSWJaNjVHcWxaeWdlRm12SnJ2MURQY2lvNEdTX1Job2ExUVRVSmNoVEhRZGd5UkMtZjJWMDNfcFhTV1V6MEZqTjJWcXVxRnVHc25ad2dFX2ppWFBmMVZHNVNHSXdDQWdhamZLTHlJTlF0SC04RUJfekNqUjl0TG5OMFh6Qk9JQ2llRFkwemNvM3ZXV3hfSXFrRzJmNTJEbjZzUzJqSEZOcWYxbi1rR1NhLVVYeEFOU2JGWE5NZjRtQzlrQTFiSnFvTTF"
     }
    ],
    "ORCL": [
@@ -169547,18 +169551,18 @@
      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORGtRTWc3S25JUWRQMF9wMlRkM2Q3bHNkTjJpZkg4T2pyWjVSa2VjUGI4WldFaUFVWGlyM2hPeEZEOC1iT3NBNlJTT2duN3ZpcEdyc2EwZ0hGUnN2Ujhfc0F2TzJwa2NqVmRvSTQ1N1pleXAtNHNOeFgtcW1mdlV3dzBscExqWGxidUpaY1M5N1M5VzR3aDg3Ug?oc=5"
     },
     {
-     "titolo": "Rigetti Stock (RGTI) Falls 6.4%, Costs 183 Times Its Sales - FourWeekMBA",
-     "riassunto": "Rigetti Stock (RGTI) Falls 6.4%, Costs 183 Times Its Sales FourWeekMBA",
-     "fonte": "Google News",
-     "quando": "2026-12-24T14:51:55Z",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE92S05yWEFuRmRtVmhNeTFZRF9mN21WbndvOC1zUDl5dDR2TXNoZ3pGU0luN0Q3S1M3TWFLc0loYWlROU5aVWd4cEpMeXR0aVFHU2ctMFNaMzRMQmVnNTBlbHJ6SkVnSzU0cVRNdTVyU3IweFItb1pwTTV6U3Q?oc=5"
-    },
-    {
      "titolo": "Rigetti Stock (RGTI) Is Still a Leap of Faith, Even with 10x Revenue Growth - TipRanks",
      "riassunto": "Rigetti Stock (RGTI) Is Still a Leap of Faith, Even with 10x Revenue Growth TipRanks",
      "fonte": "Google News",
      "quando": "2026-12-24T13:39:31Z",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOajlWTjE1cVZOZVllZzVlbDdIYkFTQTZTQl80YVdJOHN5S1lPc1JKWnk1dmN6cThKUnpLVzBsd2lnVTZzODNoZ3R5bjJYZlpMOWVwLWs2aXBaZjVfbWhSMjRGdEg3YllTQXQ0cElVSFBVemVzcFE4ZFprYmNOMVVDVmJ0b2ZhYjVnQW9pdW1IeVNUMklOQkRYc0tlT2VoQzgxc2VKc2RMdGM4U2RnOC0w?oc=5"
+    },
+    {
+     "titolo": "Brokers Suggest Investing in Rigetti Computing (RGTI): Read This Before Placing a Bet - Yahoo Finance",
+     "riassunto": "Brokers Suggest Investing in Rigetti Computing (RGTI): Read This Before Placing a Bet Yahoo Finance",
+     "fonte": "Google News",
+     "quando": "2026-12-24T13:30:03Z",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTVJybUxVMTlndFdhMkxHVFVoRVJ4RnRyd1lCMVNDc3hWdGthMjNRTjhfV0lUT3ZFakwzcEQwTTNhSkFuSVB6YTdLNGNySlRLdWtPelR0N2xRUnZicVdZekt5NUhVNTI4cDhOQjNmdW1rZnB6OXFlMlprT3dkVEsyWkVFWk85blNoTmFrNVdkWDdKZmpMaVh5MkJuZHg3RlFCS3ZQNXQ0clNUdWx0?oc=5"
     }
    ],
    "SKHY": [
@@ -169673,7 +169677,7 @@
    "Google News"
   ],
   "finestra_giorni": 14,
-  "letto_il": "2026-12-24T23:23:52Z"
+  "letto_il": "2026-12-25T00:01:12Z"
  },
  "predictions": [
   {
@@ -169693,7 +169697,7 @@
   },
   {
    "question": "Will Bitcoin reach $50,000 in December?",
-   "yes": 78,
+   "yes": 83,
    "link": "https://polymarket.com/event/will-bitcoin-reach-50k-in-december-2026-from-december-10"
   },
   {
@@ -249162,7 +249166,7 @@
    {
     "key": "margin_debt",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 90,
     "status": "ok",
     "note": ""
@@ -249170,7 +249174,7 @@
    {
     "key": "margin_debt_storico",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 90,
     "status": "ok",
     "note": ""
@@ -249178,7 +249182,7 @@
    {
     "key": "cpi",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 80,
     "status": "ok",
     "note": ""
@@ -249186,7 +249190,7 @@
    {
     "key": "pce",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 95,
     "status": "ok",
     "note": ""
@@ -249194,7 +249198,7 @@
    {
     "key": "gdp",
     "date": "2026-07-01",
-    "age_days": 176,
+    "age_days": 177,
     "max_age": 210,
     "status": "ok",
     "note": ""
@@ -249202,7 +249206,7 @@
    {
     "key": "retail",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 80,
     "status": "ok",
     "note": ""
@@ -249210,7 +249214,7 @@
    {
     "key": "nfp",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 70,
     "status": "ok",
     "note": ""
@@ -249218,7 +249222,7 @@
    {
     "key": "unemp",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 70,
     "status": "ok",
     "note": ""
@@ -249226,7 +249230,7 @@
    {
     "key": "umich",
     "date": "2026-12-01",
-    "age_days": 23,
+    "age_days": 24,
     "max_age": 85,
     "status": "ok",
     "note": ""
@@ -249234,31 +249238,31 @@
    {
     "key": "eurusd",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 4,
     "status": "ok",
-    "note": "fonte yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-24T22:29:10Z; eurusd_data 2026-12-24, source_timestamp 2026-12-24T22:29:10Z, letto_il 2026-12-24T23:21:46Z; eta' sorgente 0 giorni / 0 sedute"
+    "note": "fonte yahoo:EURUSD=X fast_info.last_price; source_timestamp 2026-12-24T22:29:10Z; eurusd_data 2026-12-24, source_timestamp 2026-12-24T22:29:10Z, letto_il 2026-12-24T23:59:05Z; eta' sorgente 1 giorni / 1 sedute"
    },
    {
     "key": "vix",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 4,
     "status": "ok",
-    "note": "VIX 14.82 asof 2026-12-24 (0 sedute fa, fonte yahoo:^VIX history Close)"
+    "note": "VIX 14.82 asof 2026-12-24 (1 sedute fa, fonte yahoo:^VIX history Close)"
    },
    {
     "key": "vxn",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 4,
     "status": "ok",
-    "note": "VXN 20.14 asof 2026-12-24 (0 sedute fa, fonte yahoo:^VXN history Close)"
+    "note": "VXN 20.14 asof 2026-12-24 (1 sedute fa, fonte yahoo:^VXN history Close)"
    },
    {
     "key": "vix_vxn_date",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": null,
     "status": "ok",
     "note": "VIX asof 2026-12-24, VXN asof 2026-12-24: divergenza 0 sedute (entro 1 seduta)"
@@ -249266,7 +249270,7 @@
    {
     "key": "fedfunds",
     "date": "2026-11-01",
-    "age_days": 53,
+    "age_days": 54,
     "max_age": 60,
     "status": "ok",
     "note": ""
@@ -249274,7 +249278,7 @@
    {
     "key": "fedwatch",
     "date": "2026-12-23",
-    "age_days": 1,
+    "age_days": 2,
     "max_age": 5,
     "status": "ok",
     "note": ""
@@ -249282,7 +249286,7 @@
    {
     "key": "proiezioni_fomc",
     "date": "2026-12-09",
-    "age_days": 15,
+    "age_days": 16,
     "max_age": 110,
     "status": "ok",
     "note": ""
@@ -249290,7 +249294,7 @@
    {
     "key": "fomc_calendario",
     "date": "2027-01-27",
-    "age_days": -34,
+    "age_days": -33,
     "max_age": null,
     "status": "ok",
     "note": ""
@@ -249298,7 +249302,7 @@
    {
     "key": "fear_greed",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 5,
     "status": "ok",
     "note": ""
@@ -249306,7 +249310,7 @@
    {
     "key": "boj_calendario",
     "date": "2027-01-22",
-    "age_days": -29,
+    "age_days": -28,
     "max_age": null,
     "status": "ok",
     "note": ""
@@ -249314,7 +249318,7 @@
    {
     "key": "bce_calendario",
     "date": "2027-02-04",
-    "age_days": -42,
+    "age_days": -41,
     "max_age": null,
     "status": "ok",
     "note": ""
@@ -249322,7 +249326,7 @@
    {
     "key": "boe_calendario",
     "date": "2027-02-04",
-    "age_days": -42,
+    "age_days": -41,
     "max_age": null,
     "status": "ok",
     "note": ""
@@ -249330,7 +249334,7 @@
    {
     "key": "forward_pe",
     "date": "2026-12-09",
-    "age_days": 15,
+    "age_days": 16,
     "max_age": 40,
     "status": "ok",
     "note": ""
@@ -249338,14 +249342,14 @@
    {
     "key": "sp500_pe",
     "date": "2026-12-09",
-    "age_days": 15,
+    "age_days": 16,
     "max_age": 40,
     "status": "ok",
     "note": ""
    },
    {
     "key": "news_macro",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
@@ -249353,7 +249357,7 @@
    },
    {
     "key": "sec_calendario",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 7,
     "status": "ok",
@@ -249362,7 +249366,7 @@
    {
     "key": "credito_sloos",
     "date": "2026-10-01",
-    "age_days": 84,
+    "age_days": 85,
     "max_age": 200,
     "status": "ok",
     "note": ""
@@ -249370,7 +249374,7 @@
    {
     "key": "credito_nfci",
     "date": "2026-12-18",
-    "age_days": 6,
+    "age_days": 7,
     "max_age": 30,
     "status": "ok",
     "note": ""
@@ -249378,7 +249382,7 @@
    {
     "key": "credito_ccc",
     "date": "2026-12-23",
-    "age_days": 1,
+    "age_days": 2,
     "max_age": 5,
     "status": "ok",
     "note": ""
@@ -249386,7 +249390,7 @@
    {
     "key": "cds_ice",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 5,
     "status": "ok",
     "note": ""
@@ -249394,14 +249398,14 @@
    {
     "key": "short_interest",
     "date": "2026-12-15",
-    "age_days": 9,
+    "age_days": 10,
     "max_age": 31,
     "status": "ok",
     "note": ""
    },
    {
     "key": "debito_sec",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 7,
     "status": "ok",
@@ -249410,7 +249414,7 @@
    {
     "key": "bce",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 10,
     "status": "ok",
     "note": ""
@@ -249418,14 +249422,14 @@
    {
     "key": "calendario_uscite",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 2,
     "status": "ok",
     "note": "13 indicatori con data confermata, 5 con la prossima ancora futura"
    },
    {
     "key": "news_titoli",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 1,
     "status": "ok",
@@ -249434,14 +249438,14 @@
    {
     "key": "prezzi_seduta",
     "date": "2026-12-24",
-    "age_days": 0,
+    "age_days": 1,
     "max_age": 4,
     "status": "ok",
     "note": "seduta di maggioranza 72/72 righe; fonti: yahoo 73"
    },
    {
     "key": "trimestrali_posizioni",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": null,
     "status": "ok",
@@ -249449,7 +249453,7 @@
    },
    {
     "key": "fonti_prezzi",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": null,
     "status": "ok",
@@ -249457,31 +249461,31 @@
    },
    {
     "key": "blocco_options",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "64 elementi letti il 2026-12-24T23:23:52Z"
+    "note": "64 elementi letti il 2026-12-25T00:01:12Z"
    },
    {
     "key": "blocco_predictions",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
-    "note": "6 elementi letti il 2026-12-24T23:23:52Z"
+    "note": "6 elementi letti il 2026-12-25T00:01:12Z"
    },
    {
     "key": "blocco_futures",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 4,
     "status": "ok",
-    "note": "2 elementi letti il 2026-12-24T23:23:52Z"
+    "note": "2 elementi letti il 2026-12-25T00:01:12Z"
    },
    {
     "key": "snapshot_eta",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": 2,
     "status": "ok",
@@ -249490,14 +249494,14 @@
    {
     "key": "cboe_putcall_memoria",
     "date": "2026-12-23",
-    "age_days": 1,
+    "age_days": 2,
     "max_age": 5,
     "status": "ok",
     "note": "memoria CBOE aggiornata dalla pipeline (v570, best-effort) e dal giro analisi: percentile put/call fermo a questa seduta se la fonte non ha risposto; chiavi spx/indici/vix/azioni complete sull'ultima riga"
    },
    {
     "key": "lotti_fiscali",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "age_days": 0,
     "max_age": null,
     "status": "ok",
@@ -249505,6 +249509,6 @@
    }
   ],
   "alerts": [],
-  "generated_at": "2026-12-24T23:23:53Z"
+  "generated_at": "2026-12-25T00:01:14Z"
  }
 }
