@@ -1,7 +1,7 @@
 {
  "versione_registro": 1,
  "build": "580",
- "snapshot": "2026-12-25T23:53:03Z",
+ "snapshot": "2026-12-26T01:06:57Z",
  "denominatori": {
   "schede_visibili": 21,
   "blocchi_macro": 59,
@@ -17,7 +17,7 @@
    "valore": "disoccupazione 4.0% · nuovi posti -6K — lo ZERO sui nuovi posti e' il confine: sopra si assume, sotto si licenzia · ⚠ i due componenti non concordano (80 e 24): vale il peggiore",
    "punteggio_lettura": 24,
    "mossa_relativa": 0.9,
-   "cadenza": "riferito a novembre 2026 · acquisito il 25/12/2026 · ultima uscita 04/12/2026 (21 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile",
+   "cadenza": "riferito a novembre 2026 · acquisito il 26/12/2026 · ultima uscita 04/12/2026 (22 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile",
    "stato": "scheda visibile"
   },
   {
@@ -26,7 +26,7 @@
    "valore": "10A-2A +0.19 · 10A-3M +0.58 — due tratti della STESSA curva, non due segnali",
    "punteggio_lettura": 58,
    "mossa_relativa": 0.6,
-   "cadenza": "riferito al 24/12/2026 · acquisito il 25/12/2026 · ultima uscita 24/12/2026 (ieri) · prossimo aggiornamento 28/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
+   "cadenza": "riferito al 24/12/2026 · acquisito il 26/12/2026 · ultima uscita 24/12/2026 (2 giorni fa) · prossimo aggiornamento 28/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero",
    "stato": "scheda visibile"
   },
   {
@@ -35,7 +35,7 @@
    "valore": "reale 2.86% · attesa 2.17% — sommati danno il rendimento nominale a 10 anni · ⚠ i due componenti non concordano (4 e 95): vale il peggiore",
    "punteggio_lettura": 4,
    "mossa_relativa": 0.4,
-   "cadenza": "TIPS reale: riferito al 22/12/2026 · acquisito il 25/12/2026 · ultima uscita 23/12/2026 (2 giorni fa) · prossimo aggiornamento 28/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero · breakeven: riferito al 24/12/2026 · acquisito il 25/12/2026 · ultima uscita 24/12/2026 (ieri) · prossimo aggiornamento 28/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero · ⚠ date diverse: TIPS al 22/12/2026, breakeven al 24/12/2026 — la loro somma col rendimento nominale mescola due sedute",
+   "cadenza": "TIPS reale: riferito al 22/12/2026 · acquisito il 26/12/2026 · ultima uscita 23/12/2026 (3 giorni fa) · prossimo aggiornamento 28/12/2026 (calendario ufficiale, H.15 Selected Interest Rates, via FRED) · FRED, giornaliero · breakeven: riferito al 24/12/2026 · acquisito il 26/12/2026 · ultima uscita 24/12/2026 (2 giorni fa) · prossimo aggiornamento 28/12/2026 (calendario ufficiale, Interest Rate Spreads, via FRED) · FRED, giornaliero · ⚠ date diverse: TIPS al 22/12/2026, breakeven al 24/12/2026 — la loro somma col rendimento nominale mescola due sedute",
    "stato": "scheda visibile"
   },
   {
@@ -44,7 +44,7 @@
    "valore": "+2.3 · 2026-12-01",
    "punteggio_lettura": 52,
    "mossa_relativa": 0.3,
-   "cadenza": "riferito a dicembre 2026 · acquisito il 25/12/2026 · ultima uscita 17/12/2026 (8 giorni fa) · prossimo aggiornamento dato non disponibile · Philadelphia Fed, mensile",
+   "cadenza": "riferito a dicembre 2026 · acquisito il 26/12/2026 · ultima uscita 17/12/2026 (9 giorni fa) · prossimo aggiornamento dato non disponibile · Philadelphia Fed, mensile",
    "stato": "scheda visibile"
   },
   {
@@ -53,7 +53,7 @@
    "valore": "14,82 (-5,48% oggi)",
    "punteggio_lettura": 70,
    "mossa_relativa": 0.2,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 23:53 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (2 giorni fa) · il run delle 01:06 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -62,7 +62,7 @@
    "valore": "CPI 3.7% · PCE 3.8% — due misure della stessa cosa, la Fed guarda il PCE",
    "punteggio_lettura": 46,
    "mossa_relativa": 0,
-   "cadenza": "CPI: riferito a novembre 2026 · acquisito il 25/12/2026 · ultima uscita 10/12/2026 (15 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile · PCE: riferito a novembre 2026 · acquisito il 25/12/2026 · ultima uscita 23/12/2026 (2 giorni fa) · prossimo aggiornamento dato non disponibile · BEA, mensile — date di riferimento separate: i due valori non descrivono necessariamente lo stesso mese",
+   "cadenza": "CPI: riferito a novembre 2026 · acquisito il 26/12/2026 · ultima uscita 10/12/2026 (16 giorni fa) · prossimo aggiornamento dato non disponibile · BLS, mensile · PCE: riferito a novembre 2026 · acquisito il 26/12/2026 · ultima uscita 23/12/2026 (3 giorni fa) · prossimo aggiornamento dato non disponibile · BEA, mensile — date di riferimento separate: i due valori non descrivono necessariamente lo stesso mese",
    "stato": "scheda visibile"
   },
   {
@@ -71,7 +71,7 @@
    "valore": "+1,12 pp a 1 mese",
    "punteggio_lettura": 47,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 23:53 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (2 giorni fa) · il run delle 01:06 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -80,7 +80,7 @@
    "valore": "rialzo 86% · invariato 14% · taglio 0%",
    "punteggio_lettura": 7,
    "mossa_relativa": null,
-   "cadenza": "ultima osservazione: 23/12/2026 (2 giorni fa) · data della serie, non delle barre dei titoli",
+   "cadenza": "ultima osservazione: 23/12/2026 (3 giorni fa) · data della serie, non delle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -89,13 +89,13 @@
    "valore": "Tensione moderata (driver: NDX) · e contro il PIL: gap +68 pp su 2,8 anni — cumulato, cresce con la finestra — NON due prove, la stessa su due denominatori",
    "punteggio_lettura": 39,
    "mossa_relativa": null,
-   "cadenza": "ultima osservazione: 01/07/2026 (177 giorni fa) · data della serie, non delle barre dei titoli",
+   "cadenza": "ultima osservazione: 01/07/2026 (178 giorni fa) · data della serie, non delle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
    "chiave": "carry",
    "nome": "Carry USA-Giappone",
-   "valore": "spread 2,25 pp · USD/JPY 161,8",
+   "valore": "spread 2,25 pp · USD/JPY 161,81",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
    "cadenza": "data di osservazione non dichiarata dalla pipeline (ND) · nessun timbro dedotto dalle barre dei titoli",
@@ -107,7 +107,7 @@
    "valore": "neutral",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 23:53 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (2 giorni fa) · il run delle 01:06 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario",
    "stato": "scheda visibile"
   },
   {
@@ -116,7 +116,7 @@
    "valore": "fondi monetari $3044 mld · YoY +3%",
    "punteggio_lettura": 79,
    "mossa_relativa": null,
-   "cadenza": "ultima osservazione: 01/11/2026 (54 giorni fa) · data della serie, non delle barre dei titoli",
+   "cadenza": "ultima osservazione: 01/11/2026 (55 giorni fa) · data della serie, non delle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -134,7 +134,7 @@
    "valore": "18 settori su 21 in positivo a 1 mese",
    "punteggio_lettura": 86,
    "mossa_relativa": null,
-   "cadenza": "ultima osservazione: 24/12/2026 (ieri) · data della serie, non delle barre dei titoli",
+   "cadenza": "ultima osservazione: 24/12/2026 (2 giorni fa) · data della serie, non delle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -143,7 +143,7 @@
    "valore": "-1,51%",
    "punteggio_lettura": 44,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 23:53 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (2 giorni fa) · il run delle 01:06 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -152,7 +152,7 @@
    "valore": "volumi normali (RVol max 0,46×)",
    "punteggio_lettura": 78,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 23:53 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (2 giorni fa) · il run delle 01:06 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -161,7 +161,7 @@
    "valore": "9743 · +35,2% in 12 mesi",
    "punteggio_lettura": 35,
    "mossa_relativa": null,
-   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (ieri) · il run delle 23:53 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
+   "cadenza": "ultima rilevazione: CHIUSURA DEL 24/12 (2 giorni fa) · il run delle 01:06 l'ha solo riscaricata, non e' un dato nuovo · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario · asof reale 24/12/2026 (ultima barra della serie stessa) · data dichiarata dal blocco",
    "stato": "scheda visibile"
   },
   {
@@ -179,7 +179,7 @@
    "valore": "4,14% (EFFR del giorno)",
    "punteggio_lettura": 37,
    "mossa_relativa": null,
-   "cadenza": "ultima osservazione: 23/12/2026 (2 giorni fa) · data della serie, non delle barre dei titoli",
+   "cadenza": "ultima osservazione: 23/12/2026 (3 giorni fa) · data della serie, non delle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -188,7 +188,7 @@
    "valore": "5,02% · osservazione 2026-12-22",
    "punteggio_lettura": 9,
    "mossa_relativa": null,
-   "cadenza": "ultima osservazione: 22/12/2026 (3 giorni fa) · data della serie, non delle barre dei titoli",
+   "cadenza": "ultima osservazione: 22/12/2026 (4 giorni fa) · data della serie, non delle barre dei titoli",
    "stato": "scheda visibile"
   },
   {
@@ -197,7 +197,7 @@
    "valore": "Valutazione elevata · forward 18,7× sugli utili attesi a 12 mesi — media storica della stessa fonte non nei dati",
    "punteggio_lettura": 54,
    "mossa_relativa": null,
-   "cadenza": "acquisito il 09/12/2026 (16 giorni fa, carry-forward) · data di osservazione non dichiarata",
+   "cadenza": "acquisito il 09/12/2026 (17 giorni fa, carry-forward) · data di osservazione non dichiarata",
    "stato": "scheda visibile"
   }
  ],
@@ -369,7 +369,7 @@
    "nome": "Prossima scadenza tecnica (witching)",
    "famiglia": "Contesto",
    "stato": "pacchetto",
-   "valore": 83
+   "valore": 82
   },
   {
    "chiave": "banche_centrali",
@@ -595,7 +595,7 @@
    "nome": "Lettura EUR/USD (timestamp)",
    "famiglia": "Qualita' dati",
    "stato": "pacchetto",
-   "valore": "2026-12-25T23:51:04Z"
+   "valore": "2026-12-26T01:04:51Z"
   },
   {
    "chiave": "_news_titoli",
@@ -735,15 +735,15 @@
    "famiglia": "Mercati",
    "chiave": "mk:EURUSD=X",
    "nome": "EUR/USD",
-   "valore": "1.0704",
-   "variazione": 0.28
+   "valore": "1.0675",
+   "variazione": -0.26
   },
   {
    "famiglia": "Mercati",
    "chiave": "mk:EURJPY=X",
    "nome": "EUR/JPY",
-   "valore": "172.80",
-   "variazione": 0.07
+   "valore": "172.68",
+   "variazione": -0.15
   },
   {
    "famiglia": "Materie e semiconduttori",
