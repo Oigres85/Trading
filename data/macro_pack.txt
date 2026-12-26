@@ -1,4 +1,4 @@
-⟦ BUILD v580 · generato 26/12/2026 11:00 ⟧
+⟦ BUILD v580 · generato 26/12/2026 11:30 ⟧
 
 Sei il motore di sintesi per un fondo growth privato speculativo di lungo termine. Obiettivo dichiarato dal CEO: far crescere il più possibile il portafoglio. La dashboard è solo fonte di lettura di dati datati e provenienziati; Investing.com, quando disponibile, è controllo incrociato per calendario, consenso analisti, tecnica e notizie. Nessuna regola, soglia, tetto o gate imposto dal sistema decide al posto del CEO.
 
@@ -28,11 +28,11 @@ SENIOR ANALYST v554
 - Gemini secondo analista avversario sullo stesso pacchetto/prompt quando attivo; API non attiva senza chiave sicura a Muse, nessuna chiave nella dashboard. Alert solo materiali. Revisione capitale trimestrale senza regole imposte.
 
 
-DATI AL 26/12/2026, 11:00:30 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
-CONTESTO DI SESSIONE (ora ET 06:00, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI +0,44% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +0,43% · Fut S&P +0,53% · BTC -1,59% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~51.5h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Il segnale fresco di questo run sono i 2 titoli macro pubblicati dopo la campana, che il prezzo non ha ancora votato: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
-⚠ DATA QUALITY REPORT (assertions automatiche del sistema): prezzi_seduta DATATO oltre la cadenza attesa. E' lo stesso elenco gia' nominato in cima al pacchetto, qui con lo stato e la causa di ciascuna voce: una sola lista guardata due volte, non due segnali. I dati marcati piu' sotto con [!!! DATATO / UNRELIABLE !!!] o [LAG TEMPORALE RILEVATO] sono questi.
+DATI AL 26/12/2026, 11:30:29 (prezzi: snapshot pipeline + refresh live lato client ogni 60s)
+CONTESTO DI SESSIONE (ora ET 06:30, fase: WEEKEND — festività USA non considerate) · FERMI — non anticipano nulla di nuovo: sono gia' dentro l'ultima chiusura USA: KOSPI +0,44% [ultima chiusura di Seoul, borsa ferma] · Fut NDX +0,43% · Fut S&P +0,53% · BTC -1,18% [24/7] · WEEKEND, MERCATI CHIUSI (apertura tra ~51h): l'unico dato che si muove ancora è il BTC (24/7) — KOSPI e futures sono fermi alla chiusura di venerdì e NON anticipano nulla di nuovo, sono già dentro l'ultima chiusura USA. Nessun titolo macro pubblicato dopo la campana fra quelli raccolti: il prossimo prezzo che esiste e' quello dell'apertura di lunedi'.
+⚠ DATA QUALITY REPORT (assertions automatiche del sistema): news_macro DATATO oltre la cadenza attesa · prezzi_seduta DATATO oltre la cadenza attesa. E' lo stesso elenco gia' nominato in cima al pacchetto, qui con lo stato e la causa di ciascuna voce: una sola lista guardata due volte, non due segnali. I dati marcati piu' sotto con [!!! DATATO / UNRELIABLE !!!] o [LAG TEMPORALE RILEVATO] sono questi.
 FRESCHEZZA DEI DATI DI QUESTO PACCHETTO — tre classi diverse, non una:
-· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 26/12/2026, 11:00:30 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-24 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile. ⚠ MA NON TUTTE: 1 quotazioni su 69 sono ancora alla barra di 2026-12-23, perche' le barre arrivano a scaglioni. Ciascuna riga dichiara la propria data: fra loro NON sono prezzate allo stesso istante (PREZZI DA SEDUTE DIVERSE negli aggregati che le sommano).
+· DATI DI MERCATO (VIX, put/call, ampiezza, futures, cambi, rotazione ETF, spread di credito, momentum): scaricati al run delle 26/12/2026, 11:30:29 · prossimo run: orario non disponibile — il cron di GitHub e' una coda, non un orario. ⚠ LA BARRA GIORNALIERA SOTTO LA MAGGIORANZA DI QUEI NUMERI E' DEL 2026-12-24 — 2 giorni fa. Il run l'ha solo riscaricata: non sono prezzi di adesso, sono l'ultima chiusura disponibile. ⚠ MA NON TUTTE: 1 quotazioni su 69 sono ancora alla barra di 2026-12-23, perche' le barre arrivano a scaglioni. Ciascuna riga dichiara la propria data: fra loro NON sono prezzate allo stesso istante (PREZZI DA SEDUTE DIVERSE negli aggregati che le sommano).
 · PROVENIENZA PREZZI: twelvedata 63 · yahoo 10 · Borsa Italiana, prezzo di riferimento 1 (righe) · TRIMESTRALI: yahoo-calendar (data attesa, non confermata dall'emittente) 61 · confermata IR: Micron IR, comunicato 2026-11-19: risultati Q1 FY2027 il 17/12/2026 dopo la chiusura, call 14:30 MT https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026 1 · confermata IR: Oracle, comunicato 2026-12-07: risultati Q2 FY2027 il 14/12/2026 dopo la chiusura, call 16:00 CT https://www.prnewswire.com/news-releases/oracle-sets-the-date-for-its-second-quarter-fiscal-year-2027-earnings-announcement-302958203.html 1 · assenza dichiarata: nessuna data confermata IR/EDGAR nota al 2026-12-11 1 · incrocio: Investing (calendario) e SEC 8-K passato in macro.sec_calendario.
 · STATISTICHE UFFICIALI (calendario di pubblicazione proprio, ritardo da giorni a mesi): Inflazione CPI (a/a): novembre 2026 · Inflazione PCE (a/a): novembre 2026 · PIL USA (t/t ann.): 3° trimestre 2026 (luglio-settembre) · Vendite al dettaglio (m/m): novembre 2026 · Non-Farm Payrolls: novembre 2026 · Disoccupazione: novembre 2026 · Fiducia consumatori (UMich): dicembre 2026 · Curva 10A-2A: 24/12/2026 · Curva 10A-3M: 24/12/2026 · Treasury USA 30A: 22/12/2026 · Tasso reale 10A (TIPS): 22/12/2026 · Inflazione attesa 10A (breakeven): 24/12/2026 · Manifattura Philly Fed (al posto dell'ISM): dicembre 2026. Ciascuna porta piu' sotto la propria rilevazione, l'eta' in giorni e il prossimo dato atteso.
 · SERIE STORICHE E PERCENTILI (HY OAS, Curva 10A–2A, VIX, Treasury 10A, Treasury 30A, Rame, Petrolio WTI): calcolati su finestre che finiscono all'ultima rilevazione disponibile della serie, non a oggi. Ogni voce dichiara accanto al proprio numero la finestra che ha misurato.
@@ -71,31 +71,31 @@ QUADRO MACRO:
 - CURVA DEI TASSI USA (FRED (Federal Reserve Bank of St. Louis), OSSERVAZIONI PUBBLICATE — non stime, ultima del 2026-12-22, quindi NON di oggi: la fonte pubblica con qualche giorno di ritardo): 3 mesi 4,45% [+0,26 vs 4,19% del 2026-09-23] · 2 anni 4,85% [0 vs 4,85% del 2026-09-23] · 5 anni 4,86% [-0,13 vs 4,99% del 2026-09-23] · 10 anni 5,02% [-0,09 vs 5,11% del 2026-09-23] · 30 anni 5,41% [+0,01 vs 5,4% del 2026-09-23]. Pendenza 3 mesi→30 anni: +0,96 pp, era +1,21 pp tre mesi fa. Fra parentesi quadre lo scarto dalla stessa scadenza tre mesi fa: e' un confronto fra due osservazioni datate, non una tendenza ricostruita.
 - STAGIONALITA' DEL NASDAQ 100 E CICLO ELETTORALE (^NDX, barre mensili (yfinance, auto_adjust), campione 1985-2025, 10 anni di midterm; il 2026 e' un anno di midterm): dicembre -1,19% negli anni di midterm contro +1,69% su tutti gli anni, 30% di mesi positivi, esiti da -11,8% a +17,8% · gennaio -0,32% negli anni di midterm contro +2,52% su tutti gli anni, 50% di mesi positivi, esiti da -9,8% a +8,7% · febbraio +0,84% negli anni di midterm contro +0,59% su tutti gli anni, 50% di mesi positivi, esiti da -12,3% a +11,5%. ⚠ Dieci osservazioni per mese: dove la media e' +3,9% i singoli anni vanno da -8,7% a +18,9%, cioe' la media sta fra esiti opposti. E' il conto di cosa e' successo, non una previsione — serve a sapere quando un movimento e' ordinario per il periodo, non a dedurne uno.
 - MATERIE PRIME E SEMICONDUTTORI: Semiconduttori (SOX) 9743 (asof reale 24/12/2026) (-0,9% nell'ultima seduta) — +35,2% in un anno, e sta al 35% dell'intervallo annuale 7083–14.635 · Rame 5,46 $/lb (asof reale 24/12/2026) (+0,81% nell'ultima seduta) — -5,4% in un anno, e sta al 15% dell'intervallo annuale 5,22–6,8 · Petrolio WTI 80,93 $ (asof reale 24/12/2026) (-0,44% nell'ultima seduta) — +42,6% in un anno, e sta al 44% dell'intervallo annuale 55,99–112,95 · Oro 3647 $/oz (asof reale 24/12/2026) (+0,78% nell'ultima seduta) — -19,9% in un anno, e sta al 7% dell'intervallo annuale 3515–5318. Sono due grandezze diverse: la variazione dice quanto si e' mosso in dodici mesi, la posizione nell'intervallo dice dove sta oggi fra il minimo e il massimo dello stesso periodo — un metallo puo' essere salito molto e stare a meta' strada. Nessuna delle due dice se il prezzo sia caro: rame alto = domanda industriale, petrolio alto = inflazione dal lato dei costi, e sono due segni opposti sullo stesso numero.
-- TITOLI MACRO — 0 dentro le ultime 8 ORE, quindi NESSUNA nella finestra chiesta: qui sotto ci sono le 12 piu' recenti che il sistema ha, con la loro eta', perche' una notizia fuori finestra si PESA diversamente, non si nasconde. La piu' fresca ha 24 ore (fonti: CNBC Economia, Bloomberg · lette e senza voci macro in questo run: MarketWatch) · 2 pubblicate DOPO l'ultima chiusura USA del 2026-12-24, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto · ⚠ altre 6 voci il sistema le HA e qui sotto non compaiono (tetto di 12 titoli): il taglio cade solo su quelle gia' dentro il prezzo di chiusura, mai su quelle pubblicate dopo. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
-    · [Bloomberg, 24h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool
-      A prolonged war in Iran was expected to send oil prices soaring past $150 a barrel, with potentially devastating consequences for the global economy. So why hasn’t that happened? Javier Blas joins Stacey Vanek Smith and Max Chafkin on the Everybody’s Business podcast to discuss the critical role strategic oil reserves 
-    · [Bloomberg, 24h fa, DOPO l'ultima chiusura: il prezzo non l'ha ancora votata] China’s Central Bank Flags Bond-Market Risks After Yields Slide
-      China’s central bank highlighted risks in the bond market, saying it would closely monitor irrational trading by major investors — a sign of growing unease after a rally pushed yields to a record low.
-    · [CNBC Economia, 52h fa] From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026
+- TITOLI MACRO — 0 dentro le ultime 8 ORE, quindi NESSUNA nella finestra chiesta: qui sotto ci sono le 12 piu' recenti che il sistema ha, con la loro eta', perche' una notizia fuori finestra si PESA diversamente, non si nasconde. La piu' fresca ha 53 ore (fonti: CNBC Economia · lette e senza voci macro in questo run: Bloomberg, MarketWatch) · 0 pubblicate DOPO l'ultima chiusura USA del 2026-12-24, cioe' non ancora dentro il prezzo, e sono TUTTE elencate qui sotto · ⚠ altre 6 voci il sistema le HA e qui sotto non compaiono (tetto di 12 titoli): il taglio cade solo su quelle gia' dentro il prezzo di chiusura, mai su quelle pubblicate dopo. ⚠ SONO TITOLI, NON FATTI VERIFICATI: il sistema non ha letto gli articoli ne' controllato i numeri che contengono, e la selezione e' automatica (CNBC Economia entra per intero (e' gia' un feed di economia); Bloomberg e MarketWatch passano da un filtro per termine macro, imperfetto per costruzione). I riassunti sono quelli pubblicati dalla fonte nel feed, non riscritti dal sistema. Un titolo non ha data di rilevazione: ha solo la data di pubblicazione, che e' un'altra cosa. Servono a dirti di COSA si sta parlando adesso e da dove partire a cercare, non a sostituire la ricerca.
+    · [CNBC Economia, 53h fa] From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026
       South Korea’s AI boom reshaped chip workers’ pay, drew students to semiconductor degrees and brought AI into public services and pop culture.
     · [CNBC Economia, 68h fa] Core inflation accelerated to a three-year high, Fed’s preferred measure shows
       Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.
     · [CNBC Economia, 78h fa] Japan’s megabanks are betting billions on India’s credit boom
       Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.
-    · [CNBC Economia, 104h fa] China's record-low bond yields are stoking worries of a Japan-style stagnation
+    · [CNBC Economia, 105h fa] China's record-low bond yields are stoking worries of a Japan-style stagnation
       With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds.
-    · [CNBC Economia, 199h fa] Japan raises rates to fresh 31-year high as core inflation surges to highest in a year
+    · [CNBC Economia, 200h fa] Japan raises rates to fresh 31-year high as core inflation surges to highest in a year
       Headline inflation climbed to 2.5% from 2.3%, while the so called "core-core" inflation metric — which excludes fresh food and energy — held steady at 2.2%.
     · [CNBC Economia, 212h fa] European Central Bank follows Fed with rate hike after surprise UK hold
       In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.
-    · [CNBC Economia, 218h fa] Modi’s mega trade deals could turn India into a $2 trillion export powerhouse
+    · [CNBC Economia, 219h fa] Modi’s mega trade deals could turn India into a $2 trillion export powerhouse
       New Delhi has been aggressively working to pivot the Indian economy toward exports, diversifying it from domestic consumption-led growth.
-    · [CNBC Economia, 223h fa] Singapore non-oil exports growth plunges in November, missing expectations by a wide margin
+    · [CNBC Economia, 224h fa] Singapore non-oil exports growth plunges in November, missing expectations by a wide margin
       The increase missed median expectations of 51.1% from economists polled by Reuters, and was down from the multi-decade record of 79.8% in October.
     · [CNBC Economia, 227h fa] Europe’s major central banks poised to follow the Fed with year-end rate hikes
       Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively.
-    · [CNBC Economia, 249h fa] Japan exports growth in November sharply misses estimates, imports overshoot expectations
+    · [CNBC Economia, 250h fa] Japan exports growth in November sharply misses estimates, imports overshoot expectations
       Japan's exports in November grew at their slowest pace since February at 11.5%, missing market expectations.
+    · [CNBC Economia, 259h fa] The economy isn't doing Main Street many favors
+      Corporate profits are booming and the economy is growing, but everyday workers and small businesses don't feel like they're reaping the benefits.
+    · [CNBC Economia, 260h fa] Wholesale prices fell 0.1% in November, but core excluding food and energy rose 0.4%
+      Wholesale inflation eased slightly in November, providing some potential relief for consumers, though underlying pressures remained.
 - BofA Bear-Market Signposts: 1 accesi su 4 CALCOLABILI da una fonte — accesi: Inasprimento criteri di prestito. ⚠ Gli altri 6 campanelli sono COSTANTI di riferimento, non misure: 5 di essi risultano accesi (Aspettative sui prezzi azionari · Aspettative crescita utili LT · Volume operazioni M&A · Regola del 20 (P/E + CPI) · Divario titoli costosi/economici) ma nessuna riga di codice puo' spegnerli. Il totale "6/10" che si legge altrove NON e' un conteggio: e' un pavimento, perche' non puo' scendere sotto il numero delle costanti accese. Il numero misurato da una fonte e' 1 su 4.
 - Forward P/E S&P 500 [FORWARD, fonte: WSJ (estimate), ⚠ CARRY-FORWARD dal run precedente (rilevato 2026-12-09, 17g fa) — la fonte era irraggiungibile: pesalo come dato DATATO, non odierno — metodologia DIVERSA dal trailing: il rapporto fra i due non è un tasso di crescita implicito]: 18,7× (Elevato — ⚠ l'etichetta viene da bande FISSE, convenzione di lettura e non un dato di questo file: oltre 22 "Estremo", oltre 18 "Elevato", oltre 14 "Normale", sotto "Conveniente"; l'etichetta non porta nessuna informazione in piu' del numero). ⚠ La media storica del multiplo prospettico della STESSA fonte non e' in questi dati: un confronto con una media va fatto sulla fonte che la pubblica, con la sua finestra. Valutazioni tese, e la leva va letta CON IL SUO ORIZZONTE: il livello alto dice quanto carburante c'e', ma il verso cambia col periodo che si guarda — i tre orizzonti stanno nella riga LEVA DEGLI OPERATORI qui sotto, e non concordano.
 - LEVA DEGLI OPERATORI (debito a margine dei conti retail e istituzionali presso i broker): 1361 miliardi di dollari, il 90,6% del massimo storico (1502 mld, toccato 01/06) · +12,1% sull'anno (45° percentile delle 347 variazioni annue da gennaio 1998) · -6,1% nell'ultimo mese · -6,4% sul trimestre. Stato: INVERSIONE DELLA LEVA dai massimi (deleveraging in corso). ⚠ IL PARAMETRO STORICO: vale il 4,11% del PIL contro una mediana storica del 2,38%, cioe' 1.7× la mediana — SOPRA soglia. Si usa questo e non il "% del massimo", che in un mercato al rialzo sta sopra il 95% quasi sempre e quindi non distingue niente. ⚠ LIVELLO E VERSO SONO DUE FATTI DIVERSI, E IL VERSO DIPENDE DALL'ORIZZONTE: qui la leva e' altissima, in espansione sull'anno e in ritiro sull'ultimo mese e sul trimestre: chi legge un orizzonte solo conclude il contrario di chi ne legge un altro. Il livello dice quanto carburante c'e' per un deleveraging; il verso dice se la tendenza di fondo stia girando. [riferito a novembre 2026 · acquisito il 26/12/2026 · ultima uscita dato non disponibile · prossimo aggiornamento dato non disponibile · FINRA, mensile]
@@ -153,11 +153,11 @@ STRUTTURA DELLE MEDIE dove il breve e il lungo NON concordano (l'unico posto in 
 
 MERCATI DI PREVISIONE (Polymarket, prob. Sì · [Δ7g] = velocità del sentiment speculativo macro — accelerazioni repentine sulle aspettative tassi Fed pesano di più):
 - Will Bitcoin dip to $40,000 by December 31, 2026?: 4% [Δ7g —]
-- Will Bitcoin reach $52,500 in December?: 38% [Δ7g —]
-- Will the price of Bitcoin be above $50,000 on December 26?: 15% [Δ7g —]
-- Will Bitcoin reach $57,500 in December?: 6% [Δ7g —]
+- Will Bitcoin reach $52,500 in December?: 36% [Δ7g —]
+- Will the price of Bitcoin be above $50,000 on December 26?: 10% [Δ7g —]
 - Will the price of Bitcoin be above $48,000 on December 26?: 97% [Δ7g —]
-- Will Bitcoin reach $52,000 December 21-27?: 16% [Δ7g —]
+- Will Bitcoin reach $57,500 in December?: 5% [Δ7g —]
+- Will Bitcoin reach $52,000 December 21-27?: 14% [Δ7g —]
 
 === IL LIBRO SU CUI QUESTO QUADRO MACRO ATTERRA — E' L'OGGETTO DELL'ANALISI, NON UN CONTORNO ===
 Pesi sul solo comparto AZIONARIO, che e' il denominatore con cui le posizioni si confrontano fra loro. ⚠ MA NON E' IL PATRIMONIO: l'azionario vale l'84,7% del totale, accanto a liquidita' (al 2026-12-17) e titoli di Stato. Ogni misura di rischio piu' sotto e' calcolata sull'azionario: sul patrimonio intero va moltiplicata per 0,85. Gli importi assoluti, se servono, sono aritmetica dichiarata su liquidita' e fisco noti.
@@ -229,33 +229,33 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       Bloom Energy: Faster To Power, Easier To Permit (NYSE:BE) Seeking Alpha
   [BE] · [Google News, 18h fa] Bloom Energy Is Up 144% This Year as Jefferies Calls SpaceX a Key Power Catalyst. Can BE Stock Hit $250 in 2027? - 24/7 Wall St.
       Bloom Energy Is Up 144% This Year as Jefferies Calls SpaceX a Key Power Catalyst. Can BE Stock Hit $250 in 2027? 24/7 Wall St.
-  [CRWV] · [Google News, 14h fa] Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027. - Nasdaq
+  [CRWV] · [Google News, 15h fa] Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027. - Nasdaq
       Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027. Nasdaq
-  [CRWV] · [Google News, 14h fa] Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027. - The Motley Fool
+  [CRWV] · [Google News, 15h fa] Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027. - The Motley Fool
       Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027. The Motley Fool
   [MRVL] · [Google News, 1h fa] Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead? - Yahoo Finance
       Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead? Yahoo Finance
   [MRVL] · [Google News, 1h fa] Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead? - The Motley Fool
       Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead? The Motley Fool
-  [MSTR] · [Google News, 2h fa] Bitcoin per share falls 8.7% at Strategy despite 182,500 BTC buying spree - Crypto News
+  [MSTR] · [Google News, 3h fa] Bitcoin per share falls 8.7% at Strategy despite 182,500 BTC buying spree - Crypto News
       Bitcoin per share falls 8.7% at Strategy despite 182,500 BTC buying spree Crypto News
-  [MSTR] · [Google News, 7h fa] Strategy Hits 855K BTC After $14.7B Buying Spree, Yet Shares Carry Less Bitcoin - Bitcoin News
+  [MSTR] · [Google News, 8h fa] Strategy Hits 855K BTC After $14.7B Buying Spree, Yet Shares Carry Less Bitcoin - Bitcoin News
       Strategy Hits 855K BTC After $14.7B Buying Spree, Yet Shares Carry Less Bitcoin Bitcoin News
   [MU] · [Google News, 3h fa] Micron's Stock Fell After Earnings. Here's Why It Could Be a Buying Opportunity. - Nasdaq
       Micron's Stock Fell After Earnings. Here's Why It Could Be a Buying Opportunity. Nasdaq
   [MU] · [Google News, 9h fa] Micron Technology (MU) Commits $3 Billion To Secure Rare Earth Supplies - Yahoo Finance
       Micron Technology (MU) Commits $3 Billion To Secure Rare Earth Supplies Yahoo Finance
-  [NVDA] · [Google News, 0h fa] Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead? - The Globe and Mail
-      Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead? The Globe and Mail
-  [NVDA] · [Google News, 0h fa] META_TITLE_QUOTE - Yahoo Finance
+  [NVDA] · [Google News, 1h fa] META_TITLE_QUOTE - Yahoo Finance
       META_TITLE_QUOTE Yahoo Finance
+  [NVDA] · [Google News, 1h fa] Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell? - The Globe and Mail
+      Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell? The Globe and Mail
   [ORCL] · [Google News, 18h fa] Oracle Is Down 38% This Year While Michael Burry Issues a 'Could Fail' Warning. What Would It Take to Get ORCL Stock Back to $150? - 24/7 Wall St.
       Oracle Is Down 38% This Year While Michael Burry Issues a 'Could Fail' Warning. What Would It Take to Get ORCL Stock Back to $150? 24/7 Wall St.
   [ORCL] · [Google News, 18h fa] Prediction: This Stock Could Double by the End of 2027 - Yahoo Finance
       Prediction: This Stock Could Double by the End of 2027 Yahoo Finance
   [PLTR] · [Google News, 19h fa] ServiceNow vs. Palantir: Which AI Software Stock Is a Better Investment for 2027? - The Motley Fool
       ServiceNow vs. Palantir: Which AI Software Stock Is a Better Investment for 2027? The Motley Fool
-  [PLTR] · [Google News, 20h fa] Peter Thiel Bought $122 Million of Palantir Stock 5 Weeks Ago. He’s Up $55 Million - Yahoo Finance
+  [PLTR] · [Google News, 21h fa] Peter Thiel Bought $122 Million of Palantir Stock 5 Weeks Ago. He’s Up $55 Million - Yahoo Finance
       Peter Thiel Bought $122 Million of Palantir Stock 5 Weeks Ago. He’s Up $55 Million Yahoo Finance
   [RGTI] · [Google News, 4h fa] Rigetti Computing (RGTI) Stock Looks Overvalued As Book Value Lags The Rally - Simply Wall St
       Rigetti Computing (RGTI) Stock Looks Overvalued As Book Value Lags The Rally Simply Wall St
@@ -263,11 +263,11 @@ IL RISCHIO DEL LIBRO, E CON CHE COSA SI CONFRONTA (tutte le colonne misurate sul
       Rigetti Computing (RGTI) Pulls Back After Export Curbs, Is It Still Only 3% Undervalued? Yahoo Finance
   [SKHY] · [Google News, 3h fa] Stocks making the biggest moves Thursday: Generac, XPLR Infrastructure, Anthropic, SK Hynix and more: Live updates - CNBC
       Stocks making the biggest moves Thursday: Generac, XPLR Infrastructure, Anthropic, SK Hynix and more: Live updates CNBC
-  [SKHY] · [Google News, 43h fa] SK Hynix Stock Wavers Despite AI Funding Plans - Schaeffer's Investment Research
+  [SKHY] · [Google News, 44h fa] SK Hynix Stock Wavers Despite AI Funding Plans - Schaeffer's Investment Research
       SK Hynix Stock Wavers Despite AI Funding Plans Schaeffer's Investment Research
   [WDC] · [Google News, 15h fa] Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026 - 24/7 Wall St.
       Three of 2025’s Best S&P 500 Stocks Doubled Again in 2026 24/7 Wall St.
-  [WDC] · [Google News, 21h fa] Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction - The Globe and Mail
+  [WDC] · [Google News, 22h fa] Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction - The Globe and Mail
       Palantir’s Cult Premium vs. Western Digital’s 69.2% Margin—One of These Multiples Is Fiction The Globe and Mail
 
 TERMOMETRO VOLATILITA'/TAIL Nasdaq-100 chiusura 2026-12-24 (probabilita' vol/coda, NON direzione): P(RV5>30% ann.) 9,3% [base storica 20,0%, solo-VXN 15,8%] primaria calibrata; P(RV20>30% ann.) 25,5% [base storica 20,1%, solo-VXN 16,4%] caveat calibrazione stress peggiore; P(MaxDD5<=-4%) 11,9% [base storica 12,8%, solo-VXN 11,7%] caveat calibrazione stress peggiore; DD20 assente per gate calibrazione stress. Stato: NDX 28004 VIX 14,8 VXN 20,1 VIX/VIX3M 0,79 semi- 22,8% semi+ 24,5% stress si. RV20/DD5: calibrazione in stress (VIX>25 o NDX<SMA200) peggiore (ECE raw slice 5-6pp): probabilita' da leggere con caveat, non letterali in stress. RV5 calibrata anche nelle slice.
